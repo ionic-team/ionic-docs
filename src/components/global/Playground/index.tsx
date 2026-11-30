@@ -18,7 +18,7 @@
  * For the props and how to write a playground, refer to the README.
  */
 
-import React, { type FocusEvent, type ReactElement, type ReactNode, useEffect, useRef, useState } from 'react';
+import React, { type FocusEvent, type ReactElement, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -110,7 +110,7 @@ interface UsageTargetOptions {
  * @param showConsole `true` if the playground should render a console UI that reflects console logs, warnings, and errors.
  * @param includeIonContent Whether to include the `ion-app` and `ion-content` elements in the generated StackBlitz example.
  * @param version The major version of Ionic to use in the generated StackBlitz example.
- * @param defaultFramework The framework to select by default when no user preference is stored.
+ * @param defaultFramework The framework to open on, even when the reader picked another one elsewhere.
  * @returns The generated StackBlitz example.
  */
 export default function Playground({
@@ -206,19 +206,26 @@ export default function Playground({
    */
   const { selected: pickedFramework, select: selectFramework } = useFrameworkChoice(Object.keys(code));
 
+  /**
+   * The framework picked in this playground since the page loaded. Only a
+   * playground with a default framework reads it, as it ignores the stored choice.
+   */
+  const [pickedTarget, setPickedTarget] = useState<UsageTarget | null>(null);
+
   const getUsageTarget = (): UsageTarget => {
+    /**
+     * A default framework wins over the stored choice, so a page written for
+     * one framework, such as the React navigation guide, always opens on it.
+     */
+    if (defaultFramework && code[defaultFramework] !== undefined) {
+      return pickedTarget ?? defaultFramework;
+    }
+
     /**
      * If the reader has picked a framework and there is code for it, use that.
      */
     if (pickedFramework) {
       return pickedFramework as UsageTarget;
-    }
-
-    /**
-     * Otherwise, use the default framework if code exists for it.
-     */
-    if (defaultFramework && code[defaultFramework] !== undefined) {
-      return defaultFramework;
     }
 
     /**
@@ -241,6 +248,8 @@ export default function Playground({
    */
   const frameSize = FRAME_SIZES[size] || size;
   const usageTarget = getUsageTarget();
+  const switcherId = useId();
+  const codePanelId = `${switcherId}-code`;
   const [ionicMode, setIonicMode] = useState(getDefaultMode());
   const [codeSnippets, setCodeSnippets] = useState<CodeSnippets>({});
   const [renderIframes, setRenderIframes] = useState(false);
@@ -278,6 +287,11 @@ export default function Playground({
         })
       );
     }
+  };
+
+  const pickFramework = (framework: string) => {
+    setPickedTarget(framework as UsageTarget);
+    selectFramework(framework);
   };
 
   /**
@@ -670,6 +684,8 @@ export default function Playground({
       value: framework.value,
       label: framework.label,
       disabled: code[framework.value as UsageTarget] === undefined,
+      tabId: `${switcherId}-tab-${framework.value}`,
+      panelId: codePanelId,
     })
   );
 
@@ -678,7 +694,7 @@ export default function Playground({
       <div className={`playground__container ${showConsole ? 'playground__container--has-console' : ''}`}>
         <div className="playground__control-toolbar">
           <div className="playground__control-group">
-            <FrameworkSwitcher options={frameworkOptions} selected={usageTarget} onSelect={selectFramework} />
+            <FrameworkSwitcher options={frameworkOptions} selected={usageTarget} onSelect={pickFramework} />
           </div>
           <div className="playground__control-group">
             <ToggleButton
@@ -840,7 +856,14 @@ export default function Playground({
           : []}
       </div>
       {showConsole && renderConsole()}
-      <div ref={codeRef} className="playground__code-block">
+      {/* One panel shows the code of whichever framework is selected. */}
+      <div
+        ref={codeRef}
+        className="playground__code-block"
+        role="tabpanel"
+        id={codePanelId}
+        aria-labelledby={`${switcherId}-tab-${usageTarget}`}
+      >
         {renderCodeSnippets()}
       </div>
     </div>
