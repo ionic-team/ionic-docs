@@ -168,7 +168,7 @@ interface UsageTargetOptions {
  * @param showConsole `true` if the playground should render a console UI that reflects console logs, warnings, and errors.
  * @param includeIonContent Whether to include the `ion-app` and `ion-content` elements in the generated StackBlitz example.
  * @param version The major version of Ionic to use in the generated StackBlitz example.
- * @param defaultFramework The framework to select by default when no user preference is stored.
+ * @param defaultFramework The framework to open on, even when the reader picked another one elsewhere.
  * @returns The generated StackBlitz example.
  */
 export default function Playground({
@@ -267,7 +267,21 @@ export default function Playground({
    */
   const [storedFramework, frameworkStorage] = useStorageSlot(FRAMEWORK_STORAGE_KEY);
 
+  /**
+   * The framework picked in this playground since the page loaded. Only a
+   * playground with a default framework reads it, as it ignores the stored choice.
+   */
+  const [pickedTarget, setPickedTarget] = useState<UsageTarget | null>(null);
+
   const getUsageTarget = (): UsageTarget => {
+    /**
+     * A default framework wins over the stored choice, so a page written for
+     * one framework, such as the React navigation guide, always opens on it.
+     */
+    if (defaultFramework && code[defaultFramework] !== undefined) {
+      return pickedTarget ?? defaultFramework;
+    }
+
     /**
      * The docs tabs have an Angular (Standalone) tab, which the playground
      * shows as Angular.
@@ -281,13 +295,6 @@ export default function Playground({
      */
     if (storedTarget && code[storedTarget] !== undefined) {
       return storedTarget;
-    }
-
-    /**
-     * Otherwise, use the default framework if code exists for it.
-     */
-    if (defaultFramework && code[defaultFramework] !== undefined) {
-      return defaultFramework;
     }
 
     /**
@@ -361,6 +368,8 @@ export default function Playground({
     if (tab) {
       blockElementScrollPositionUntilNextRender(tab);
     }
+
+    setPickedTarget(target);
 
     /**
      * Angular (Standalone) in the docs tabs already shows Angular here,
