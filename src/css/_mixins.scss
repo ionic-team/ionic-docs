@@ -56,7 +56,8 @@
   }
 
   // Reserves the width of the bold selected label, so selecting one doesn't
-  // shift the ones after it. Reads the label from a `data-text` attribute.
+  // shift the ones after it. Reads the label from the `data-text` attribute
+  // `ToggleButton` sets. Docusaurus's tabs have none, so theirs can still shift.
   &::after {
     content: attr(data-text);
     font-weight: 500;
