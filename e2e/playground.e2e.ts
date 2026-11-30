@@ -165,11 +165,11 @@ test.describe('file tabs', () => {
 
 test('StackBlitz receives every file of a multi-file example', async ({ page, context }) => {
   // The SDK posts the project to StackBlitz in a new window. Answer it here, so the test stays offline.
-  const request = new Promise<URLSearchParams>((resolve) => {
-    context.route('https://stackblitz.com/**', (route) => {
-      resolve(new URLSearchParams(route.request().postData() ?? ''));
-      route.fulfill({ body: '' });
-    });
+  let resolveForm: (form: URLSearchParams) => void;
+  const request = new Promise<URLSearchParams>((resolve) => (resolveForm = resolve));
+  await context.route('https://stackblitz.com/**', (route) => {
+    resolveForm(new URLSearchParams(route.request().postData() ?? ''));
+    return route.fulfill({ body: '' });
   });
 
   const playground = await openChildStatePlayground(page);
