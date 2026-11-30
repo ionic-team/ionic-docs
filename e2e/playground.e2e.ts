@@ -8,6 +8,10 @@ const docsFrameworkTabs = (page: Page) =>
 const frameworkTab = (scope: Locator, name: string) =>
   scope.getByRole('tablist', { name: 'Framework' }).getByRole('tab', { name, exact: true });
 
+/** A playground's file panels. The code block holding them is itself the framework tabs' panel. */
+const filePanels = (playground: Locator) =>
+  playground.locator('.playground__code-block').getByRole('tabpanel', { includeHidden: true });
+
 /**
  * The modal page's "child state" playground, which has several files per framework and no JavaScript code.
  *
@@ -114,7 +118,7 @@ test.describe('file tabs', () => {
       'src/app/child.component.html',
       'src/app/child.component.ts',
     ]);
-    const panels = playground.getByRole('tabpanel', { includeHidden: true });
+    const panels = filePanels(playground);
     await expect(panels.nth(0)).toBeVisible();
 
     await fileTabs.getByRole('tab', { name: 'src/app/child.component.ts' }).click();
@@ -133,7 +137,7 @@ test.describe('file tabs', () => {
       'aria-selected',
       'true'
     );
-    await expect(playground.getByRole('tabpanel', { includeHidden: true }).nth(0)).toBeVisible();
+    await expect(filePanels(playground).nth(0)).toBeVisible();
   });
 
   test('move focus with the arrow keys and select with Enter', async ({ page }) => {
