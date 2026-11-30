@@ -26,9 +26,22 @@ async function openChildStatePlayground(page: Page) {
   return playgrounds.nth(index);
 }
 
+/**
+ * The child state example's folder, read from the Modal page's import, so it moves with the page when a new
+ * major becomes current.
+ */
+function childStateFolder() {
+  const page = readFileSync('docs/api/modal.mdx', 'utf8');
+  const folder = page.match(/@site\/(static\/usage\/v\d+\/modal\/can-dismiss\/child-state)\//)?.[1];
+  if (!folder) {
+    throw new Error('docs/api/modal.mdx no longer imports the child state example from static/usage.');
+  }
+  return folder;
+}
+
 /** The source of an example file, as written in its Markdown code fence. */
 function readExampleFile(path: string) {
-  const markdown = readFileSync(`static/usage/v9/modal/can-dismiss/child-state/${path}`, 'utf8');
+  const markdown = readFileSync(`${childStateFolder()}/${path}`, 'utf8');
   return markdown.replace(/^```\w*\n/, '').replace(/\n```\n*$/, '');
 }
 
