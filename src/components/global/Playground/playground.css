@@ -10,6 +10,8 @@
   --playground-tabs-background: var(--c-carbon-90);
   --playground-tab-btn-color: var(--c-carbon-20);
   --playground-tab-btn-border-color: transparent;
+  --playground-tabs-arrow-background: var(--c-carbon-90);
+  --playground-tabs-arrow-color: var(--c-carbon-20);
 
   --playground-console-item-separator-color: var(--c-carbon-80);
   --playground-console-warning-background: #332B00;
@@ -29,6 +31,8 @@
    * @prop --playground-tabs-background: The background color of the tabs bar not including the active tab button.
    * @prop --playground-tab-btn-color: The text color of the tab buttons.
    * @prop --playground-tab-btn-border-color: The border color of the tab buttons.
+   * @prop --playground-tabs-arrow-background The background of the arrows that scroll the tabs bar, fading in from the tabs.
+   * @prop --playground-tabs-arrow-color The color of the arrows that scroll the tabs bar.
    * @prop --playground-console-item-separator-color The color of the separator/border between console UI items.
    * @prop --playground-console-warning-background The background color of warning items in the console UI.
    * @prop --playground-console-warning-color The text color of warning items in the console UI.
@@ -45,6 +49,8 @@
   --playground-tabs-background: var(--c-indigo-20);
   --playground-tab-btn-color: var(--c-carbon-100);
   --playground-tab-btn-border-color: var(--c-indigo-30);
+  --playground-tabs-arrow-background: linear-gradient(90deg, rgba(233, 237, 243, 0.9), var(--c-indigo-30));
+  --playground-tabs-arrow-color: var(--c-carbon-100);
 
   --playground-console-item-separator-color: var(--c-indigo-20);
   --playground-console-warning-background: var(--c-yellow-10);
@@ -285,6 +291,36 @@
 
   /* Keeps a tab the keyboard scrolls to clear of the rounded corners, so its focus ring isn't cut off. */
   scroll-padding-inline: 16px;
+}
+
+/* The arrows that scroll the file tabs, laid over the ends of the bar by `ScrollableTabs`. */
+.playground__tabs-scroller {
+  position: relative;
+}
+
+.playground__tabs-arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 32px;
+  height: 40px;
+  padding: 0 4px;
+  border: 0;
+  border-top-right-radius: 16px;
+  background: var(--playground-tabs-arrow-background);
+  color: var(--playground-tabs-arrow-color);
+  cursor: pointer;
+}
+
+/* Mirrors the end arrow, flipping its gradient, chevron, and rounded corner together. */
+.playground__tabs-arrow--start {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
 }
 
 /*
