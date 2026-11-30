@@ -18,7 +18,7 @@
  * For the props and how to write a playground, refer to the README.
  */
 
-import React, { type FocusEvent, useEffect, useRef, useState } from 'react';
+import React, { type FocusEvent, useEffect, useId, useRef, useState } from 'react';
 
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -116,19 +116,26 @@ function PlaygroundExample({
    */
   const { selected: pickedFramework, select: selectFramework } = useFrameworkChoice(Object.keys(code));
 
+  /**
+   * The framework picked in this playground since the page loaded. Only a
+   * playground with a default framework reads it, as it ignores the stored choice.
+   */
+  const [pickedTarget, setPickedTarget] = useState<UsageTarget | null>(null);
+
   const getUsageTarget = (): UsageTarget => {
+    /**
+     * A default framework wins over the stored choice, so a page written for
+     * one framework, such as the React navigation guide, always opens on it.
+     */
+    if (defaultFramework && code[defaultFramework] !== undefined) {
+      return pickedTarget ?? defaultFramework;
+    }
+
     /**
      * If the reader has picked a framework and there is code for it, use that.
      */
     if (pickedFramework) {
       return pickedFramework as UsageTarget;
-    }
-
-    /**
-     * Otherwise, use the default framework if code exists for it.
-     */
-    if (defaultFramework && code[defaultFramework] !== undefined) {
-      return defaultFramework;
     }
 
     /**
@@ -151,6 +158,8 @@ function PlaygroundExample({
    */
   const frameSize = size in FRAME_SIZES ? FRAME_SIZES[size as FrameSize] : size;
   const usageTarget = getUsageTarget();
+  const switcherId = useId();
+  const codePanelId = `${switcherId}-code`;
   // The server can't read the stored mode, so it is applied once the playground scrolls into view.
   const [ionicMode, setIonicMode] = useState(mode ?? Mode.iOS);
   const [renderIframes, setRenderIframes] = useState(false);
@@ -184,6 +193,11 @@ function PlaygroundExample({
         detail: mode,
       })
     );
+  };
+
+  const pickFramework = (framework: string) => {
+    setPickedTarget(framework as UsageTarget);
+    selectFramework(framework);
   };
 
   /**
@@ -521,6 +535,8 @@ function PlaygroundExample({
       value: framework.value,
       label: framework.label,
       disabled: code[framework.value as UsageTarget] === undefined,
+      tabId: `${switcherId}-tab-${framework.value}`,
+      panelId: codePanelId,
     })
   );
 
@@ -529,7 +545,7 @@ function PlaygroundExample({
       <div className={`playground__container ${showConsole ? 'playground__container--has-console' : ''}`}>
         <div className="playground__control-toolbar">
           <div className="playground__control-group">
-            <FrameworkSwitcher options={frameworkOptions} selected={usageTarget} onSelect={selectFramework} />
+            <FrameworkSwitcher options={frameworkOptions} selected={usageTarget} onSelect={pickFramework} />
           </div>
           <div className="playground__control-group">
             <ToggleButton
@@ -698,7 +714,14 @@ function PlaygroundExample({
           : []}
       </div>
       {showConsole && renderConsole()}
-      <div ref={codeRef} className="playground__code-block">
+      {/* One panel shows the code of whichever framework is selected. */}
+      <div
+        ref={codeRef}
+        className="playground__code-block"
+        role="tabpanel"
+        id={codePanelId}
+        aria-labelledby={`${switcherId}-tab-${usageTarget}`}
+      >
         {renderCodeSnippets()}
       </div>
     </div>

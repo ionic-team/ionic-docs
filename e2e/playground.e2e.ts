@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-/** The tab lists of the docs' framework tabs. Only their tabs control a panel, which tells them apart from a playground's. */
-const docsFrameworkTabs = (page: Page) => page.locator('[role=tablist]:has([role=tab][aria-controls])');
+/** The tab lists of the docs' framework tabs, leaving out the ones in playgrounds. */
+const docsFrameworkTabs = (page: Page) =>
+  page.locator('[role=tablist][aria-label=Framework]:not(.playground [role=tablist])');
 
 const frameworkTab = (scope: Locator, name: string) =>
   scope.getByRole('tablist', { name: 'Framework' }).getByRole('tab', { name, exact: true });
@@ -53,6 +54,39 @@ test.describe('framework choice', () => {
     await page.goto('api/alert');
 
     await expect(frameworkTab(page.locator('.playground').first(), 'Angular')).toHaveAttribute('aria-selected', 'true');
+  });
+
+  test('a playground with a default framework opens on it, whatever the reader picked', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('docusaurus.tab.framework', 'angular'));
+    await page.goto('react/navigation');
+    const playground = page.locator('.playground').first();
+
+    await expect(frameworkTab(playground, 'React')).toHaveAttribute('aria-selected', 'true');
+
+    await frameworkTab(playground, 'Angular').click();
+    await expect(frameworkTab(playground, 'Angular')).toHaveAttribute('aria-selected', 'true');
+
+    await page.reload();
+    await expect(frameworkTab(playground, 'React')).toHaveAttribute('aria-selected', 'true');
+  });
+
+  test('is not replaced by a tab that is not a framework', async ({ page }) => {
+    await page.goto('utilities/gestures');
+    const docsTabs = docsFrameworkTabs(page).first();
+
+    await docsTabs.getByRole('tab', { name: 'React', exact: true }).click();
+    await docsTabs.getByRole('tab', { name: 'TypeScript', exact: true }).click();
+    await expect(docsTabs.getByRole('tab', { name: 'TypeScript', exact: true })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
+
+    await page.goto('developing/managing-focus');
+    await expect(docsFrameworkTabs(page).first().getByRole('tab', { name: 'React', exact: true })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
+    await expect(frameworkTab(page.locator('.playground').first(), 'React')).toHaveAttribute('aria-selected', 'true');
   });
 
   test('disables a framework the playground has no code for, and skips it with the arrow keys', async ({ page }) => {
