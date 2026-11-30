@@ -18,7 +18,7 @@
  * For the props and how to write a playground, refer to the README.
  */
 
-import React, { type ReactElement, type ReactNode, useEffect, useRef, useState } from 'react';
+import React, { type ReactElement, type ReactNode, useEffect, useId, useRef, useState } from 'react';
 
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -248,6 +248,8 @@ export default function Playground({
    */
   const frameSize = FRAME_SIZES[size] || size;
   const usageTarget = getUsageTarget();
+  const switcherId = useId();
+  const codePanelId = `${switcherId}-code`;
   const [ionicMode, setIonicMode] = useState(getDefaultMode());
   const [codeSnippets, setCodeSnippets] = useState<CodeSnippets>({});
   const [renderIframes, setRenderIframes] = useState(false);
@@ -675,6 +677,8 @@ export default function Playground({
       value: framework.value,
       label: framework.label,
       disabled: code[framework.value as UsageTarget] === undefined,
+      tabId: `${switcherId}-tab-${framework.value}`,
+      panelId: codePanelId,
     })
   );
 
@@ -845,7 +849,14 @@ export default function Playground({
           : []}
       </div>
       {showConsole && renderConsole()}
-      <div ref={codeRef} className="playground__code-block">
+      {/* One panel shows the code of whichever framework is selected. */}
+      <div
+        ref={codeRef}
+        className="playground__code-block"
+        role="tabpanel"
+        id={codePanelId}
+        aria-labelledby={`${switcherId}-tab-${usageTarget}`}
+      >
         {renderCodeSnippets()}
       </div>
     </div>
