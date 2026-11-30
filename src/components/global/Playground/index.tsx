@@ -33,6 +33,7 @@ import ToggleButton from '../ToggleButton';
 import FrameworkSwitcher from '../FrameworkSwitcher';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import ScrollableTabs from './ScrollableTabs';
 
 import { IconDots } from './icons';
 
@@ -617,23 +618,25 @@ export default function Playground({
       const fileSnippets = snippets as Record<string, ReactElement>;
       return (
         // Each framework has its own files, so remounting on a switch selects its first file.
-        <Tabs key={usageTarget} className="playground__tabs">
-          {Object.keys(fileSnippets).map((fileName) => (
-            <TabItem
-              value={fileName}
-              label={fileName}
-              key={fileName}
-              attributes={{
-                'data-file-type': getFileType(fileName),
-                // The browser only partly scrolls a focused tab into view, which can leave it cut off.
-                onFocus: (event: FocusEvent<HTMLLIElement>) =>
-                  event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' }),
-              }}
-            >
-              <div id={getCodeSnippetId(usageTarget, fileName)}>{fileSnippets[fileName]}</div>
-            </TabItem>
-          ))}
-        </Tabs>
+        <ScrollableTabs key={usageTarget}>
+          <Tabs className="playground__tabs">
+            {Object.keys(fileSnippets).map((fileName) => (
+              <TabItem
+                value={fileName}
+                label={fileName}
+                key={fileName}
+                attributes={{
+                  'data-file-type': getFileType(fileName),
+                  // The browser only partly scrolls a focused tab into view, which can leave it cut off.
+                  onFocus: (event: FocusEvent<HTMLLIElement>) =>
+                    event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' }),
+                }}
+              >
+                <div id={getCodeSnippetId(usageTarget, fileName)}>{fileSnippets[fileName]}</div>
+              </TabItem>
+            ))}
+          </Tabs>
+        </ScrollableTabs>
       );
     }
   }
