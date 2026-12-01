@@ -1,100 +1,42 @@
-import React, {
-  ForwardedRef,
-  type ReactElement,
-  type ReactNode,
-  forwardRef,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+/**
+ * The interactive example on a component page: a live demo above the code that
+ * builds it, for each framework.
+ *
+ * The toolbar switches the framework, shared with the docs' framework tabs, and
+ * the iOS or MD mode, kept in sync with every playground on the page. It also
+ * opens the example in StackBlitz, copies the code, resets the demo, and links
+ * to a new issue.
+ *
+ * The demo is the example's `demo.html`, loaded once per mode in two iframes so
+ * switching modes doesn't reload it. The iframes only load once the playground
+ * scrolls into view, and receive the site's dark mode as a message. The console,
+ * when shown, lists what the demo logs.
+ *
+ * The code is the rendered MDX for the selected framework, with a tab per file
+ * for a multi-file example. StackBlitz gets the code from those rendered blocks.
+ *
+ * For the props and how to write a playground, refer to the README.
+ */
+
+import React, { type FocusEvent, useEffect, useId, useRef, useState } from 'react';
 
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import useIsBrowser from '@docusaurus/useIsBrowser';
 import './playground.css';
 import { EditorOptions, openAngularEditor, openHtmlEditor, openReactEditor, openVueEditor } from './stackblitz.utils';
 import { useColorMode } from '@docusaurus/theme-common';
-import { CodeSnippets, ConsoleItem, Mode, UsageTarget } from './playground.types';
+import { ConsoleItem, FRAME_SIZES, FrameSize, Mode, PlaygroundProps, UsageTarget } from './playground.types';
+import { FRAMEWORKS, useFrameworkChoice } from '@site/src/utils/frameworks';
 
 import Tooltip from '../Tooltip';
-import PlaygroundTabs from '../PlaygroundTabs';
-import TabItem from '../PlaygroundTabs/TabItem';
+import ToggleButton from '../ToggleButton';
+import FrameworkSwitcher from '../FrameworkSwitcher';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import ScrollableTabs from './ScrollableTabs';
 
-import { IconHtml, IconTs, IconVue, IconDefault, IconCss, IconDots } from './icons';
-
-import { useScrollPositionBlocker } from '@docusaurus/theme-common/internal';
-import useIsBrowser from '@docusaurus/useIsBrowser';
-
-const ControlButton = forwardRef(
-  (
-    {
-      isSelected,
-      handleClick,
-      title,
-      label,
-      disabled,
-    }: {
-      isSelected: boolean;
-      handleClick: () => void;
-      title: string;
-      label: string;
-      disabled?: boolean;
-    },
-    ref: ForwardedRef<HTMLButtonElement>
-  ) => {
-    const controlButton = (
-      <button
-        title={disabled ? undefined : title}
-        disabled={disabled}
-        className={`playground__control-button ${isSelected ? 'playground__control-button--selected' : ''}`}
-        onClick={handleClick}
-        data-text={label}
-        ref={ref}
-      >
-        {label}
-      </button>
-    );
-    if (disabled) {
-      return (
-        <Tooltip content={`Unavailable for ${label}`}>
-          {/* Disabled elements do not emit pointer events, so the wrapper is what triggers the tooltip. */}
-          <div>{controlButton}</div>
-        </Tooltip>
-      );
-    }
-    return controlButton;
-  }
-);
-
-const CodeBlockButton = ({
-  language,
-  usageTarget,
-  setAndSaveUsageTarget,
-  disabled,
-}: {
-  language: keyof typeof UsageTarget;
-  usageTarget: UsageTarget;
-  setAndSaveUsageTarget: (target: UsageTarget, tab: HTMLElement | null) => void;
-  disabled: boolean;
-}) => {
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const langValue = UsageTarget[language];
-
-  return (
-    <ControlButton
-      isSelected={usageTarget === langValue}
-      handleClick={() => {
-        setAndSaveUsageTarget(langValue, buttonRef.current);
-      }}
-      title={`Show ${language} code`}
-      label={language}
-      disabled={disabled}
-      ref={buttonRef}
-    />
-  );
-};
-
-type MdxContent = () => ReactNode;
+import { IconDots } from './icons';
 
 /**
  * Reads the source of a rendered Docusaurus code block back out of the DOM.
@@ -118,58 +60,27 @@ function getCodeBlockText(codeBlock: HTMLElement) {
     .join('\n');
 }
 
-/**
- * The advanced configuration of options when creating a
- * playground example with multiple files for a single usage target
- * or if needing to modify the generated StackBlitz example code.
- */
-interface UsageTargetOptions {
-  /**
-   * The list of the file names to use in the StackBlitz example
-   * and their associated MDX content.
-   *
-   * ```ts
-   * files: {
-   *   'src/app/app.component.html': app_component_html,
-   *   'src/app/app.component.ts': app_component_ts,
-   * }
-   * ```
-   */
-  files: {
-    [key: string]: MdxContent;
-  };
-  /**
-   * The list of dependencies to use in the StackBlitz example.
-   * The key is the package name and the value is the version.
-   * The version must be a valid semver range.
-   *
-   * For example:
-   * ```ts
-   * dependencies: {
-   *  '@maskito/core': '^0.11.0',
-   * }
-   * ```
-   */
-  dependencies?: {
-    [key: string]: string;
-  };
+export default function Playground(props: PlaygroundProps) {
+  const { code, mode, version } = props;
+
+  // Checked before any hook runs, so an invalid playground renders nothing without changing the hooks between renders.
+  if (!code || Object.keys(code).length === 0) {
+    console.warn('No code usage examples provided for this Playground example.');
+    return null;
+  }
+  if (typeof mode !== 'undefined' && mode !== 'ios' && mode !== 'md') {
+    console.warn(`Invalid mode provided: ${mode}. Accepted values are: "ios" or "md".`);
+    return null;
+  }
+  if (typeof version === 'undefined') {
+    console.warn('You must specify a `version` for the Playground example. For example: <Playground version="7" />');
+    return null;
+  }
+
+  return <PlaygroundExample {...props} />;
 }
 
-/**
- * @param code The code snippets for each supported framework target.
- * @param title Optional title of the generated playground example. Specify to customize the StackBlitz title.
- * @param description Optional description of the generated playground example. Specify to customize the StackBlitz description.
- * @param src The absolute path to the playground demo. For example: `/usage/button/basic/demo.html`
- * @param size The height of the playground. Supports `xsmall`, `small`, `medium`, `large`, 'xlarge' or any string value.
- * @param mode Restricts the playground to a single specified mode. Acceptable values are: `ios` or `md`.
- * @param devicePreview `true` if the playground example should render in a device frame (iOS/MD).
- * @param showConsole `true` if the playground should render a console UI that reflects console logs, warnings, and errors.
- * @param includeIonContent Whether to include the `ion-app` and `ion-content` elements in the generated StackBlitz example.
- * @param version The major version of Ionic to use in the generated StackBlitz example.
- * @param defaultFramework The framework to select by default when no user preference is stored.
- * @returns The generated StackBlitz example.
- */
-export default function Playground({
+function PlaygroundExample({
   code,
   title,
   description,
@@ -181,52 +92,9 @@ export default function Playground({
   includeIonContent = true,
   version,
   defaultFramework,
-}: {
-  code: { [key in UsageTarget]?: MdxContent | UsageTargetOptions };
-  title?: string;
-  src: string;
-  size: string;
-  /**
-   * Restricts the playground to a single specified mode.
-   * If not specified, the user can toggle between modes.
-   * Acceptable values are: `ios` or `md`.
-   */
-  mode?: 'ios' | 'md';
-  description?: string;
-  devicePreview?: boolean;
-  showConsole?: boolean;
-  includeIonContent: boolean;
-  /**
-   * The major version of Ionic to use in the generated StackBlitz examples.
-   * This will also load assets for StackBlitz from the specified version directory.
-   */
-  version: string;
-  /**
-   * The framework to select by default when no user preference is stored.
-   * If not specified, defaults to Angular when available, then the first available framework.
-   */
-  defaultFramework?: UsageTarget;
-}) {
-  if (!code || Object.keys(code).length === 0) {
-    console.warn('No code usage examples provided for this Playground example.');
-    return;
-  }
-  if (typeof mode !== 'undefined' && mode !== 'ios' && mode !== 'md') {
-    console.warn(`Invalid mode provided: ${mode}. Accepted values are: "ios" or "md".`);
-    return;
-  }
-  if (typeof version === 'undefined') {
-    console.warn('You must specify a `version` for the Playground example. For example: <Playground version="7" />');
-    return;
-  }
-
+}: PlaygroundProps) {
   const { colorMode } = useColorMode();
-
-  /**
-   * When deploying, Docusaurus builds the app in an SSR environment.
-   * We need to check whether we're in a browser so we know if we can
-   * use the window or localStorage objects.
-   */
+  const isDarkTheme = colorMode === 'dark';
   const isBrowser = useIsBrowser();
 
   const hostRef = useRef<HTMLDivElement | null>(null);
@@ -234,52 +102,45 @@ export default function Playground({
   const frameiOS = useRef<HTMLIFrameElement | null>(null);
   const frameMD = useRef<HTMLIFrameElement | null>(null);
   const consoleBodyRef = useRef<HTMLDivElement | null>(null);
+  /** The element holding each file's code block, for a multi-file example. */
+  const fileRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
-  const { blockElementScrollPositionUntilNextRender } = useScrollPositionBlocker();
+  /**
+   * The mode a playground restricted to one uses, else the mode last picked
+   * with a mode button, else iOS. Only call it in the browser.
+   */
+  const getStoredMode = () => mode ?? (localStorage.getItem(MODE_STORAGE_KEY) as Mode | null) ?? Mode.iOS;
 
-  const getDefaultMode = () => {
+  /**
+   * The framework is shared with the docs' framework tabs. Picking a framework
+   * in either one updates the other, and the choice is kept across page loads.
+   */
+  const { selected: pickedFramework, select: selectFramework } = useFrameworkChoice(Object.keys(code));
+
+  /**
+   * The framework picked in this playground since the page loaded. Only a
+   * playground with a default framework reads it, as it ignores the stored choice.
+   */
+  const [pickedTarget, setPickedTarget] = useState<UsageTarget | null>(null);
+
+  const getUsageTarget = (): UsageTarget => {
     /**
-     * If a custom mode was specified, use that.
-     */
-    if (mode) return mode;
-
-    /**
-     * Otherwise, if there is a saved mode from previously clicking
-     * the mode button, use that.
-     */
-    if (isBrowser) {
-      const storedMode = localStorage.getItem(MODE_STORAGE_KEY) as Mode | null;
-      if (storedMode) return storedMode;
-    }
-
-    /**
-     * Default to iOS mode as a fallback.
-     */
-    return Mode.iOS;
-  };
-
-  const getDefaultUsageTarget = () => {
-    /**
-     * If a default framework was specified and code exists for it, use that.
+     * A default framework wins over the stored choice, so a page written for
+     * one framework, such as the React navigation guide, always opens on it.
      */
     if (defaultFramework && code[defaultFramework] !== undefined) {
-      return defaultFramework;
+      return pickedTarget ?? defaultFramework;
     }
 
     /**
-     * If there is a saved target from previously clicking the
-     * framework buttons, and there is code for it, use that.
+     * If the reader has picked a framework and there is code for it, use that.
      */
-    if (isBrowser) {
-      const storedTarget = localStorage.getItem(USAGE_TARGET_STORAGE_KEY) as UsageTarget | null;
-      if (storedTarget && code[storedTarget] !== undefined) {
-        return storedTarget;
-      }
+    if (pickedFramework) {
+      return pickedFramework as UsageTarget;
     }
 
     /**
-     * If there is no saved target, and Angular code is available,
-     * default to that.
+     * Otherwise, default to Angular when it is available.
      */
     if (code[UsageTarget.Angular] !== undefined) {
       return UsageTarget.Angular;
@@ -296,13 +157,14 @@ export default function Playground({
    * Developers can set a predefined size
    * or an explicit pixel value.
    */
-  const frameSize = FRAME_SIZES[size] || size;
-  const [usageTarget, setUsageTarget] = useState(getDefaultUsageTarget());
-  const [ionicMode, setIonicMode] = useState(getDefaultMode());
-  const [codeSnippets, setCodeSnippets] = useState<CodeSnippets>({});
+  const frameSize = size in FRAME_SIZES ? FRAME_SIZES[size as FrameSize] : size;
+  const usageTarget = getUsageTarget();
+  const switcherId = useId();
+  const codePanelId = `${switcherId}-code`;
+  // The server can't read the stored mode, so it is applied once the playground scrolls into view.
+  const [ionicMode, setIonicMode] = useState(mode ?? Mode.iOS);
   const [renderIframes, setRenderIframes] = useState(false);
   const [iframesLoaded, setIframesLoaded] = useState(false);
-  const [isDarkTheme, setIsDarkTheme] = useState(colorMode === 'dark');
   const [mdConsoleItems, setMDConsoleItems] = useState<ConsoleItem[]>([]);
   const [iosConsoleItems, setiOSConsoleItems] = useState<ConsoleItem[]>([]);
 
@@ -321,50 +183,22 @@ export default function Playground({
 
   const setAndSaveMode = (mode: Mode) => {
     setIonicMode(mode);
+    localStorage.setItem(MODE_STORAGE_KEY, mode);
 
-    if (isBrowser) {
-      localStorage.setItem(MODE_STORAGE_KEY, mode);
-
-      /**
-       * Tell other playgrounds on the page that the mode has
-       * updated, so they can sync up if they're in view.
-       */
-      window.dispatchEvent(
-        new CustomEvent(MODE_UPDATED_EVENT, {
-          detail: mode,
-        })
-      );
-    }
+    /**
+     * Tell other playgrounds on the page that the mode has
+     * updated, so they can sync up if they're in view.
+     */
+    window.dispatchEvent(
+      new CustomEvent(MODE_UPDATED_EVENT, {
+        detail: mode,
+      })
+    );
   };
 
-  const setAndSaveUsageTarget = (target: UsageTarget, tab: HTMLElement | null) => {
-    setUsageTarget(target);
-
-    if (isBrowser) {
-      localStorage.setItem(USAGE_TARGET_STORAGE_KEY, target);
-
-      /**
-       * This prevents the scroll position from jumping around if
-       * there is a playground above this one with code that changes
-       * in length between frameworks.
-       *
-       * Note that we don't need this when changing the mode because
-       * the two mode iframes are always the same height.
-       */
-      if (tab) {
-        blockElementScrollPositionUntilNextRender(tab);
-      }
-
-      /**
-       * Tell other playgrounds on the page that the framework
-       * has updated, so they can sync up if they're in view.
-       */
-      window.dispatchEvent(
-        new CustomEvent(USAGE_TARGET_UPDATED_EVENT, {
-          detail: target,
-        })
-      );
-    }
+  const pickFramework = (framework: string) => {
+    setPickedTarget(framework as UsageTarget);
+    selectFramework(framework);
   };
 
   /**
@@ -398,35 +232,17 @@ export default function Playground({
     }
   };
 
-  const handleFrameRef = (ref: HTMLIFrameElement | null, frameMode: 'ios' | 'md') => {
-    if (frameMode === 'ios') {
-      frameiOS.current = ref;
-    } else {
-      frameMD.current = ref;
-    }
-
-    /**
-     * If both frames are loaded, init the dark theme for the first page load.
-     * When dark mode is toggled after the fact, that's handled by the
-     * useEffect below.
-     */
-    if (frameiOS.current && frameMD.current) {
-      postDarkThemeMessage();
-    }
-  };
-
+  /**
+   * Sends the dark mode when the frames first load, when it changes, and when
+   * a reset reloads them.
+   *
+   * Note that we can't just do useEffect(postDarkThemeMessage)
+   * because useEffect callbacks cannot return a Promise, as
+   * async functions do.
+   */
   useEffect(() => {
-    setIsDarkTheme(colorMode === 'dark');
-  }, [colorMode]);
-
-  useEffect(() => {
-    /**
-     * Note that we can't just do useEffect(postDarkThemeMessage)
-     * because useEffect callbacks cannot return a Promise, as
-     * async functions do.
-     */
     postDarkThemeMessage();
-  }, [isDarkTheme]);
+  }, [isDarkTheme, renderIframes, resetCount]);
 
   /**
    * The source of the iframe takes a moment to
@@ -438,6 +254,10 @@ export default function Playground({
    * callbacks cannot return a Promise, as async functions do.
    */
   useEffect(() => {
+    if (!renderIframes) {
+      return;
+    }
+
     const setFramesLoaded = async () => {
       await Promise.all([waitForFrame(frameiOS.current), waitForFrame(frameMD.current)]);
       setIframesLoaded(true);
@@ -471,8 +291,10 @@ export default function Playground({
      * Using a dynamic import here to avoid SSR errors when trying to extend `HTMLElement`
      * to create the custom element.
      */
-    import('./device-preview.js').then((comp) => comp.defineCustomElement());
-  });
+    if (devicePreview) {
+      import('./device-preview.js').then((comp) => comp.defineCustomElement());
+    }
+  }, [devicePreview]);
 
   /**
    * By default, we do not render the iframe content as it could
@@ -487,35 +309,26 @@ export default function Playground({
    */
   useEffect(() => {
     const io = new IntersectionObserver(
-      (entries: IntersectionObserverEntry[]) => {
-        const event = entries[0];
-        setIsInView(event.isIntersecting);
-        if (!event.isIntersecting) return;
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+        if (!entry.isIntersecting) return;
 
         /**
-         * Load the stored mode and/or usage target, if present
-         * from previously being toggled. Skip the usage target
-         * reset when defaultFramework is set, since the initial
-         * value is already correct and user tab clicks should
-         * be preserved.
+         * Load the stored mode, if present from previously being toggled.
          */
-        setIonicMode(getDefaultMode());
-        if (!defaultFramework) {
-          setUsageTarget(getDefaultUsageTarget());
-        }
+        setIonicMode(getStoredMode());
 
         /**
-         * If the iframes weren't already loaded, load them now.
+         * Load the iframes, if they weren't already.
          */
-        if (!renderIframes) {
-          setRenderIframes(true);
-        }
+        setRenderIframes(true);
       },
       { threshold: 0 }
     );
 
     io.observe(hostRef.current!);
-  });
+    return () => io.disconnect();
+  }, []);
 
   const handleModeUpdated = (e: WindowEventMap['playground-event-updated']) => {
     const mode = e.detail;
@@ -524,44 +337,24 @@ export default function Playground({
     }
   };
 
-  const handleUsageTargetUpdated = (e: WindowEventMap['playground-usage-target-updated']) => {
-    const usageTarget = e.detail;
-    if (Object.values(UsageTarget).includes(usageTarget)) {
-      setUsageTarget(usageTarget); // don't use setAndSave to avoid infinite loop
-    }
-  };
-
   /**
    * When this playground is in view, listen for any other playgrounds
-   * on the page to switch their framework or mode, so this one can
+   * on the page to switch their mode, so this one can
    * sync up to the same setting. This is needed because if the
    * playground is already in view, the IntersectionObserver doesn't
    * fire until the playground is scrolled off and back on the screen.
-   *
-   * Sometimes, the app isn't fully hydrated on the first render,
-   * causing isBrowser to be set to false even if running the app
-   * in a browser (vs. SSR). isBrowser is then updated on the next
-   * render cycle. This means we need to re-run this hook when
-   * isBrowser changes to handle playgrounds that were in view
-   * from the start of the page load.
-   *
-   * We also re-run when isInView changes because otherwise, a stale
-   * state value would be captured. Since we need to listen for these
-   * events only when the playground is in view, we check the state
-   * before adding the listeners at all, rather than within the
-   * callbacks.
    */
   useEffect(() => {
-    if (isBrowser && isInView) {
-      window.addEventListener(MODE_UPDATED_EVENT, handleModeUpdated);
-      window.addEventListener(USAGE_TARGET_UPDATED_EVENT, handleUsageTargetUpdated);
+    if (!isInView) {
+      return;
     }
+
+    window.addEventListener(MODE_UPDATED_EVENT, handleModeUpdated);
 
     return () => {
       window.removeEventListener(MODE_UPDATED_EVENT, handleModeUpdated);
-      window.removeEventListener(USAGE_TARGET_UPDATED_EVENT, handleUsageTargetUpdated);
     };
-  }, [isBrowser, isInView]);
+  }, [isInView]);
 
   const isIOS = ionicMode === Mode.iOS;
   const isMD = ionicMode === Mode.MD;
@@ -577,7 +370,8 @@ export default function Playground({
     copyButton?.click();
   }
 
-  const hasUsageTargetOptions = (code[usageTarget] as UsageTargetOptions)?.files !== undefined;
+  const usage = code[usageTarget];
+  const hasUsageTargetOptions = typeof usage === 'object';
   /**
    * Reloads the iOS and MD iframe sources back to their original state.
    */
@@ -607,18 +401,14 @@ export default function Playground({
 
     const codeBlock = getCodeBlockText(codeRef.current!.querySelector('code')!);
 
-    if (hasUsageTargetOptions) {
-      editorOptions.files = Object.keys((codeSnippets[usageTarget] ?? {}) as Record<string, ReactElement>)
-        .map((fileName) => {
-          const codeBlock = hostRef.current!.querySelector<HTMLElement>(
-            `#${getCodeSnippetId(usageTarget, fileName)} code`
-          );
-          return {
-            [fileName]: getCodeBlockText(codeBlock!),
-          };
-        })
-        .reduce((acc, curr) => ({ ...acc, ...curr }), {});
-      editorOptions.dependencies = (code[usageTarget] as UsageTargetOptions).dependencies;
+    if (typeof usage === 'object') {
+      editorOptions.files = Object.fromEntries(
+        Object.keys(usage.files).map((fileName) => [
+          fileName,
+          getCodeBlockText(fileRefs.current[fileName]!.querySelector('code')!),
+        ])
+      );
+      editorOptions.dependencies = usage.dependencies;
     }
 
     switch (usageTarget) {
@@ -637,87 +427,69 @@ export default function Playground({
     }
   }
 
-  useEffect(() => {
-    const codeSnips: CodeSnippets = {};
-    (Object.keys(code) as UsageTarget[]).forEach((key) => {
-      if (typeof code[key] === 'function') {
-        /**
-         * Instantiates the React component from the MDX content for
-         * single-file playground examples.
-         */
-        const DynamicComponent = code[key];
-        codeSnips[key] = <DynamicComponent />;
-      } else if (typeof code[key] === 'object') {
-        /**
-         * Instantiates the list of React components from the MDX content for
-         * multi-file playground examples.
-         */
-        const fileSnippets: Record<string, ReactElement> = {};
-        for (const fileName of Object.keys(code[key].files)) {
-          const DynamicFileComponent = code[key].files[fileName];
-          fileSnippets[`${fileName}`] = <DynamicFileComponent />;
-        }
-        codeSnips[key] = fileSnippets;
-      }
-    });
-    setCodeSnippets(codeSnips);
-  }, []);
-
-  function getCodeSnippetId(usageTarget: string, fileName: string) {
-    let fileNameId = fileName;
-    // replace all non-alphanumeric characters with underscores
-    fileNameId = fileNameId.replace(/[^a-zA-Z0-9]/g, '_');
-    return `playground_${usageTarget}_${fileNameId}`;
-  }
-
-  function getFileIcon(fileName: string) {
+  /**
+   * The file type that picks a tab's icon in `playground.css`. Docusaurus tab
+   * labels are text only, so the icon is drawn by CSS rather than rendered here.
+   */
+  function getFileType(fileName: string) {
     const extension = fileName.slice(fileName.lastIndexOf('.') + 1);
     switch (extension) {
       case 'ts':
       case 'tsx':
-        return <IconTs />;
+        return 'ts';
       case 'html':
-        return <IconHtml />;
       case 'vue':
-        return <IconVue />;
       case 'css':
-        return <IconCss />;
+        return extension;
       default:
-        return <IconDefault />;
+        return undefined;
     }
   }
 
   function renderCodeSnippets() {
-    if (code[usageTarget]) {
-      /**
-       * `hasUsageTargetOptions` is what decides which shape this holds, and it is
-       * computed from the props rather than the value, so the narrowing has to be
-       * asserted.
-       */
-      const snippets = codeSnippets[usageTarget];
-      if (!hasUsageTargetOptions) {
-        return snippets as ReactElement | undefined;
-      }
-      if (snippets == null) {
-        return null;
-      }
-      const fileSnippets = snippets as Record<string, ReactElement>;
-      return (
-        <PlaygroundTabs groupId={usageTarget} className="playground__tabs">
-          {Object.keys(fileSnippets).map((fileName) => (
+    /**
+     * The code renders in the browser only, so the server HTML is an empty
+     * shell, which the llms.txt plugin relies on when it adds each framework's
+     * code to the page's markdown.
+     */
+    if (usage === undefined || !isBrowser) {
+      return null;
+    }
+
+    // A single-file example's code, rendered from its MDX.
+    if (typeof usage === 'function') {
+      const Snippet = usage;
+      return <Snippet />;
+    }
+
+    return (
+      // Each framework has its own files, so remounting on a switch selects its first file.
+      <ScrollableTabs key={usageTarget}>
+        <Tabs className="playground__tabs">
+          {Object.entries(usage.files).map(([fileName, FileSnippet]) => (
             <TabItem
-              className="playground__tab-item"
               value={fileName}
               label={fileName}
               key={fileName}
-              icon={getFileIcon(fileName)}
+              attributes={{
+                'data-file-type': getFileType(fileName),
+                // The browser only partly scrolls a focused tab into view, which can leave it cut off.
+                onFocus: (event: FocusEvent<HTMLLIElement>) =>
+                  event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' }),
+              }}
             >
-              <div id={getCodeSnippetId(usageTarget, fileName)}>{fileSnippets[fileName]}</div>
+              <div
+                ref={(element) => {
+                  fileRefs.current[fileName] = element;
+                }}
+              >
+                <FileSnippet />
+              </div>
             </TabItem>
           ))}
-        </PlaygroundTabs>
-      );
-    }
+        </Tabs>
+      </ScrollableTabs>
+    );
   }
 
   function renderLoadingScreen() {
@@ -756,50 +528,53 @@ export default function Playground({
     );
   }
 
-  const sortedUsageTargets = useMemo(() => (Object.keys(UsageTarget) as (keyof typeof UsageTarget)[]).sort(), []);
+  /**
+   * Every framework a playground supports, in the shared order. One without
+   * code is shown disabled.
+   */
+  const usageTargets: readonly string[] = Object.values(UsageTarget);
+  const frameworkOptions = FRAMEWORKS.filter((framework) => usageTargets.includes(framework.value)).map(
+    (framework) => ({
+      value: framework.value,
+      label: framework.label,
+      disabled: code[framework.value as UsageTarget] === undefined,
+      tabId: `${switcherId}-tab-${framework.value}`,
+      panelId: codePanelId,
+    })
+  );
 
   return (
     <div className="playground" ref={hostRef}>
       <div className={`playground__container ${showConsole ? 'playground__container--has-console' : ''}`}>
         <div className="playground__control-toolbar">
           <div className="playground__control-group">
-            {sortedUsageTargets.map((lang) => {
-              /**
-               * If code was not passed for this target
-               * then we should disable the button.
-               */
-              const langValue = UsageTarget[lang];
-              const hasCode = code[langValue] !== undefined;
-              return (
-                <CodeBlockButton
-                  key={`code-block-${lang}`}
-                  language={lang}
-                  usageTarget={usageTarget}
-                  setAndSaveUsageTarget={setAndSaveUsageTarget}
-                  disabled={!hasCode}
-                />
-              );
-            })}
+            <FrameworkSwitcher options={frameworkOptions} selected={usageTarget} onSelect={pickFramework} />
           </div>
           <div className="playground__control-group">
-            <ControlButton
-              disabled={mode && mode === 'md'}
-              isSelected={isIOS}
-              handleClick={() => setAndSaveMode(Mode.iOS)}
+            <ToggleButton
+              disabled={mode === 'md'}
+              selected={isIOS}
+              aria-pressed={isIOS}
+              onClick={() => setAndSaveMode(Mode.iOS)}
               title="iOS mode"
               label="iOS"
             />
-            <ControlButton
-              disabled={mode && mode === 'ios'}
-              isSelected={isMD}
-              handleClick={() => setAndSaveMode(Mode.MD)}
+            <ToggleButton
+              disabled={mode === 'ios'}
+              selected={isMD}
+              aria-pressed={isMD}
+              onClick={() => setAndSaveMode(Mode.MD)}
               title="MD mode"
               label="MD"
             />
           </div>
           <div className="playground__control-group playground__control-group--end">
             <Tooltip content="Open in StackBlitz">
-              <button className="playground__icon-button playground__icon-button--primary" onClick={openEditor}>
+              <button
+                className="playground__icon-button playground__icon-button--primary"
+                aria-label="Open in StackBlitz"
+                onClick={openEditor}
+              >
                 <svg
                   aria-hidden="true"
                   width="10"
@@ -827,6 +602,7 @@ export default function Playground({
                 className={`playground__icon-button playground__icon-button--primary ${
                   hasUsageTargetOptions ? 'playground__icon-button--disabled' : ''
                 }`}
+                aria-label="Copy source code"
                 aria-disabled={hasUsageTargetOptions}
                 onClick={copySourceCode}
               >
@@ -847,7 +623,7 @@ export default function Playground({
               </button>
             </Tooltip>
             <Tooltip content="Reset demo">
-              <button className="playground__icon-button" onClick={resetDemo}>
+              <button className="playground__icon-button" aria-label="Reset demo" onClick={resetDemo}>
                 <svg
                   aria-hidden="true"
                   width="10"
@@ -905,7 +681,7 @@ export default function Playground({
                         aria-hidden={!isIOS ? 'true' : undefined}
                       >
                         <device-preview mode="ios">
-                          <iframe height={frameSize} ref={(ref) => handleFrameRef(ref, 'ios')} src={sourceiOS}></iframe>
+                          <iframe height={frameSize} ref={frameiOS} src={sourceiOS}></iframe>
                         </device-preview>
                       </div>,
                       <div
@@ -914,7 +690,7 @@ export default function Playground({
                         aria-hidden={!isMD ? 'true' : undefined}
                       >
                         <device-preview mode="md">
-                          <iframe height={frameSize} ref={(ref) => handleFrameRef(ref, 'md')} src={sourceMD}></iframe>
+                          <iframe height={frameSize} ref={frameMD} src={sourceMD}></iframe>
                         </device-preview>
                       </div>,
                     ]
@@ -923,7 +699,7 @@ export default function Playground({
                         key="ios-iframe"
                         height={frameSize}
                         className={!isIOS ? 'frame-hidden' : ''}
-                        ref={(ref) => handleFrameRef(ref, 'ios')}
+                        ref={frameiOS}
                         src={sourceiOS}
                         aria-hidden={!isIOS ? 'true' : undefined}
                       ></iframe>,
@@ -931,7 +707,7 @@ export default function Playground({
                         key="md-iframe"
                         height={frameSize}
                         className={!isMD ? 'frame-hidden' : ''}
-                        ref={(ref) => handleFrameRef(ref, 'md')}
+                        ref={frameMD}
                         src={sourceMD}
                         aria-hidden={!isMD ? 'true' : undefined}
                       ></iframe>,
@@ -941,20 +717,19 @@ export default function Playground({
           : []}
       </div>
       {showConsole && renderConsole()}
-      <div ref={codeRef} className="playground__code-block">
+      {/* One panel shows the code of whichever framework is selected. */}
+      <div
+        ref={codeRef}
+        className="playground__code-block"
+        role="tabpanel"
+        id={codePanelId}
+        aria-labelledby={`${switcherId}-tab-${usageTarget}`}
+      >
         {renderCodeSnippets()}
       </div>
     </div>
   );
 }
-
-const FRAME_SIZES: Record<string, string> = {
-  xsmall: '100px',
-  small: '200px',
-  medium: '400px',
-  large: '600px',
-  xlarge: '800px',
-};
 
 const waitForFrame = (frame: HTMLIFrameElement | null) => {
   if (isFrameReady(frame)) return Promise.resolve();
@@ -995,7 +770,5 @@ const isFrameReady = (frame: HTMLIFrameElement | null) => {
   return (frame.contentWindow as any).demoReady === true;
 };
 
-const USAGE_TARGET_STORAGE_KEY = 'playground_usage_target';
 const MODE_STORAGE_KEY = 'playground_mode';
-const USAGE_TARGET_UPDATED_EVENT = 'playground-usage-target-updated';
 const MODE_UPDATED_EVENT = 'playground-event-updated';
