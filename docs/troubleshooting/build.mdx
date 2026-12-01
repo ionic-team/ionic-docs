@@ -1,6 +1,6 @@
 ---
 title: Build Errors
-description: 'Solve common mistakes that can occur when building apps. View our list of potential build errors then check out our Ionic Documentation for any other questions.'
+description: 'アプリのビルド時によく起きる問題と、ビルドエラーの例や解決方法を紹介します。その他の疑問は Ionic のドキュメントを参照してください。'
 ---
 
 <head>
@@ -94,7 +94,7 @@ import { MyService } from 'my-service';
 class MyApp {}
 ```
 
-If the parameter is another component or directive (for example, a parent component), adding it to your list of providers will make the error go away, but this will have the same effect as the [Multiple instances of a provider](./runtime.mdx#multiple-instances-of-a-provider) error. You'll be creating a new instance of the component class, and you won't get a reference to the component instance you want. Instead, make sure that the directive or component you expect to be injected is available to your component (e.g. that it is actually a parent if you are expecting it to be a parent). This is probably easiest understood with an example:
+パラメータが別のコンポーネントまたは Directive（たとえば、親コンポーネント）である場合、パラメータを providers のリストに追加するとエラーはなくなりますが、これは前述の [provider の複数のインスタンス](./runtime.mdx#multiple-instances-of-a-provider) と同じ効果を持ちます。ここでは、コンポーネントクラスの新しいインスタンスを作成しますが、必要なコンポーネントインスタンスへの参照は取得しません。かわりに、注入されるであろう Directive またはコンポーネントがコンポーネントで使用可能であることを確認します（たとえば、親であることを期待している場合は、実際に親であること）。これはおそらく、例を使用すると最も簡単に理解できます:
 
 ```tsx
 @Component({

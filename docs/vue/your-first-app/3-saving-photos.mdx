@@ -1,6 +1,6 @@
 ---
 title: Saving Photos to the Filesystem
-description: 'We’re now able to take multiple photos and display them in a photo gallery. Learn how to save these photos to the filesystem using the Ionic Capacitor Filesystem API.'
+description: '複数の写真を撮影してギャラリーに表示したら、Capacitor Filesystem API を使って写真をファイルシステムに保存します。'
 sidebar_label: 写真の保存
 ---
 
@@ -101,7 +101,7 @@ We'll use the Capacitor [Filesystem API](../../native/filesystem.mdx) to save th
 
 Then, pass the data to the Filesystem's `writeFile` method. Recall that we display photos by setting the image's source path (`src`) to the `webviewPath` property. So, set the `webviewPath` and return the new `Photo` object.
 
-Create a new helper method, `base64FromPath()`, to implement the necessary logic for running on the web:
+Web での実行に必要な処理を実装するため、ヘルパーメソッド `base64FromPath()` を追加します。
 
 ```ts
 import type { Photo } from '@capacitor/camera';

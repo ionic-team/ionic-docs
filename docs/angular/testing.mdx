@@ -1,29 +1,29 @@
 ---
 title: "テスト"
-description: 'Angular apps created using Ionic are automatically set up for unit and end-to-end testing. Read to learn more about testing tools for Ionic components.'
+description: 'Ionic で作成した Angular アプリにはユニットテストと E2E テストが設定されています。Ionic コンポーネントのテストに使うツールを紹介します。'
 ---
 
 <head>
   <title>Angular Unit and End-to-End Testing for Ionic App Components</title>
 </head>
 
-When an `@ionic/angular` application is generated using the Ionic CLI, it is automatically set up for unit testing and end-to-end testing of the application:
+Ionic CLI で `@ionic/angular` アプリを生成すると、次のユニットテストと E2E テストが設定されます。
 
-- Unit tests run with [Vitest](https://vitest.dev) through the Angular CLI's `@angular/build:unit-test` builder, in a [jsdom](https://github.com/jsdom/jsdom) environment. Refer to the [Angular Testing Guide](https://angular.dev/guide/testing) for detailed information on testing Angular applications.
-- End-to-end tests run with [Playwright](https://playwright.dev) against the app, which Playwright starts with `npm start`.
+- ユニットテストは Angular CLI の `@angular/build:unit-test` ビルダーを通して、[jsdom](https://github.com/jsdom/jsdom) 環境で [Vitest](https://vitest.dev) を使って実行します。Angular アプリのテストの詳細は [Angular Testing Guide](https://angular.dev/guide/testing) を参照してください。
+- E2E テストでは [Playwright](https://playwright.dev) が `npm start` でアプリを起動してテストします。
 
-The generated `package.json` includes scripts for running them:
+生成される `package.json` には、これらのテストを実行するスクリプトが含まれています。
 
 | Script                    | Description                                                  |
 | ------------------------- | ------------------------------------------------------------ |
-| `npm test`                | Runs the unit tests once, then the end-to-end tests.         |
-| `npm run test:unit`       | Runs the unit tests once.                                    |
-| `npm run test:unit:watch` | Runs the unit tests and re-runs them when files change.      |
-| `npm run test:e2e`        | Runs the end-to-end tests, starting the dev server for them. |
+| `npm test`                | ユニットテストを1回実行し、続いて E2E テストを実行します。 |
+| `npm run test:unit`       | ユニットテストを1回実行します。 |
+| `npm run test:unit:watch` | ユニットテストを実行し、ファイルの変更時に再実行します。 |
+| `npm run test:e2e`        | 開発サーバーを起動して E2E テストを実行します。 |
 
 :::note
 
-Playwright downloads its browsers separately from the npm package. Run `npx playwright install` once before running the end-to-end tests for the first time.
+Playwright のブラウザーは npm パッケージとは別にダウンロードします。初回の E2E テストの前に `npx playwright install` を一度実行してください。
 
 :::
 
@@ -43,25 +43,25 @@ Playwright downloads its browsers separately from the npm package. Run `npx play
 
 ユニットテストはコードを分離して実行するため、高速で堅牢であり、高度なコードカバレッジが可能です。
 
-Vitest's test functions (`describe`, `it`, `expect`, `beforeEach`, `vi`, and so on) are available as globals in spec files, so they do not need to be imported. Global setup for the unit tests goes in `src/test-setup.ts`, which already polyfills `window.matchMedia` for jsdom because Ionic needs it. The Vitest configuration that the builder uses is in `vitest.config.mts`.
+spec ファイルでは Vitest のテスト関数（`describe`、`it`、`expect`、`beforeEach`、`vi` など）をグローバルに使えるので、import は不要です。ユニットテスト共通の設定は `src/test-setup.ts` に記述します。ここには Ionic が必要とする `window.matchMedia` の jsdom 向け polyfill が用意されています。ビルダーが使う Vitest の設定は `vitest.config.mts` にあります。
 
 ### モックの利用 {/* #using-mocks */}
 
-Unit tests exercise a code module in isolation. To facilitate this, Vitest can create mock functions to take the place of dependencies while testing. When a mock is used, the test can control the values returned by calls to that dependency, making the current test independent of changes made to the dependency. This also makes the test setup easier, allowing the test to only be concerned with the code within the module under test.
+ユニットテストではコードのモジュールを単独で検証します。Vitest のモック関数で依存先を置き換えると、テストから戻り値を指定でき、依存先の変更に影響されません。準備も簡単になり、対象モジュールのコードに集中できます。
 
-Using mocks also allows the test to query the mock to determine if it was called and how it was called via the `toHaveBeenCalled*` set of functions. Tests should be as specific as possible with these functions, favoring calls to `toHaveBeenCalledTimes` over calls to `toHaveBeenCalled` when testing that a method has been called. That is, `expect(mock.foo).toHaveBeenCalledTimes(1)` is better than `expect(mock.foo).toHaveBeenCalled()`. The opposite advice should be followed when testing that something has not been called (`expect(mock.foo).not.toHaveBeenCalled()`).
+モックが呼び出されたか、どのように呼び出されたかは `toHaveBeenCalled*` 系の関数で検証できます。呼び出しを確認する場合は、`toHaveBeenCalled` より `toHaveBeenCalledTimes` を使い、できるだけ具体的に検証してください。たとえば `expect(mock.foo).toHaveBeenCalled()` より `expect(mock.foo).toHaveBeenCalledTimes(1)` が適しています。呼び出されなかったことを確認する場合は逆で、`expect(mock.foo).not.toHaveBeenCalled()` を使います。
 
-There are two common ways to create mocks in Vitest. Mock functions can be created from scratch using `vi.fn()`, or spies can be installed onto existing objects using `vi.spyOn()`. Refer to Vitest's [Mocking guide](https://vitest.dev/guide/mocking) for more details.
+Vitest でモックを作る代表的な方法は2つあります。`vi.fn()` でモック関数を新規に作る方法と、`vi.spyOn()` で既存のオブジェクトに spy を設定する方法です。詳細は Vitest の [Mocking guide](https://vitest.dev/guide/mocking) を参照してください。
 
 #### Using `vi.fn()` {/* #using-vi-fn */}
 
-`vi.fn()` creates a stand-alone mock function. Combining several of them into an object creates a full mock object from scratch, which can be provided in place of a real dependency. This is useful in that it is very simple. Nothing needs to be constructed or injected into the test. The disadvantage of this approach is that it allows the creation of objects that may not match the real objects.
+`vi.fn()` は独立したモック関数を作ります。複数のモック関数を1つのオブジェクトにまとめると、実際の依存先の代わりに渡せます。テストで実物を生成したり注入したりする必要がなく簡単ですが、実物と一致しないオブジェクトも作れてしまいます。
 
 #### Using `vi.spyOn()` {/* #using-vi-spyon */}
 
-`vi.spyOn()` installs the spy on an existing object. The advantage of using this technique is that if an attempt is made to spy on a method that does not exist on the object, an exception is raised. This prevents the test from mocking methods that do not exist. The disadvantage is that the test needs a fully formed object to begin with, which may increase the amount of test setup required.
+`vi.spyOn()` は既存のオブジェクトに spy を設定します。存在しないメソッドを指定すると例外が発生するので、実際にはないメソッドをモックする誤りを防げます。一方、最初に完全なオブジェクトを用意する必要があり、テストの準備が増える場合があります。
 
-`vi.spyOn()` can also spy on a getter or setter by passing `'get'` or `'set'` as its third argument.
+`vi.spyOn()` の第3引数に `'get'` または `'set'` を渡すと、getter や setter にも spy を設定できます。
 
 ### 一般的なテストの構成 {/* #general-testing-structure */}
 
@@ -69,7 +69,7 @@ There are two common ways to create mocks in Vitest. Mock functions can be creat
 
 `spec` ファイル自体には、そのテスト全体を定義するただ一つの `describe` コールが含まれています。その中には、主要な機能領域を定義する他の `describe` コールがネストされています。各 `describe` コールには、setup コードと teardown コード（一般的に `beforeEach` と `afterEach` コールによって処理される）、機能を階層的に分解した `describe` コール、また個々のテストケースを定義する `it` コールが含まれます。
 
-The `describe` and `it` calls also contain a descriptive text label. In well-formed tests, the `describe` and `it` calls combine with their labels to form proper phrases and the full label for each test case, formed by combining the `describe` and `it` labels, creates a full sentence.
+`describe` と `it` は説明用のラベルも受け取ります。`describe` と `it` のそれぞれがラベルと合わせて意味の通るフレーズになり、`describe` と `it` のラベルをつなげるとテストケースを説明する1つの文になるように書きます。
 
 例:
 
@@ -87,13 +87,13 @@ describe('Calculation', () => {
 });
 ```
 
-The outer `describe` call states that the `Calculation` service is being tested, the inner `describe` calls state exactly what functionality is being tested, and the `it` calls state what the test cases are. When run, the full label for each test case is a sentence that makes sense (Calculation divide cowardly refuses to divide by zero).
+一番外側の `describe` はテスト対象が `Calculation` サービスであることを示し、内側の `describe` は対象の機能、`it` は個々のテストケースを示します。実行時にはラベルがつながり、「Calculation divide cowardly refuses to divide by zero」のように1つの文として読めます。
 
 ### ページとコンポーネント {/* #pages-and-components */}
 
 Pages は単なる Angular コンポーネントです。そのため、ページとコンポーネントは両方とも [Angular のコンポーネントテストガイドライン](https://angular.dev/guide/testing/components-basics) を使ってテストされます。
 
-Since pages and components contain both TypeScript code and HTML template markup it is possible to perform both component class testing and component DOM testing. When a page is created with `ionic generate page`, the spec that is generated looks like this:
+ページやコンポーネントには TypeScript のコードと HTML テンプレートがあるため、コンポーネントのクラスと DOM の両方をテストできます。`ionic generate page` でページを作成すると、次のような spec が生成されます。
 
 ```ts
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -115,11 +115,11 @@ describe('LoginPage', () => {
 });
 ```
 
-The files that `ionic generate page` creates do not pass the project's lint rules yet. Run `npm run lint:fix` to fix their imports, then add code to the page's empty `ngOnInit()` method or remove it along with `implements OnInit`.
+`ionic generate page` が作成するファイルは、そのままではプロジェクトの lint 規則を満たしません。`npm run lint:fix` を実行して import を修正し、ページの空の `ngOnInit()` メソッドに処理を追加するか、`implements OnInit` とともに削除してください。
 
 コンポーネントクラスのテストを行う場合、コンポーネントオブジェクトは `component=fixture.componentInstance;` によって定義されたコンポーネントオブジェクトを使用してアクセスされます。これはコンポーネントクラスのインスタンスです。DOM テストを行う際には、`fixture.nativeElement` プロパティが使用されます。これはコンポーネントの実際の `HTMLElement`であり、テストで DOM を調べるために `HTMLElement.querySelector` などの標準の HTML API メソッドを使うことを可能にします。
 
-If the page or component needs providers, such as a router for a page that contains links, configure them with `TestBed.configureTestingModule` before creating the component:
+リンクを含むページがルーターを必要とする場合など、ページやコンポーネントに provider が必要なときは、コンポーネントを生成する前に `TestBed.configureTestingModule` で設定します。
 
 ```ts
 import type { ComponentFixture } from '@angular/core/testing';
@@ -151,7 +151,7 @@ describe('TabsPage', () => {
 
 ### コンポーネントの待機 {/* #waiting-for-components */}
 
-When you need to wait for an Ionic component to render before asserting against its DOM, use the `componentOnReady` helper exported from `@ionic/core`. Do not call `el.componentOnReady()` directly. `@ionic/angular` uses Stencil's custom elements build, where that method does not exist on the element; it only exists in apps that use the lazy-loaded build from `@ionic/angular/lazy`. The helper handles both. It awaits the element's own `componentOnReady()` promise when that exists, and otherwise waits one animation frame, giving the component's inner contents a chance to render. Wait for the callback before asserting against the rendered DOM or running accessibility tests.
+Ionic コンポーネントの描画を待ってから DOM を検証するには、`@ionic/core` が export する `componentOnReady` ヘルパーを使います。`el.componentOnReady()` を直接呼び出さないでください。`@ionic/angular` は Stencil の custom elements ビルドを使用しており、要素にこのメソッドがあるのは `@ionic/angular/lazy` の遅延読み込みビルドを使うアプリだけです。ヘルパーは両方に対応し、要素に `componentOnReady()` があればその Promise を待ち、なければ1アニメーションフレーム待って内部のコンテンツが描画される時間を確保します。描画後の DOM の検証やアクセシビリティテストは、コールバックを待ってから行ってください。
 
 ```ts
 import type { ComponentFixture } from '@angular/core/testing';
@@ -185,9 +185,9 @@ Service は、多くの場合、計算やその他の操作を実行するユー
 
 ### 基本的な Service のテスト {/* #basic-service-testing */}
 
-The suggested way to test most services is to provide mocks for any dependency the service has, then get the service from Angular's `TestBed`. This way, the code can be tested in isolation.
+多くのサービスでは、依存先にモックを提供し、Angular の `TestBed` からテスト対象のサービスを取得する方法が適しています。これでコードを単独でテストできます。
 
-Let's say that there is a service with a method that takes an array of timecards and calculates net pay. Let's also assume that the tax calculations are handled via another service that the current service depends on, which it gets with `inject(TaxService)`. This payroll service could be tested as such:
+たとえば、タイムカードの配列を受け取り、手取り額を計算する給与サービスを考えます。税額の計算は `inject(TaxService)` で取得した別のサービスに任せます。この給与サービスを次のようにテストできます。
 
 ```ts
 import { TestBed } from '@angular/core/testing';
@@ -226,9 +226,9 @@ describe('PayrollService', () => {
 });
 ```
 
-This allows the test to control the values returned by the various tax calculations via mock setup such as `taxServiceMock.federalIncomeTax.mockReturnValue(73.24)`. This allows the "net pay" tests to be independent of the tax calculation logic. When the tax codes change, only the tax service related code and tests need to change. The tests for the net pay can continue to operate as they are since these tests do not care how the tax is calculated, just that the value is applied properly.
+`taxServiceMock.federalIncomeTax.mockReturnValue(73.24)` のようにモックを設定すると、それぞれの税額計算の戻り値をテストから指定できます。手取り額のテストは税額計算のロジックから独立し、税制が変わっても修正が必要なのは税額計算サービスのコードとテストだけです。手取り額のテストで確認するのは、算出済みの税額が正しく適用されることなので、そのまま使えます。
 
-To keep the real tax service and only replace one of its methods, get both services from the `TestBed` and spy on the method instead. This works without listing any providers because both services are `@Injectable({ providedIn: 'root' })`, which is how `ionic generate service` creates them:
+実際の税額計算サービスのメソッドを1つだけ置き換えるには、`TestBed` から両方のサービスを取得し、対象メソッドに spy を設定します。どちらも `@Injectable({ providedIn: 'root' })` であり、`ionic generate service` がその形式で生成するため、provider の列挙は不要です。
 
 ```ts
 import { TestBed } from '@angular/core/testing';
@@ -257,7 +257,7 @@ describe('PayrollService', () => {
 
 #### HTTP データ Service のテスト {/* #testing-http-data-services */}
 
-Most services that perform HTTP operations will use Angular's `HttpClient` service in order to perform those operations. For such tests, it is suggested to provide `HttpClient` with `provideHttpClient()` and replace its backend with `provideHttpClientTesting()`. The test then uses `HttpTestingController` to check the requests that were made and to respond to them. For detailed documentation, please refer to Angular's [Testing HTTP requests](https://angular.dev/guide/http/testing) guide.
+HTTP 通信を行うサービスの多くは Angular の `HttpClient` を使います。テストでは `provideHttpClient()` で `HttpClient` を提供し、`provideHttpClientTesting()` でバックエンドを置き換えます。`HttpTestingController` を使うとリクエストを検証してレスポンスを返せます。詳細は Angular の [Testing HTTP requests](https://angular.dev/guide/http/testing) を参照してください。
 
 このようなテストの基本的な設定は次のようになります:
 
@@ -356,26 +356,26 @@ describe('NamePipe', () => {
 
 エンドツーエンドのテストは、アプリケーションが全体として機能し、多くの場合、ライブデータへの接続を含むことを検証するために使用されます。一方で、ユニットテストは分離されたコードユニットに重点を置いているため、アプリケーションロジックの低レベルのテストが可能ですが、エンドツーエンドテストはさまざまなユーザーストーリーや使用・シナリオに重点を置いており、アプリケーション全体を通したデータフローの総合的な高レベルのテストを提供します。また一方で、ユニットテストではアプリケーションのロジックの問題を明らかにしようとしますが、エンドツーエンドテストでは、個々のユニットが一緒に使用される場合に発生する問題を明らかにしようとします。エンドツーエンドのテストにより、アプリケーションの全体的なアーキテクチャに関する問題が明らかになります。
 
-Since end-to-end tests exercise user stories and cover the application as a whole rather than individual code modules, they run in a real browser against the running application. Most end-to-end tests operate by automating common user interactions with the application and examining the DOM to determine the results of those interactions.
+E2E テストはユーザーストーリーに沿ってアプリ全体を確認するため、起動中のアプリに対して実際のブラウザーで実行します。通常はユーザー操作を自動化し、その結果を DOM で確認します。
 
 ### テストの構成 {/* #test-structure */}
 
-When an `@ionic/angular` application is generated, it is set up to run end-to-end tests with [Playwright](https://playwright.dev). The setup consists of:
+`@ionic/angular` アプリを生成すると、[Playwright](https://playwright.dev) で E2E テストを実行するために次のファイルが用意されます。
 
-- `playwright.config.ts` - the Playwright configuration file. It starts the app with `npm start` before the tests run and emulates a mobile device (a Pixel 7) in Chromium.
-- `e2e/app.spec.ts` - a testing script that loads the app and checks its first page.
+- `playwright.config.ts` - Playwright の設定ファイル。テスト前に `npm start` でアプリを起動し、Chromium でモバイル端末（Pixel 7）をエミュレートします。
+- `e2e/app.spec.ts` - アプリを読み込み、最初のページを確認するテストスクリプト。
 
-Refer to Playwright's [Writing tests](https://playwright.dev/docs/writing-tests) guide for an introduction to the test API.
+テスト API の概要は Playwright の [Writing tests](https://playwright.dev/docs/writing-tests) を参照してください。
 
 #### ページオブジェクト {/* #page-objects */}
 
 エンドツーエンドのテストは、アプリケーションとの共通のユーザー対話を自動化し、アプリケーションが応答するのを待ち、対話の結果を判別するために DOM を検査します。これには、多くの DOM 操作と試験が必要です。これらをすべて手作業で行うと、テストは非常に脆くなり、見て理解することや保守が困難になります。
 
-Page objects encapsulate the HTML for a single page in a TypeScript class, providing an API that the test scripts use to interact with the application. The encapsulation of the DOM manipulation logic in page objects makes the tests more readable and far easier to reason about, lowering the maintenance costs of the test. Creating well-crafted page objects is the key to creating high quality and maintainable end-to-end tests. Refer to Playwright's [Page object models](https://playwright.dev/docs/pom) guide for more details.
+Page Object は1ページ分の HTML を TypeScript クラスにまとめ、テストスクリプトがアプリを操作するための API を提供します。DOM の操作を Page Object に集約するとテストの流れを読み取りやすくなり、保守の負担を抑えられます。Page Object を適切に設計することが、品質が高く保守しやすい E2E テストにつながります。詳細は Playwright の [Page object models](https://playwright.dev/docs/pom) を参照してください。
 
-Playwright's [locators](https://playwright.dev/docs/locators) wait for elements automatically, so a page object can mostly return locators and leave the waiting to the assertions that use them.
+Playwright の [locator](https://playwright.dev/docs/locators) は要素を自動で待機します。多くの場合、Page Object は locator を返すだけでよく、待機はそれを使うアサーションに任せられます。
 
-Here is an example page object for the tabs in an app created from the `tabs` starter:
+`tabs` スターターで作成したアプリのタブを扱う Page Object の例です。
 
 ```ts title="e2e/page-objects/tabs.po.ts"
 import type { Locator, Page } from '@playwright/test';
@@ -404,17 +404,17 @@ export class TabsPage {
 
 :::note
 
-Ionic keeps pages in the navigation stack, and tabs that have been visited, in the DOM after navigating away from them, hiding them instead of removing them. Use `filter({ visible: true })` when the same element, such as `ion-title`, can appear on more than one page.
+Ionic は別のページに移動しても、ナビゲーションスタック内のページと訪問済みのタブを DOM に残し、非表示にします。`ion-title` など同じ要素が複数のページに存在し得る場合は `filter({ visible: true })` を使います。
 
 :::
 
 #### テストスクリプト {/* #testing-scripts */}
 
-Similar to unit tests, end-to-end test scripts consist of nested `test.describe()` and `test()` functions. In the case of end-to-end tests, the `test.describe()` functions generally denote specific scenarios with the `test()` functions denoting specific behaviors that should be exhibited by the application as actions are performed within that scenario.
+ユニットテストと同様に、E2E テストは `test.describe()` と `test()` を入れ子にして書きます。通常、`test.describe()` でシナリオを表し、`test()` でそのシナリオの操作に対してアプリが示すべき振る舞いを記述します。
 
-Also similar to unit tests, the labels used in the `test.describe()` and `test()` functions should make sense when concatenated together to form the complete test case.
+ユニットテストと同様に、`test.describe()` と `test()` のラベルをつなげて読むとテストケース全体の意味が通るようにします。
 
-Here is a sample end-to-end test script that uses the page object above to exercise the tab navigation:
+上記の Page Object でタブ間の移動をテストする E2E テストの例です。
 
 ```ts title="e2e/tabs.spec.ts"
 import { expect, test } from '@playwright/test';
@@ -465,7 +465,7 @@ test.describe('Tabs', () => {
 
 #### テスト環境 {/* #testing-environment */}
 
-Setting up a testing environment involves creating a new environment file that uses a dedicated testing backend, updating the `angular.json` file to use that environment, and modifying the `webServer` command in `playwright.config.ts` to serve the app with it.
+テスト環境を用意するには、テスト専用のバックエンドを使う環境ファイルを作成し、`angular.json` にその環境を設定して、`playwright.config.ts` 内の `webServer` コマンドでその設定を使ってアプリを起動します。
 
 ##### `environment.e2e.ts` ファイルを生成 {/* #create-the-environmente2ets-file */}
 
@@ -480,9 +480,9 @@ export const environment = {
 
 ##### `angular.json` ファイルを修正 {/* #modify-the-angularjson-file */}
 
-The `angular.json` file needs to be modified to use this file. Follow the paths listed below to add the configuration that is required.
+作成したファイルを使うように `angular.json` を変更します。以下のパスに設定を追加してください。
 
-Add a configuration at `projects.app.architect.build.configurations` called `e2e` that does the file replacement:
+`projects.app.architect.build.configurations` に `e2e` という名前の設定を追加し、ファイルの置き換えを指定します。
 
 ```json
 "e2e": {
@@ -495,7 +495,7 @@ Add a configuration at `projects.app.architect.build.configurations` called `e2e
 }
 ```
 
-Add a configuration at `projects.app.architect.serve.configurations` called `e2e` that points the build target at the `development` build configuration combined with the `e2e` build configuration defined above:
+`projects.app.architect.serve.configurations` に `e2e` という名前の設定を追加します。ビルド対象には `development` と、先ほど定義した `e2e` のビルド設定を組み合わせて指定します。
 
 ```json
 "e2e": {
@@ -503,9 +503,9 @@ Add a configuration at `projects.app.architect.serve.configurations` called `e2e
 }
 ```
 
-##### Modify the `playwright.config.ts` File {/* #modify-the-playwrightconfigts-file */}
+##### `playwright.config.ts` の変更 {/* #modify-the-playwrightconfigts-file */}
 
-Modify `playwright.config.ts` so that `npm run test:e2e` serves the app with the `e2e` configuration. Serve it on a different port than the default `4200`, so Playwright never reuses a development server that is already running, which would send the tests to the development backend:
+`npm run test:e2e` が `e2e` 設定でアプリを起動するように `playwright.config.ts` を変更します。デフォルトの `4200` とは別のポートを使ってください。Playwright が起動済みの開発サーバーを再利用して、誤って開発用バックエンドに接続するのを防げます。
 
 ```ts title="playwright.config.ts"
 const baseURL = 'http://localhost:4300';
@@ -523,10 +523,10 @@ export default defineConfig({
 
 #### テストクリーンアップ {/* #test-cleanup */}
 
-If the end-to-end tests modify data in any way, it is helpful to reset the data to a known state once the tests complete. One way to do that is to:
+E2E テストがデータを変更する場合は、終了後に既知の状態へ戻すと便利です。たとえば次のようにします。
 
 1. クリーンアップを実行するエンドポイントを生成する。
-1. Add a [global teardown](https://playwright.dev/docs/test-global-setup-teardown) file that calls the endpoint, and point the `globalTeardown` option in `playwright.config.ts` at it.
+1. エンドポイントを呼び出す [global teardown](https://playwright.dev/docs/test-global-setup-teardown) ファイルを作り、`playwright.config.ts` の `globalTeardown` オプションに指定します。
 
 次に例を示します:
 

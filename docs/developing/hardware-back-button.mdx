@@ -1,6 +1,6 @@
 ---
 title: "ハードウェアの戻るボタン"
-description: 'The hardware back button is found on most Android devices. Read to learn more about hardware back button use in Capacitor and Cordova on Ionic applications.'
+description: '多くの Android 端末にあるハードウェアの戻るボタンを、Capacitor や Cordova を使う Ionic アプリで扱う方法を説明します。'
 ---
 
 import Tabs from '@theme/Tabs';
@@ -391,7 +391,7 @@ useBackButton(-1, () => {
 
 アプリケーションを終了する前に、ユーザーがルート・ページにあるかどうかを確認することをお勧めします。開発者は、Ionic Angular の `IonRouterOutlet` で`canGoBack` 、 Ionic React および Ionic Vue の `IonRouter` で `canGoBack` メソッドを使用できます。
 
-In Ionic Angular, `IonRouterOutlet` can only be injected into components rendered inside the outlet. The component whose template contains `ion-router-outlet`, such as `AppComponent`, should query it with `@ViewChild`, as demonstrated in the example above.
+Ionic Angular では、`IonRouterOutlet` を注入できるのはアウトレット内に描画されるコンポーネントだけです。`AppComponent` のように自身のテンプレートに `ion-router-outlet` を配置するコンポーネントでは、上の例のように `@ViewChild` で取得します。
 
 ## 内部フレームワークハンドラ {/* #internal-framework-handlers */}
 

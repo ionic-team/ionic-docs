@@ -1,6 +1,6 @@
 ---
 title: Android Play Store Deployment
-description: 'Ionic documentation for Android Play Store app deployment. Read about how to generate a release build and publish your Ionic apps to the Google Play Store.'
+description: 'Ionic アプリのリリースビルドを生成し、Google Play ストアで公開する方法を説明します。'
 sidebar_label: Android Play Store
 ---
 
@@ -39,7 +39,7 @@ To generate a release build for Android, run the following cli command:
 ionic cordova build android --prod --release
 ```
 
-This will generate a release build based on the settings in the `config.xml` in the `platforms/android/app/build/outputs/apk` directory of an app. An Ionic app will have preset default values in this file but this can be changed to customize builds.
+これで、`config.xml` の設定に基づいて、アプリの `platforms/android/app/build/outputs/apk` ディレクトリにリリースビルドが生成されます。Ionic アプリには既定値が設定されており、ファイルを編集してビルドをカスタマイズできます。
 
 </TabItem>
 </Tabs>
@@ -113,7 +113,7 @@ To sign the unsigned APK, run the jarsigner tool which is also included in the A
 jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore my-release-key.keystore HelloWorld-release-unsigned.apk alias_name
 ```
 
-Finally, the zip align tool must be ran to optimize the APK. The `zipalign` tool can be found in `/path/to/Android/sdk/build-tools/VERSION/zipalign`. For example, on macOS with Android Studio installed, `zipalign` is in `~/Library/Android/sdk/build-tools/VERSION/zipalign`:
+最後に zip align ツールで APK を最適化します。`zipalign` ツールは `/path/to/Android/sdk/build-tools/VERSION/zipalign` にあります。たとえば Android Studio をインストールした macOS では、`zipalign` は `~/Library/Android/sdk/build-tools/VERSION/zipalign` にあります。
 
 ```shell
 zipalign -v 4 HelloWorld-release-unsigned.apk HelloWorld.apk
@@ -140,7 +140,7 @@ Once a developer account has been created, go ahead and click the `Create an App
 
 ![「CREATE APPLICATION」ボタンがハイライトされている Google Play ストア デベロッパー コンソール。](/img/publishing/newAppGPlay.png 'Google Play Store Create Application Button')
 
-Be sure to fill out the description for the app along with providing screenshots and additional info. When ready, upload the signed release AAB/APK that was generated and publish the app.
+アプリの説明を記入し、スクリーンショットなどの必要な情報を追加します。準備ができたら、生成した署名済みのリリース用 AAB または APK をアップロードして公開します。
 
 ## Updating an app {/* #updating-an-app */}
 

@@ -77,7 +77,7 @@ useIonRouter(): UseIonRouterResult;
 
 - The `push` method is the equivalent of calling `ionRouter.navigate(location, 'forward', 'push', animation)`.
 
-- The `replace` method is the equivalent of calling `ionRouter.navigate(location, 'none', 'replace', animation)`. It swaps the current page for the new one and keeps the pages beneath it, so the back button still returns to the previous page. No transition plays unless an `animation` is passed. To clear the navigation stack instead, call `ionRouter.navigate(location, 'root', 'replace', animation)`.
+- `replace` は `ionRouter.navigate(location, 'none', 'replace', animation)` の呼び出しに相当します。現在のページを新しいページに置き換え、スタック内の下のページは残すため、戻るボタンで前のページに戻れます。`animation` を渡さない限りトランジションは再生されません。ナビゲーションスタックを空にする場合は `ionRouter.navigate(location, 'root', 'replace', animation)` を呼び出してください。
 
 詳細な使用例については、[Vue ナビゲーション ドキュメント](./navigation.mdx#navigating-using-useionrouter)を参照してください。
 
@@ -110,7 +110,7 @@ useBackButton(priority: number, handler: Handler): UseBackButtonResult;
 
 :::note
 
-The `useBackButton` callback will only fire when your app is running in Capacitor or Cordova. Refer to [Hardware Back Button Support](../developing/hardware-back-button.mdx#support) for more information.
+`useBackButton` コールバックは、アプリが Capacitor または Cordova で動作している場合にだけ発火します。詳細は [Hardware Back Button Support](../developing/hardware-back-button.mdx#support) を参照してください。
 
 :::
 

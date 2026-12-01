@@ -1,6 +1,6 @@
 ---
 title: "Ionic Vueクイックスタート"
-description: 'Ionic Vue Quickstart covers the basics of Vue and Ionic, including any Ionic-specific features. Learn how to build Vue apps using the Ionic CLI.'
+description: 'Vue と Ionic の基本と Ionic 固有の機能を紹介し、Ionic CLI を使って Vue アプリを作成する手順を説明します。'
 sidebar_label: クイックスタート
 ---
 
@@ -17,7 +17,7 @@ Ionic Vue が何であり、Vue エコシステムにどのように適合する
 
 ## Prerequisites {/* #prerequisites */}
 
-Before you begin, make sure you have Node.js and npm installed on your machine. You can check by running:
+まず、開発環境に Node.js と npm がインストールされていることを、次のコマンドで確認してください。
 
 ```shell
 node -v
@@ -375,11 +375,11 @@ Ionic Vue projects are created with TypeScript by default, but you can easily co
 npm uninstall --save typescript @types/node @ionic/eslint-config @vue/eslint-config-typescript vue-tsc
 ```
 
-2. Change the extension of all `.ts` files to `.js`, except `src/vite-env.d.ts`, which is deleted in a later step. In a blank Ionic Vue app, this will be the `src/router/index.ts`, `src/main.ts`, `vite.config.ts`, `playwright.config.ts`, and files in the `tests` directory.
+2. `.ts` ファイルの拡張子を `.js` に変更します。後で削除する `src/vite-env.d.ts` は除きます。空の Ionic Vue アプリで対象となるのは `src/router/index.ts`、`src/main.ts`、`vite.config.ts`、`playwright.config.ts`、および `tests` ディレクトリ内のファイルです。
 
 3. In `index.html`, change the imported `<script>` file from `/src/main.ts` to `/src/main.js`.
 
-4. Replace the contents of `eslint.config.js` with the following, which removes the TypeScript and `@ionic/eslint-config` configuration:
+4. `eslint.config.js` の内容を以下に置き換え、TypeScript と `@ionic/eslint-config` の設定を削除します。
 
 ```js title="eslint.config.js"
 import js from '@eslint/js';
@@ -414,17 +414,17 @@ export default [
 ];
 ```
 
-5. Remove the `RouteRecordRaw[]` type annotation and the import of `RouteRecordRaw` from `src/router/index.js`.
+5. `src/router/index.js` から `RouteRecordRaw[]` の型注釈と `RouteRecordRaw` の import を削除します。
 
 6. Remove `lang="ts"` from the `script` tags in any of your Vue components that have them. In a blank Ionic Vue app, this should only be `src/App.vue` and `src/views/HomePage.vue`.
 
-7. Delete `tsconfig.json`, `tsconfig.node.json`, `tsconfig.e2e.json`, and `src/vite-env.d.ts`.
+7. `tsconfig.json`、`tsconfig.node.json`、`tsconfig.e2e.json`、`src/vite-env.d.ts` を削除します。
 
-8. In `package.json`, change the build script from `"build": "vue-tsc && vite build"` to `"build": "vite build"`.
+8. `package.json` のビルドスクリプトを `"build": "vue-tsc && vite build"` から `"build": "vite build"` に変更します。
 
-9. In `package.json`, change the prettier script from `"prettier": "prettier \"**/*.{ts,vue}\""` to `"prettier": "prettier \"**/*.{js,vue}\""` so that `npm run lint` checks the formatting of the `.js` files.
+9. `package.json` の prettier スクリプトを `"prettier": "prettier \"**/*.{ts,vue}\""` から `"prettier": "prettier \"**/*.{js,vue}\""` に変更し、`npm run lint` が `.js` ファイルの書式をチェックするようにします。
 
-10. In `package.json`, remove the `typecheck:e2e` script and change the lint script to `"lint": "npm run eslint && npm run prettier -- --check"`, since there are no TypeScript files left to type-check.
+10. 型チェックの対象となる TypeScript ファイルがなくなったので、`package.json` の `typecheck:e2e` スクリプトを削除し、lint スクリプトを `"lint": "npm run eslint && npm run prettier -- --check"` に変更します。
 
 ## Explore More {/* #explore-more */}
 

@@ -308,46 +308,46 @@ interface SelectCustomEvent<T = any> extends CustomEvent {
 
 Ionic のキーボード操作は、すべてのプラットフォームで一貫した体験を提供するため、iOS ネイティブの選択要素ではなく Web の実装パターンに従います。
 
-These keyboard interactions apply to all `ion-select` elements when the following conditions are met:
+次の条件を満たす場合、これらのキーボード操作はすべての `ion-select` 要素に適用されます。
 
-- The select is closed.
-- The select is focused.
-- The select is not disabled.
+- 選択要素が閉じている。
+- 選択要素にフォーカスがある。
+- 選択要素が無効化されていない。
 
 | Key | Description |
 | --- | --- |
-| <kbd>Enter</kbd> | Opens the overlay and focuses on the first selected option. If there is no selected option, then it focuses on the first option. |
-| <kbd>Space</kbd> | Opens the overlay and focuses on the first selected option. If there is no selected option, then it focuses on the first option. |
+| <kbd>Enter</kbd> | オーバーレイを開き、選択済みの最初の項目にフォーカスします。未選択の場合は先頭の項目にフォーカスします。 |
+| <kbd>Space</kbd> | オーバーレイを開き、選択済みの最初の項目にフォーカスします。未選択の場合は先頭の項目にフォーカスします。 |
 
 #### Single Selection {/* #single-selection-1 */}
 
-Single selection keyboard interaction follows the [ARIA implementation patterns of a radio](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
+単一選択のキーボード操作は、[ARIA のラジオボタン実装パターン](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)に従います。
 
-These keyboard interactions apply to `ion-action-sheet`, `ion-alert`, `ion-popover`, and `ion-modal` elements when the overlay is presented and focused.
+これらのキーボード操作は、オーバーレイが表示され、フォーカスされている場合に`ion-action-sheet`、`ion-alert`、`ion-popover`、および`ion-modal`要素に適用されます。
 
 | Key | Description |
 | --- | --- |
-| <kbd>ArrowDown</kbd> | Focuses and selects the next option in the list. If there is no next option, selection will cycle to the first option. |
-| <kbd>ArrowLeft</kbd> | Focuses and selects the previous option in the list. If there is no previous option, selection will cycle to the last option. |
-| <kbd>ArrowRight</kbd> | Focuses and selects the next option in the list. If there is no next option, selection will cycle to the first option. |
-| <kbd>ArrowUp</kbd> | Focuses and selects the previous option in the list. If there is no previous option, selection will cycle to the last option. |
-| <kbd>Enter</kbd> | If an option is focused, it will select the option. Overlays **without** an 'OK' button will commit the value immediately, dismiss the overlay and return focus to the `ion-select` element.<br /><br/>If the 'OK' button is focused, it will save the user's selection, dismiss the overlay and return focus to the `ion-select` element. |
-| <kbd>Escape</kbd> | Closes the overlay without changing the submitted option. Returns the focus back to the `ion-select` element. |
-| <kbd>Space</kbd> | If the focused radio button is not checked, unchecks the currently checked radio button and checks the focused radio button. Otherwise, does nothing. If the overlay does not have an 'OK' button, the value will be committed immediately and the overlay will dismiss. |
-| <kbd>Tab</kbd> | Moves focus to the next focusable element (cancel button, 'OK' button, or either the selection or the first option) on the overlay. If the next focusable element is an option, then it will focus on the selected option, otherwise it will focus the first option. |
+| <kbd>ArrowDown</kbd> | 次の項目にフォーカスを移して選択します。末尾にいる場合は先頭に戻ります。 |
+| <kbd>ArrowLeft</kbd> | 前の項目にフォーカスを移して選択します。先頭にいる場合は末尾に移ります。 |
+| <kbd>ArrowRight</kbd> | 次の項目にフォーカスを移して選択します。末尾にいる場合は先頭に戻ります。 |
+| <kbd>ArrowUp</kbd> | 前の項目にフォーカスを移して選択します。先頭にいる場合は末尾に移ります。 |
+| <kbd>Enter</kbd> | 項目にフォーカスがある場合はその項目を選択します。「OK」ボタンが**ない**場合はすぐに値を確定し、オーバーレイを閉じて `ion-select` にフォーカスを戻します。<br /><br/>「OK」ボタンにフォーカスがある場合は選択内容を保存し、オーバーレイを閉じて `ion-select` にフォーカスを戻します。 |
+| <kbd>Escape</kbd> | 確定済みの選択内容を変えずにオーバーレイを閉じ、`ion-select` にフォーカスを戻します。 |
+| <kbd>Space</kbd> | フォーカス中のラジオボタンが未選択なら、それまでの選択を解除し、フォーカス中のボタンを選択します。選択済みなら何もしません。「OK」ボタンがない場合はすぐに値を確定し、オーバーレイを閉じます。 |
+| <kbd>Tab</kbd> | オーバーレイ内で次にフォーカス可能な要素（キャンセルボタン、「OK」ボタン、選択済みまたは先頭の項目）に移動します。移動先が選択肢なら選択済みの項目に、未選択なら先頭の項目にフォーカスします。 |
 
 #### Multiple Selection {/* #multiple-selection-1 */}
 
-Multiple selection keyboard interaction follows the [ARIA implementation patterns of a checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
+複数選択のキーボード操作は、[ARIA のチェックボックス実装パターン](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/)に従います。
 
-These keyboard interactions apply to `ion-alert`, `ion-popover`, and `ion-modal` elements when the overlay is presented and multiple selection is enabled.
+これらのキーボード操作は、オーバーレイが表示され、複数選択が有効になっている場合に`ion-alert`、`ion-popover`、および`ion-modal`要素に適用されます。
 
 | Key | Description |
 | --- | --- |
-| <kbd>Enter</kbd> | When the 'OK' button is focused, it will save the user's selection, dismiss the overlay, and return focus to the `ion-select` element. |
-| <kbd>Escape</kbd> | Closes the overlay without changing the submitted option(s). Returns the focus back to the `ion-select` element. |
-| <kbd>Space</kbd> | Selects or deselects the currently focused option. This does not deselect the other selected options. If the overlay does not have an 'OK' button, the value will be committed immediately. |
-| <kbd>Tab</kbd> | Move focus to the next focusable element (cancel button, 'OK' button, or any of the options) on the overlay. If the next focusable element is the options list, then it should iterate through each option. |
+| <kbd>Enter</kbd> | 「OK」ボタンにフォーカスがある場合は選択内容を保存し、オーバーレイを閉じて `ion-select` にフォーカスを戻します。 |
+| <kbd>Escape</kbd> | 確定済みの選択内容を変えずにオーバーレイを閉じ、`ion-select` にフォーカスを戻します。 |
+| <kbd>Space</kbd> | フォーカス中の項目の選択を切り替えます。他の項目の選択は保持されます。「OK」ボタンがない場合はすぐに値を確定します。 |
+| <kbd>Tab</kbd> | オーバーレイ内で次にフォーカス可能な要素（キャンセルボタン、「OK」ボタン、各選択肢）に移動します。移動先が選択肢のリストなら、各項目を順番に移動します。 |
 
 ## Properties {/* #properties */}
 

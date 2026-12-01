@@ -174,13 +174,13 @@ import SheetScrollingContentExample from '@site/static/usage/v9/modal/sheet/expa
 
 ## Theming {/* #theming */}
 
-[Controller modals](#controller-modals) are appended to the root of your application, outside of the component that presented them. Component-scoped styles will not reach these modals, so their styles must be applied globally, from a stylesheet that is not scoped to a component.
+[Controller で開くモーダル](#controller-modals) は、それを開いたコンポーネントの外側にあるアプリのルートに追加されます。コンポーネントに限定したスタイルは届かないため、モーダルのスタイルはグローバルなスタイルシートに記述してください。
 
-[Inline modals](#inline-modals-recommended) stay where they are declared in your template, so component-scoped styles do apply to them.
+[Inline モーダル](#inline-modals-recommended) はテンプレート内の宣言した場所に残るため、そのコンポーネントのスタイルが適用されます。
 
 ### Styling {/* #styling */}
 
-Modals expose [CSS Custom Properties](#css-custom-properties) and [CSS Shadow Parts](#css-shadow-parts) for customizing their appearance.
+モーダルの外観は [CSS Custom Properties](#css-custom-properties) と [CSS Shadow Parts](#css-shadow-parts) でカスタマイズできます。
 
 import ThemeExample from '@site/static/usage/v9/modal/styling/theming/index.mdx';
 
@@ -197,13 +197,13 @@ ion-modal.stack-modal {
 }
 ```
 
-### Sizing to Content {/* #sizing-to-content */}
+### コンテンツに高さを合わせる {/* #sizing-to-content */}
 
-A modal fills the height of its container by default. Setting the `--height` CSS variable to `auto`, `fit-content`, `min-content`, or `max-content` sizes the modal to the height of what it renders instead.
+モーダルはデフォルトでコンテナの高さまで広がります。CSS 変数 `--height` に `auto`、`fit-content`、`min-content`、`max-content` のいずれかを設定すると、表示するコンテンツの高さに合わせられます。
 
 :::warning
 
-The height must be set on the modal through the `--height` CSS variable. Setting `height` on the `content` [CSS Shadow Part](#css-shadow-parts) will still resize the modal, but any [Content](./content.mdx) inside of it will collapse to a height of `0`, leaving only the header visible.
+高さはモーダルの CSS 変数 `--height` で指定してください。`content` の [CSS Shadow Part](#css-shadow-parts) に `height` を指定してもモーダルのサイズは変わりますが、内部の [Content](./content.mdx) の高さが `0` になり、ヘッダーだけが表示されます。
 
 ```css
 /* DO NOT DO THIS */
@@ -241,7 +241,7 @@ import CustomDialogs from '@site/static/usage/v9/modal/custom-dialogs/index.mdx'
 
 カスタムダイアログを作成する際に注意すべき点がいくつかあります。
 
-- `ion-content` can be used in a custom dialog, including one that is sized to its contents. The dialog's height must come from the `--height` CSS variable rather than from the dialog's children. See [Sizing to Content](#sizing-to-content).
+- `ion-content` は、コンテンツに高さを合わせる場合も含め、カスタムダイアログで使えます。ダイアログの高さは子要素ではなく CSS 変数 `--height` で指定してください。[コンテンツに高さを合わせる](#sizing-to-content) を参照してください。
 - カスタムダイアログを作成することは、デフォルトのモーダルエクスペリエンスから逃れる方法を提供します。そのため、カスタムダイアログは、カードやシートのモーダルでは使用しないでください。
 
 ## Event Handling {/* #event-handling */}

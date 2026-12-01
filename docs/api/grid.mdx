@@ -22,15 +22,15 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 ## 概要 {/* #overview */}
 
-- Grids act as a container for all rows and columns. Grids take up the full width of their container, but adding the `fixed` property will set the width based on the screen size, refer to [Fixed Grid](#fixed-grid) below.
+- グリッドはすべての行と列をまとめるコンテナです。通常は親の幅いっぱいに広がりますが、`fixed` を指定すると画面サイズに応じた幅になります。下記の [Fixed Grid](#fixed-grid) を参照してください。
 - 行は列を横方向に整列させる水平のグループです。
 - コンテンツは列内に配置する必要があり、行の直下に配置できるのは列のみです。
-- The `size` property indicates the number of columns to use out of the default 12 per row. So, `size="4"` can be added to a column in order to take up 1/3 of the grid, or 4 of the 12 columns.
+- `size` は、各行の既定の12列のうち何列分を使うかを指定します。たとえば列に `size="4"` を指定すると、12列中4列分、つまりグリッド幅の1/3を占めます。
 - サイズが設定されていない列は、自動的に等しい幅になります。例えば、4 列がある場合、それぞれ自動的に 25％の幅になります。
 - 列の幅はパーセンテージで設定されるため、常に可変であり、親要素に対して相対的にサイズが調整されます。
-- There is padding between individual columns. However, the padding can be removed from the grid and columns by adding the `ion-no-padding` class to the grid. Refer to the [CSS Utilities](../layout/css-utilities.mdx) for more styles that can be applied to the grid.
+- 各列の間には余白があります。グリッドに `ion-no-padding` クラスを追加すると、グリッドと列の余白を取り除けます。適用できる他のスタイルは [CSS Utilities](../layout/css-utilities.mdx) を参照してください。
 - グリッドには、5 つのグリッド階層があります。それぞれのレスポンシブブレークポイントに対応しています：すべてのブレークポイント（超小）、小、中、大、超大です。
-- Grid tiers are based on minimum widths, meaning they apply to their tier and all those larger than them (e.g., `size-sm="4"` applies to small, medium, large, and extra large devices).
+- グリッドの各サイズ区分は最小幅を基準にするため、その区分以上のすべての画面幅に適用されます。たとえば `size-sm="4"` は small、medium、large、extra large の端末に適用されます。
 - グリッドは CSS 変数を通じてカスタマイズできます。詳細は[グリッドのカスタマイズ](#customizing-the-grid)を参照してください。
 
 ## デフォルトのブレイキング・ポイント {/* #default-breakpoints */}

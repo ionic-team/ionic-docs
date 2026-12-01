@@ -1,6 +1,6 @@
 ---
 title: "トラブルシューティング"
-description: 'This troubleshooting guide covers some of the more common issues you may run into when developing apps with Ionic Vue. Read to learn more about troubleshooting.'
+description: 'Ionic Vue アプリの開発中によく起きる問題と、その対処方法を紹介します。'
 ---
 
 <head>
@@ -33,7 +33,7 @@ import { IonButton } from '@ionic/vue';
 </script>
 ```
 
-Prefer to register your components globally once? We have you covered. Our [Build Options Guide](./build-options.mdx#global-component-registration) shows you how to register Ionic Vue components globally as well as the potential downsides to be aware of when using this approach.
+コンポーネントを一度だけグローバルに登録することもできます。[Build Options Guide](./build-options.mdx#global-component-registration) では、Ionic Vue コンポーネントのグローバル登録の手順と、その際に考慮すべき欠点を説明しています。
 
 ## Slot attributes are deprecated {/* #slot-attributes-are-deprecated */}
 
@@ -43,7 +43,7 @@ Prefer to register your components globally once? We have you covered. Our [Buil
 
 The slots that are used in Ionic Vue are [Web Component slots](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_templates_and_slots), which are different than the slots used in Vue 2. Unfortunately, the APIs for both are very similar, and your linter is likely getting the two confused.
 
-All Ionic Vue starters ship with this rule turned off, but you can do it yourself by adding the following to your `eslint.config.js` file:
+Ionic Vue のスターターではこのルールは無効です。手動で無効にする場合は、`eslint.config.js` に次の設定を追加します。
 
 ```js
 export default [

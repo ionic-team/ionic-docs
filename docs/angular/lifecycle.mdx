@@ -1,6 +1,6 @@
 ---
 title: "Ionic PageのLife Cycle"
-description: 'This guide covers how the page life cycle works in an Ionic app built with Angular. Learn how Ionic embraces life cycle events provided by Angular components.'
+description: 'Ionic Angular アプリのページライフサイクルと、Ionic が Angular コンポーネントのライフサイクルイベントをどう利用するかを説明します。'
 sidebar_label: ライフサイクル
 ---
 
@@ -25,11 +25,11 @@ Angular のコンポーネントライフサイクルイベントの詳細につ
 
 :::note
 
-If your pages keep state in plain fields rather than signals, the component hosting `ion-router-outlet` or `ion-tabs` needs eager change detection, as does every component between it and your application root. A change detection pass starts at the application root and skips a clean `OnPush` view along with everything below it, so an `OnPush` component above the outlet stops updates from reaching the routed pages under it. The pages themselves can use `OnPush`, as long as their state is a signal or they call `markForCheck()`.
+ページの状態を signals ではなく通常のフィールドに保持する場合、`ion-router-outlet` または `ion-tabs` を配置するコンポーネントと、そこからアプリのルートまでのすべてのコンポーネントで eager な変更検知が必要です。変更検知はルートから始まり、更新対象になっていない `OnPush` ビューとその子孫をスキップします。このため、アウトレットより上に `OnPush` コンポーネントがあると、その下のページに更新が届きません。ページ自体は、状態を signal に保持するか `markForCheck()` を呼び出せば `OnPush` を使用できます。
 
-On **Angular 18 through 21** this only affects you if you set `OnPush` on those components yourself, because a component that does not declare a strategy is eager.
+**Angular 18〜21** では、戦略を指定しないコンポーネントは eager なので、該当するコンポーネントに `OnPush` を明示した場合に限り影響します。
 
-**Angular 22** makes `OnPush` the default for components that do not declare one, so refer to [Change detection on Angular 22](./zoneless.mdx#change-detection-on-angular-22) for what your app shell has to declare.
+**Angular 22** では、戦略を指定しないコンポーネントのデフォルトが `OnPush` になります。アプリシェルに必要な指定は [Angular 22 の変更検知](./zoneless.mdx#change-detection-on-angular-22) を参照してください。
 
 :::
 
