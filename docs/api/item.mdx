@@ -1,6 +1,6 @@
 ---
 title: 'ion-item'
-description: "iOS/Android用ion-item要素は、テキスト、アイコン、画像、その他のカスタム要素を含みます。これらはリストに配置され、入力、削除、編集などが可能です。"
+description: 'iOS/Android用ion-item要素は、テキスト、アイコン、画像、その他のカスタム要素を含みます。これらはリストに配置され、入力、削除、編集などが可能です。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/item/props.mdx';
@@ -75,9 +75,9 @@ import SupportingVisuals from '@site/static/usage/v9/item/content-types/supporti
 <BestPracticeFigure
   text={
     <>
-      項目の目的を説明するためにさらに数文が必要なら、追加の説明を
-      リストの下にある <Link to="/api/note">Note</Link> に移すことを検討してください。その項目だけを別のリストにすると、
-      どの項目に対応する説明かが明確になります。
+      項目の目的を伝えるのに数文の説明が必要なら、補足をリストの下の
+      <Link to="/api/note">Note</Link>
+      に移すことを検討してください。その項目だけを別のリストにすると、説明との対応が明確になります。
     </>
   }
   doText="長い説明はリストの外に置きます。"
@@ -163,9 +163,9 @@ import Metadata from '@site/static/usage/v9/item/content-types/metadata/index.md
 <BestPracticeFigure
   text={
     <>
-      <Link to="/api/item-sliding">Item Sliding</Link> を使うとアクションを追加できます。
-      Item Sliding を使わずに Item の中に直接配置することもできますが、
-      その場合、アクションは2つまでにしてください。
+      項目にアクションを追加するには、
+      <Link to="/api/item-sliding">Item Sliding</Link>
+      を使います。Item Sliding を使わずに項目内に直接配置する場合は、アクションを2つまでにしてください。
     </>
   }
   doText={
@@ -203,8 +203,8 @@ import Actions from '@site/static/usage/v9/item/content-types/actions/index.mdx'
     <>
       リスト内のフォームコントロールには、ヘルパーテキストや文字数などの補足情報を表示しないでください。
       補足情報が必要な場合は、フォームコントロールをリストの外に配置します。{' '}
-      <Link to="/api/input#filled-inputs">Filled Inputs</Link> を使うと、入力欄の範囲を
-      リストの外でも明確に示せます。
+      <Link to="/api/input#filled-inputs">Filled Inputs</Link>
+      を使うと、リストの外でも入力欄の範囲がひと目で分かります。
     </>
   }
   doText="補足情報のある入力欄はリストの外に置きます。"
@@ -248,8 +248,8 @@ import Actions from '@site/static/usage/v9/item/content-types/actions/index.mdx'
 <BestPracticeFigure
   text={
     <>
-      通常、1項目に置くコントロールは2つまでにします。それ以上必要な場合は、
-      その項目から開ける <Link to="/api/modal">Modal</Link> に追加のコントロールを置くことを検討してください。
+      通常、1項目に置くコントロールは2つまでにします。それ以上必要な場合は、 その項目から開ける{' '}
+      <Link to="/api/modal">Modal</Link> に追加のコントロールを置くことを検討してください。
     </>
   }
   doText="追加のコントロールは、その項目から開けるサブメニューに移します。"

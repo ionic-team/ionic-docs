@@ -5,6 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import Link from '@docusaurus/Link';
+import Heading from '@theme/Heading';
 import React from 'react';
 import styles from './styles.module.css';
 
@@ -15,15 +17,15 @@ function EventNavbar() {
     new Date().getTime() < new Date(limitDatetime).getTime() && (
       <section className={styles.eventNavbar}>
         <aside className={styles.eventNavbarContent}>
-          <h1 className={styles.headerTitle}>
+          <Heading as="h1" className={styles.headerTitle}>
             Ionic Meetup
             <br />
             #22 Tokyo
-          </h1>
+          </Heading>
           <p className={styles.headerCopy}>新宿駅徒歩圏内の好立地での開催。2022/07/09(土)、東京開催。</p>
-          <a className={styles.headerLink} href="https://ionic-jp.connpass.com/event/251256/" target="_blank">
+          <Link className={styles.headerLink} to="https://ionic-jp.connpass.com/event/251256/" target="_blank">
             参加登録
-          </a>
+          </Link>
         </aside>
       </section>
     )

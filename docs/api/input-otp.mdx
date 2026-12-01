@@ -1,6 +1,6 @@
 ---
 title: 'ion-input-otp'
-description: "ion-input-otp は、ワンタイムパスワード (OTP) を入力するためのコンポーネントで、複数の入力ボックスと自動フォーカス管理をサポートしています。"
+description: 'ion-input-otp は、ワンタイムパスワード (OTP) を入力するためのコンポーネントで、複数の入力ボックスと自動フォーカス管理をサポートしています。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/input-otp/props.mdx';
@@ -104,7 +104,7 @@ import States from '@site/static/usage/v9/input-otp/states/index.mdx';
 
 `pattern` プロパティは正規表現を使ったカスタムバリデーションを可能にします。 [文字列の正規表現](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Cheatsheet)または[unicodeの正規表現](https://www.regular-expressions.info/unicode.html)を使用して、許可される文字を検証することができます。 `pattern`はサブセットだけでなく、値全体にマッチする必要があります。デフォルトのパターン
 
-- `type="number"`: `"[\p{N}]"`  スクリプト内のあらゆる種類の数値文字にマッチします。
+- `type="number"`: `"[\p{N}]"` スクリプト内のあらゆる種類の数値文字にマッチします。
 - `type="text"`: `"[\p{L}\p{N}]"` あらゆるスクリプトのあらゆる種類の数字と、あらゆる言語のあらゆる種類の文字にマッチします。
 
 このコンポーネントは、指定されたパターンにマッチしない文字の入力を防ぎます。開発者は、特定の入力要件に一致する独自のパターン文字列を提供することで、これらのデフォルトをオーバーライドできます。

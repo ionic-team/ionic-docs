@@ -488,7 +488,7 @@ npm install @ionic/core@latest
 `exports` フィールドはサポートされる公開エントリポイントを定義し、カバーしていないパスのインポートは失敗します。アプリが Node ESM、webpack 5、または TypeScript の `moduleResolution: "bundler"`、`"node16"`、`"nodenext"` を使い、未サポートのパスからインポートしている場合は、以下のいずれかのサブパスへ切り替えてください:
 
 | サブパス                          | 用途                                                 |
-| --------------------------------- | ------------------------------------------------ |
+| --------------------------------- | ---------------------------------------------------- |
 | `@ionic/core`                     | ルートエントリ、コントローラ、アニメーションビルダー |
 | `@ionic/core/components`          | カスタム要素のコンストラクタと共有ユーティリティ     |
 | `@ionic/core/components/ion-*.js` | 単一コンポーネントのカスタム要素コンストラクタ       |
@@ -536,7 +536,7 @@ Ionic 9 は Capacitor 7 以降を公式にサポートします。ネイティ�
 
 ネイティブの `<img>` 要素は Ionic のカスタムイベントを発行しません。代わりに標準の DOM イベントを使用してください:
 
-| `ion-img` event  | ネイティブ `<img>` の代替                                                                                                                                                                                                                                                                                                                                |
+| `ion-img` event | ネイティブ `<img>` の代替 |
 | --- | --- |
 | `ionImgWillLoad` | ネイティブの同等機能はありません。画像がビューにスクロールインし、遅延読み込みが始まったときに発火していました。ネイティブの `loading="lazy"` ではブラウザが内部で処理します。画像がビューポートに入ろうとするタイミングを知るには、[`IntersectionObserver`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver) を使用してください。 |
 | `ionImgDidLoad` | [`load`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/load_event)¹ |
@@ -788,10 +788,10 @@ React と Vue では、`swipeBackEnabled` 設定オプションはアウトレ�
 Material Design（`md` モード）のテキストエリアの最小高さは、現在 `72px` です。デフォルトの行数では、これにより `fill` プロパティや `labelPlacement` に関係なくテキストエリアの高さが同じになります。以前の最小高さは次のとおりでした:
 
 | Fill               | Label placement         | 以前の最小高さ |
-| ------------------ | ----------------------- | ----------------------- |
-| default            | `start`, `end`, `fixed` | `44px`                  |
-| default            | `floating`, `stacked`   | `56px`                  |
-| `solid`, `outline` | any                     | `56px`                  |
+| ------------------ | ----------------------- | -------------- |
+| default            | `start`, `end`, `fixed` | `44px`         |
+| default            | `floating`, `stacked`   | `56px`         |
+| `solid`, `outline` | any                     | `56px`         |
 
 これらは最小値であり、テキストエリアが実際に描画されていた高さではありません。`start` または `end` スロットにコンテンツがあるテキストエリアは、すでに最小値より高かったため、変更の影響は異なります。たとえば、スロット付きアイコンとボタンがある `fill="solid"` のテキストエリアは、以前は `start` ラベルで `72px`、`floating` ラベルで `81px` で描画されていました。どちらも現在は `72px` なので、floating ラベルのケースは高くなるのではなく、以前より `9px` 短くなります。
 

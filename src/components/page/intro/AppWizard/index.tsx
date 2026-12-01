@@ -10,8 +10,8 @@ export default function AppWizard(props: ComponentProps<'div'>) {
       <div className="heading-group">
         <header>ウィザードではじめる</header>
         <p>
-          App Wizard では、テンプレート、カスタムカラー、アプリアイコン、
-          JavaScript フレームワークを選び、Ionic プロジェクトを画面上で作成できます。
+          App Wizard では、テンプレート、カスタムカラー、アプリアイコン、 JavaScript フレームワークを選び、Ionic
+          プロジェクトを画面上で作成できます。
         </p>
       </div>
       <div>
