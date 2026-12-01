@@ -69,7 +69,7 @@ test.describe('framework choice', () => {
     await expect(frameworkTab(page.locator('.playground').first(), 'Angular')).toHaveAttribute('aria-selected', 'true');
   });
 
-  test('a playground with a default framework opens on it, whatever the reader picked', async ({ page }) => {
+  test('is ignored by a playground with a default framework', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('docusaurus.tab.framework', 'angular'));
     await page.goto('react/navigation');
     const playground = page.locator('.playground').first();
