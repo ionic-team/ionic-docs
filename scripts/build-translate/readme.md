@@ -2,8 +2,7 @@
 
 ## What is?
 
-This script using for translate api, cli, and native document.
-This can do this.
+This script using for translate api, cli, and native document. This can do this.
 
 - Create editable file for translate.
 - Apply translate file at build.
@@ -13,14 +12,13 @@ This can do this.
 
 Some Ionic document is created by resource of JSON file.
 
-| Type   | Document URL                                             | Resource                                                                                     |
-| ------ | -------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| API    | [Components](https://ionicframework.com/docs/components) | `@ionic/docs/core.json`                                                                      |
-| CLI    | [Command Reference](https://ionicframework.com/docs/cli) | [cli.json](https://github.com/ionic-team/ionic-docs/blob/master/scripts/data/cli.json)       |
-| Native | [Ionic Native](https://ionicframework.com/docs/native)   | [native.json](https://github.com/ionic-team/ionic-docs/blob/master/scripts/data/native.json) |
+| Type | Document URL | Resource |
+| --- | --- | --- |
+| API | [Components](https://ionicframework.com/docs/components) | `@ionic/docs/core.json` |
+| CLI | [Command Reference](https://ionicframework.com/docs/cli) | [cli.json](https://github.com/ionic-team/ionic-docs/blob/master/scripts/data/cli.json) |
+| Native | [Ionic Native](https://ionicframework.com/docs/native) | [native.json](https://github.com/ionic-team/ionic-docs/blob/master/scripts/data/native.json) |
 
-And these JSON file include Markdown language for document.
-It is very difficult to translate as it is.
+And these JSON file include Markdown language for document. It is very difficult to translate as it is.
 
 ## Installation
 
@@ -45,8 +43,7 @@ And `src/translate/.detection/*` is use for get diff from original. **don't use 
 $ ts-node -P scripts/tsconfig.json scripts/build-translate apply
 ```
 
-Then generate `script/data/translated-api.json` and `script/data/translated-cli.json` and `script/data/translated-native.json`.
-This is resource file instead of original file.
+Then generate `script/data/translated-api.json` and `script/data/translated-cli.json` and `script/data/translated-native.json`. This is resource file instead of original file.
 
 #### require change file
 

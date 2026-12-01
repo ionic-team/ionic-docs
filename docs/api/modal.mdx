@@ -1,5 +1,6 @@
 ---
 title: 'ion-modal'
+description: 'ion-modal は、モバイルアプリケーションのコンテンツの上に表示されるダイアログで、インタラクションを再開する前に解除する必要があります。カスタムモーダルコンポーネントについて詳しくはこちら'
 ---
 
 import Props from '@ionic-internal/component-api/v9/modal/props.mdx';
@@ -11,10 +12,6 @@ import Slots from '@ionic-internal/component-api/v9/modal/slots.mdx';
 
 <head>
   <title>ion-modal: Ionic Mobile App Custom Modal API Component</title>
-  <meta
-    name="description"
-    content="ion-modal は、モバイルアプリケーションのコンテンツの上に表示されるダイアログで、インタラクションを再開する前に解除する必要があります。カスタムモーダルコンポーネントについて詳しくはこちら"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -58,7 +55,9 @@ import ControllerExample from '@site/static/usage/v9/modal/controller/index.mdx'
 canDismiss`プロパティの使用方法には、boolean値の設定とコールバック関数の設定の2種類があります。
 
 :::note
+
 Note: シートモーダルでは、`0` ブレークポイントが設定されていない場合、スワイプ時に `canDismiss` はチェックされません。しかし、`Esc` やハードウェアのバックボタンを押すと、チェックされます。
+
 :::
 
 ### boolean値の設定 {/* #setting-a-boolean-value */}
@@ -112,7 +111,9 @@ import CanDismissChildStateExample from '@site/static/usage/v9/modal/can-dismiss
 `canDismiss` プロパティを使用して、カードモーダルをスワイプして閉じることができるかどうかを制御することができます。
 
 :::note
+
 The card display style is only available on iOS.
+
 :::
 
 import CardExample from '@site/static/usage/v9/modal/card/basic/index.mdx';
@@ -232,7 +233,7 @@ import AnimationsExample from '@site/static/usage/v9/modal/styling/animations/in
 
 ## Custom Dialogs {/* #custom-dialogs */}
 
-`ion-modal`は、フルページビュー、カード、シートに使用されることが多いですが、カスタムダイアログに使用することも可能です。これは、[ion-alert](./alert)や[ion-loading](./loading)などのコンポーネントが提供するものより複雑なインターフェースを必要とする開発者に便利です。
+`ion-modal`は、フルページビュー、カード、シートに使用されることが多いですが、カスタムダイアログに使用することも可能です。これは、[ion-alert](./alert.mdx)や[ion-loading](./loading.mdx)などのコンポーネントが提供するものより複雑なインターフェースを必要とする開発者に便利です。
 
 import CustomDialogs from '@site/static/usage/v9/modal/custom-dialogs/index.mdx';
 

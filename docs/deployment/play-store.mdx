@@ -1,5 +1,6 @@
 ---
 title: Android Play Store Deployment
+description: 'Ionic documentation for Android Play Store app deployment. Read about how to generate a release build and publish your Ionic apps to the Google Play Store.'
 sidebar_label: Android Play Store
 ---
 
@@ -8,10 +9,6 @@ import TabItem from '@theme/TabItem';
 
 <head>
   <title>Android Play Store Deployment: Publish Your Ionic Apps</title>
-  <meta
-    name="description"
-    content="Ionic documentation for Android Play Store app deployment. Read about how to generate a release build and publish your Ionic apps to the Google Play Store."
-  />
 </head>
 
 If you are using Capacitor, you can additionally refer to the Capacitor documentation for [Deploying to Google Play](https://capacitorjs.com/docs/android/deploying-to-google-play).
@@ -42,8 +39,7 @@ To generate a release build for Android, run the following cli command:
 ionic cordova build android --prod --release
 ```
 
-This will generate a release build based on the settings in the `config.xml` in the `platforms/android/app/build/outputs/apk` directory of an app.
-An Ionic app will have preset default values in this file but this can be changed to customize builds.
+This will generate a release build based on the settings in the `config.xml` in the `platforms/android/app/build/outputs/apk` directory of an app. An Ionic app will have preset default values in this file but this can be changed to customize builds.
 
 </TabItem>
 </Tabs>
@@ -90,7 +86,9 @@ As of now, existing apps aren't required to use the AAB format, but you can stil
 ![Google Play コンソールでの Play アプリ署名のオプトインオプション。](https://blog.ionicframework.com/wp-content/uploads/2021/12/existingapps-optin.png 'Google Play ConsoleでPlayアプリ署名を有効化')
 
 :::tip
+
 With smaller app sizes, improved performance, and enhanced security, the AAB binary format is a win for app developers and users alike. If you have an existing Android app using the APK format, consider migrating to AAB to take advantage of all the great features it provides.
+
 :::
 
 </TabItem>
@@ -105,7 +103,9 @@ keytool -genkey -v -keystore my-release-key.keystore -alias alias_name -keyalg R
 Once that command has been ran and its prompts have been answered a file called `my-release-key.keystore` will be created in the current directory.
 
 :::warning
+
 Save this file and keep it somewhere safe. If it is lost the Google Play Store will not accept updates for this app!
+
 :::
 
 To sign the unsigned APK, run the jarsigner tool which is also included in the Android SDK:
@@ -114,9 +114,7 @@ To sign the unsigned APK, run the jarsigner tool which is also included in the A
 jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore my-release-key.keystore HelloWorld-release-unsigned.apk alias_name
 ```
 
-Finally, the zip align tool must be ran to optimize the APK.
-The `zipalign` tool can be found in `/path/to/Android/sdk/build-tools/VERSION/zipalign`.
-For example, on macOS with Android Studio installed, `zipalign` is in `~/Library/Android/sdk/build-tools/VERSION/zipalign`:
+Finally, the zip align tool must be ran to optimize the APK. The `zipalign` tool can be found in `/path/to/Android/sdk/build-tools/VERSION/zipalign`. For example, on macOS with Android Studio installed, `zipalign` is in `~/Library/Android/sdk/build-tools/VERSION/zipalign`:
 
 ```shell
 zipalign -v 4 HelloWorld-release-unsigned.apk HelloWorld.apk
@@ -134,15 +132,16 @@ Now that a release AAB/APK has been generated, a Play Store listing can be writt
 To start, visit the [Google Play Store Developer Console](https://play.google.com/apps/publish) and create a new developer account.
 
 :::note
+
 Making a developer account with Google Play costs $25 USD.
+
 :::
 
 Once a developer account has been created, go ahead and click the `Create an Application`
 
 ![「CREATE APPLICATION」ボタンがハイライトされている Google Play ストア デベロッパー コンソール。](/img/publishing/newAppGPlay.png 'Google Playストアのアプリケーション作成ボタン')
 
-Be sure to fill out the description for the app along with providing screenshots and additional info.
-When ready, upload the signed release AAB/APK that was generated and publish the app.
+Be sure to fill out the description for the app along with providing screenshots and additional info. When ready, upload the signed release AAB/APK that was generated and publish the app.
 
 ## Updating an app {/* #updating-an-app */}
 
@@ -152,14 +151,18 @@ When ready, upload the signed release AAB/APK that was generated and publish the
 <TabItem value="capacitor" label="Capacitor" default>
 
 :::note
+
 In order for the Google Play Store to accept updated AAB/APK, the `android/app/build.gradle` file will need to be edited to increment the `versionCode` value, then rebuild the app for release following the instructions above.
+
 :::
 
 </TabItem>
 <TabItem value="cordova" label="Cordova">
 
 :::note
+
 In order for the Google Play Store to accept updated AAB/APK, the config.xml file will need to be edited to increment the version value, then rebuild the app for release following the instructions above.
+
 :::
 
 </TabItem>

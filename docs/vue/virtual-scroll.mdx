@@ -1,3 +1,7 @@
+---
+description: 'ion-virtual-scroll was removed in Ionic 7. Learn how to render long lists in Ionic Vue with virtual scrolling from vue-virtual-scroller.'
+---
+
 # 仮想スクロール
 
 :::warning[`ion-virtual-scroll`を探していますか？]
@@ -15,8 +19,11 @@ npm install vue-virtual-scroller@next
 ```
 
 :::note
+
 Be sure to use the `next` tag otherwise you will get a version of `vue-virtual-scroll` that is only compatible with Vue 2.
+
 :::
+
 From here, we need to import the virtual scroller's CSS into our app. In `main.ts`, add the following line:
 
 ```js
@@ -44,7 +51,9 @@ app.use(VueVirtualScroller);
 After doing this, all virtual scroll components will be available for use in our app.
 
 :::note
+
 すべてのコンポーネントをインストールすると、使用されない仮想スクロールコンポーネントがアプリケーションバンドルに追加される可能性があります。ツリーシェイキングにより適した方法については、下記の[特定コンポーネントのインストール](#installing-specific-components)セクションを参照してください。
+
 :::
 
 ### Installing Specific Components {/* #installing-specific-components */}

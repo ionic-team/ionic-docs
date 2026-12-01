@@ -1,5 +1,6 @@
 ---
 title: 'ion-popover'
+description: 'ion-popoverは、現在のページの上に表示されるダイアログです。iOSとAndroidデバイス用のpopover UIコンポーネントとCSSカスタムプロパティについて説明します。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/popover/props.mdx';
@@ -11,10 +12,6 @@ import Slots from '@ionic-internal/component-api/v9/popover/slots.mdx';
 
 <head>
   <title>ion-popover: iOS / Android Popover UI Dialog Component</title>
-  <meta
-    name="description"
-    content="ion-popoverは、現在のページの上に表示されるダイアログです。iOSとAndroidデバイス用のpopover UIコンポーネントとCSSカスタムプロパティについて説明します。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -54,7 +51,9 @@ Angular、React、Vue で `ion-popover` を使用する場合、渡されたコ�
 インラインの `ion-popover` のトリガーは、インタラクションされたときにポップオーバーを開く要素です。インタラクションの動作は `trigger-action` プロパティを設定することでカスタマイズすることができます。なお、`trigger-action="context-menu"` はシステムのデフォルトのコンテキストメニューを開かせないようにします。
 
 :::note
+
 `popoverController` を使用する場合、`ion-popover` は前もって作成されないので、トリガーは適用されません。
+
 :::
 
 import InlineTrigger from '@site/static/usage/v9/popover/presenting/inline-trigger/index.mdx';
@@ -94,7 +93,9 @@ import ControllerExample from '@site/static/usage/v9/popover/presenting/controll
 ポップオーバーはアプリケーションのルートで表示されるので、アプリケーション全体を覆うように表示されます。この動作はインラインポップオーバーとコントローラから表示されるポップオーバーの両方に適用されます。そのため、カスタムポップオーバースタイリングは特定のコンポーネントにスコープすることができません。代わりに、スタイルはグローバルに適用されなければなりません。ほとんどの開発者は、カスタムスタイルを `global.css` に配置すれば十分です。
 
 :::note
+
 If you are building an Ionic Angular app, the styles need to be added to a global stylesheet file.
+
 :::
 
 import Styling from '@site/static/usage/v9/popover/customization/styling/index.mdx';
@@ -142,7 +143,9 @@ import Sizing from '@site/static/usage/v9/popover/customization/sizing/index.mdx
 `dismissOnSelect` プロパティを使用すると、ポップオーバーのコンテンツがクリックされたときに自動的にポップオーバーを閉じることができます。この動作は、他のポップオーバーのトリガー要素をクリックしたときには適用されません。
 
 :::note
+
 `popoverController` を使用する場合、ネストしたポップオーバーは作成できません。なぜなら、ポップオーバーは `create` メソッドが呼ばれたときに、自動的にアプリケーションのルートに追加されるからです。
+
 :::
 
 import NestedPopover from '@site/static/usage/v9/popover/nested/index.mdx';
@@ -208,14 +211,14 @@ type PositionAlign = 'start' | 'center' | 'end';
 
 `ion-popover` は、 `button` プロパティを持つ `ion-item` 要素間を移動するための矢印キーを完全にサポートしています。最も一般的な使用例としては、ドロップダウンメニューとして使用することができます。基本的なキーボードのサポートに加え、次の表ではドロップダウンメニューの矢印キーのサポートについて詳しく説明します。
 
-| Key                                                           | Description                                                                               |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| <kbd>ArrowUp</kbd>                                            | Moves focus to the previous focusable element.                                            |
-| <kbd>ArrowDown</kbd>                                          | Moves focus to the next focusable element.                                                |
-| <kbd>Home</kbd>                                               | Moves focus to the first focusable element.                                               |
-| <kbd>End</kbd>                                                | Moves focus to the last focusable element.                                                |
-| <kbd>ArrowLeft</kbd>                                          | When used in a child popover, closes the popover and returns focus to the parent popover. |
-| <kbd>Space</kbd>, <kbd>Enter</kbd>, and <kbd>ArrowRight</kbd> | When focusing a trigger element, opens the associated popover.                            |
+| Key | Description |
+| --- | --- |
+| <kbd>ArrowUp</kbd> | Moves focus to the previous focusable element. |
+| <kbd>ArrowDown</kbd> | Moves focus to the next focusable element. |
+| <kbd>Home</kbd> | Moves focus to the first focusable element. |
+| <kbd>End</kbd> | Moves focus to the last focusable element. |
+| <kbd>ArrowLeft</kbd> | When used in a child popover, closes the popover and returns focus to the parent popover. |
+| <kbd>Space</kbd>, <kbd>Enter</kbd>, and <kbd>ArrowRight</kbd> | When focusing a trigger element, opens the associated popover. |
 
 ## Performance {/* #performance */}
 

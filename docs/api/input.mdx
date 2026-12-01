@@ -1,5 +1,6 @@
 ---
 title: 'ion-input'
+description: 'ion-inputは、HTMLのinput要素のラッパーで、カスタムな値型のスタイルと機能を備えています。デスクトップでも動作し、モバイルではキーボードと統合されます。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/input/props.mdx';
@@ -11,10 +12,6 @@ import Slots from '@ionic-internal/component-api/v9/input/slots.mdx';
 
 <head>
   <title>ion-input: Custom Input With Styling and CSS Properties</title>
-  <meta
-    name="description"
-    content="ion-inputは、HTMLのinput要素のラッパーで、カスタムな値型のスタイルと機能を備えています。デスクトップでも動作し、モバイルではキーボードと統合されます。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -86,7 +83,9 @@ Material Design では、Inputに塗りつぶしのスタイルが用意され�
 Filled inputs をiOSで使うためには、inputの `mode` を `md` に設定する必要があります。
 
 :::warning
+
 コンポーネント間のスタイリングの競合のため、`fill`を使用する入力は`ion-item`内で使用すべきではありません。
+
 :::
 
 import Fill from '@site/static/usage/v9/input/fill/index.mdx';
@@ -156,9 +155,11 @@ Please submit bug reports with Maskito to the [Maskito Github repository](https:
 この機能は [Web Component slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots) のシミュレート版に依存しているため、実験的なものであることに注意してください。そのため、シミュレートされた動作はネイティブのスロットの動作と完全に一致するとは限りません。
 
 :::note
-ほとんどの場合、これらのスロットに配置された[Icon](./icon.mdx)コンポーネントは`aria-hidden="true"`を持つべきです。詳細については、[Iconアクセシビリティのドキュメント](https://ionicframework.com/docs/api/icon#accessibility)を参照してください。
+
+ほとんどの場合、これらのスロットに配置された[Icon](./icon.mdx)コンポーネントは`aria-hidden="true"`を持つべきです。詳細については、[Iconアクセシビリティのドキュメント](./icon.mdx#accessibility)を参照してください。
 
 If slot content is meant to be interacted with, it should be wrapped in an interactive element such as a [Button](./button.mdx). This ensures that the content can be tabbed to.
+
 :::
 
 import StartEndSlots from '@site/static/usage/v9/input/start-end-slots/index.mdx';
@@ -172,7 +173,9 @@ import StartEndSlots from '@site/static/usage/v9/input/start-end-slots/index.mdx
 `color`プロパティを設定すると、各Inputのカラーパレットが変更されます。 `ios`モードでは、このプロパティはキャレットカラーを変更します。 `md`モードでは、このプロパティはキャレットカラーとハイライト/アンダーラインカラーを変更します。
 
 :::note
+
 The `color` property does _not_ change the text color of the input. For that, use the [`--color` CSS property](#css-custom-properties-1).
+
 :::
 
 import Colors from '@site/static/usage/v9/input/theming/colors/index.mdx';

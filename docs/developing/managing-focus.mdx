@@ -1,5 +1,6 @@
 ---
 title: Managing Focus
+description: 'autofocus属性の代わりにsetFocus APIを使用してIonicアプリケーションでフォーカスを管理する方法を学びます。'
 ---
 
 import Tabs from '@theme/Tabs';
@@ -7,15 +8,11 @@ import TabItem from '@theme/TabItem';
 
 <head>
   <title>フォーカス管理</title>
-  <meta
-    name="description"
-    content="autofocus属性の代わりにsetFocus APIを使用してIonicアプリケーションでフォーカスを管理する方法を学びます。"
-  />
 </head>
 
 ## 手動フォーカス管理 {/* #manual-focus-management */}
 
-Ionic は、[Input](../api/input)、[Searchbar](../api/searchbar)、[Textarea](../api/textarea)などのコンポーネントに`setFocus` API を提供し、開発者が要素に手動でフォーカスを設定できるようにします。この API は`autofocus`属性の代わりに使用し、以下のタイミングで呼び出す必要があります：
+Ionic は、[Input](../api/input.mdx)、[Searchbar](../api/searchbar.mdx)、[Textarea](../api/textarea.mdx)などのコンポーネントに`setFocus` API を提供し、開発者が要素に手動でフォーカスを設定できるようにします。この API は`autofocus`属性の代わりに使用し、以下のタイミングで呼び出す必要があります：
 
 - ルーティングアプリケーションでページが入力されたときの`ionViewDidEnter`ライフサイクルイベント。
 - オーバーレイが表示されたときのオーバーレイの`didPresent`ライフサイクルイベント。
@@ -245,7 +242,7 @@ export default Home;
 
 デフォルトでは、シングルページアプリケーションには、ブラウザまたは WebView でアクティブなビューが変更されたことをスクリーンリーダーに通知する組み込みの方法がありません。これは、アシスティブテクノロジーに依存するユーザーが、ナビゲーションイベントが発生したかどうかを常に知ることができないことを意味します。
 
-[focusManagerPriority 設定](./config#ionicconfig)を有効にした開発者は、ページ遷移中にフォーカス管理を Ionic に委任できます。有効にすると、Ionic は設定オプションで指定された正しい要素にフォーカスを移動します。これにより、スクリーンリーダーにナビゲーションイベントが発生したことが通知されます。
+[focusManagerPriority 設定](./config.mdx#ionicconfig)を有効にした開発者は、ページ遷移中にフォーカス管理を Ionic に委任できます。有効にすると、Ionic は設定オプションで指定された正しい要素にフォーカスを移動します。これにより、スクリーンリーダーにナビゲーションイベントが発生したことが通知されます。
 
 ### 型 {/* #types */}
 
@@ -257,14 +254,16 @@ type FocusManagerPriority = 'content' | 'heading' | 'banner';
 
 次の表は、各コンテンツタイプが何を表すかを説明しています：
 
-| Type      | 説明               | Ionic Component           | Semantic HTML Equivalent                                                     | Landmark Equivalent                                                                                                                                                                                                   |
-| --------- | ------------------ | ------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `content` | ビューの主要部分。 | [Content](../api/content) | [`main`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main)     | [`role="main"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/Main_role)                                                                                                                      |
-| `heading` | ビューのタイトル。 | [Title](../api/title)     | [`h1`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/h1)         | [`role="heading"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/heading_role) with [`aria-level="1"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-level) |
-| `banner`  | ビューのヘッダー。 | [Header](../api/header)   | [`header`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header) | [`role="banner"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/Banner_Role)                                                                                                                  |
+| Type | 説明 | Ionic Component | Semantic HTML Equivalent | Landmark Equivalent |
+| --- | --- | --- | --- | --- |
+| `content` | ビューの主要部分。 | [Content](../api/content.mdx) | [`main`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main) | [`role="main"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/Main_role) |
+| `heading` | ビューのタイトル。 | [Title](../api/title.mdx) | [`h1`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/h1) | [`role="heading"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/heading_role) with [`aria-level="1"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-level) |
+| `banner` | ビューのヘッダー。 | [Header](../api/header.mdx) | [`header`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header) | [`role="banner"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/Banner_Role) |
 
 :::important
-開発者は、各ビューの主要な[Title](../api/title)に`role="heading"`と`aria-level="1"`を割り当てる必要があります。単一のビューで複数の[Title](../api/title)コンポーネントを使用できるため、Ionic はこれらの属性を自動的に割り当てません。
+
+開発者は、各ビューの主要な[Title](../api/title.mdx)に`role="heading"`と`aria-level="1"`を割り当てる必要があります。単一のビューで複数の[Title](../api/title.mdx)コンポーネントを使用できるため、Ionic はこれらの属性を自動的に割り当てません。
+
 :::
 
 ### 優先順位の指定 {/* #specifying-priority */}

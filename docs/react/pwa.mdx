@@ -1,14 +1,11 @@
 ---
 title: Progressive Web Apps in React
+description: 'Create progressive web apps in React with Ionic. Read our React PWA documentation for information on how to make React PWAs.'
 sidebar_label: Progressive Web Apps
 ---
 
 <head>
   <title>Create Progressive Web Apps (PWA) in React - Ionic Framework</title>
-  <meta
-    name="description"
-    content="Create progressive web apps in React with Ionic. Read our React PWA documentation for information on how to make React PWAs."
-  />
 </head>
 
 ## Making your React app a PWA with Vite {/* #making-your-react-app-a-pwa-with-vite */}
@@ -42,7 +39,9 @@ PWA をデプロイする方法については、[Vite PWA「デプロイ」ガ�
 ## Making your React app a PWA with Create React App {/* #making-your-react-app-a-pwa-with-create-react-app */}
 
 :::note
+
 Ionic CLI v7 以降、Ionic React のスターターアプリは Create React App の代わりに Vite と共に提供されます。Vite の手順については、[Vite で React アプリを PWA 化する方法](#making-your-react-app-a-pwa-with-vite)を参照してください。
+
 :::
 
 The two main requirements of a PWA are a [Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers/) and a [Web Application Manifest](https://developers.google.com/web/fundamentals/web-app-manifest/). While it's possible to add both of these to an app manually, a base project from Create React App (CRA) and the Ionic CLI provides this already.
@@ -72,11 +71,15 @@ serviceWorkerRegistration.register();
 このパッケージが追加されたら、`ionic build`を実行すると、`build`ディレクトリが PWA としてデプロイできる準備が整います。
 
 :::note
+
 デフォルトでは、React アプリのパッケージにはアプリアイコンとして Ionic ロゴが含まれています。マニフェストを更新して正しいアプリ名を使用し、アイコンも置き換えるようにしてください。
+
 :::
 
 :::note
+
 Service Workers や多くの JavaScript API（ジオロケーションなど）のような機能は、アプリがセキュアなコンテキストでホストされていることを必要とします。ホスティングサービスを通じてアプリをデプロイする場合、Service Workers を最大限に活用するためには HTTPS が必要であることに注意してください。
+
 :::
 
 ### Service Worker の設定 {/* #service-worker-configuration */}
@@ -100,7 +103,9 @@ npm install -g firebase-tools
 ```
 
 :::note
+
 If it's the first time you use firebase-tools, login to your Google account with `firebase login` command.
+
 :::
 
 With the Firebase CLI installed, run `firebase init` within your Ionic project. The CLI prompts:
@@ -114,7 +119,9 @@ Create a new Firebase project or select an existing one.
 **"パブリックディレクトリとして何を使用しますか?"** "dist" と入力します。
 
 :::note
+
 Answering this next question will ensure that routing, hard reload, and deep linking work in the app:
+
 :::
 
 **シングルページアプリとして設定しますか（すべての URL を /index.html に書き換え）？** 「Yes」と入力します。

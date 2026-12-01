@@ -1,5 +1,6 @@
 ---
 title: 'ion-radio'
+description: 'Radioコンポーネントは、iOSおよびAndroidデバイスのion-radio-groupsの内部で使用する必要があります。Radioコンポーネントの使用方法とインストール方法については、こちらをご覧ください。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/radio/props.mdx';
@@ -11,19 +12,15 @@ import Slots from '@ionic-internal/component-api/v9/radio/slots.mdx';
 
 <head>
   <title>ion-radio: Radio Component for iOS and Android</title>
-  <meta
-    name="description"
-    content="Radioコンポーネントは、iOSおよびAndroidデバイスのion-radio-groupsの内部で使用する必要があります。Radioコンポーネントの使用方法とインストール方法については、こちらをご覧ください。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-ラジオは、[ラジオグループ](./radio-group)の中で使用する必要があります。ラジオを押すと、そのラジオがチェックされ、前に選択されていたラジオがある場合は、そのチェックが解除されます。また、親ラジオグループのvalueプロパティをラジオの値に設定することで、プログラム的にチェックすることもできます。
+ラジオは、[ラジオグループ](./radio-group.mdx)の中で使用する必要があります。ラジオを押すと、そのラジオがチェックされ、前に選択されていたラジオがある場合は、そのチェックが解除されます。また、親ラジオグループのvalueプロパティをラジオの値に設定することで、プログラム的にチェックすることもできます。
 
-ラジオがラジオグループの中にある場合、いつでもチェックされるのは1つのラジオだけです。複数の項目を選択する場合は、[checkboxes](./checkbox)を代わりに使用する必要があります。ラジオをグループ内で無効にすると、ラジオとの相互作用を防ぐことができます。
+ラジオがラジオグループの中にある場合、いつでもチェックされるのは1つのラジオだけです。複数の項目を選択する場合は、[checkboxes](./checkbox.mdx)を代わりに使用する必要があります。ラジオをグループ内で無効にすると、ラジオとの相互作用を防ぐことができます。
 
 ## 基本的な使い方 {/* #basic-usage */}
 
@@ -60,7 +57,9 @@ import UsingComparewith from '@site/static/usage/v9/radio/using-comparewith/inde
 開発者は`alignment`プロパティを使用して、ラベルとコントロールがクロス軸上でどのように配置されるかを制御できます。このプロパティは、flexboxの`align-items`プロパティを反映しています。
 
 :::note
+
 スタックされたラジオは、`alignment`プロパティを使用して配置できます。ラベルとコントロールを水平方向に中央揃えする必要がある場合に便利です。
+
 :::
 
 import Alignment from '@site/static/usage/v9/radio/alignment/index.mdx';
@@ -76,7 +75,9 @@ import Justify from '@site/static/usage/v9/radio/justify/index.mdx';
 <Justify />
 
 :::note
+
 `ion-item`は、`justify`がどのように機能するかを強調するためにデモで使用されているだけです。 `justify` が正しく機能するために必須ではありません。
+
 :::
 
 ## ラジオの選択を解除する {/* #deselecting-radios */}

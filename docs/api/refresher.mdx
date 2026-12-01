@@ -1,5 +1,6 @@
 ---
 title: 'ion-refresher'
+description: 'ion-refresherは、コンテンツコンポーネントにpull-to-refresh機能を提供します。これにより、ユーザーはタッチ操作でページをプルダウンし、より多くのデータを取得することができます。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/refresher/props.mdx';
@@ -11,10 +12,6 @@ import Slots from '@ionic-internal/component-api/v9/refresher/slots.mdx';
 
 <head>
   <title>ion-refresher: Pull-to-Refresh Page Content on Ionic Apps</title>
-  <meta
-    name="description"
-    content="ion-refresherは、コンテンツコンポーネントにpull-to-refresh機能を提供します。これにより、ユーザーはタッチ操作でページをプルダウンし、より多くのデータを取得することができます。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -41,7 +38,7 @@ import PullProperties from '@site/static/usage/v9/refresher/pull-properties/inde
 
 ## カスタムリフレッシャーコンテンツ {/* #custom-refresher-content */}
 
-デフォルトのアイコン、スピナー、テキストは、リフレッシャーの状態が `pulling` か `refreshing` かによって、[リフレッシャーコンテンツ](./refresher-content) 上でカスタマイズすることができます。
+デフォルトのアイコン、スピナー、テキストは、リフレッシャーの状態が `pulling` か `refreshing` かによって、[リフレッシャーコンテンツ](./refresher-content.mdx) 上でカスタマイズすることができます。
 
 `pullingIcon`を設定すると、[native refresher](#native-refreshers)が無効になります。
 
@@ -59,7 +56,7 @@ iOSとMaterial Designのネイティブリフレッシュ機能は、Ionicのデ
 
 [プルプロパティ](#pull-properties)、`closeDuration` および `snapbackDuration` などの特定のリフレッシャーのプロパティは、ネイティブリフレッシャーの多くがスクロールベースであるため、互換性がありません。サポートされていないプロパティの詳細については、[プロパティ](#properties)を参照してください。
 
-ネイティブのリフレッシャーは、[リフレッシャーコンテンツ](#custom-refresher-content)の`pullingIcon`を任意のアイコンまたはスピナーに設定することで無効にできます。許可されている値については、[Ionicons](https://ionic.io/ionicons)および[Spinner](./spinner)のドキュメントを参照してください。
+ネイティブのリフレッシャーは、[リフレッシャーコンテンツ](#custom-refresher-content)の`pullingIcon`を任意のアイコンまたはスピナーに設定することで無効にできます。許可されている値については、[Ionicons](https://ionic.io/ionicons)および[Spinner](./spinner.mdx)のドキュメントを参照してください。
 
 ## Usage with Virtual Scroll {/* #usage-with-virtual-scroll */}
 
