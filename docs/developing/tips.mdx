@@ -1,13 +1,10 @@
 ---
 title: 開発者向けのヒント
+description: 'エラーが発生する場合は、管理者権限なしで動作するようnpmを設定する必要があります。権限問題の解決方法について、Ionicアプリ開発のヒントを参照してください。'
 ---
 
 <head>
   <title>アプリ開発のヒント: 権限エラーと問題の解決方法</title>
-  <meta
-    name="description"
-    content="エラーが発生する場合は、管理者権限なしで動作するようnpmを設定する必要があります。権限問題の解決方法について、Ionicアプリ開発のヒントを参照してください。"
-  />
 </head>
 
 ## 権限エラーの解決 {/* #resolving-permission-errors */}
@@ -15,7 +12,9 @@ title: 開発者向けのヒント
 パッケージをグローバルにインストールすると、 `EACCES` パーミッションエラーが発生する可能性があります。このような場合は、管理者権限なしで動作するように npm を設定する必要があります。
 
 :::note
+
 `sudo` と npm の併用は、さらなる問題を引き起こす可能性があるため、推奨されません。
+
 :::
 
 このガイドでは、権限の問題を解決するための 2 つのオプションを提供します。完全なドキュメントおよび追加のオプションについては、[npm ドキュメント](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally)を参照してください。
@@ -116,7 +115,9 @@ function myBrokenFunction() {
 デフォルトでは、アプリケーションがブラウザで表示されると、Ionic は MD モードを適用します。しかし、Ionic コンポーネントはそれぞれのプラットフォームに応じて接続されるため、そのアプリケーションが iOS でどのように見えているか確認できると便利です。そのために、アプリケーションが起動している URL に `?ionic:mode=ios` を追加します。例えば、アプリが `8100` ポートで起動している場合は、URL はこうなります: `http://localhost:8100/?ionic:mode=ios`
 
 :::note
+
 これはブラウザが検出するプラットフォームを変更するものではありません。プラットフォームはデバイスの検出とユーザーエージェントの確認によって決まります。プラットフォームを変更するには、ユーザーエージェントを変更する必要があります。そのためには、<kbd>Ctrl+Shift+I</kbd>（Mac では<kbd>Cmd+Option+I</kbd>）で Chrome DevTools を開き、<kbd>Ctrl+Shift+M</kbd>（Mac では<kbd>Cmd+Option+M</kbd>）でデバイスモードをオンに切り替えます。
+
 :::
 
 ![Chrome DevTools showing the device mode with iPhone X selected.](/img/faq/tips/change-device-platform.png 'Chrome DevTools Device Mode')

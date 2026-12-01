@@ -47,7 +47,9 @@ On your device, open the Ionic app that you would like to debug using Chrome.
 With your app running on the device, head back to Chrome and click on **inspect** under your device in the list of remote targets. This will open the Chrome Developer Tools in a new window. You will then be able to use all of the Chrome DevTools to debug the application as it runs on your device.
 
 :::note
+
 The app preview may not automatically appear when you open Chrome Developer Tools due to a minor bug. To make it appear, click on the **Elements** tab then click on any DOM element then toggle off and on any CSS rule and the app preview window will appear.
+
 :::
 
 ## Debugging with Visual Studio locally in Chrome (both Android & iOS) {/* #debugging-with-visual-studio-locally-in-chrome-both-android--ios */}
@@ -93,5 +95,7 @@ In the root of your Ionic project, create a folder called `.vscode` and inside t
 Next, launch the debugging process, selecting your device and Ionic app. VS Code will attach to both the Android device and Ionic app and you can now debug your app, which includes setting breakpoints.
 
 :::note
+
 ブレークポイントを設定できず、**「生成されたコードが見つからないためブレークポイントは無視されました（ソースマップの問題？）」**というエラーが表示される場合、それはトランスパイルされた JavaScript ファイルへのパスが正しくないことを意味します。デバッグコンソールで`.scripts`コマンドを使用して読み込まれたスクリプトを一覧表示してください。`launch.json`構成ファイルの`sourceMapPathOverrides`キーで異なる値を試して、スクリプトのパスが正しいことを確認してください。
+
 :::

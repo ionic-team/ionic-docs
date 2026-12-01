@@ -1,5 +1,6 @@
 ---
 title: 'ion-datetime'
+description: 'Datetimeは、日付や時刻を選択するためのピッカーインターフェイスを提供します。IonicのAPI Datetime入力コンポーネントは、好みの形式を簡単に表示し、値を管理します。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/datetime/props.mdx';
@@ -49,10 +50,6 @@ import WheelStyling from '@site/static/usage/v9/datetime/styling/wheel-styling/i
 
 <head>
   <title>ion-datetime: Ionic API Input for Datetime Format Picker</title>
-  <meta
-    name="description"
-    content="Datetimeは、日付や時刻を選択するためのピッカーインターフェイスを提供します。IonicのAPI Datetime入力コンポーネントは、好みの形式を簡単に表示し、値を管理します。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -97,7 +94,9 @@ JSON オブジェクトやデータベース内でのシリアライズやパー
 12 時間表示の時計では「00」は「午前 12 時」、「13」は「午後 1 時」、「23」は「午後 11 時」を意味します。
 
 :::note
+
 秒、ミリ秒、タイムゾーンは ISO 8601 datetime フォーマットで指定できますが、 `ion-datetime` は秒、ミリ秒、タイムゾーンを選択するためのインターフェイスを提供しません。秒、ミリ秒、タイムゾーンの値を指定しても無視されます。
+
 :::
 
 ## 基本的な使い方 {/* #basic-usage */}
@@ -106,7 +105,7 @@ JSON オブジェクトやデータベース内でのシリアライズやパー
 
 ## 日付ボタンと使う {/* #usage-with-datetime-button */}
 
-モーダルやポップオーバーなどのオーバーレイで日付時刻を表示する必要がある場合は、 [ion-datetime-button](./datetime-button) を使用することをお勧めします。スペースに制約がある場合は、 `ion-datetime-button` を使用する必要があります。このコンポーネントは、現在の日付と時刻の値を表示するボタンを表示します。ボタンがタップされると、日付と時刻のピッカーがオーバーレイで表示されます。
+モーダルやポップオーバーなどのオーバーレイで日付時刻を表示する必要がある場合は、 [ion-datetime-button](./datetime-button.mdx) を使用することをお勧めします。スペースに制約がある場合は、 `ion-datetime-button` を使用する必要があります。このコンポーネントは、現在の日付と時刻の値を表示するボタンを表示します。ボタンがタップされると、日付と時刻のピッカーがオーバーレイで表示されます。
 
 ## 非同期に値を設定する {/* #setting-values-asynchronously */}
 
@@ -152,7 +151,9 @@ Ionic Framework では、[Intl.DatetimeFormat](https://developer.mozilla.org/en-
 <CustomLocale />
 
 :::note
+
 時間ラベルは自動的にローカライズされません。詳細は [時間ラベル](#time-label) を参照してください。
+
 :::
 
 ### 時間サイクル {/* #hour-cycle */}
@@ -169,7 +170,9 @@ Ionic Framework では、[Intl.DatetimeFormat](https://developer.mozilla.org/en-
 | `'h24'`            | 1〜24 を使用する時間方式。パターンの `k` に対応し、24:00 から始まります。      |
 
 :::note
+
 ソース: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/hourCycle
+
 :::
 
 どの時間のサイクルを使用するか、もっとコントロールする必要があるシナリオがあるかもしれません。このような場合には、 `hourCycle` プロパティが役に立ちます。
@@ -199,7 +202,9 @@ Ionic Framework では、[Intl.DatetimeFormat](https://developer.mozilla.org/en-
 <LocaleExtensionTags />
 
 :::note
+
 アプリで使用する前に、`Intl.Locale` の[ブラウザー互換性表](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale#browser_compatibility)を必ず確認してください。
+
 :::
 
 ## プレゼンテーション {/* #presentation */}
@@ -261,7 +266,9 @@ import Wheel from '@site/static/usage/v9/datetime/presentation/wheel/index.mdx';
 `showAdjacentDays`が有効な場合、カレンダービューは常に 6 行表示されるため、グリッドを埋めるために必要に応じて前月または翌月の日が表示されます。例えば、ある月が週の初日に始まり、5 行目で終わるとしても、6 行目を完成させるために翌月の日が最後に表示されます。
 
 :::note
+
 このプロパティは、`presentation="date"` かつ `preferWheel="false"` の場合にのみサポートされます。
+
 :::
 
 <ShowAdjacentDays />
@@ -271,7 +278,9 @@ import Wheel from '@site/static/usage/v9/datetime/presentation/wheel/index.mdx';
 `multiple`プロパティが`true`に設定されている場合、カレンダーピッカーから複数の日付を選択することができます。選択した日付をクリックすると選択が解除されます。
 
 :::note
+
 このプロパティは、`presentation="date"` かつ `preferWheel="false"` の場合にのみサポートされます。
+
 :::
 
 <MultipleDateSelection />
@@ -326,12 +335,14 @@ Datetime はタイムゾーンを [操作したり設定したりしません](#
 
 `highlightedDates`プロパティを使用すると、開発者は特定の日付をカスタムテキストや背景色でスタイル設定することができます。このプロパティは、日付とその色の配列として定義するか、ISO 文字列を受け取って使用する色を返すコールバックとして定義することができます。
 
-色を指定する場合は、有効な CSS カラーフォーマットを使用できます。これには、16 進コード、赤・緑・青・透明度を指定する関数、[カラーバリエーション](../theming/colors)などが含まれます。
+色を指定する場合は、有効な CSS カラーフォーマットを使用できます。これには、16 進コード、赤・緑・青・透明度を指定する関数、[カラーバリエーション](../theming/colors.mdx)などが含まれます。
 
 一貫したユーザーエクスペリエンスを維持するため、選択された日付のスタイルは常にカスタムハイライトよりも優先されます。
 
 :::note
+
 このプロパティは、`preferWheel="false"` かつ `presentation` が `"date"`、`"date-time"`、`"time-date"` のいずれかの場合にのみサポートされます。
+
 :::
 
 ### 配列を利用 {/* #using-array */}
@@ -350,7 +361,7 @@ Datetime はタイムゾーンを [操作したり設定したりしません](#
 
 ### グローバルテーマ {/* #global-theming */}
 
-Ionic の強力なテーマシステムを使用すると、特定のテーマに合わせてアプリ全体を簡単に変更することができます。この例では、[Color Creator](../theming/colors#new-color-creator) と [Stepped Color Generator](../theming/themes#stepped-color-generator) を使用して、 `ion-datetime` で使用できるローズ色のパレットを作成しました。
+Ionic の強力なテーマシステムを使用すると、特定のテーマに合わせてアプリ全体を簡単に変更することができます。この例では、[Color Creator](../theming/colors.mdx#new-color-creator) と [Stepped Color Generator](../theming/themes.mdx#stepped-color-generator) を使用して、 `ion-datetime` で使用できるローズ色のパレットを作成しました。
 
 この方法の利点は、`ion-datetime`だけでなく、すべてのコンポーネントが自動的にこのテーマを利用できることです。
 
@@ -361,7 +372,9 @@ Ionic の強力なテーマシステムを使用すると、特定のテーマ�
 The datetime header manages the content for the `title` slot and the selected date.
 
 :::note
+
 `preferWheel` が `true` の場合、選択した日付は表示されません。
+
 :::
 
 <DatetimeHeaderStyling />
@@ -379,7 +392,9 @@ The header can be styled using CSS shadow parts.
 The calendar days in a grid-style `ion-datetime` can be styled using CSS shadow parts.
 
 :::note
+
 The example below selects the day 2 days ago, unless that day is in the previous month, then it selects a day 2 days in the future. This is done for demo purposes in order to show how to apply custom styling to all days, the current day, and the selected day.
+
 :::
 
 <CalendarDaysStyling />
@@ -478,7 +493,7 @@ JavaScript で日付を扱うために [date-fns](https://date-fns.org) を使�
 
 #### 時刻、月、年のホイール {/* #time-month-and-year-wheels */}
 
-Datetime のホイールピッカーは内部で [Picker](./picker) を使用しています。ホイールピッカーのアクセシビリティ機能の詳細は [Picker アクセシビリティ](./picker#accessibility) を参照してください。
+Datetime のホイールピッカーは内部で [Picker](./picker.mdx) を使用しています。ホイールピッカーのアクセシビリティ機能の詳細は [Picker アクセシビリティ](./picker.mdx#accessibility) を参照してください。
 
 ## Interfaces {/* #interfaces */}
 

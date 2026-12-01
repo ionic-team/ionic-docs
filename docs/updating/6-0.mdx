@@ -1,15 +1,20 @@
 ---
+description: 'Update an Ionic 5 app to Ionic 6, with the package updates for each framework and the breaking changes to review in your code.'
 title: Updating to v6
 ---
 
 # Updating from Ionic 5 to 6
 
 :::note
-This guide assumes that you have already updated your app to the latest version of Ionic 5. Make sure you have followed the [Updating to Ionic 5 Guide](./5-0) before starting this guide.
+
+This guide assumes that you have already updated your app to the latest version of Ionic 5. Make sure you have followed the [Updating to Ionic 5 Guide](./5-0.mdx) before starting this guide.
+
 :::
 
 :::info[非互換変更]
+
 Ionic 5 から Ionic 6 への**非互換変更の完全なリスト**については、Ionic Framework リポジトリの[非互換変更ドキュメント](https://github.com/ionic-team/ionic-framework/blob/main/BREAKING_ARCHIVE/v6.md)を参照してください。
+
 :::
 
 ## はじめ方 {/* #getting-started */}
@@ -29,7 +34,7 @@ Ionic Angular Server を使用している場合は、それも必ず更新し�
 npm install @ionic/angular@6 @ionic/angular-server@6
 ```
 
-3. `Config.set()`の使用をすべて削除してください。代わりに、`IonicModule.forRoot()`で設定を行います。詳細な例については、[Angular 設定ドキュメント](../developing/config)を参照してください。
+3. `Config.set()`の使用をすべて削除してください。代わりに、`IonicModule.forRoot()`で設定を行います。詳細な例については、[Angular 設定ドキュメント](../developing/config.mdx)を参照してください。
 4. 以前`@ionic/angular`からエクスポートされた`setupConfig`関数の使用をすべて削除してください。代わりに`IonicModule.forRoot()`で設定を行います。
 
 ### React {/* #react */}
@@ -82,10 +87,12 @@ setupIonicReact({
 ```
 
 :::note
+
 開発者は、 `setupIonicReact` カスタム構成を設定していない場合でも、インポートして呼び出す必要があります。
+
 :::
 
-詳細な例については、[React 設定ドキュメント](../developing/config)を参照してください。
+詳細な例については、[React 設定ドキュメント](../developing/config.mdx)を参照してください。
 
 5.すべてのコントローラのインポートを `@ionic/core` から `@ionic/core/components` に更新します。例として、`menuController` のマイグレーションを紹介します。
 
@@ -147,7 +154,7 @@ module.exports = {
 
 詳細については、以下の[テストセクション](#testing)を参照してください。
 
-5. 以前`@ionic/vue`からエクスポートされた`setupConfig`関数の使用をすべて削除してください。インストール時に`IonicVue`プラグインで設定を行います。詳細な例については、[Vue 設定ドキュメント](../developing/config)を参照してください。
+5. 以前`@ionic/vue`からエクスポートされた`setupConfig`関数の使用をすべて削除してください。インストール時に`IonicVue`プラグインで設定を行います。詳細な例については、[Vue 設定ドキュメント](../developing/config.mdx)を参照してください。
 
 6. `useIonRouter` で利用してる型 `IonRouter` を `UseIonRouterResult` に変更してください。
 
@@ -184,7 +191,9 @@ module.exports = {
 ```
 
 :::note
+
 これらは `ion-action-sheet`, `ion-alert`, `ion-loading`, `ion-modal`, `ion-picker`, `ion-popover`, `ion-toast` に適用されます。
+
 :::
 
 9.  `ion-router-outlet` を `ion-tabs` の中にいれて利用します。
@@ -304,18 +313,20 @@ npm install @ionic/core@6
 
 ### Datetime {/* #datetime */}
 
-1. `placeholder`、`pickerOptions`、`pickerFormat`、`monthNames`、`monthShortNames`、`dayNames`、および`dayShortNames`プロパティの使用をすべて削除してください。`ion-datetime`は、デバイスで設定された言語と地域に従って、コンポーネント内に表示される月名、曜日名、および時刻を自動的にフォーマットします。詳細については、[ion-datetime ローカリゼーションドキュメント](../api/datetime#localization)を参照してください。
+1. `placeholder`、`pickerOptions`、`pickerFormat`、`monthNames`、`monthShortNames`、`dayNames`、および`dayShortNames`プロパティの使用をすべて削除してください。`ion-datetime`は、デバイスで設定された言語と地域に従って、コンポーネント内に表示される月名、曜日名、および時刻を自動的にフォーマットします。詳細については、[ion-datetime ローカリゼーションドキュメント](../api/datetime.mdx#localization)を参照してください。
 
 2. `text` と `placeholder` の CSS シャドウパーツの使用をすべて削除します。
 
 3. CSS 変数 `--padding-bottom`, `--padding-end`, `--padding-start`, `--padding-top`, `--placeholder-color` のすべての使用を削除します。 `ion-datetime` のパディングをカスタマイズするには、 `padding` CSS プロパティのいずれかを使用することができます。
 
-4. `open`メソッドの使用をすべて削除してください。日時をオーバーレイで表示するには、`ion-modal`または`ion-popover`コンポーネントの内部に配置してください。詳細については、[ion-datetime 使用例](/api/datetime.mdx#basic-usage)を参照してください。
+4. `open`メソッドの使用をすべて削除してください。日時をオーバーレイで表示するには、`ion-modal`または`ion-popover`コンポーネントの内部に配置してください。詳細については、[ion-datetime 使用例](../api/datetime.mdx#basic-usage)を参照してください。
 
-5. `displayFormat`または`displayTimezone`プロパティの使用をすべて削除してください。`ionChange`イベントのペイロードで提供される UTC 文字列を解析するには、[date-fns](https://date-fns.org/)の使用を推奨します。例については、[ion-datetime 日付解析ドキュメント](/api/datetime.mdx#parsing-date-values)を参照してください。
+5. `displayFormat`または`displayTimezone`プロパティの使用をすべて削除してください。`ionChange`イベントのペイロードで提供される UTC 文字列を解析するには、[date-fns](https://date-fns.org/)の使用を推奨します。例については、[ion-datetime 日付解析ドキュメント](../api/datetime.mdx#parsing-date-values)を参照してください。
 
 :::note
+
 詳細なマイグレーション例については、[Datetime マイグレーションサンプルアプリケーション](https://github.com/ionic-team/datetime-migration-samples)を参照してください。
+
 :::
 
 ### Icon {/* #icon */}
@@ -328,7 +339,7 @@ Ionic 6 には、Ionicons 6 が同梱されるようになりました。[Ionico
 
 ### Modal {/* #modal */}
 
-`ion-modal` は Shadow DOM を使用するようになりました。 `ion-modal` の内部をターゲットとするスタイルは、[ion-modal CSS Variables](../api/modal#css-custom-properties) または [ion-modal CSS Shadow Parts](../api/modal#css-shadow-parts) を使用して更新してください。
+`ion-modal` は Shadow DOM を使用するようになりました。 `ion-modal` の内部をターゲットとするスタイルは、[ion-modal CSS Variables](../api/modal.mdx#css-custom-properties) または [ion-modal CSS Shadow Parts](../api/modal.mdx#css-shadow-parts) を使用して更新してください。
 
 **Before**
 
@@ -356,7 +367,7 @@ ion-modal::part(backdrop) {
 
 ### Popover {/* #popover */}
 
-`ion-popover` は Shadow DOM を使用するようになりました。 `ion-popover` の内部をターゲットとするスタイルは、[ion-popover CSS Variables](../api/popover#css-custom-properties) または [ion-popover CSS Shadow Parts](../api/popover#css-shadow-parts) を使用するように更新してください。
+`ion-popover` は Shadow DOM を使用するようになりました。 `ion-popover` の内部をターゲットとするスタイルは、[ion-popover CSS Variables](../api/popover.mdx#css-custom-properties) または [ion-popover CSS Shadow Parts](../api/popover.mdx#css-shadow-parts) を使用するように更新してください。
 
 **Before**
 
@@ -404,7 +415,7 @@ ion-popover::part(content) {
 
 ### ブラウザサポート {/* #browser-support */}
 
-Ionic がサポートしているブラウザのリストが変更されました。 [ブラウザサポートガイド](../reference/browser-support) を確認し、サポートされているブラウザにアプリをデプロイするようにしましょう。
+Ionic がサポートしているブラウザのリストが変更されました。 [ブラウザサポートガイド](../reference/browser-support.mdx) を確認し、サポートされているブラウザにアプリをデプロイするようにしましょう。
 
 If you have a `browserslist` or `.browserslistrc` file, update it with the following content:
 
@@ -443,7 +454,9 @@ module.exports = {
 ```
 
 :::note
+
 Ionic React または Ionic Vue を使用している場合、適切なパッケージを `transformIgnorePatterns` 配列に追加してください。Ionic React の場合は、 `@ionic/react` と `@ionic/react-router` がこれにあたります。Ionic Vue の場合は、 `@ionic/vue` と `@ionic/vue-router` が含まれます。
+
 :::
 
 Create React App (CRA) を使用している開発者にとっては、現在のところ Jest 設定ファイルの `transformIgnorePatterns` を更新する方法がありません。これは CRA の制限であり、Ionic がコントロールできることではありません。しかし、`react-scripts test` コマンドに直接 `transformIgnorePatterns` を渡すことはできます。

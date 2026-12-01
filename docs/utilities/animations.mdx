@@ -1,5 +1,6 @@
 ---
 title: Animations
+description: 'IonicアプリはWeb Animations APIを使用してアニメーションを構築・実行します。このユーティリティが開発者がプラットフォームに依存しない方法で複雑なアニメーションを構築できるようにする方法を学びます。'
 ---
 
 import Codepen from '@components/global/Codepen';
@@ -8,10 +9,6 @@ import TabItem from '@theme/TabItem';
 
 <head>
   <title>アニメーション: IonicアプリでWeb Animations APIを使用してアニメーションを構築・実行</title>
-  <meta
-    name="description"
-    content="IonicアプリはWeb Animations APIを使用してアニメーションを構築・実行します。このユーティリティが開発者がプラットフォームに依存しない方法で複雑なアニメーションを構築できるようにする方法を学びます。"
-  />
 </head>
 
 ## 概要 {/* #overview */}
@@ -331,37 +328,37 @@ interface AnimationPlayOptions {
 
 ### メソッド {/* #methods */}
 
-| Name                                                                                                                 | 説明                                                                                                                                                                                                   |
-| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `addAnimation(animationToAdd: Animation \| Animation[]): Animation`                                                  | 1 つ以上のアニメーションをグループ化して、親アニメーションによって制御します。                                                                                                                         |
-| `addElement(el: Element \| Element[] \| Node \| Node[] \| NodeList): Animation`                                      | アニメーションに 1 つ以上の要素を追加します。                                                                                                                                                          |
-| `afterAddClass(className: string \| string[]): Animation`                                                            | アニメーション終了後に、アニメーション内のすべての要素に追加するクラスまたはクラスの配列を追加します。                                                                                                 |
-| `afterAddRead(readFn: (): void): Animation`                                                                          | アニメーション終了後に実行される DOM 読み取りを実行する関数を追加します。                                                                                                                              |
-| `afterAddWrite(writeFn: (): void): Animation`                                                                        | アニメーション終了後に実行される DOM 書き込みを実行する関数を追加します。                                                                                                                              |
-| `afterClearStyles(propertyNames: string[]): Animation`                                                               | アニメーション終了後に、アニメーション内のすべての要素のインラインスタイルからクリアするプロパティ名の配列を追加します。                                                                               |
-| `afterRemoveClass(className: string \| string[]): Animation`                                                         | アニメーション終了後に、アニメーション内のすべての要素から削除するクラスまたはクラスの配列を追加します。                                                                                               |
-| `afterStyles(styles: { [property: string]: any }): Animation`                                                        | アニメーション終了後に、アニメーション内のすべての要素に適用するスタイルのオブジェクトを追加します。                                                                                                   |
-| `beforeAddClass(className: string \| string[]): Animation`                                                           | アニメーション開始前に、アニメーション内のすべての要素に追加するクラスまたはクラスの配列を追加します。                                                                                                 |
-| `beforeAddRead(readFn: (): void): Animation`                                                                         | アニメーション開始前に実行される DOM 読み取りを実行する関数を追加します。                                                                                                                              |
-| `beforeAddWrite(writeFn: (): void): Animation`                                                                       | アニメーション開始前に実行される DOM 書き込みを実行する関数を追加します。                                                                                                                              |
-| `beforeClearStyles(propertyNames: string[]): Animation`                                                              | アニメーション開始前に、アニメーション内のすべての要素のインラインスタイルからクリアするプロパティ名の配列を追加します。                                                                               |
-| `beforeRemoveClass(className: string \| string[]): Animation`                                                        | アニメーション開始前に、アニメーション内のすべての要素から削除するクラスまたはクラスの配列を追加します。                                                                                               |
-| `beforeStyles(styles: { [property: string]: any }): Animation`                                                       | アニメーション開始前に、アニメーション内のすべての要素に適用するスタイルのオブジェクトを追加します。                                                                                                   |
-| `direction(direction?: AnimationDirection): Animation`                                                               | アニメーションの再生方向を設定します。                                                                                                                                                                 |
-| `delay(delay?: number): Animation`                                                                                   | アニメーション開始の遅延をミリ秒で設定します。                                                                                                                                                         |
-| `destroy(clearStyleSheets?: boolean): Animation`                                                                     | アニメーションを破棄し、すべての要素、子アニメーション、キーフレームをクリアします。                                                                                                                   |
-| `duration(duration?: number): Animation`                                                                             | アニメーションの継続時間をミリ秒で設定します。                                                                                                                                                         |
-| `easing(easing?: string): Animation`                                                                                 | アニメーションのイージングを設定します。受け入れられるイージング値のリストについては、[Easing Effects](https://developer.mozilla.org/en-US/docs/Web/API/EffectTiming/easing#Value)を参照してください。 |
-| `from(property: string, value: any): Animation`                                                                      | アニメーションの開始スタイルを設定します。                                                                                                                                                             |
-| `fromTo(property: string, fromValue: any, toValue: any): Animation`                                                  | アニメーションの開始スタイルと終了スタイルを設定します。                                                                                                                                               |
-| `fill(fill?: AnimationFill): Animation`                                                                              | アニメーションの実行前後で、アニメーションが要素にスタイルを適用する方法を設定します。                                                                                                                 |
-| `iterations(iterations: number): Animation`                                                                          | アニメーションサイクルが停止する前に再生される回数を設定します。                                                                                                                                       |
-| `keyframes(keyframes: any[]): Animation`                                                                             | アニメーションのキーフレームを設定します。                                                                                                                                                             |
-| `onFinish(callback: (didComplete: boolean, animation: Animation): void, opts?: AnimationCallbackOptions): Animation` | アニメーション終了時に実行されるコールバックを追加します。                                                                                                                                             |
-| `pause(): Animation`                                                                                                 | アニメーションを一時停止します。                                                                                                                                                                       |
-| `play(opts?: AnimationPlayOptions): Promise<void>`                                                                   | アニメーションを再生します。                                                                                                                                                                           |
-| `progressEnd(playTo?: 0 \| 1, step: number, dur?: number): Animation`                                                | アニメーションのシークを停止します。                                                                                                                                                                   |
-| `progressStart(forceLinearEasing?: boolean, step?: number): Animation`                                               | アニメーションのシークを開始します。                                                                                                                                                                   |
-| `progressStep(step: number): Animation`                                                                              | アニメーションをシークします。                                                                                                                                                                         |
-| `stop(): Animation`                                                                                                  | アニメーションを停止し、すべての要素を初期状態にリセットします。                                                                                                                                       |
-| `to(property: string, value: any): Animation`                                                                        | アニメーションの終了スタイルを設定します。                                                                                                                                                             |
+| Name | 説明 |
+| --- | --- |
+| `addAnimation(animationToAdd: Animation \| Animation[]): Animation` | 1 つ以上のアニメーションをグループ化して、親アニメーションによって制御します。 |
+| `addElement(el: Element \| Element[] \| Node \| Node[] \| NodeList): Animation` | アニメーションに 1 つ以上の要素を追加します。 |
+| `afterAddClass(className: string \| string[]): Animation` | アニメーション終了後に、アニメーション内のすべての要素に追加するクラスまたはクラスの配列を追加します。 |
+| `afterAddRead(readFn: (): void): Animation` | アニメーション終了後に実行される DOM 読み取りを実行する関数を追加します。 |
+| `afterAddWrite(writeFn: (): void): Animation` | アニメーション終了後に実行される DOM 書き込みを実行する関数を追加します。 |
+| `afterClearStyles(propertyNames: string[]): Animation` | アニメーション終了後に、アニメーション内のすべての要素のインラインスタイルからクリアするプロパティ名の配列を追加します。 |
+| `afterRemoveClass(className: string \| string[]): Animation` | アニメーション終了後に、アニメーション内のすべての要素から削除するクラスまたはクラスの配列を追加します。 |
+| `afterStyles(styles: { [property: string]: any }): Animation` | アニメーション終了後に、アニメーション内のすべての要素に適用するスタイルのオブジェクトを追加します。 |
+| `beforeAddClass(className: string \| string[]): Animation` | アニメーション開始前に、アニメーション内のすべての要素に追加するクラスまたはクラスの配列を追加します。 |
+| `beforeAddRead(readFn: (): void): Animation` | アニメーション開始前に実行される DOM 読み取りを実行する関数を追加します。 |
+| `beforeAddWrite(writeFn: (): void): Animation` | アニメーション開始前に実行される DOM 書き込みを実行する関数を追加します。 |
+| `beforeClearStyles(propertyNames: string[]): Animation` | アニメーション開始前に、アニメーション内のすべての要素のインラインスタイルからクリアするプロパティ名の配列を追加します。 |
+| `beforeRemoveClass(className: string \| string[]): Animation` | アニメーション開始前に、アニメーション内のすべての要素から削除するクラスまたはクラスの配列を追加します。 |
+| `beforeStyles(styles: { [property: string]: any }): Animation` | アニメーション開始前に、アニメーション内のすべての要素に適用するスタイルのオブジェクトを追加します。 |
+| `direction(direction?: AnimationDirection): Animation` | アニメーションの再生方向を設定します。 |
+| `delay(delay?: number): Animation` | アニメーション開始の遅延をミリ秒で設定します。 |
+| `destroy(clearStyleSheets?: boolean): Animation` | アニメーションを破棄し、すべての要素、子アニメーション、キーフレームをクリアします。 |
+| `duration(duration?: number): Animation` | アニメーションの継続時間をミリ秒で設定します。 |
+| `easing(easing?: string): Animation` | アニメーションのイージングを設定します。受け入れられるイージング値のリストについては、[Easing Effects](https://developer.mozilla.org/en-US/docs/Web/API/EffectTiming/easing#Value)を参照してください。 |
+| `from(property: string, value: any): Animation` | アニメーションの開始スタイルを設定します。 |
+| `fromTo(property: string, fromValue: any, toValue: any): Animation` | アニメーションの開始スタイルと終了スタイルを設定します。 |
+| `fill(fill?: AnimationFill): Animation` | アニメーションの実行前後で、アニメーションが要素にスタイルを適用する方法を設定します。 |
+| `iterations(iterations: number): Animation` | アニメーションサイクルが停止する前に再生される回数を設定します。 |
+| `keyframes(keyframes: any[]): Animation` | アニメーションのキーフレームを設定します。 |
+| `onFinish(callback: (didComplete: boolean, animation: Animation): void, opts?: AnimationCallbackOptions): Animation` | アニメーション終了時に実行されるコールバックを追加します。 |
+| `pause(): Animation` | アニメーションを一時停止します。 |
+| `play(opts?: AnimationPlayOptions): Promise<void>` | アニメーションを再生します。 |
+| `progressEnd(playTo?: 0 \| 1, step: number, dur?: number): Animation` | アニメーションのシークを停止します。 |
+| `progressStart(forceLinearEasing?: boolean, step?: number): Animation` | アニメーションのシークを開始します。 |
+| `progressStep(step: number): Animation` | アニメーションをシークします。 |
+| `stop(): Animation` | アニメーションを停止し、すべての要素を初期状態にリセットします。 |
+| `to(property: string, value: any): Animation` | アニメーションの終了スタイルを設定します。 |

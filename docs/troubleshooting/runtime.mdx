@@ -1,19 +1,18 @@
 ---
 title: ランタイムの問題
+description: 'There are many causes of app runtime issues. Read how to solve issues such as a blank app, plugins not working, Angular change detection, and more with Ionic.'
 ---
 
 <head>
   <title>Solve App Runtime Issues: Blank App, Plugins Not Working, etc.</title>
-  <meta
-    name="description"
-    content="There are many causes of app runtime issues. Read how to solve issues such as a blank app, plugins not working, Angular change detection, and more with Ionic."
-  />
 </head>
 
 ## 真っ白なアプリケーション {/* #blank-app */}
 
 :::note
+
 私のアプリケーションにはエラーはありません。なぜ真っ白な画面が表示されるのでしょうか？
+
 :::
 
 この事象が発生しうる理由がいくつかあります。もしあなたがフォーラム上で解決策を見つけられなかった場合、これらを確認して下さい:
@@ -43,7 +42,9 @@ title: ランタイムの問題
 ## ディレクティブが動作しない {/* #directive-not-working */}
 
 :::note
+
 なぜ私のカスタムコンポーネント/ディレクティブは動作しないのでしょうか？
+
 :::
 
 あなたが確認できるものがいくつか存在します。
@@ -84,7 +85,9 @@ class MyPage { }
 ## クリックの遅延 {/* #click-delays */}
 
 :::note
+
 なぜ私のクリックイベントは遅延するのでしょうか？
+
 :::
 
 一般的に、我々は標準的なクリックイベントを要素に追加する場合は `(click)` のみを勧めています。
@@ -104,26 +107,22 @@ class MyPage { }
 ## Angular Change Detection {/* #angular-change-detection */}
 
 :::note
+
 Why does Angular change detection run very frequently when my components are initializing?
+
 :::
 
-Angular uses a library called [zone.js](https://github.com/angular/angular/tree/master/packages/zone.js/)
-which helps it determine when to run change detection.
+Angular uses a library called [zone.js](https://github.com/angular/angular/tree/master/packages/zone.js/) which helps it determine when to run change detection.
 
-As of zone.js `0.8.27`, certain APIs for Web Components also cause change
-detection to run. This can have the undesirable side effect of your app
-slowing down when a large number of components are initializing.
+As of zone.js `0.8.27`, certain APIs for Web Components also cause change detection to run. This can have the undesirable side effect of your app slowing down when a large number of components are initializing.
 
-To prevent this from happening, the zone.js flag that manages this portion of
-change detection can be disabled. In the `src` directory of your application,
-create a file called `zone-flags.ts`. Place the following code into the file:
+To prevent this from happening, the zone.js flag that manages this portion of change detection can be disabled. In the `src` directory of your application, create a file called `zone-flags.ts`. Place the following code into the file:
 
 ```tsx
 (window as any).__Zone_disable_customElements = true;
 ```
 
-The `zone-flags.ts` file then needs to be imported into your application's
-`polyfills.ts` file. Be sure to import it _before_ `zone.js` is imported:
+The `zone-flags.ts` file then needs to be imported into your application's `polyfills.ts` file. Be sure to import it _before_ `zone.js` is imported:
 
 ```tsx
 ...
@@ -134,11 +133,12 @@ import 'zone.js/dist/zone'; // Included with Angular CLI
 ...
 ```
 
-This change will only affect applications that depend on zone.js `0.8.27` or
-newer. Older versions will not be affected by this change.
+This change will only affect applications that depend on zone.js `0.8.27` or newer. Older versions will not be affected by this change.
 
 :::note
+
 このフラグは、Ionic CLI を使用して Ionic アプリを作成する際に自動的に含まれます。
+
 :::
 
 ## Cordova プラグインがブラウザ上で動作しない {/* #cordova-plugins-not-working-in-the-browser */}
@@ -211,7 +211,7 @@ class MyApp {
 
 ## 関数のコールバックで`this`にアクセスすると`undefined`が返されます {/* #accessing-this */}
 
-Certain components, such as [counterFormatter on ion-input](../api/input#prop-counter-formatter) and [pinFormatter on ion-range](/api/range.mdx#prop-pin-formatter), allow developers to pass callbacks. It's important that you bind the correct `this` value if you plan to access `this` from within the context of the callback. You may need to access `this` when using Angular components or when using class components in React. There are two ways to bind `this`:
+Certain components, such as [counterFormatter on ion-input](../api/input.mdx#prop-counter-formatter) and [pinFormatter on ion-range](../api/range.mdx#prop-pin-formatter), allow developers to pass callbacks. It's important that you bind the correct `this` value if you plan to access `this` from within the context of the callback. You may need to access `this` when using Angular components or when using class components in React. There are two ways to bind `this`:
 
 The first way to bind `this` is to use the `bind()` method on a function instance. If you want to pass a callback called `counterFormatterFn`, then you would write `counterFormatterFn.bind(this)`.
 

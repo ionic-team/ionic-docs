@@ -1,5 +1,6 @@
 ---
 title: iOS App Storeへの開発
+description: 'IonicアプリをApple iOS App Storeに公開するための要件を確認します。リリースビルドの生成方法とその他のデプロイメントに必要な手順を学びます。'
 sidebar_label: iOS App Store
 ---
 
@@ -8,10 +9,6 @@ import TabItem from '@theme/TabItem';
 
 <head>
   <title>iOS App Storeでのリリース: Ionic向けApple App Storeデプロイメント</title>
-  <meta
-    name="description"
-    content="IonicアプリをApple iOS App Storeに公開するための要件を確認します。リリースビルドの生成方法とその他のデプロイメントに必要な手順を学びます。"
-  />
 </head>
 
 ## 要件 {/* #requirements */}
@@ -84,7 +81,9 @@ ionic cordova build ios --prod
 ここから、`.xcworkspace` ファイルを `./platforms/ios/` に開き、Xcode を起動します。
 
 :::tip
+
 `release`フラグを使えば、リリースビルドを自動的に生成させることもできます。
+
 :::
 
 </TabItem>
@@ -116,9 +115,10 @@ Xcode Organizer は、現在のアプリのビルドを含むリストを表示�
 アプリが成長するにつれ、新機能や修正を加えて更新する必要があります。
 アプリのアップデートは、Apple に新バージョンを提出するか、Appflow のような[live update 機能](https://ionic.io/docs/appflow/deploy/intro)を使用することで可能です。
 
-**Live Updates**を使うと, アプリの変更は、App
-Storeの承認を待つことなく、Appflowのダッシュボードから直接ユーザーにリアルタイムでプッシュすることができます。
+**Live Updates**を使うと, アプリの変更は、App Storeの承認を待つことなく、Appflowのダッシュボードから直接ユーザーにリアルタイムでプッシュすることができます。
 
 :::note
+
 iOS App Store が更新されたビルドを受け入れるには、config.xml ファイルを編集してバージョン値を増やし、上記の手順でアプリをリリース用に再構築する必要があります。
+
 :::

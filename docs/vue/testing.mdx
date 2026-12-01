@@ -1,13 +1,10 @@
 ---
 title: テスト
+description: 'Vue apps created using Ionic are automatically set up for unit and end-to-end testing. Read to learn more about testing tools for Ionic components.'
 ---
 
 <head>
   <title>IonicアプリコンポーネントのVueユニットテストおよびエンドツーエンドテスト</title>
-  <meta
-    name="description"
-    content="Vue apps created using Ionic are automatically set up for unit and end-to-end testing. Read to learn more about testing tools for Ionic components."
-  />
 </head>
 
 このドキュメントは、`@ionic/vue`で作成されたアプリケーションをテストする方法の概要を提供します。Ionic CLI で生成されたアプリケーションは、[Vitest](https://vitest.dev)および[Vue Test Utils](https://test-utils.vuejs.org)によるユニットテストのセットアップがされており、[Playwright](https://playwright.dev)によるエンドツーエンドテストにも対応しています。
@@ -24,7 +21,9 @@ The generated `package.json` includes scripts for running them:
 | `npm run test:e2e`        | Runs the end-to-end tests, starting the dev server for them. |
 
 :::note
+
 Playwright downloads its browsers separately from the npm package. Run `npx playwright install` once before running the end-to-end tests for the first time.
+
 :::
 
 ## ユニットテスト {/* #unit-testing */}

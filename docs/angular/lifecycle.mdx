@@ -1,14 +1,11 @@
 ---
 title: Ionic PageのLife Cycle
+description: 'This guide covers how the page life cycle works in an Ionic app built with Angular. Learn how Ionic embraces life cycle events provided by Angular components.'
 sidebar_label: ライフサイクル
 ---
 
 <head>
   <title>AngularのページコンポーネントのLife Cycle - すべてのイベントのドキュメンテーション</title>
-  <meta
-    name="description"
-    content="This guide covers how the page life cycle works in an Ionic app built with Angular. Learn how Ionic embraces life cycle events provided by Angular components."
-  />
 </head>
 
 このガイドでは、Ionic と Angular を使用して構築されたアプリでの Page Life Cycle のしくみについて説明します。（追記：Life Cycle とは、表示をはじめてから破棄するまでを指します。この間の特定のタイミングに設定されているイベントを Life Cycle Events といいます）
@@ -19,10 +16,10 @@ sidebar_label: ライフサイクル
 
 Ionic は Angular が提供するライフサイクルイベントを取り入れています。最もよく使う 2 つの Angular イベントは次のとおりです。
 
-| イベント名    | 説明                                                                                                                                                    |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ngOnInit`    | コンポーネントの初期化中に発生します。このイベントを使用して、ローカルメンバーを初期化し、一度だけ実行する必要がある Service を呼び出すことができます。 |
-| `ngOnDestroy` | Angular がビューを破棄する直前に発生します。 observables の unsubscribe などのクリーンアップに役立ちます。                                              |
+| イベント名 | 説明 |
+| --- | --- |
+| `ngOnInit` | コンポーネントの初期化中に発生します。このイベントを使用して、ローカルメンバーを初期化し、一度だけ実行する必要がある Service を呼び出すことができます。 |
+| `ngOnDestroy` | Angular がビューを破棄する直前に発生します。 observables の unsubscribe などのクリーンアップに役立ちます。 |
 
 Angular のコンポーネントライフサイクルイベントの詳細については、[コンポーネントライフサイクルのドキュメント](https://angular.jp/guide/lifecycle-hooks)をご覧ください。
 
@@ -32,7 +29,7 @@ If your pages keep state in plain fields rather than signals, the component host
 
 On **Angular 18 through 21** this only affects you if you set `OnPush` on those components yourself, because a component that does not declare a strategy is eager.
 
-**Angular 22** makes `OnPush` the default for components that do not declare one, so refer to [Change detection on Angular 22](/angular/zoneless.mdx#change-detection-on-angular-22) for what your app shell has to declare.
+**Angular 22** makes `OnPush` the default for components that do not declare one, so refer to [Change detection on Angular 22](./zoneless.mdx#change-detection-on-angular-22) for what your app shell has to declare.
 
 :::
 

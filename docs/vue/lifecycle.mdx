@@ -1,4 +1,5 @@
 ---
+description: 'Use the Ionic Framework lifecycle events, such as ionViewWillEnter and ionViewDidLeave, in an Ionic Vue app with the Composition API.'
 sidebar_label: ライフサイクル
 ---
 
@@ -70,7 +71,9 @@ onIonViewWillLeave(() => {
 ```
 
 :::note
+
 Pages in your app need to be using the `IonPage` component in order for lifecycle methods and hooks to fire properly.
+
 :::
 
 ## Ionic Framework がページのライフを処理する仕組み {/* #how-ionic-framework-handles-the-life-of-a-page */}
@@ -93,6 +96,6 @@ Vue のすべてのライフサイクルメソッド(`mounted` や `beforeUnmoun
 以下は、ライフサイクルイベントごとのユースケースに関するヒントです。
 
 - `ionViewWillEnter` - `ionViewWillEnter` はビューにナビゲートされるたびに呼び出されるため（初期化されているかどうかに関わらず）、サービスからデータをロードする方法として適しています。
-- `ionViewDidEnter` - データをロードする際に `ionViewWillEnter` を使ってパフォーマンスの問題が発生する場合は、代わりに `ionViewDidEnter` でデータ呼び出しを行うことができます。ただし、このイベントはページがユーザーに表示されるまで発火しないため、ロード中のインジケーターや [ion-skeleton-text](../api/skeleton-text) のようなスケルトンスクリーンを使用して、コンテンツが遷移完了後に不自然にフラッシュしないようにすることをおすすめします。
+- `ionViewDidEnter` - データをロードする際に `ionViewWillEnter` を使ってパフォーマンスの問題が発生する場合は、代わりに `ionViewDidEnter` でデータ呼び出しを行うことができます。ただし、このイベントはページがユーザーに表示されるまで発火しないため、ロード中のインジケーターや [ion-skeleton-text](../api/skeleton-text.mdx) のようなスケルトンスクリーンを使用して、コンテンツが遷移完了後に不自然にフラッシュしないようにすることをおすすめします。
 - `ionViewWillLeave` - データソースの購読解除などのクリーンアップに使用できます。現在のページからナビゲートした場合に `beforeUnmount` が発火しないことがあるため、表示中でない状態でアクティブにしたくない場合は、クリーンアップコードをここに置きます。
 - `ionViewDidLeave` - このイベントが発火した時点で、新しいページが完全に遷移されたことが分かるため、ビューが表示されている時には通常行わないロジックをここに入れることができます。

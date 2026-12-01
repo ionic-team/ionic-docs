@@ -1,13 +1,10 @@
 ---
 title: CSS Shadow Parts
+description: 'CSS Shadow Partsにより、開発者はシャドウツリー内の要素のCSSプロパティをスタイル設定できます。Ionic Shadow DOMコンポーネントのカスタマイズについて詳しく学びましょう。'
 ---
 
 <head>
   <title>CSS Shadow Parts - シャドウツリー内のCSSプロパティをスタイル設定</title>
-  <meta
-    name="description"
-    content="CSS Shadow Partsにより、開発者はシャドウツリー内の要素のCSSプロパティをスタイル設定できます。Ionic Shadow DOMコンポーネントのカスタマイズについて詳しく学びましょう。"
-  />
 </head>
 
 CSS Shadow Parts は、開発者がシャドウツリー内の要素に CSS プロパティをスタイル設定することを可能にします。これは、Ionic Framework [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM)コンポーネントをカスタマイズする際に非常に便利です。
@@ -17,7 +14,9 @@ CSS Shadow Parts は、開発者がシャドウツリー内の要素に CSS プ�
 Ionic Framework は、[Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components)の分散型セットです。Web Components は、スタイルとマークアップをカプセル化するために[Shadow DOM の仕様](https://w3c.github.io/webcomponents/spec/shadow/)に従っています。
 
 :::note
+
 Ionic Framework のコンポーネントは、すべてが Shadow DOM コンポーネントというわけ**ではありません**。Shadow DOM コンポーネントの場合、その[コンポーネントのドキュメント](../components.mdx)の右上にバッジが表示されます。Shadow DOM コンポーネントの例としては、[ボタンコンポーネント](../api/button.mdx)があります。
+
 :::
 
 Shadow DOM は、スタイルがコンポーネントから漏れて、意図せずに他の要素に適用されるのを防ぐのに便利です。例えば、`ion-button` コンポーネントに `.button` クラスを割り当てています。Shadow DOM によるカプセル化がなければ、ユーザーが自分の要素に `.button` クラスを設定した場合、Ionic Framework のボタンスタイルを継承してしまうでしょう。`ion-button` は Shadow コンポーネントであるため、これは問題ではありません。
@@ -99,7 +98,9 @@ ion-item::part(native):hover {
 ```
 
 :::note
+
 [ベンダープレフィックス擬似要素](#vendor-prefixed-pseudo-elements) と [構造擬似クラス](#structural-pseudo-classes) には、いくつかの既知の制限があります。
+
 :::
 
 ## Ionic Framework の Parts {/* #ionic-framework-parts */}
@@ -113,7 +114,9 @@ Ionic Framework のコンポーネントのすべての公開部分は、その 
 - 子要素は構造的なものではありません。`ion-title` を含む特定のコンポーネントでは、子要素は内部要素を配置するために使用される構造的な要素です。構造的な要素をカスタマイズすることは、予期しない結果をもたらす可能性があるため、お勧めしません。
 
 :::note
+
 追加 parts の推奨を歓迎します。parts をリクエストする際は、[new GitHub issue](https://github.com/ionic-team/ionic-framework/issues/new?assignees=&labels=&template=feature_request.md&title=feat%3A+) にできるだけ多くの情報を添えて作成してください。
+
 :::
 
 ## 既知の制限 {/* #known-limitations */}

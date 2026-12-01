@@ -1,20 +1,17 @@
 ---
 title: 設定
+description: 'Set and print configuration values from project config files and the global CLI config file with Ionic CLI. Read to learn more about Capacitor configuration.'
 ---
 
 <head>
   <title>Capacitor Configuration | Maintain a Global Configuration File</title>
-  <meta
-    name="description"
-    content="Set and print configuration values from project config files and the global CLI config file with Ionic CLI. Read to learn more about Capacitor configuration."
-  />
 </head>
 
 ## ファイル {/* #files */}
 
 設定された値は JSON ファイルに格納されます。Ionic CLI は、通常`~/.ionic/config.json`にグローバル設定ファイルを設定します。通常はプロジェクトのルートディレクトリに `ionic.config.json` という名前で保存されます。
 
-CLI は、プロジェクトの設定ファイルおよびグローバル CLI 設定ファイルから設定値を設定・表示するコマンドを提供します。`ionic config --help` を実行するか、[`ionic config get`](/cli/commands/config-get.mdx) および [`ionic config set`](/cli/commands/config-set.mdx) の使用方法に関するドキュメントを参照してください。
+CLI は、プロジェクトの設定ファイルおよびグローバル CLI 設定ファイルから設定値を設定・表示するコマンドを提供します。`ionic config --help` を実行するか、[`ionic config get`](./commands/config-get.mdx) および [`ionic config set`](./commands/config-set.mdx) の使用方法に関するドキュメントを参照してください。
 
 ### プロジェクト設定ファイル {/* #project-configuration-file */}
 
@@ -122,9 +119,11 @@ module.exports = function (ctx) {
 The Ionic CLI supports a multi-app configuration setup, which involves multiple Ionic apps and shared code within a single repository, or [monorepo](../reference/glossary.mdx#monorepo).
 
 :::note
-Ionic CLI は multi-app 構成セットアップをサポートしており、複数の Ionic アプリケーションと共有コードが単一のリポジトリ [monorepo](/reference/glossary.mdx#monorepo) 内に存在することができます。
+
+Ionic CLI は multi-app 構成セットアップをサポートしており、複数の Ionic アプリケーションと共有コードが単一のリポジトリ [monorepo](../reference/glossary.mdx#monorepo) 内に存在することができます。
 
 Angular を使用している場合は、例について [Angular モノレポガイド](https://github.com/ionic-team/ionic-cli/wiki/Angular-Monorepo) を参照してください。
+
 :::
 
 ### セットアップステップ {/* #setup-steps */}
@@ -205,7 +204,9 @@ $ ionic start "My New App" --no-deps
 If an app was created in a way other than `ionic start`, for example by using a prebuilt template, use `ionic init` to register the existing app with the multi-app project.
 
 :::note
+
 Make sure the app doesn't have an existing `ionic.config.json`.
+
 :::
 
 ```shell

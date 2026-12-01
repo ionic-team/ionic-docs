@@ -1,5 +1,6 @@
 ---
 title: Angular ナビゲーション
+description: 'この Angular ナビゲーションガイドでは、Ionic と Angular で構築したアプリのルーティングの仕組み、基本的なルーティング、リダイレクトについて説明します。'
 sidebar_label: ナビゲーション/ルーティング
 ---
 
@@ -7,10 +8,6 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <head>
   <title>Angular ナビゲーション: Angular アプリのルーティングとリダイレクト</title>
-  <meta
-    name="description"
-    content="この Angular ナビゲーションガイドでは、Ionic と Angular で構築したアプリのルーティングの仕組み、基本的なルーティング、リダイレクトについて説明します。"
-  />
 </head>
 
 このガイドでは、Ionic と Angular を使用して構築されたアプリでのルーティングのしくみについて説明します。
@@ -168,7 +165,9 @@ import { LoginComponent } from './login.component';
 ```
 
 :::note
+
 一部のコードを省略して紹介しています
+
 :::
 
 ここでは、`RouterModule` のインポートとともに、典型的な `Angular Module` の設定がありますが、`RouterModule` では `forChild` によってコンポーネントを使用することを宣言しています。この設定では、ビルドを実行するときに、`App Component`（Root）、 `login Component` 、および `detail Component` において別々のチャンクを作成します。
@@ -194,7 +193,9 @@ export class AppRoutingModule {}
 ```
 
 :::tip
+
 If you are using `routerLink`, `routerDirection`, or `routerAction` be sure to also import the `IonRouterLink` directive for Ionic components or the `IonRouterLinkWithHref` directive for `<a>` elements. An example of this is available in the [Ionic Angular Build Options docs](./build-options.mdx#migrating-from-modules-to-standalone).
+
 :::
 
 To get started with standalone components [visit Angular's official docs](https://angular.io/guide/standalone-components).

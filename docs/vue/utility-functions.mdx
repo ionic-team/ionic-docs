@@ -1,14 +1,11 @@
 ---
 title: ユーティリティ関数
+description: 'プログラムによるナビゲーション用の useIonRouter、ハードウェアの戻るボタンを処理する useBackButton、オンスクリーンキーボードの状態を扱う useKeyboard など、Ionic Vue のユーティリティ関数について説明します。'
 sidebar_label: ユーティリティ関数
 ---
 
 <head>
   <title>Ionic Vue Utility Functions</title>
-  <meta
-    name="description"
-    content="プログラムによるナビゲーション用の useIonRouter、ハードウェアの戻るボタンを処理する useBackButton、オンスクリーンキーボードの状態を扱う useKeyboard など、Ionic Vue のユーティリティ関数について説明します。"
-  />
 </head>
 
 Ionic Vue ships with several utility functions that you can use in your application to make certain tasks easier such as managing the on-screen keyboard and the hardware back button.
@@ -82,7 +79,7 @@ useIonRouter(): UseIonRouterResult;
 
 - The `replace` method is the equivalent of calling `ionRouter.navigate(location, 'none', 'replace', animation)`. It swaps the current page for the new one and keeps the pages beneath it, so the back button still returns to the previous page. No transition plays unless an `animation` is passed. To clear the navigation stack instead, call `ionRouter.navigate(location, 'root', 'replace', animation)`.
 
-詳細な使用例については、[Vue ナビゲーション ドキュメント](./navigation#navigating-using-useionrouter)を参照してください。
+詳細な使用例については、[Vue ナビゲーション ドキュメント](./navigation.mdx#navigating-using-useionrouter)を参照してください。
 
 ## Hardware Back Button {/* #hardware-back-button */}
 
@@ -109,10 +106,12 @@ interface UseBackButtonResult {
 useBackButton(priority: number, handler: Handler): UseBackButtonResult;
 ```
 
-詳細や使用例については、[ハードウェアバックボタンのドキュメント](../developing/hardware-back-button)を参照してください。
+詳細や使用例については、[ハードウェアバックボタンのドキュメント](../developing/hardware-back-button.mdx)を参照してください。
 
 :::note
-`useBackButton` コールバックは、アプリが Capacitor または Cordova で実行されているときにのみ発火します。詳細については、[Capacitor および Cordova におけるハードウェアバックボタン](/developing/hardware-back-button.mdx#support)を参照してください。
+
+`useBackButton` コールバックは、アプリが Capacitor または Cordova で実行されているときにのみ発火します。詳細については、[Capacitor および Cordova におけるハードウェアバックボタン](../developing/hardware-back-button.mdx#support)を参照してください。
+
 :::
 
 ## Keyboard {/* #keyboard */}
@@ -142,7 +141,7 @@ interface UseKeyboardResult {
 useKeyboard(): UseKeyboardResult;
 ```
 
-詳細情報や使用例については、[キーボードのドキュメント](../developing/keyboard)を参照してください。
+詳細情報や使用例については、[キーボードのドキュメント](../developing/keyboard.mdx)を参照してください。
 
 ## Ionic Lifecycles {/* #ionic-lifecycles */}
 
@@ -171,7 +170,9 @@ onIonViewWillLeave(() => {
 ```
 
 :::note
+
 Pages in your app need to be using the `IonPage` component in order for lifecycle methods and hooks to fire properly.
+
 :::
 
-詳細情報や使用例については、[Vue ライフサイクルのドキュメント](./lifecycle)を参照してください。
+詳細情報や使用例については、[Vue ライフサイクルのドキュメント](./lifecycle.mdx)を参照してください。
