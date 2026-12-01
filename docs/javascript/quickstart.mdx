@@ -248,7 +248,7 @@ Ionic のレイアウトコンポーネントの詳細については、[Header]
 
 ## Add an Ionic Component {/* #add-an-ionic-component */}
 
-Home ページを、より多くの Ionic UI コンポーネントでカスタマイズすることができます。例えば、別のページに移動するための[Button](../api/button.mdx)を追加することができます。また、`HomePage.js`内の`HomePage`コンポーネントも更新する必要があります。
+Home ページには Ionic UI コンポーネントを追加できます。例として、別のページに移動する [Button](../api/button.mdx) を追加しましょう。`HomePage.js` の `HomePage` コンポーネントを次のように更新します。
 
 ```js title="src/pages/HomePage.js"
 class HomePage extends HTMLElement {
@@ -303,7 +303,7 @@ class NewPage extends HTMLElement {
 customElements.define('new-page', NewPage);
 ```
 
-これにより、[Toolbar](../api/back-button.mdx)に[Back Button](../api/toolbar.mdx)を持つページが作成されます。戻るボタンは、前のページへのナビゲーション、または履歴がない場合は`/`へのナビゲーションを自動的に処理します。
+これにより、[Toolbar](../api/toolbar.mdx) に [Back Button](../api/back-button.mdx)を持つページが作成されます。戻るボタンは、前のページへのナビゲーション、または履歴がない場合は`/`へのナビゲーションを自動的に処理します。
 
 次に、`index.html` ファイルで Home ページをインポートしている `<script>` タグを更新し、New ページもインポートします。
 

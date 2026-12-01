@@ -1,6 +1,6 @@
 ---
 title: 'ion-range'
-description: 'ion-rangeは、スライダーを動かして値の範囲を選択することができます。2つのノブを使用できますが、1つは値を制御し、ラベルはどちらか一方に置くことができます。'
+description: 'ion-range では、スライダーを動かして指定範囲内の値を選べます。通常は 1 つのノブで値を操作しますが、2 つのノブも使えます。ラベルはスライダーのどちら側にも配置できます。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/range/props.mdx';
@@ -18,7 +18,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Rangeスライダは、スライダノブを動かして、ユーザーが値の範囲を選択できるようにするものです。デフォルトでは、1つのノブがレンジの値を制御します。この動作は [dual knobs](#dual-knobs) を使ってカスタマイズすることができます。
+Range スライダーでは、ノブを動かして指定範囲内の値を選べます。デフォルトでは 1 つのノブで値を操作します。この動作は [dual knobs](#dual-knobs) を使って変更できます。
 
 デフォルトでは、Rangeスライダーの最小値は`0`、最大値は`100`です。これは `min` と `max` プロパティで設定することができます。
 
@@ -56,7 +56,7 @@ import NoVisibleLabel from '@site/static/usage/v9/range/no-visible-label/index.m
 
 ## Decorations {/* #decorations */}
 
-装飾的な要素は、範囲の `start` または `end` slot に渡すことができます。これは、音量の小さいアイコンや大きいアイコンのようなアイコンを追加するのに便利です。これらの要素は装飾的なものなので、スクリーンリーダーのような支援技術によってアナウンスされるべきではありません。
+Range の `start` または `end` slot には装飾用の要素を配置できます。たとえば、小音量や大音量を示すアイコンを追加できます。装飾用の要素はスクリーンリーダーなどの支援技術で読み上げられないようにしてください。
 
 文書の書字方向が左から右の場合、`start` slot のコンテンツは range の左側、`end` slot のコンテンツは右側に表示されます。右から左（rtl）の場合は、`start` slot が右側、`end` slot が左側になります。
 

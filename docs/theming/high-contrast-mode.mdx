@@ -14,7 +14,7 @@ Ionic は、視力の低いユーザー向けにコントラストを向上さ�
 
 ## 概要 {/* #overview */}
 
-Ionic のデフォルトパレットは、適切なコントラストカラーと組み合わせて使用すると、Web Content Accessibility Guidelines（WCAG）で定義されている[Level AA 色コントラスト](./colors.mdx)を満たす[Ionic colors](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)を提供します。ハイコントラストパレットの[Ionic colors](./colors.mdx)は、適切なコントラストカラーと組み合わせて使用すると、[Level AAA 色コントラスト](https://www.w3.org/WAI/WCAG21/Understanding/contrast-enhanced.html)を満たすように更新されています。特に、ボーダー、テキスト、背景色を含む UI コンポーネントのコントラストが改善されています。ただし、ハイコントラストパレット内では、テキストの可読性が優先されることに注意することが重要です。これは、ページの背景に対する UI コンポーネントのコントラストを調整すると、コンポーネントのテキストとその背景間のコントラストが大幅に損なわれる場合、UI コンポーネントの背景のコントラストは変更されないままになることを意味します。
+Ionic のデフォルトパレットは、適切なコントラストカラーと組み合わせて使用すると、Web Content Accessibility Guidelines（WCAG）で定義されている[Level AA 色コントラスト](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)を満たす[Ionic colors](./colors.mdx)を提供します。ハイコントラストパレットの[Ionic colors](./colors.mdx)は、適切なコントラストカラーと組み合わせて使用すると、[Level AAA 色コントラスト](https://www.w3.org/WAI/WCAG21/Understanding/contrast-enhanced.html)を満たすように更新されています。特に、ボーダー、テキスト、背景色を含む UI コンポーネントのコントラストが改善されています。ただし、ハイコントラストパレット内では、テキストの可読性が優先されることに注意することが重要です。これは、ページの背景に対する UI コンポーネントのコントラストを調整すると、コンポーネントのテキストとその背景間のコントラストが大幅に損なわれる場合、UI コンポーネントの背景のコントラストは変更されないままになることを意味します。
 
 ## ハイコントラストテーマを有効にする {/* #enabling-high-contrast-theme */}
 
@@ -215,7 +215,7 @@ Ionic には、3 つの異なる方法で有効にできる推奨のハイコン
 
 **always**ハイコントラストパレットは、以下のように動作します：
 
-1. `:root` selector で、すべての[modes](./colors.mdx)の[Ionic colors](./platform-styles.mdx#ionic-modes)をハイコントラストパレットに補完するように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)selector は、[specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、selector `html`と同一です。
+1. `:root` selector で、すべての[modes](./platform-styles.mdx#ionic-modes)の[Ionic colors](./colors.mdx)をハイコントラストパレットに合うように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)selector は、[specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、selector `html`と同一です。
 2. `:root.ios` selector を使用して、`ios`デバイスでハイコントラストパレットの変数を設定します。
 3. `:root.md` selector を使用して、`md`デバイスでハイコントラストパレットの変数を設定します。
 
@@ -227,7 +227,7 @@ Ionic には、3 つの異なる方法で有効にできる推奨のハイコン
 
 **system**ハイコントラストパレットは、以下のように動作します：
 
-1. `:root` selector で、すべての[modes](./colors.mdx)の[Ionic colors](./platform-styles.mdx#ionic-modes)をハイコントラストパレットに補完するように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)selector は、[specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、selector `html`と同一です。
+1. `:root` selector で、すべての[modes](./platform-styles.mdx#ionic-modes)の[Ionic colors](./colors.mdx)をハイコントラストパレットに合うように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)selector は、[specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、selector `html`と同一です。
 2. `:root.ios` selector を使用して、`ios`デバイスでハイコントラストパレットの変数を設定します。
 3. `:root.md` selector を使用して、`md`デバイスでハイコントラストパレットの変数を設定します。
 4. [CSS media query for `prefers-contrast`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast)が`more`の場合にのみ、これらの変数を適用します。
@@ -240,7 +240,7 @@ Ionic には、3 つの異なる方法で有効にできる推奨のハイコン
 
 **class**ハイコントラストパレットは、以下のように動作します：
 
-1. `.ion-palette-high-contrast` selector で、すべての[modes](./colors.mdx)の[Ionic colors](./platform-styles.mdx#ionic-modes)をハイコントラストパレットに補完するように設定します。`.ion-palette-high-contrast`クラスは、アプリの`html`要素に追加する必要があります。
+1. `.ion-palette-high-contrast` selector で、すべての[modes](./platform-styles.mdx#ionic-modes)の[Ionic colors](./colors.mdx)をハイコントラストパレットに合うように設定します。`.ion-palette-high-contrast`クラスは、アプリの`html`要素に追加する必要があります。
 2. `.ion-palette-high-contrast.ios` selector を使用して、`ios`デバイスでハイコントラストパレットの変数を設定します。
 3. `.ion-palette-high-contrast.md` selector を使用して、`md`デバイスでハイコントラストパレットの変数を設定します。
 

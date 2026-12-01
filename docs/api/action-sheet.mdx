@@ -51,7 +51,7 @@ import Controller from '@site/static/usage/v9/action-sheet/controller/index.mdx'
 
 ## Buttons {/* #buttons */}
 
-Buttonの `role` プロパティは、 `destructive` か `cancel` のどちらかを利用できます。 roleプロパティがない場合は、プラットフォームに応じたデフォルトの外観となります。`cancel` role を持つButtonは、配列 `buttons` のどこに配置してもアクションシートの最下部に表示されます。 Note: `destructive` roleをつけるButtonは、一番上のButtonとして配置することをおすすめします。また、背景をタップしてアクションシートを破棄した場合、cancel role に設定されているhandlerが実行されます。
+ボタンの `role` プロパティには `destructive` または `cancel` を指定できます。role を指定しないボタンは、そのプラットフォームの標準の外観になります。`cancel` のボタンは配列内の位置にかかわらず一番下に表示され、それ以外のボタンは `buttons` 配列に追加された順に並びます。`destructive` のボタンは、一番上に表示されるよう配列の先頭に置くことを推奨します。背景をタップして Action Sheet を閉じると、cancel のボタンのハンドラが呼び出されます。
 
 Buttonは `ActionSheetButton` の `data` プロパティを介してデータを渡すこともできます。これは `onDidDismiss` メソッドの戻り値にある `data` フィールドにデータを入力します。
 
@@ -105,7 +105,7 @@ import CssCustomProperties from '@site/static/usage/v9/action-sheet/theming/css-
 
 アクションシートには `role` として [`dialog`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/dialog_role) が設定されます。ARIA仕様に合わせるためには、`aria-label`属性か`aria-labelledby`属性のどちらかを設定しなければなりません。
 
-#### Action Sheet の概要 {/* #action-sheet-description */}
+#### Action Sheet の読み上げ用説明 {/* #action-sheet-description */}
 
 Ionicは自動的にヘッダー要素を指すように `aria-labelledby` を設定するので、すべてのアクションシートには `header` プロパティを定義することを強く推奨します。しかし、`header`を含めない場合は、`htmlAttributes`プロパティを使って、説明的な`aria-label`を指定するか、カスタムの`aria-labelledby`値を設定することもできます。
 
@@ -161,7 +161,7 @@ const actionSheet = await actionSheetController.create({
 
 </Tabs>
 
-#### Action Sheet Buttons の概要 {/* #action-sheet-buttons-description */}
+#### Action Sheet のボタンの読み上げ用説明 {/* #action-sheet-buttons-description */}
 
 テキストを含むボタンはスクリーンリーダーによって読み取られる。ボタンがアイコンのみを含んでいる場合や、既存のテキスト以外の説明が必要な場合は、ボタンの `htmlAttributes` プロパティに `aria-label` を渡して、ラベルをボタンに割り当てる必要があります。
 

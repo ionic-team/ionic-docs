@@ -46,7 +46,7 @@ Angular の lifecycle event に加えて、Ionic Angular には、使用可能�
 
 これらの lifecycle は、ルーターによって直接マッピングされたコンポーネントに対してのみ呼び出されます。つまり、`/pageOne`が`PageOneComponent`にマッピングされた場合、Ionic lifecycle は`PageOneComponent`で呼び出されますが、`PageOneComponent`がレンダリングする子コンポーネントでは呼び出されません。
 
-`ionViewWillEnter`と`ionViewDidEnter`の違いは、いつ発火するかです。前者は `ngOnInit` の直後でページ遷移が始まる前に、後者は遷移が終わった後に直接呼び出されます。
+`ionViewWillEnter` と `ionViewDidEnter` は発火のタイミングが異なります。前者は `ngOnInit` の直後、ページ遷移が始まる前に発火します。後者は遷移が完了した直後に発火します。
 
 `ionViewWillLeave` と `ionViewDidLeave` についてですが、 `ionViewWillLeave` は現在のページから離脱する処理がはじまる前に呼び出されますが、 `ionViewDidLeave` は新しいページに遷移する処理が成功してから呼び出されます (新しいページの `ionViewDidEnter` が発火した後になります)。
 
@@ -61,7 +61,7 @@ Ionic は `<ion-router-outlet />` という router outlet を持っています�
 1. 古いページの状態を維持することができます（画面上のデータ、スクロール位置など）。
 2. ページがすでに存在しており作成し直す必要がないため、ページへの移行がスムーズになります。
 
-たとえば、UI の "戻る" ボタンまたはブラウザの "戻る" ボタンを押すことによってページが「Pop」されると、ページは DOM から削除されるだけとなります。
+ページが DOM から削除されるのは、UI やブラウザーの戻るボタンを押すなどして、そのページがナビゲーションスタックから pop されたときだけです。
 
 この特別な処理のために、`ngOnInit` と `ngOnDestroy` のメソッドは通常そうあるべきだと思うときには発火しないかもしれません。
 
@@ -69,7 +69,7 @@ Ionic は `<ion-router-outlet />` という router outlet を持っています�
 
 ## route guard {/* #route-guards */}
 
-Ionic 3 では、いつページにアクセスすることができるか（ `ionViewCanEnter`）と離脱できるか（`ionViewCanLeave`）を制御するのに役立つ、いくつかの追加の lifecycle method がありました。これらは、許可されていないユーザーからページを保護したり、ユーザーがページを離れたくないときにユーザーをページ上に保持したりするために使用できます（フォーム入力中など）。
+Ionic 3 には、ページに入れるかを判定する `ionViewCanEnter` と、ページを離れられるかを判定する `ionViewCanLeave` がありました。権限のないユーザーのアクセスを防ぐ場合や、フォーム入力中などにユーザーをページに留めたい場合に使えました。
 
 これらの方法は、Angular の route guard を使用するために Ionic 4 で削除されました。
 
@@ -101,6 +101,6 @@ route guard の使い方の詳細については、Angular の [router documenta
 - `ngOnInit` - コンポーネントを初期化し、各訪問時に更新が不要なサービスからデータを読み込みます。
 - `ionViewWillEnter` - `ionViewWillEnter` はビューがナビゲートされるたびに（初期化されているかどうかに関係なく）呼ばれるため、サービスからデータをロードするのに適したメソッドです。ただし、アニメーション中にデータが返ってくると、多くの DOM 操作が開始され、アニメーションがぎこちなくなることがあります。
 - `ionViewDidEnter` - データをロードするときに `ionViewWillEnter` を使用してパフォーマンスに問題が生じる場合は、代わりに `ionViewDidEnter` でデータ呼び出しを行うことができます。ただし、このイベントはページがユーザーに表示されてから発火するため、コンテンツが遷移完了後に不自然にフラッシュしないよう、ローディングインジケーターやスケルトンスクリーンを使用することを検討してください。
-- `ionViewWillLeave` - Observable の購読解除のようなクリーンアップに使用できます。`ngOnDestroy` は現在のページからナビゲートしたときに発火しない可能性があるため、スクリーンが表示されていない間にアクティブにしたくない場合は、ここにクリーンアップコードを置いてください。
+- `ionViewWillLeave` - Observable の購読解除などの後処理に使えます。現在のページを離れても `ngOnDestroy` が発火しないことがあるため、ページが表示されていない間は購読などを停止したい場合、ここに後処理を書きます。
 - `ionViewDidLeave` - このイベントが発火すると、新しいページが完全に遷移したことがわかるので、通常ビューが表示されているときには行わないロジックをここで実行できます。
 - `ngOnDestroy` - `ionViewWillLeave` でクリーンアップしたくないページ用のクリーンアップロジック。

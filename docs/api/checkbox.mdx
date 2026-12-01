@@ -78,7 +78,7 @@ import LabelLink from '@site/static/usage/v9/checkbox/label-link/index.mdx';
 
 ## Helper & Error Text {/* #helper--error-text */}
 
-`helperText`や`errorText`プロパティを使って、チェックボックス内でヘルパーテキストやエラーテキストを表示することができます。ただし、`ion-invalid`や`ion-touched`クラスが`ion-checkbox`に追加されていない場合は、エラーテキストは表示されません。これにより、ユーザーがデータを入力する前にエラーが表示されるのを防ぐことができます。
+Checkbox には `helperText` と `errorText` プロパティで補足説明とエラーテキストを設定できます。エラーテキストは `ion-invalid` と `ion-touched` の両方のクラスを `ion-checkbox` に追加したときだけ表示されます。これにより、ユーザーが入力する機会を得る前にエラーが表示されるのを防ぎます。
 
 Angular では、これはフォームバリデーションによって自動的に行われます。JavaScript、React、Vue では、独自のバリデーションに基づいてクラスを手動で追加する必要があります。
 

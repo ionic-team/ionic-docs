@@ -27,7 +27,7 @@ import { getPlatforms } from '@ionic/vue';
 getPlatforms(); // returns ["iphone", "ios", "mobile", "mobileweb"] from an iPhone
 ```
 
-使用しているデバイスに応じて、 `getPlatforms` は複数の値を返すことができます。 それぞれの値はプラットフォームに応じて配列で返却されます。たとえば、iPhone では、mobile、ios、および iphone が返されます。
+`getPlatforms` は、デバイスによって複数の値を返すことがあります。これらの値は、そのデバイスが属するプラットフォームの階層を表します。たとえば iPhone では mobile、ios、iphone が返されます。
 
 ## Platforms
 

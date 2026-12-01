@@ -40,7 +40,7 @@ npm ci
 npm start
 ```
 
-#### GitHub トークン
+#### GitHub Token
 
 ドキュメントのビルドでは、Ionic Framework のリリースノートの取得に GitHub Personal Access Token を使います。ローカルではトークンがなくてもビルドできますが、リリースノートのページは空になります。Vercel のプレビューと本番のビルドにはトークンが必須です。
 

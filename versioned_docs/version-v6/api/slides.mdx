@@ -37,9 +37,9 @@ This component has been deprecated in favor of using Swiper.js directly. Please 
 Slides コンポーネントは複数セクションのコンテナです。
 各セクション間をスワイプまたはドラッグできます。これには任意の数の[Slide](slide.mdx)コンポーネントが含まれます。
 
-このガイドでは、廃止予定の `ion-slides` コンポーネントから、Swiper.js が提供するフレームワーク固有のソリューションへの移行、および、まだそのコンポーネントを使用している開発者向けの既存の `ion-slides` API について説明します。
+このガイドでは、非推奨の `ion-slides` から Swiper.js が提供する各フレームワーク向けの実装に移行する方法と、引き続き `ion-slides` を使う開発者向けに既存の API を説明します。
 
-Swiper.js を採用しています:
+以下は Swiper.js による説明です。
 ハードウェアアクセラレートされたトランジションを備えた最新のモバイルタッチスライダとフレームワークです。
 
 http://www.idangero.us/swiper/
@@ -50,7 +50,7 @@ http://www.idangero.us/
 
 Licensed under MIT
 
-## 移行
+## Migration
 
 Ionic Framework v6 では、Ionic チームは `ion-slides` と `ion-slide` を非推奨とし、Swiper が提供する各フレームワーク向けの公式連携に切り替えました。アプリでスライドを引き続き使用できます。内部で使うのはこれまでと同じ Swiper なので、スライドの動作も変わりません。
 
@@ -62,7 +62,7 @@ Swiper.js は `ion-slides` を駆動するカルーセル/スライダーライ�
 
 ### この変更の利点は何ですか？
 
-Ionic Framework コミュニティのメンバーにとって、いくつかの利点があります。公式の Swiper.js フレームワーク統合を使用することで、。
+Swiper.js 公式のフレームワーク連携を使うと、Ionic Framework コミュニティにとって次のような利点があります。
 
 - 開発者は、使用したい Swiper.js のバージョンを正確にコントロールできるようになりました。これまで開発者は、Ionic チームが内部でバージョンを更新し、Ionic Framework の新バージョンをリリースすることに依存する必要がありました。
 - Ionic チームは、スライド以外の問題のトリアージと修正により多くの時間を費やし、開発プロセスをスピードアップして、コミュニティのためにフレームワークをより良く機能させることができます。
@@ -86,7 +86,7 @@ Ionic Framework v7 で `ion-slides` と `ion-slide` を削除する予定です�
 
 ---
 
-以上のドキュメントは `ion-slides` コンポーネントに適用されます。
+以下のドキュメントは `ion-slides` コンポーネントに適用されます。
 
 ## カスタムアニメーション
 

@@ -440,7 +440,7 @@ import CSSProps from '@site/static/usage/v9/item/theming/css-properties/index.md
 
 1. アイテムは [Lists](./list.mdx) の中だけで使用してください。
 2. リスト内のアイテムは、一貫したフォーマットで表示されるべきです。例えば、アイテムに装飾的なアイコンを表示する場合、アイコンはアイテム間で同じように配置されるべきです。
-3. アイテムは決して[入れ子になったインタラクティヴ](https://dequeuniversity.com/rules/axe/4.4/nested-interactive)をレンダリングすべきではありません。入れ子になったインタラクティブ要素が使用されている場合、スクリーンリーダーは正しいインタラクティブ要素を選択することができません。例えば、`button="true"`を持つ`ion-item`の中にボタンを置くことは避けてください。
+3. Item 内では[操作できる要素を入れ子に](https://dequeuniversity.com/rules/axe/4.4/nested-interactive)しないでください。入れ子にすると、スクリーンリーダーで目的の要素を選択できません。たとえば、`button="true"` を指定した `ion-item` の内側にはボタンを置かないでください。
 4. [コンテンツタイプ](#content-types)を正しく使用してください。Item コンポーネントは、[List](./list.mdx)内の行として設計されており、汎用コンテナとして使用すべきではありません。
 
 ## アクセシビリティ {/* #accessibility */}

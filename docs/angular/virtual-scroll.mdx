@@ -6,7 +6,7 @@ description: 'ion-virtual-scroll は Ionic 7 で削除されました。Angular 
 
 :::warning[`ion-virtual-scroll`をお探しですか？]
 
-`ion-virtual-scroll`は、v6.0.0 以降で廃止されました。v7.0.0 以降では使用できなくなります。代わりに、以下で説明されている`@angular/cdk`パッケージを使用することをお勧めします。
+`ion-virtual-scroll` は v6.0.0 で非推奨となり、v7.0.0 で削除されました。以下で説明する `@angular/cdk` パッケージの利用を推奨します。
 
 :::
 
@@ -88,7 +88,7 @@ CDK Virtual Scroller は、コンポーネントのテンプレートに`cdk-vir
 <cdk-virtual-scroll-viewport itemSize="56" minBufferPx="900" maxBufferPx="1350"></cdk-virtual-scroll-viewport>
 ```
 
-この場合、`cdk-virtual-scroll-viewport`は、高さが 900px に達するまで、高さ 56px の位置でセルを表示します。しかし、高さ 1350px に達すると、もうセルは表示されなくなります。これらの数値は任意のものですので、実際の使用状況に合った値を確認してみる必要があります。
+この例では、`cdk-virtual-scroll-viewport` は高さ 56px のセルを描画し、バッファの高さが少なくとも 900px、最大で 1350px になるようにします。これらは例示用の値です。実際の利用環境で適切な値をテストしてください。
 
 以上をすべて組み合わせると、最終的な HTML の見た目は次のようになります：
 

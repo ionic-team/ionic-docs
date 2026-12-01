@@ -26,7 +26,7 @@ import { getPlatforms } from '@ionic/react';
 getPlatforms(); // returns ["iphone", "ios", "mobile", "mobileweb"] from an iPhone
 ```
 
-使用しているデバイスに応じて、 `getPlatforms` は複数の値を返すことができます。 それぞれの値はプラットフォームに応じて配列で返却されます。たとえば、iPhone では、mobile、ios、および iphone が返されます。
+デバイスによっては `getPlatforms` が複数の値を返します。これらの値はプラットフォームの階層を表します。たとえば iPhone では mobile、ios、iphone が返されます。
 
 ## Platforms {/* #platforms */}
 

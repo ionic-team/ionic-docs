@@ -218,7 +218,7 @@ import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, Io
 </script>
 ```
 
-これにより、[Toolbar](../api/back-button.mdx)に[Back Button](../api/toolbar.mdx)を持つページが作成されます。戻るボタンは、前のページへのナビゲーション、または履歴がない場合は`/`へのナビゲーションを自動的に処理します。
+これにより、[Toolbar](../api/toolbar.mdx) に [Back Button](../api/back-button.mdx)を持つページが作成されます。戻るボタンは、前のページへのナビゲーション、または履歴がない場合は`/`へのナビゲーションを自動的に処理します。
 
 :::warning
 
@@ -416,7 +416,7 @@ export default [
 
 5. `src/router/index.js` から `RouteRecordRaw[]` の型注釈と `RouteRecordRaw` の import を削除します。
 
-6. 、`lang="ts"`というタグを、Vue コンポーネント内でこのタグがある場所にある`script`タグから削除してください。空の Ionic Vue アプリケーションでは、このタグは`src/App.vue`と`src/views/HomePage.vue`にのみ存在するはずです。
+6. Vue コンポーネントの `script` タグに `lang="ts"` 属性がある場合は、その属性を削除します。空の Ionic Vue アプリで該当するのは `src/App.vue` と `src/views/HomePage.vue` だけです。
 
 7. `tsconfig.json`、`tsconfig.node.json`、`tsconfig.e2e.json`、`src/vite-env.d.ts` を削除します。
 

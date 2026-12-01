@@ -9,7 +9,7 @@ description: 'Ionic CLI でプロジェクト設定とグローバルな CLI 設
 
 ## ファイル {/* #files */}
 
-設定された値は JSON ファイルに格納されます。Ionic CLI は、通常`~/.ionic/config.json`にグローバル設定ファイルを設定します。通常はプロジェクトのルートディレクトリに `ionic.config.json` という名前で保存されます。
+設定値は JSON ファイルに保存されます。Ionic CLI はグローバル設定とプロジェクトごとの設定を管理します。通常、グローバル設定は `~/.ionic/config.json` に、プロジェクト設定は各プロジェクトのルートにある `ionic.config.json` に保存されます。
 
 CLI は、プロジェクトの設定ファイルおよびグローバル CLI 設定ファイルから設定値を設定・表示するコマンドを提供します。`ionic config --help` を実行するか、[`ionic config get`](./commands/config-get.mdx) および [`ionic config set`](./commands/config-set.mdx) の使用方法に関するドキュメントを参照してください。
 
@@ -181,7 +181,7 @@ package.json
 複数のアプリが含まれているプロジェクトが検出された場合、Ionic CLI は、ルートファイル`ionic.config.json`に設定されているアプリのコンテキスト下で動作します。プロジェクトの選択基準は以下の通りです：
 
 1. もし、グローバル CLI オプション`--project`が指定されている場合、プロジェクトは`projects`オブジェクト内のキーによって検索されます。例えば、`--project=myApp`と指定すると、`myApp`プロジェクトが選ばれます。
-1. もし、CLI がプロジェクト内で実行されていることを検出した場合、`root`キーが設定されているため、該当するプロジェクトが選択されます。例えば、`apps/myOtherApp/src`ディレクトリ内で CLI を使用すると、`myOtherApp`プロジェクトが選択されます。
+1. CLI の実行場所が、いずれかのプロジェクトの `root` キーで指定したパスの配下にあれば、そのプロジェクトを選択します。たとえば `apps/myOtherApp/src` で CLI を実行すると、`myOtherApp` が選ばれます。
 1. `ionic.config.json`に`defaultProject`が指定されている場合、上記の条件が満たされないときには、その指定されたプロジェクトが選ばれます。
 
 ### アプリの追加 {/* #adding-an-app */}

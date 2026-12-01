@@ -122,9 +122,9 @@ import RespondingToInteractionExample from '@site/static/usage/v9/select/basic/r
 
 ## オブジェクト値の参照 {/* #object-value-references */}
 
-Selectの値にオブジェクトを使用する場合、Selectの値のidentityはそのままで、サーバやデータベースから取得したオブジェクトのidentityが変わってしまうことがあります。例えば、希望するオブジェクト値を持つ既存のレコードがSelectに読み込まれたが、新しく取得されたselectオプションのIDが異なる場合、このようなことが起こりえます。その結果、Selectは、元のSelectがそのまま残っているにもかかわらず、全く値がないように見えることになります。
+Select の値にオブジェクトを使う場合、選択済みの値が同じオブジェクトを参照していても、サーバーやデータベースから取得した選択肢は別のオブジェクトを参照することがあります。たとえば、選択済みのオブジェクトを含む既存のレコードを Select に読み込んだ後、選択肢を取得し直すと、同じ内容でも参照が異なることがあります。その結果、元の選択値が残っているのに、何も選択されていないように見えます。
 
-デフォルトでは、Select はオプションが選択されているかどうかを決定するために厳密な等式 (`===`) を使用します。これは、プロパティ名または関数を `compareWith` プロパティに指定することでオーバーライドできます。
+デフォルトでは、Select は厳密等価演算子（`===`）で選択中のオプションを判定します。`compareWith` プロパティにプロパティ名または関数を指定すると、比較方法を変更できます。
 
 ### Using compareWith {/* #using-comparewith */}
 
@@ -206,7 +206,7 @@ import StartEndSlots from '@site/static/usage/v9/select/start-end-slots/index.md
 
 :::important
 
-select option のリッチコンテンツはデフォルトで無効です。[グローバル Ionic config](../developing/config.mdx#ionicconfig) で [`innerHTMLTemplatesEnabled`](../developing/config.mdx#global-config) を `true` に設定してください。無効な場合、option 内のマークアップはプレーンテキストとして扱われます。カスタム HTML を有効にする際のサニタイズについては、[セキュリティ](../techniques/security.mdx)を参照してください。
+Select の選択肢では、デフォルトでリッチコンテンツが無効です。有効にするには、[`innerHTMLTemplatesEnabled`](../developing/config.mdx#ionicconfig) を `true` に設定します。この設定は[グローバルな Ionic 設定](../developing/config.mdx#global-config)で行います。無効な場合、選択肢内のマークアップはプレーンテキストとして扱われます。カスタム HTML を有効にする際のサニタイズについては、[セキュリティ](../techniques/security.mdx)を参照してください。
 
 :::
 
@@ -273,7 +273,7 @@ import TypeaheadExample from '@site/static/usage/v9/select/typeahead/index.mdx';
 
 ## Helper & Error Text {/* #helper--error-text */}
 
-ヘルパーテキストとエラーテキストは、`helperText`と`errorText`プロパティを使用してセレクト内で使用できます。エラーテキストは、`ion-invalid`と`ion-touched`クラスが`ion-select`に追加されていない限り表示されません。これにより、ユーザーがデータを入力する前にエラーが表示されることはありません。
+Select には `helperText` と `errorText` プロパティで補足説明とエラーテキストを設定できます。エラーテキストは `ion-invalid` と `ion-touched` の両方のクラスを `ion-select` に追加したときだけ表示されます。これにより、ユーザーが入力する機会を得る前にエラーが表示されるのを防ぎます。
 
 Angularでは、これはフォームバリデーションによって自動的に行われます。JavaScript、React、Vueでは、独自のバリデーションに基づいてクラスを手動で追加する必要があります。
 

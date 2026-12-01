@@ -74,7 +74,7 @@ import Justify from '@site/static/usage/v9/toggle/justify/index.mdx';
 
 ## Helper & Error Text {/* #helper--error-text */}
 
-ヘルパーテキストとエラーテキストは、`helperText`と`errorText`プロパティを使用してトグル内で使用できます。エラーテキストは、`ion-invalid`と`ion-touched`クラスが`ion-toggle`に追加されていない限り表示されません。これにより、ユーザーがデータを入力する前にエラーが表示されることはありません。
+Toggle には `helperText` と `errorText` プロパティで補足説明とエラーテキストを設定できます。エラーテキストは `ion-invalid` と `ion-touched` の両方のクラスを `ion-toggle` に追加したときだけ表示されます。これにより、ユーザーが入力する機会を得る前にエラーが表示されるのを防ぎます。
 
 Angularでは、これはフォームバリデーションによって自動的に行われます。JavaScript、React、Vueでは、独自のバリデーションに基づいてクラスを手動で追加する必要があります。
 

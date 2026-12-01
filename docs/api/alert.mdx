@@ -51,7 +51,7 @@ import Controller from '@site/static/usage/v9/alert/presenting/controller/index.
 
 ## Buttons {/* #buttons */}
 
-`buttons` の配列には、各buttonの `text` のプロパティと、オプションで `handler` を利用することができます。 `handler` が `false` を返した場合、buttonがクリックされてもAlertは自動的に解除されません。すべての `buttons` は、左から右にボタン配列に追加された順序で表示されます。 Note: 一番右のボタン(配列の最後の1つ)がメインボタンです。
+`buttons` 配列の各ボタンには `text` を指定し、必要に応じて `handler` を追加できます。`handler` が `false` を返すと、そのボタンをクリックしても Alert は自動で閉じません。ボタンは `buttons` 配列に追加された順に左から右へ並びます。一番右のボタン（配列の最後のボタン）がメインのボタンです。
 
 オプションで、`cancel`のような `role` プロパティをボタンに追加することができます。もし `cancel` ロールがボタンのいずれかに設定されている場合、バックドロップをタップしてアラートが解除されると、キャンセルロールを持つボタンから handler が起動されます。
 
@@ -121,7 +121,7 @@ IonicのAngularアプリを構築する場合、スタイルはグローバル�
 
 Ionicは自動的にアラートの`role`を、入力やボタンがある場合は[`alertdialog`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/alertdialog_role)に、何もない場合は[`alert`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/alert_role)に設定します。
 
-#### Alert の概要 {/* #alert-description */}
+#### Alert の読み上げ用説明 {/* #alert-description */}
 
 Alert に `header` プロパティが定義されている場合、`aria-labelledby` 属性は自動的にヘッダーの ID に設定されます。`header` が定義されていない場合、`subHeader` 要素がフォールバックとして使用されます。同様に、`message` プロパティが定義されている場合は、その要素の ID が `aria-describedby` 属性に自動設定されます。
 
