@@ -186,11 +186,11 @@ The `headingLevel` property is supported starting in Ionic v9.1.
 
 :::
 
-By default, accordion headers are not exposed to assistive technology as headings. Setting the `headingLevel` property on `ion-accordion-group` to a value from `1` to `6` gives each accordion header in the group a heading role with that level. The heading contains the button that expands or collapses the accordion, so screen reader users can jump between accordions using heading navigation.
+By default, accordion headers are not exposed to assistive technology as headings. Setting the `headingLevel` property on `ion-accordion-group` to a value from `1` to `6` gives each accordion header in the group a heading role with that level. When the header is an `ion-item`, the heading contains the button that expands or collapses the accordion, so screen reader users can jump between accordions using heading navigation. Do not place a heading element around or inside the `ion-item` in the `header` slot, as this places one heading inside another.
 
 Choose a level that fits the heading structure of the page. For example, if the accordions are inside a section titled with an `h2`, set `headingLevel` to `3`.
 
-All accordions in a group share the same heading level. A nested accordion group does not inherit the heading level of the group it is inside of, so set `headingLevel` on the nested group as well, usually to one level deeper than the outer group.
+All accordions in a group share the same heading level. A nested accordion group does not inherit the heading level of the group it is inside of, so set `headingLevel` on the nested group as well, usually to one level deeper than the outer group. To expose the header of a single accordion as a heading, place it inside an `ion-accordion-group` and set `headingLevel` on the group.
 
 <Tabs groupId="framework" defaultValue="angular" values={[{ value: 'angular', label: 'Angular' }, { value: 'javascript', label: 'Javascript' }, { value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}>
 
