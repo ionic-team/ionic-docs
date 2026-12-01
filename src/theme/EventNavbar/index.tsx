@@ -10,7 +10,7 @@ import styles from './styles.module.css';
 
 const limitDatetime = '2022-07-09 14:00:00';
 
-function EventNavbar(): JSX.Element {
+function EventNavbar() {
   return (
     new Date().getTime() < new Date(limitDatetime).getTime() && (
       <section className={styles.eventNavbar}>
