@@ -43,7 +43,7 @@ import IsOpen from '@site/static/usage/v9/alert/presenting/isOpen/index.mdx';
 
 ## Controller Alerts {/* #controller-alerts */}
 
-`alertController`は、アラートを表示するタイミングや解除するタイミングをより細かく制御する必要がある場合に使用することができます。
+Alert を開くタイミングや閉じるタイミングを細かく制御したい場合は、`alertController` を使えます。
 
 import Controller from '@site/static/usage/v9/alert/presenting/controller/index.mdx';
 
@@ -93,7 +93,7 @@ Alertは scoped encapsulation を使用しており、実行時に各スタイ�
 }
 ```
 
-[CSS custom properties](#css-custom-properties) は、個々の要素をターゲットにすることなく、アラートのスタイルに使用することができます。
+[CSS Custom Properties](#css-custom-properties) は、個々の要素をターゲットにすることなく、Alert のスタイルに使用することができます。
 
 ```css
 .my-custom-class {
@@ -123,7 +123,7 @@ Ionicは自動的にアラートの`role`を、入力やボタンがある場合
 
 #### Alert の概要 {/* #alert-description */}
 
-アラートに `header` プロパティが定義されている場合、`aria-labelledby` 属性は自動的にヘッダの ID に設定されます。 `header` が定義されていない場合、`subHeader` 要素がフォールバックとして使用されます。同様に、 `aria-describedby` 属性が定義されている場合は、自動的に `message` 要素の ID が設定されます。
+Alert に `header` プロパティが定義されている場合、`aria-labelledby` 属性は自動的にヘッダーの ID に設定されます。`header` が定義されていない場合、`subHeader` 要素がフォールバックとして使用されます。同様に、`message` プロパティが定義されている場合は、その要素の ID が `aria-describedby` 属性に自動設定されます。
 
 ARIAの仕様に合わせるために、アラートには `message` と `header` または `subHeader` を含めることを強くお勧めします。もし `header` や `subHeader` を含めない場合は、`htmlAttributes` プロパティを使用して、説明的な `aria-label` を指定することができます。
 
@@ -183,9 +183,9 @@ const alert = await alertController.create({
 
 </Tabs>
 
-すべてのARIA属性は、アラートの`htmlAttributes`プロパティにカスタム値を定義することで、手動で上書きすることができます。
+すべてのARIA属性は、Alert の`htmlAttributes`プロパティにカスタム値を定義することで、手動で上書きすることができます。
 
-#### Alert Buttons の概要 {/* #alert-buttons-description */}
+#### Alert のボタンの読み上げ用説明 {/* #alert-buttons-description */}
 
 テキストを含むボタンはスクリーンリーダーによって読み取られます。既存のテキスト以外の説明が必要な場合は、ボタンの`htmlAttributes`プロパティに`aria-label`を渡して、ボタンにラベルを設定できます。
 

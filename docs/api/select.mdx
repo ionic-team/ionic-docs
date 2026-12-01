@@ -52,7 +52,7 @@ import LabelSlot from '@site/static/usage/v9/select/label-slot/index.mdx';
 
 ### No Visible Label {/* #no-visible-label */}
 
-表示するラベルが必要ない場合でも、開発者は`aria-label`を指定する必要があります
+ラベルを画面に表示する必要がない場合も、スクリーンリーダーで Select を識別できるように `aria-label` を指定してください。
 
 import NoVisibleLabel from '@site/static/usage/v9/select/no-visible-label/index.mdx';
 
@@ -257,7 +257,7 @@ import CustomToggleIconsExample from '@site/static/usage/v9/select/customization
 
 デフォルトでは、セレクトを開いているとき、トグルアイコンは `md` モードでは自動的に回転し、`ios` モードでは静止します。この動作はCSSを使ってカスタマイズすることができます。
 
-以下の例では[custom `toggleIcon`](#custom-toggle-icons)を使って、`ios`モードでのトグルアイコンの反転動作をより分かりやすく説明しています。
+デフォルトのアイコンは上下対称なので、以下の例では [カスタムの `toggleIcon`](#custom-toggle-icons)を使って、`ios`モードでのトグルアイコンの反転動作をより分かりやすく説明しています。
 
 import IconFlipBehaviorExample from '@site/static/usage/v9/select/customization/icon-flip-behavior/index.mdx';
 

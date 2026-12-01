@@ -25,7 +25,7 @@ Action Sheet は複数の選択肢を表示するダイアログです。アプ�
 
 ## インラインアクションシート (推奨) {/* #inline-action-sheets-recommended */}
 
-`ion-action-sheet` は、テンプレートに直接コンポーネントを記述することで使用することができます。これにより、アクションシートを表示するために配線する必要があるハンドラの数を減らすことができます。
+`ion-action-sheet` はテンプレートに直接記述できます。これにより、Action Sheet を表示するために登録するハンドラを減らせます。
 
 import Trigger from '@site/static/usage/v9/action-sheet/inline/trigger/index.mdx';
 
@@ -33,7 +33,7 @@ import Trigger from '@site/static/usage/v9/action-sheet/inline/trigger/index.mdx
 
 ### `isOpen` を使う {/* #using-isopen */}
 
-`ion-action-sheet` の `isOpen` プロパティは、開発者がアプリケーションの状態からアクションシートの表示状態を制御することを可能にします。つまり、`isOpen`が`true`に設定されるとアクションシートが表示され、`isOpen`が`false`に設定されるとアクションシートは解除されます。
+`ion-action-sheet` の `isOpen` プロパティを使うと、アプリの状態に応じて Action Sheet の表示を制御できます。`isOpen` を `true` にすると Action Sheet が開き、`isOpen` を `false` にすると閉じます。
 
 `isOpen` は一方向のデータバインディングを使うため、Action Sheet を閉じても自動的に `false` には戻りません。`ionActionSheetDidDismiss` または `didDismiss` イベントを受け取ったときに、`isOpen` を `false` に設定してください。これにより、`ion-action-sheet` の内部実装がアプリの状態に強く依存するのを防げます。一方向のバインディングなら、Action Sheet は reactive 変数が返す boolean 値だけを扱います。双方向の場合は、その値に加えて変数自体の有無も扱う必要があり、動作が予測しづらく、デバッグが難しくなることがあります。
 
@@ -41,9 +41,9 @@ import IsOpen from '@site/static/usage/v9/action-sheet/inline/isOpen/index.mdx';
 
 <IsOpen />
 
-## Controller アクションシート {/* #controller-action-sheets */}
+## Controller Action Sheets {/* #controller-action-sheets */}
 
-アクションシートの表示・非表示をより細かく制御したい場合は、`actionSheetController`を使用することができます。
+Action Sheet の表示・非表示をより細かく制御したい場合は、`actionSheetController`を使用することができます。
 
 import Controller from '@site/static/usage/v9/action-sheet/controller/index.mdx';
 
@@ -57,7 +57,7 @@ Buttonは `ActionSheetButton` の `data` プロパティを介してデータを
 
 ## Collecting Role Information on Dismiss {/* #collecting-role-information-on-dismiss */}
 
-`didDismiss` イベントが発生すると、イベント詳細の `data` と `role` フィールドを使用して、アクションシートがどのように却下されたかについての情報を収集することができます。
+`didDismiss` イベントの発生時に、イベント詳細の `data` と `role` フィールドから、Action Sheet がどのように閉じられたかを確認できます。
 
 import RoleInfo from '@site/static/usage/v9/action-sheet/role-info-on-dismiss/index.mdx';
 
@@ -89,7 +89,7 @@ import Styling from '@site/static/usage/v9/action-sheet/theming/styling/index.md
 
 ### CSS Custom Properties {/* #css-custom-properties */}
 
-[CSS custom properties](#css-custom-properties-1) は、個々の要素を対象とすることなく、アクションシートのスタイルに使用することができます。
+[CSS Custom Properties](#css-custom-properties-1) は、個々の要素を対象とすることなく、Action Sheet のスタイルに使用することができます。
 
 import CssCustomProperties from '@site/static/usage/v9/action-sheet/theming/css-properties/index.mdx';
 

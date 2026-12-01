@@ -30,7 +30,7 @@ Angular、React、Vue で `ion-popover` を使用する場合、渡されたコ�
 
 ### いつ使うか {/* #when-to-use */}
 
-ポップオーバーをインラインで使用することは、ポップオーバーを開くためにクリックイベントを明示的に配線したくない場合に便利です。例えば、 `trigger` プロパティを使用して、クリックされたときにポップオーバーを表示するボタンを指定することができます。また、`trigger-action` プロパティを使って、トリガーが左クリックされたとき、右クリックされたとき、ホーバーされたときにポップオーバーを表示するかどうかをカスタマイズすることができます。
+Popover をインラインで使うと、開くためのクリックイベントを明示的に登録せずに済みます。たとえば `trigger` プロパティで、クリックすると Popover が開くボタンを指定できます。`trigger-action` プロパティでは、左クリック、右クリック、ホバーのどの操作で開くかを指定できます。
 
 もし、ポップオーバーの表示と非表示を細かく制御したい場合は、 `popoverController` を使用することをお勧めします。
 
@@ -70,7 +70,7 @@ import IsOpenTrigger from '@site/static/usage/v9/popover/presenting/inline-isope
 
 <IsOpenTrigger />
 
-## ポップオーバー controller {/* #controller-popovers */}
+## Controller Popovers {/* #controller-popovers */}
 
 Ionic Framework からインポートされた `popoverController` を使用することで、`ion-popover` をプログラム的に表示することも可能です。これにより、インラインポップオーバーのカスタマイズ以上に、ポップオーバーを表示するタイミングを完全に制御することができます。
 

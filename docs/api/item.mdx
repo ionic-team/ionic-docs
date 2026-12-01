@@ -158,7 +158,7 @@ import Metadata from '@site/static/usage/v9/item/content-types/metadata/index.md
 
 アクションは、アクティブにすると何かをするインタラクティブな要素です。アイテムは1行に複数のアクションを表示することができます。しかし、開発者は、各アクションのタップターゲットが十分に大きいことを確認する必要があります。
 
-開発者は、[入れ子になったインタラクティブ機能](https://dequeuniversity.com/rules/axe/4.4/nested-interactive)を作成することは避けるべきです。例えば、 `button` プロパティが `true` に設定されている場合、開発者はアイテムのメインコンテンツ内にボタンを追加することを避けるべきです。
+[操作できる要素を入れ子にする](https://dequeuniversity.com/rules/axe/4.4/nested-interactive)と、スクリーンリーダーでの操作に支障が出ることがあります。たとえば Item の `button` プロパティが `true` の場合は、Item のメインコンテンツ内にボタンを追加しないでください。
 
 <BestPracticeFigure
   text={
@@ -196,7 +196,7 @@ import Actions from '@site/static/usage/v9/item/content-types/actions/index.mdx'
 
 ### コントロール {/* #controls */}
 
-コントロールは、チェックボックス、入力、ラジオなどのフォームコンポーネントです。リスト内の各項目は、画面スペースの制約上、最大でも2つのコントロールを持つ必要があります。
+コントロールは、チェックボックス、入力、ラジオなどのフォームコンポーネントです。画面のスペースには限りがあるため、リストの各項目に配置するコントロールは最大 2 つまでにします。
 
 <BestPracticeFigure
   text={

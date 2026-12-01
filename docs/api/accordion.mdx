@@ -38,9 +38,9 @@ import Toggle from '@site/static/usage/v9/accordion/toggle/index.mdx';
 
 :::caution
 
-[Input](./input.mdx) や [Textarea](./textarea.mdx) などの他のコンポーネントが発する `ionChange` イベントのほとんどはバブル化されます。その結果、アコーディオンの中で関連コンポーネントが使用されている場合、これらのイベントはバブルアップし、アコーディオングループの `ionChange` リスナーを発火させます。
+[Input](./input.mdx) や [Textarea](./textarea.mdx) などが発行する `ionChange` イベントの多くはバブリングします。そのため、Accordion 内でこれらのコンポーネントを使うと、そのイベントでも Accordion Group の `ionChange` リスナーが呼び出されます。
 
-アコーディオンの内部で `ionChange` を発する他のコンポーネントを使用する場合は、アコーディオングループの `ionChange` コールバックに、コールバックに渡されたイベントの `target` キーをチェックさせ、`ionChange` がアコーディオングループからのものであり、子孫からのものでないことを確認することをお勧めします。
+Accordion 内で `ionChange` を発行する他のコンポーネントを使う場合は、Accordion Group の `ionChange` コールバックでイベントの `target` を確認し、その `ionChange` が Accordion Group 自身のイベントか、子孫のイベントかを判別することを推奨します。
 
 :::
 
@@ -112,7 +112,7 @@ import ReadonlyGroup from '@site/static/usage/v9/accordion/readonly/group/index.
 
 組み込みの拡張スタイルには、`compact` と `inset` の 2 種類があります。この拡張スタイルは `ion-accordion-group` の `expand` プロパティによって設定されます。
 
-`expand="inset"` の場合、アコーディオングループにはborder radiusが与えられます。 `md` モードでは、アコーディオン全体を開くと下に移動します。
+`expand="inset"` の場合、Accordion Group の角が丸くなります。`md` モードでは、Accordion を開くと全体が下に移動します。
 
 import ExpansionStyles from '@site/static/usage/v9/accordion/customization/expansion-styles/index.mdx';
 

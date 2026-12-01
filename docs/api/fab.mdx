@@ -1,6 +1,6 @@
 ---
 title: 'ion-fab'
-description: 'Fabs（フローティングアクションボタン）は、1つまたは複数のFabボタンを含むコンテナ要素です。Ionic FrameworkでAndroidおよびiOSアプリを作成する際にion-fabを使用します。'
+description: 'FAB（Floating Action Button）は、1 つ以上の FAB ボタンをまとめるコンテナ要素です。Ionic Framework で Android アプリや iOS アプリを作るときに ion-fab を使えます。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/fab/props.mdx';
@@ -18,7 +18,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Fabは、1つ以上の[fabボタン](./fab-button.mdx)を含むコンテナ要素です。それらはコンテンツと一緒にスクロールしない固定位置に配置されるべきです。Fabは1つのメインFabボタンを持つべきです。また、メインファブボタンがクリックされたときに表示される関連ボタンを含む1つ以上の[fabリスト](./fab-list.mdx)を含むことができます。
+FAB は 1 つ以上の [FAB ボタン](./fab-button.mdx) をまとめるコンテナ要素です。コンテンツと一緒にスクロールしない固定位置に置きます。各 FAB にはメインの FAB ボタンを 1 つ配置します。そのボタンをクリックすると表示される関連ボタンを、1 つ以上の [FAB リスト](./fab-list.mdx) にまとめることもできます。
 
 ## 基本的な使い方 {/* #basic-usage */}
 
@@ -28,7 +28,7 @@ import BasicUsage from '@site/static/usage/v9/fab/basic/index.mdx';
 
 ## List Side {/* #list-side */}
 
-[fabリスト](./fab-list.mdx)コンポーネントの`side`プロパティは、メインfabボタンと相対的に表示される場所を制御します。一つのfabは、`side`の値が全て異なる限り、複数のfabリストを持つことができます。
+[FAB リスト](./fab-list.mdx) の `side` プロパティで、メインの FAB ボタンから見てどの側にリストを表示するかを指定します。`side` の値がそれぞれ異なれば、1 つの FAB に複数の FAB リストを配置できます。
 
 import ListSide from '@site/static/usage/v9/fab/list-side/index.mdx';
 
@@ -44,9 +44,9 @@ import Positioning from '@site/static/usage/v9/fab/positioning/index.mdx';
 
 ### セーフエリア {/* #safe-area */}
 
-`ion-header`コンポーネントや`ion-footer`コンポーネントがない場合、fabはデバイスのノッチやステータスバー、その他のデバイスUIで覆われている可能性があります。このような場合、上下の [safe area](../theming/advanced.mdx#safe-area-padding) は考慮されません。これは [`--ion-safe-area-(dir)`変数](../theming/advanced.mdx#application-variables) を使って調整することができます。
+`ion-header`コンポーネントや`ion-footer`コンポーネントがない場合、FAB はデバイスのノッチやステータスバー、その他のデバイスUIで覆われている可能性があります。このような場合、上下の [safe area](../theming/advanced.mdx#safe-area-padding) は考慮されません。これは [`--ion-safe-area-(dir)`変数](../theming/advanced.mdx#application-variables) を使って調整することができます。
 
-`vertical`を`"top"`に設定したfabを `ion-header` なしで使用する場合は、上マージンを設定する必要があります：
+`ion-header` がなく、FAB の `vertical` が `"top"` の場合は、上側のマージンを設定します。
 
 ```css
 ion-fab {
@@ -54,7 +54,7 @@ ion-fab {
 }
 ```
 
-また、`ion-footer`なしで`vertical`を`"bottom"`に設定したfabを使用する場合は、下マージンを設定する必要があります：
+`ion-footer` がなく、FAB の `vertical` が `"bottom"` の場合は、下側のマージンを設定します。
 
 ```css
 ion-fab {
@@ -62,7 +62,7 @@ ion-fab {
 }
 ```
 
-`ion-header` (`vertical` が `"top"` に設定されたファブの場合) または `ion-footer` (`vertical` が `"bottom"` に設定されたファブの場合) がある場合、ファブはヘッダまたはフッタからの相対位置に配置されるため、CSS の調整は必要ありません。
+`vertical` が `"top"` の FAB に対して `ion-header` がある場合や、`vertical` が `"bottom"` の FAB に対して `ion-footer` がある場合は、ヘッダーまたはフッターを基準に FAB が配置されるため、CSS の調整は不要です。
 
 import SafeArea from '@site/static/usage/v9/fab/safe-area/index.mdx';
 
@@ -70,7 +70,7 @@ import SafeArea from '@site/static/usage/v9/fab/safe-area/index.mdx';
 
 ### 無限リストとの相対関係 {/* #relative-to-infinite-list */}
 
-無限にスクロールするリストなど、ビューに多くのインタラクティブ要素が含まれるシナリオでは、フローティングアクションボタン(FAB)がDOM内のすべてのアイテムの下に配置されていると、ユーザーがフローティングアクションボタンに移動するのが難しい場合があります。
+無限スクロールのリストなど、操作できる要素が多い画面で Floating Action Button（FAB）が DOM 内の全項目の後にあると、ユーザーが FAB にたどり着きにくい場合があります。
 
 [Content](./content.mdx)の `fixedSlotPlacement` プロパティを `before` に設定することで、FABはDOM内のメインコンテンツの前に配置されます。これにより、他のインタラクティブ要素がフォーカスを受ける前にFABがキーボードフォーカスを受けるようになり、ユーザがFABにアクセスしやすくなります。
 
@@ -80,7 +80,7 @@ import BeforeContent from '@site/static/usage/v9/fab/before-content/index.mdx';
 
 ## ボタンサイズ {/* #button-sizing */}
 
-メインファブボタンの `size` プロパティを `"small"` に設定すると、ミニサイズで描画されます。なお、このプロパティは内側のファブボタンで使用した場合は効果がありません。
+メインの FAB ボタンの `size` を `"small"` にすると、小さいサイズで表示されます。内側の FAB ボタンにはこのプロパティは効きません。
 
 import ButtonSizing from '@site/static/usage/v9/fab/button-sizing/index.mdx';
 

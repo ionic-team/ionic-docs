@@ -16,7 +16,7 @@ import { isPlatform } from '@ionic/vue';
 isPlatform('ios'); // returns true when running on a iOS device
 ```
 
-ユーザー実行しているプラットフォームに応じて、isPlatform（platformName）は true または false を返します。 同じアプリが複数のプラットフォーム名に対して true を返す場合があることに注意してください。 たとえば、iPad から実行するアプリは、mobile、ios、ipad、および tablet のプラットフォーム名に対して true を返します。 さらに、アプリが Cordova から実行されている場合、cordova も true になります。
+isPlatform(platformName) は、アプリが動作しているプラットフォームに応じて true または false を返します。同じアプリでも複数のプラットフォーム名に対して true を返すことがあります。たとえば iPad 上のアプリでは、mobile、ios、ipad、tablet が true になります。Cordova 上で動作していれば、cordova も true になります。
 
 ## getPlatforms {/* #getplatforms */}
 

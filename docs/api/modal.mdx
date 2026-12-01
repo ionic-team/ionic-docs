@@ -40,7 +40,7 @@ import InlineModalIsOpenExample from '@site/static/usage/v9/modal/inline/is-open
 
 <InlineModalIsOpenExample />
 
-## モーダル controller {/* #controller-modals */}
+## Controller Modals {/* #controller-modals */}
 
 `modalController` を使用すると、開発者はプログラムによって `ion-modal` を表示させることができます。開発者は、モーダルの表示と非表示を完全に制御することができます。
 
@@ -92,7 +92,7 @@ import CanDismissPreventSwipeToCloseExample from '@site/static/usage/v9/modal/ca
 
 ### 子コンポーネントでのdismiss動作の変更 {/* #modifying-dismiss-behavior-in-child-components */}
 
-あるシナリオでは、開発者は提示されたモーダルの状態に基づいて `canDismiss` コールバックの動作をカスタマイズする必要があるかもしれません。このカスタマイズは、たとえば、モーダル内のフォームが無効な場合にモーダルが却下されないようにしたい場合に特に便利です。
+表示中のモーダルの状態に応じて、`canDismiss` コールバックの動作を変えたい場合があります。たとえば、モーダル内のフォームに入力エラーがある間は、モーダルを閉じられないようにできます。
 
 このカスタマイズを実現するために、子コンポーネントは、親コンポーネントと通信して `canDismiss` コールバックを管理する条件を更新するために、関数コールバック、イベントエミッション、その他のリアクティビティメカニズムなどのさまざまなテクニックを使用できます。
 

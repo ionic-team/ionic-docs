@@ -31,7 +31,7 @@ Web View は[CORS](../reference/glossary.mdx#cors)を強制するため、外部
 
 Cordova と Capacitor のアプリはローカルの HTTP サーバーでホストされており、`http://` プロトコルとして提供されます。ただし、一部のプラグインは `file://` プロトコルを利用してデバイスファイルにアクセスしようとします。`http://` と `file://` プロトコルの間にある問題を回避するためには、ファイルアクセスするパスをローカルの HTTP サーバに書き換える必要があります。例えば、 `file:///path/to/device/file` はアプリがレンダリングする前に `http://<host>:<port>/<prefix>/path/to/device/file` に書き換えなければなりません。
 
-Capacitor アプリの場合、URI はこのように変換します。
+Capacitor アプリでは、次のようにファイル URI を変換します。
 
 ```javascript
 import { Capacitor } from '@capacitor/core';
