@@ -17,13 +17,13 @@ import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
 // CUSTOM CODE
 import CopyPageButton from 'docusaurus-plugin-copy-page-button/react';
+import {useMarkdownTwin} from '@site/src/utils/markdown-twin';
 // CUSTOM CODE END
 import EditThisPage from '@theme/EditThisPage';
 import type {Props} from '@theme/EditMetaRow';
 
 import LastUpdated from '@theme/LastUpdated';
 
-import globalStyles from '@docusaurus/theme-classic/lib/theme/EditMetaRow/styles.module.css';
 import styles from './styles.module.css';
 
 export default function EditMetaRow({
@@ -32,13 +32,27 @@ export default function EditMetaRow({
   lastUpdatedAt,
   lastUpdatedBy,
 }: Props): ReactNode {
+  // CUSTOM CODE - point the copy button at the page's markdown twin
+  const twinUrl = useMarkdownTwin();
+  const markdownUrl = (pageUrl: string) => {
+    try {
+      const path = twinUrl(new URL(pageUrl).pathname);
+      // Resolve against the page being browsed so a preview deploy links its
+      // own markdown rather than production's.
+      return path ? new URL(path, pageUrl).toString() : pageUrl;
+    } catch {
+      return pageUrl;
+    }
+  };
+  // CUSTOM CODE END
   return (
     <div className={clsx('row', className)}>
       {/* CUSTOM CODE — "Edit this page | Copy page" as peer links on one row */}
       <div
-        className={clsx('col', globalStyles.noPrint, styles.editMetaActions)}>
+        className={clsx('col', styles.noPrint, styles.editMetaActions)}>
         {editUrl && <EditThisPage editUrl={editUrl} />}
         <CopyPageButton
+          markdownUrl={markdownUrl}
           customStyles={{
             container: {className: styles.copyPageContainer},
             button: {className: styles.copyPageButton},
@@ -48,7 +62,7 @@ export default function EditMetaRow({
       {/* CUSTOM CODE END */}
       {/* CUSTOM CODE — wrap the whole column in the conditional, not just its contents */}
       {(lastUpdatedAt || lastUpdatedBy) && (
-        <div className={clsx('col', globalStyles.lastUpdated)}>
+        <div className={clsx('col', styles.lastUpdated)}>
           <LastUpdated
             lastUpdatedAt={lastUpdatedAt}
             lastUpdatedBy={lastUpdatedBy}

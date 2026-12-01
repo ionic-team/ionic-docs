@@ -1,0 +1,90 @@
+---
+title: 'ion-buttons'
+description: "Buttonsコンポーネントは、コンテナ要素です。ツールバーに配置されるボタンはion-buttons要素の中にあるべきで、名前付きスロットを使って配置することができます。"
+---
+
+import Props from '@ionic-internal/component-api/v9/buttons/props.mdx';
+import Events from '@ionic-internal/component-api/v9/buttons/events.mdx';
+import Methods from '@ionic-internal/component-api/v9/buttons/methods.mdx';
+import Parts from '@ionic-internal/component-api/v9/buttons/parts.mdx';
+import CustomProps from '@ionic-internal/component-api/v9/buttons/custom-props.mdx';
+import Slots from '@ionic-internal/component-api/v9/buttons/slots.mdx';
+
+<head>
+  <title>ion-buttons: Toolbar Element with Named Slots for Buttons</title>
+</head>
+
+import EncapsulationPill from '@components/page/api/EncapsulationPill';
+
+<EncapsulationPill type="scoped" />
+
+Buttonsコンポーネントは、コンテナ要素です。 [ツールバー](./toolbar.mdx) の内部で使用し、標準の[ボタン](./button.mdx)、[メニューボタン](./menu-button.mdx)、[戻るボタン](./back-button.mdx)を含むいくつかのタイプのボタンを含めることができる。
+
+## 基本的な使い方 {/* #basic-usage */}
+
+import Basic from '@site/static/usage/v9/buttons/basic/index.mdx';
+
+<Basic />
+
+## Buttons Placement {/* #buttons-placement */}
+
+ツールバー内のボタンは、スロットという名前を使って配置することができます。下図は各スロットの説明です。
+
+| Slot | Description |
+| --- | --- |
+| `start` | Positions to the `left` of the content in LTR, and to the `right` in RTL. |
+| `end` | Positions to the `right` of the content in LTR, and to the `left` in RTL. |
+| `secondary` | Positions element to the `left` of the content in `ios` mode, and directly to the `right` in `md` mode. |
+| `primary` | Positions element to the `right` of the content in `ios` mode, and to the far `right` in `md` mode. |
+
+import Placement from '@site/static/usage/v9/buttons/placement/index.mdx';
+
+<Placement />
+
+## Buttonsのタイプ {/* #types-of-buttons */}
+
+ツールバー内のボタンはデフォルトでクリアスタイルに設定されていますが、ボタンの[`fill`](./button.mdx#fill)プロパティを使用して変更することができます。この例で[戻るボタン](./back-button.mdx)および[メニューボタン](./menu-button.mdx)に含まれるプロパティは表示目的のためのものであり、正しい使用方法についてはそれぞれのドキュメントを参照してください。
+
+import Types from '@site/static/usage/v9/buttons/types/index.mdx';
+
+<Types />
+
+## 折りたたみ可能なボタン {/* #collapsible-buttons */}
+
+ボタンに `collapse` プロパティを設定すると、ヘッダーが折りたたまれたときにボタンが折りたたまれます。これは通常、[折りたたみ可能な大きなタイトル](./title.mdx#collapsible-large-titles)と共に使用します。
+
+:::info
+
+この機能はiOS modeでのみ有効です。
+
+:::
+
+{/* Reuse the playground from the Title directory */}
+
+import CollapsibleLargeTitleButtons from '@site/static/usage/v9/title/collapsible-large-title/buttons/index.mdx';
+
+<CollapsibleLargeTitleButtons />
+
+## Properties {/* #properties */}
+
+<Props />
+
+## イベント {/* #events */}
+
+<Events />
+
+## メソッド {/* #methods */}
+
+<Methods />
+
+## CSS Shadow Parts {/* #css-shadow-parts */}
+
+<Parts />
+
+## CSSカスタムプロパティ {/* #css-custom-properties */}
+
+<CustomProps />
+
+## Slots {/* #slots */}
+
+<Slots />

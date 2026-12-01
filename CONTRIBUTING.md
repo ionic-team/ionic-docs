@@ -8,12 +8,17 @@ Thanks for your interest in contributing to Ionic's documentation! :tada: Check 
 
 - [開発ワークフロー](#development-workflow)
   - [変更のプレビュー](#previewing-changes)
+  - [Checking Links](#checking-links)
   - [ドキュメントのリンティング](#linting-documentation)
   - [スペルチェック](#spell-check)
+  - [Heading IDs](#heading-ids)
 - [Windows での VS Code の使用](#using-vs-code-on-windows)
 - [プロジェクト構造](#project-structure)
   - [ディレクトリ](#directories)
 - [コンテンツ作成](#authoring-content)
+  - [Admonitions](#admonitions)
+  - [Links and Headings](#links-and-headings)
+  - [Playgrounds](#playgrounds)
   - [参照コンテンツ](#reference-content)
 - [翻訳](#translation)
 - [問題報告](#reporting-issues)
@@ -28,23 +33,23 @@ Thanks for your interest in contributing to Ionic's documentation! :tada: Check 
 
 ### Previewing Changes
 
-In order to run the documentation locally, install the dependencies and run the development server:
+In order to run the documentation locally, use Node.js 24 or later, install the dependencies and run the development server:
 
 ```sh
-npm install
+npm ci
 npm start
 ```
 
 #### GitHub トークン
 
-ドキュメンテーションのビルドには、Ionic Framework のリリースノートを取得するために GitHub パーソナルアクセストークンが必要です。ローカルではそれがなくてもビルドは動作します（リリースノートは空になります）が、Vercel のプレビューおよび本番ビルドには必要です。
+The documentation build requires a GitHub Personal Access Token to fetch Ionic Framework release notes. The build still works locally without it, with an empty release notes page, but Vercel preview and production builds fail without it.
 
 **ローカル開発:**
 
 1. 次の条件で[詳細なパーソナルアクセストークン](https://github.com/settings/personal-access-tokens/new)を作成する:
 
-- **リポジトリアクセス**: 公開リポジトリ（読み取り専用）
-- **有効期限**: 366 日（毎年更新）
+   - **リポジトリアクセス**: 公開リポジトリ（読み取り専用）
+   - **有効期限**: 366 日（毎年更新）
 
 2. トークンをシェルのプロファイルに追加します（`~/.zshrc`、`~/.bashrc`、など）：
 
@@ -58,22 +63,32 @@ npm start
 
 1. 上記と同じ設定で、ただし以下の条件で[細かい粒度のパーソナルアクセストークン](https://github.com/settings/personal-access-tokens/new)を作成します:
 
-- **所有者**: ionic-team 組織（あなたの個人アカウントではありません）
+   - **所有者**: ionic-team 組織（あなたの個人アカウントではありません）
 
 2. トークンを Vercel プロジェクトの設定に追加してください:
 
-- Vercel でプロジェクトに移動する
-- **設定 → 環境変数**に移動する
-- `GITHUB_TOKEN`をトークン値で追加する
-- 本番およびプレビュ環境を選択する
+   - Vercel でプロジェクトに移動する
+   - **設定 → 環境変数**に移動する
+   - `GITHUB_TOKEN`をトークン値で追加する
+   - 本番およびプレビュ環境を選択する
 
 3. トークンを有効にするためにプロジェクトを再デプロイする
 
-トークンがないと、ビルドはトークンが欠落していることを示すエラーメッセージとともに失敗します。
+If the token is missing, Vercel builds fail with `GITHUB_TOKEN environment variable is required.`
+
+### Checking Links
+
+The development server does not check for broken links or anchors. Only a build does, and it fails on any it finds. Build the site before pushing a change that adds or moves links or headings:
+
+```sh
+npm run build:preview
+```
+
+This builds the English site only, the same build as a Vercel preview.
 
 ### Linting Documentation
 
-This repository uses [Prettier](https://prettier.io/), an opinionated code formatter, in order to keep consistent formatting throughout the documentation. Run the following command to automatically fix all formatting, and then push any changes:
+This repository uses [ESLint](https://eslint.org/) to catch markup the build cannot check, such as raw links and headings and misaligned JSDoc comments, and [Prettier](https://prettier.io/), an opinionated code formatter, to keep consistent formatting throughout the documentation. Run the following command to report ESLint errors and automatically fix all formatting, and then push any changes:
 
 ```
 npm run lint
@@ -99,17 +114,17 @@ npm run spellcheck
 - A **directory** or anything matching a **regular expression**, update the following file: `cspell.json`
   - For example, we don't want to flag anything inside of code ticks (<code>`</code>) or code blocks (<code>```</code>), so there are regular expressions added to ignore anything inside of these.
 - An **entire line**, add the following comment above it:
-  ```markdown
-  <!-- cspell:disable-next-line -->
+  ```mdx
+  {/* cspell:disable-next-line */}
   ```
 - **Multiple lines**, add comments above and below the lines to be ignored:
 
-  ```markdown
-  <!-- cspell:disable -->
+  ```mdx
+  {/* cspell:disable */}
 
-  <p>Everything inside of these comments will be ignored by the spell checkr. Proofread your own words carefully.</p>
+  <p>Everything inside of these comments will be ignored by the spell checker. Proofread your own words carefully.</p>
 
-  <!-- cspell:enable -->
+  {/* cspell:enable */}
   ```
 
 > [!IMPORTANT]
@@ -124,11 +139,25 @@ Comments disabling the next line or entire sections of documentation are useful 
 
 In general, we should try to avoid ignoring words unless they are technical terms that are used throughout the documentation and wouldn't necessarily make sense formatted as code.
 
+### Heading IDs
+
+Every heading in `docs/` needs an explicit ID, so that renaming the heading doesn't change its anchor and break links to it:
+
+```mdx
+## Basic Usage {/* #basic-usage */}
+```
+
+Run the following command to add IDs to any new headings, and then push the changes. CI fails if a heading is missing one.
+
+```
+npm run heading-ids
+```
+
 ---
 
 ## Using VS Code on Windows
 
-The Ionic docs were originally built in a Mac-based environment, so Mac-focused linting rules apply when committing changes. To contribute on Windows, do the following:
+Prettier expects LF line endings, and CI fails if `npm run lint` changes any file. To contribute on Windows, do the following:
 
 - Configure VS Code to read/save files using line breaks (LF) instead of carriage returns (CRLF). Set it globally by navigating to: Settings -> Text Editor -> Files -> Eol. Set to `\n`.
 - Check that the Git setting `core.autocrlf` is set to `false`: run `git config -l | grep autocrlf`. Switch it to false using: `git config --global core.autocrlf false`.
@@ -140,14 +169,19 @@ Ionic's documentation is built using [Docusaurus](https://docusaurus.io/). The c
 
 ### Directories
 
+- `_templates/` - templates used by `npm run playground:new`
+- `docs/` - content of the current version of the docs
+- `plugins/` - local Docusaurus plugins, such as the one that generates the component API pages
 - `scripts/` - build scripts used to generate markdown or json files
-- `src/` - source code and content of the docs
+- `src/` - source code of the site
   - `components/` - components used across the site
     - `global/` - components used globally
     - `page/` - components used on a single page or in a limited scope
-  - `styles/` - global styles and variables
-    - `components/` - styles split out into the components they target
+  - `css/` - global styles, refer to its [README](src/css/README.md)
+    - `theme/` - overrides for the markup Docusaurus's theme renders
+  - `theme/` - Docusaurus theme components that have been swizzled
 - `static/`
+  - `code/` - StackBlitz project templates used by the playgrounds
   - `demos/` - self-contained demos, optionally presented by pages via `demoUrl` YAML frontmatter
   - `usage/` - playgrounds that can be created by running `npm run playground:new` [(docs)](_templates/README.md#new-playground-template)
 - `versioned_docs/` - versions of the docs created by the docusaurus versioning command
@@ -158,21 +192,88 @@ Ionic's documentation is built using [Docusaurus](https://docusaurus.io/). The c
 The content of the Ionic docs is written as [Markdown](https://commonmark.org/) in `docs/`. Each Markdown file corresponds to a route unless explicitly changed in the frontmatter.
 
 ```
-/docs/                  =>  src/pages/index.md
-/docs/intro/cli         =>  src/pages/intro/cli.md
-/docs/theming/advanced  =>  src/pages/theming/advanced.md
-/docs/theming           =>  src/pages/theming.md
+/docs                   =>  docs/index.mdx
+/docs/intro/cli         =>  docs/intro/cli.mdx
+/docs/theming/basics    =>  docs/theming/basics.mdx
+/docs/v8/intro/cli      =>  versioned_docs/version-v8/intro/cli.mdx
 ```
 
-You can make copy edits to the site by [editing the Markdown files directly on GitHub](https://help.github.com/articles/editing-files-in-another-user-s-repository/). In your pull request, please explain what was missing from or inaccurate about the content.
+`/docs` maps to `docs/index.mdx` through `slug: /` in its frontmatter. Older versions live in `versioned_docs/` and are served under their version, such as `/docs/v8/`.
+
+Every page needs a `description` in its frontmatter. Docusaurus uses it for the meta description, link previews, and llms.txt, and `npm run lint` flags a page without one. Files and folders whose names start with `_` are not pages, so use that prefix for a file that other pages only import, such as `developing/config/_global.mdx`.
+
+The frontmatter `title` names the page everywhere: its heading, the sidebar, cards, and link previews. To show a longer title only in search results and the browser tab, put it in `<head>`, such as `<head><title>ion-button: Style Buttons with Custom CSS Properties</title></head>`. A description in `<head>` has no such use, since Docusaurus only reads it from the frontmatter.
+
+Versions listed in [`versions.json`](versions.json) are actively maintained. If your change also applies to one of them, make the same change in its `versioned_docs/version-<name>/` folder. Versions listed in [`versionsArchived.json`](versionsArchived.json) are frozen deployments that are no longer built, so changes to their folders never reach the site.
+
+Markdown links resolve within their own version, but JSX paths such as `<Link to>` and `useBaseUrl` do not. In an older version, prefix them with the version, such as `<Link to="/v8/api/note">`.
+
+You can make copy edits to the site by [editing the Markdown files directly on GitHub](https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files). In your pull request, please explain what was missing from or inaccurate about the content.
+
+### Admonitions
+
+Give an admonition a title with square brackets. The older `:::note My Title` form renders as plain text with no build error, so CI fails on it:
+
+```mdx
+:::note[My Title]
+
+Content
+
+:::
+```
+
+Keep the blank lines after the opening marker, before the closing `:::`, and after it. `npm run lint` puts each paragraph on one line, so without them it merges the markers into the surrounding text and the admonition renders as plain text.
+
+### Links and Headings
+
+Use Markdown for links and headings whenever possible. When you need JSX, such as inside a component prop or in `src/`, use the Docusaurus components instead of raw HTML:
+
+- [`<Link>`](https://docusaurus.io/docs/docusaurus-core#link) from `@docusaurus/Link` instead of `<a>`. It handles the base URL and locale, and opens external URLs in a new tab with `rel="noopener noreferrer"`.
+- [`<Heading>`](https://docusaurus.io/docs/api/misc/@docusaurus/eslint-plugin/prefer-docusaurus-heading) from `@theme/Heading` instead of `<h2>` to `<h6>`.
+
+Link to another doc by its relative file path, with the extension, such as `[Accordion](./accordion.mdx)` or `[Config](../developing/config.mdx)`. Docusaurus resolves it to the page in the same version, the build fails if the file doesn't exist, and editors can follow it to the file. A JSX prop such as `href` skips that step, so use the URL path without `/docs` or an extension instead: `/api/accordion`, or `/v8/api/accordion` on a v8 page. In either form, don't link to a doc by its full `ionicframework.com/docs` URL, which always opens the current version. `npm run lint` flags a link that doesn't follow this, though it only catches a full URL in a Markdown link.
+
+The build only checks links and anchors that go through Markdown or these components. A raw `<a href>` to a page that doesn't exist builds without errors, and a raw heading's `id` can't be used as a link target.
+
+Markup inside code samples is exempt, since it's example code rather than part of the page. CI fails on a raw `<a>` or heading anywhere else. To check before pushing, run:
+
+```
+npm run lint
+```
+
+### Playgrounds
+
+A playground is the interactive example on a component page. It shows a live demo that switches between iOS and Material Design modes, the code for JavaScript, Angular, React and Vue, and a button to open the example in StackBlitz.
+
+Each playground is a folder in `static/usage/<version>/<component>/<example>/`:
+
+- `demo.html`: the live demo, so update it along with the framework code
+- `javascript.md`, `react.md`, `vue.md` and `angular/`: the code shown for each framework
+- `index.mdx`: renders the `Playground` component with those files
+
+Run the following command to generate a playground, and then import its `index.mdx` into the page:
+
+```
+npm run playground:new
+```
+
+```mdx
+import Basic from '@site/static/usage/v9/button/basic/index.mdx';
+
+<Basic />
+```
+
+For the generator's prompts, refer to the [playground template docs](_templates/README.md#new-playground-template). For the `Playground` options, refer to its [README](src/components/global/Playground/README.md).
 
 ### Reference Content
 
 The Markdown in `docs/` does not only contain manually written markdown files:
 
-- Paths matching `/docs/api/*` are built from the [Ionic Framework](https://github.com/ionic-team/ionic) source code
-- Paths matching `/docs/native/*` are built from the [Ionic Native](https://github.com/ionic-team/ionic-native) source code
+- The properties, events, methods, and other API tables on `/docs/api/*` pages are built from the [Ionic Framework](https://github.com/ionic-team/ionic-framework) source code
+- Paths matching `/docs/native/*` are built from the [Capacitor plugins](https://github.com/ionic-team/capacitor-plugins) READMEs
 - Paths matching `/docs/cli/commands/*` are built from the [Ionic CLI](https://github.com/ionic-team/ionic-cli) source code
+
+The `native/` and `cli/commands/` pages are generated when you run `npm start` or build the site, and they are not committed. To change them, edit the plugin's README in [capacitor-plugins](https://github.com/ionic-team/capacitor-plugins) or the command's source in [ionic-cli](https://github.com/ionic-team/ionic-cli).
 
 ## Translation
 
@@ -184,7 +285,7 @@ _Please submit translation issues to the Crowdin page and not the Ionic Docs Git
 
 <!-- cspell:disable-next-line -->
 
-The Japanese translation of the docs were built by an independent team, lead by [rdlabo](https://github.com/rdlabo) and can be found and contributed to on the [ionic-jp group's `ionic-docs` project page](https://github.com/ionic-jp/ionic-docs).
+The Japanese translation of the docs were built by an independent team, led by [rdlabo](https://github.com/rdlabo) and can be found and contributed to on the [ionic-jp group's `ionic-docs` project page](https://github.com/ionic-jp/ionic-docs).
 
 ## Reporting Issues
 
@@ -195,7 +296,7 @@ If the issue you're reporting is a bug, please be sure it is an issue with the I
 - Steps to reproduce
 - Expected behavior
 - OS and browser versions
-- If possible, a demo repo or CodePen/CodeSandbox
+- If possible, a demo repo or StackBlitz
 
 > [!NOTE]
 > Some [reference content](#reference-content) is pulled from other Ionic repos. In that case, please submit your issue on the docs repo with a link to the repo where the content lives.
@@ -206,37 +307,133 @@ If the issue you're reporting is a bug, please be sure it is an issue with the I
 
 When submitting pull requests, please keep the scope of your change contained to a single feature or bug. When in doubt, err on the side of smaller pull requests. If your pull request is a new feature, we would recommend opening an issue first to come to an agreement about the feature before putting in significant time.
 
+Title your pull request in the [Conventional Commits](https://www.conventionalcommits.org/) format, such as `docs(button): add an icon-only example`. Pull requests are squash merged, so the title becomes the commit message on `main`.
+
+Each pull request gets a Vercel preview deployment. Use it to check your change on the built site.
+
 ---
 
 ## Deploying
 
 The Ionic documentation's `main` branch is deployed automatically and separately from the [Ionic site](https://github.com/ionic-team/ionic-site) itself. The Ionic site then uses a proxy for paths under `/docs` to request the deployed documentation.
 
-### バージョンのアーカイブ {/* #archiving-a-version */}
+### バージョンのアーカイブ
 
-アーカイブされたバージョンは、毎回`main`デプロイごとに再構築されるのではなく、凍結された Vercel デプロイメントから提供されるため、ビルド時間とメモリ使用量を低く抑えられます。これを制御するファイルは 2 つあります：
+Archived versions are served from a frozen Vercel deployment instead of being rebuilt on every `main` deploy, which keeps build times and memory usage low. That deployment is a full snapshot of the site, so it serves every version that was in the build. Two files control this:
 
-- [`versions.json`](./versions.json)：Docusaurus が毎回のデプロイで再構築するバージョンをリストします。
+- [`versions.json`](./versions.json): lists the older versions Docusaurus rebuilds on every deploy. It does not include the current version, which is built from `docs/` and takes its label from `versions.current` in `docusaurus.config.js`.
 - [`versionsArchived.json`](./versionsArchived.json)：各アーカイブされたバージョンを、バージョンピッカーがリンクする固定されたデプロイ URL にマッピングします。
 
-アーカイブされた URL は、そのバージョンを*含む*ビルドを指す必要があるので、まずビルドを作成し、それから`versionsArchived.json`に移動します:
+The docs keep the current version plus one older version rebuildable, so each major release archives one version and involves two different version numbers. The steps below refer to them as:
 
-1. **バージョンをビルドします。** `versions.json` にあることを確認してください。すでにアーカイブされているバージョンを更新する場合は、`versionsArchived.json` から取り出して `versions.json` に戻します。コミットしてプッシュし、Vercel にデプロイさせます。
-2. **デプロイをプロモートします。** Vercel ダッシュボードでそのデプロイを開き、**本番にプロモート**してクリーンアップされないようにします。ビルドが完了するまで再度プッシュしないでください。さもないとキャンセルされる場合があります。
-3. **URL をコピーします。** デプロイのユニークな `ionic-docs-<hash>-ionic1.vercel.app` URL を使用し、ブランチや本番エイリアスは使用しないでください。
-4. **アーカイブします。** `versions.json` からバージョンを削除し、`/docs/<version>` を追加して末尾のスラッシュなしで `versionsArchived.json` に追加します（末尾のスラッシュは一瞬の 404 フラッシュを引き起こします）。
+- `<archiving>`: the version being frozen and removed from `versions.json`.
+- `<last-current>`: the version that just stopped being current and moved into `versions.json`. It is not being archived, but step 1 has to account for it.
+
+For example, when `v9` becomes current: `v8` is `<last-current>` and `v7` is `<archiving>`.
+
+The archived URL has to point at a build that _included_ `<archiving>`, so you build it first, then move it to `versionsArchived.json`:
+
+1. **Check the `vercel.json` redirects.** The frozen deployment bakes in whatever `vercel.json` looked like at build time, and it serves every version in that build. Any `:version(...)` group missing a version therefore stays broken on that host for good. Make sure the groups already list `<last-current>`, which is the one most likely to be missing since it only just moved into `versions.json`. The `angular`, `react`, `vue` and `javascript` landing pages each need a group, as no version ships an index page for them:
 
    ```json
    {
-     "v6": "https://ionic-docs-<hash>-ionic1.vercel.app/docs/v6"
+     "source": "/docs/:version(v6|v7|<last-current>)/angular",
+     "destination": "/docs/:version/angular/overview"
+   },
+   {
+     "source": "/docs/:version(<last-current>)/javascript",
+     "destination": "/docs/:version/javascript/overview"
    }
    ```
 
-5. **PR を開きます。** マージされると、バージョンピッカーはアーカイブへのリンクになり、`main`そのバージョンのビルドを停止します。
+   The groups accumulate, so existing entries stay in place whether or not that version is archived and you are only ever adding to them. The `javascript` group only covers versions that have a `javascript/` section.
 
-削除されたバージョンは`versioned_docs/`と`versioned_sidebars/`の内容を保持しているため、`versions.json`に戻すことでいつでも再構築できます。
+Everything from here on refers to `<archiving>`:
 
-> [!注意]
+2. **Build `<archiving>`.** Make sure it is in `versions.json`. If you are refreshing an already-archived version, move it out of `versionsArchived.json` and back into `versions.json`, and add it back to the generation scripts in step 10. Commit, push and let Vercel deploy.
+3. **Promote the deployment.** In the Vercel dashboard, open that deployment and **Promote to Production** so it does not get cleaned up. Wait for the build to finish before pushing again, or it may get canceled.
+4. **Copy its URL.** Use the deployment's unique `ionic-docs-<hash>-ionic1.vercel.app` URL, not the branch or production alias.
+5. **Archive it.** Remove `<archiving>` from `versions.json`, then add it to `versionsArchived.json` with `/docs/<archiving>` appended and no trailing slash (a trailing slash causes a brief 404 flash):
+
+   _`versions.json`_
+
+   ```diff
+    [
+   -  "v8",
+   -  "<archiving>"
+   +  "v8"
+    ]
+   ```
+
+   _`versionsArchived.json`_
+
+   ```json
+   {
+     "<archiving>": "https://ionic-docs-<hash>-ionic1.vercel.app/docs/<archiving>",
+     "v6": "https://ionic-docs-lq0if04rc-ionic1.vercel.app/docs/v6",
+     "v5": "https://ionic-docs-5utg8ms4c-ionic1.vercel.app/docs/v5"
+   }
+   ```
+
+6. **Update `.prettierignore`.** Add the archived version folders to the archived versions group to keep Prettier from formatting generated files:
+
+   ```
+   static/usage/<archiving>
+   versioned_docs/version-<archiving>
+   ```
+
+7. **Update `cspell.json`.** Add the archived version to the `ignorePaths` array so the spell checker skips generated files:
+
+   ```diff
+   "ignorePaths": [
+     ...
+     "versioned_docs/version-v5",
+     "versioned_docs/version-v6",
+   + "versioned_docs/version-<archiving>"
+   ]
+   ```
+
+8. **Update `renovate.json`.** Add the archived version's StackBlitz examples to `ignorePaths` so Renovate stops opening dependency PRs against frozen examples:
+
+   ```diff
+   "ignorePaths": [
+     "static/code/stackblitz/v6/**",
+   + "static/code/stackblitz/<archiving>/**"
+   ]
+   ```
+
+   Then remove that version's `@ionic/` `allowedVersions` rule from `packageRules`, since it no longer has anything to match.
+
+9. **Update the playground generator.** Remove `<archiving>` from the version choices in [`_templates/playground/new/index.js`](./_templates/playground/new/index.js) so `npm run playground:new` stops offering a version that is no longer built. The choices are bare numbers, without the `v`:
+
+   ```diff
+   -              choices: ['<archiving>', '8', '9'],
+   +              choices: ['8', '9'],
+   ```
+
+10. **Update the generation scripts.** Remove `<archiving>` from the write lists in [`scripts/native.mjs`](./scripts/native.mjs) and [`scripts/cli.mjs`](./scripts/cli.mjs), so every build stops regenerating content for a version served from a frozen deployment. The remaining targets are `docs/` (the current version) and the one older version still in `versions.json`.
+
+    _`scripts/native.mjs`_
+
+    ```diff
+     writeFileSync(`docs/native/${fileName}`, apiContent);
+    -  writeFileSync(`versioned_docs/version-<archiving>/native/${fileName}`, apiContent);
+     writeFileSync(`versioned_docs/version-v8/native/${fileName}`, apiContent);
+    ```
+
+    _`scripts/cli.mjs`_
+
+    ```diff
+     writeFileSync(`docs/${path}`, data);
+    -  writeFileSync(`versioned_docs/version-<archiving>/${path}`, data);
+     writeFileSync(`versioned_docs/version-v8/${path}`, data);
+    ```
+
+11. **Open a PR.** Once merged, the version picker links to the archive and `main` stops building `<archiving>`.
+
+Removed versions keep their authored `versioned_docs/` and `versioned_sidebars/` content, so they can be rebuilt anytime by adding them back to `versions.json`. Their `native/` and `cli/commands/` pages are generated rather than committed, so a rebuild also needs the version back in the write lists from step 10. Without it those sections build empty.
+
+> [!NOTE]
 > Ionic v3 と v4 は別のビルドツールを使用しており、ここでは管理されていません。
 
 ---

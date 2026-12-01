@@ -1,0 +1,204 @@
+---
+title: Build Errors
+description: 'Solve common mistakes that can occur when building apps. View our list of potential build errors then check out our Ionic Documentation for any other questions.'
+---
+
+<head>
+  <title>Build Errors: Learn to Solve Common Mistakes | Ionic Framework</title>
+</head>
+
+## 一般的な間違い {/* #common-mistakes */}
+
+### デコレーターにて丸括弧を忘れる {/* #forgetting-parentheses-on-a-decorator */}
+
+デコレーターはアノテーションの後に丸括弧 `()` を持つべきです。いくつか例を示します: `@Injectable()`, `@Optional()`, `@Input()`, など。
+
+```tsx
+@Directive({
+  selector: 'my-dir',
+})
+class MyDirective {
+  // Wrong, should be @Optional()
+  // @Optional does nothing here, so MyDirective will error if parent is undefined
+  constructor(@Optional parent: ParentComponent) {}
+}
+```
+
+## 一般的なエラー {/* #common-errors */}
+
+### すべてのパラメータを解決できない {/* #cannot-resolve-all-parameters */}
+
+```shell
+Cannot resolve all parameters for 'YourClass'(?). Make sure that all the parameters are decorated with Inject or have valid type annotations and that 'YourClass' is decorated with Injectable.
+```
+
+この例外は Angular が `YourClass` のコンストラクタの 1 つ以上のパラメータについて困惑していることを意味します。[依存性を注入](https://angular.io/docs/ts/latest/guide/dependency-injection.html) するため、Angular は 注入するパラメータの型を知る必要があります。パラメータのクラスを指定することで Angular にこのこと（タイプ）を知らせます。次の点を確認してください:
+
+- パラメータのクラスをインポートします。
+- パラメータに適切な注釈をつけるか、パラメータの型を指定します。
+
+```tsx
+import { MyService } from 'my-service'; // Don't forget to import me!
+
+@Component({
+  template: `Hello World`,
+})
+export class MyClass {
+  // service is of type MyService
+  constructor(service: MyService) {}
+}
+```
+
+コード内の循環参照がこのエラーの原因になることがあります。循環参照は、2 つのオブジェクトが相互に依存していることを意味するため、両方を相互の前に宣言する方法はありません。この問題を回避するには、Angular に組み込まれている[`forwardRef`](https://angular.io/docs/ts/latest/api/core/index/forwardRef-function.html) 関数を使用します。
+
+```ts
+import { forwardRef } from '@angular/core';
+
+@Component({
+  selector: 'my-button',
+  template: `<div>
+    <icon></icon>
+    <input type="button" />
+  </div>`,
+  directives: [forwardRef(() => MyIcon)], // MyIcon has not been defined yet
+}) // forwardRef resolves as MyIcon when MyIcon is needed
+class MyButton {
+  constructor() {}
+}
+
+@Directive({
+  selector: 'icon',
+})
+class MyIcon {
+  constructor(containerButton: MyButton) {} // MyButton has been defined
+}
+```
+
+### No provider for ParamType {/* #no-provider-for-paramtype */}
+
+```shell
+No provider for ParamType! (MyClass -> ParamType)
+```
+
+これは、Angular は注入されるべきパラメータの型を知っているが、注入方法を知らないことを意味する。
+
+パラメータが Service の場合は、指定したクラスがアプリケーションで使用可能な providers のリストに追加されていることを確認します:
+
+```tsx
+import { MyService } from 'my-service';
+
+@Component({
+  templateUrl: 'app/app.html',
+  providers: [MyService], // Don't forget me!
+})
+class MyApp {}
+```
+
+If the parameter is another component or directive (for example, a parent component), adding it to your list of providers will make the error go away, but this will have the same effect as the [Multiple instances of a provider](./runtime.mdx#multiple-instances-of-a-provider) error. You'll be creating a new instance of the component class, and you won't get a reference to the component instance you want. Instead, make sure that the directive or component you expect to be injected is available to your component (e.g. that it is actually a parent if you are expecting it to be a parent). This is probably easiest understood with an example:
+
+```tsx
+@Component({
+  selector: 'my-comp',
+  template: '<p my-dir></p>',
+  directives: [forwardRef(() => MyDir)],
+})
+class MyComp {
+  constructor() {
+    this.name = 'My Component';
+  }
+}
+
+@Directive({
+  selector: '[my-dir]',
+})
+class MyDir {
+  constructor(c: MyComp) {
+    // <-- This is the line of interest
+
+    // Errors when directive is on regular div because there is no MyComp in the
+    // component tree so there is no MyComp to inject
+    console.log("Host component's name: " + c.name);
+  }
+}
+
+@Component({
+  template:
+    '<my-comp></my-comp>' + // No error in MyDir constructor, MyComp is parent of MyDir
+    '<my-comp my-dir></my-comp>' + // No error in MyDir constructor, MyComp is host of MyDir
+    '<div my-dir></div>', // Errors in MyDir constructor
+  directives: [MyComp, MyDir],
+})
+class MyApp {}
+```
+
+以下に、使用可能な注入するものの図を示します:
+
+```
+                 +-------+
+                 |  App  |
+                 +---+---+
+                     |
+       +-------------+------------+
+       |                          |
++------+------+          +--------+--------+
+| Div (MyDir) |          | MyComp (MyDir)  |  <- MyComp can be injected
++-------------+          +--------+--------+
+       ^                          |
+No MyComp to inject        +------+------+
+                           | P (MyDir)   | <- MyComp can be injected from parent
+                           +-------------+
+```
+
+前の例を拡張するために、コンポーネント/Directive の参照を常に期待しているわけではない場合には、Angular の `@Option` アノテーションを使うことができます:
+
+```tsx
+@Directive({
+  selector: '[my-dir]',
+})
+class MyDir {
+  constructor(@Optional() c: MyComp) {
+    // No longer errors if c is undefined
+    if (c) {
+      console.log(`Host component's name: ${c.name}`);
+    }
+  }
+}
+```
+
+### 既知のプロパティではないため、`propertyName` にバインドできない {/* #cant-bind-to-propertyname-since-it-isnt-a-known-property */}
+
+```shell
+Can't bind to 'propertyName' since it isn't a known property of the 'elementName' element and there are no matching directives with a corresponding property
+```
+
+これは、そのプロパティを持たない要素にプロパティをバインドしようとしたときに発生します。要素がコンポーネントの場合、または要素に 1 つ以上の Directive がある場合、コンポーネントも Directive もそのプロパティを持ちません。
+
+```html
+<!-- div doesn't have a 'foo' property -->
+<div [foo]="bar"></div>
+```
+
+### ControlContainer の Provider がない {/* #no-provider-for-controlcontainer */}
+
+```shell
+No provider for ControlContainer! (NgControlName -> ControlContainer)
+```
+
+このエラーは、上記の `No provider` エラーのより具体的なバージョンです。これは、親の [NgForm](https://angular.io/docs/ts/latest/api/forms/index/NgForm-directive.html) または NgFormModel を指定せずに NgControlName などのフォームコントロールを使用した場合に発生します。ほとんどの場合、これはフォームコントロールが実際のフォーム要素内にあることを確認することで解決できます。NgForm はセレクタとして `form` を使用するので、これは新しい NgForm をインスタンス化します:
+
+```tsx
+@Component({
+  template:
+  '<form>' +
+  '<input ngControl="login">' +
+  '</form>'
+})
+```
+
+### コンポーネントファクトリがない {/* #no-component-factory-found */}
+
+```shell
+No component factory found for <component name>
+```
+
+このエラーは、ngModule にインポートおよび追加されていない Component、Provider Pipe、Directive を使用しようとしたときに発生します。新しい Component、Provider、Pipe、Directive をアプリケーションに追加する場合は必ず、Angular がそれを使えるようにするために、`src/app/app.module.ts` ファイル内の `ngModule` に追加する必要があります。このエラーを修正するには、問題の Component、Provider、Pipe、Directive を app.module ファイルにインポートし、Provider の場合は `providers` 配列に追加、Component、Pipe、Directive の場合は宣言配列と `entryComponents` 配列の両方に追加します。

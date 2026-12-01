@@ -1,66 +1,108 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:base", ":semanticCommitTypeAll(chore)"],
+  "extends": [
+    "config:recommended", 
+    ":semanticCommitTypeAll(chore)"
+  ],
+  "description": "Renovate may only open or update PRs on weekdays, 6-10am ET.",
+  "timezone": "America/New_York",
+  "minimumReleaseAge": "3 days",
+  "schedule": ["* 6-10 * * 1-5"],
+  "semanticCommits": "enabled",
+  "rebaseWhen": "never",
+  "platformAutomerge": false,
+  "lockFileMaintenance": {
+    "description": "Refreshes package-lock.json weekly, so indirect dependencies stay current within their ranges. It runs before 4am ET on Mondays so it lands before the weekday updates instead of competing with them.",
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["before 4am on monday"]
+  },
+  "includePaths": [
+    "package.json",
+    "static/code/stackblitz/**/*/package.json", 
+    ".github/workflows/**"
+  ],
+  "ignorePaths": [
+    "static/code/stackblitz/v6/**", 
+    "static/code/stackblitz/v7/**"
+  ],
   "packageRules": [
     {
-      "matchPackagePatterns": ["@ionic/"],
+      "matchPackageNames": ["@ionic/**"],
       "minimumReleaseAge": "0 days",
       "groupName": "ionic",
-      "schedule": ["every weekday before 11am"]
+      "matchFileNames": ["static/code/stackblitz/**"]
     },
     {
-      "matchPackagePatterns": ["@angular/",  "@angular-devkit/"],
+      "description": "Angular majors land on a fixed cadence, so this group is restricted to the 1st of each month, 6-10am ET.",
+      "matchPackageNames": ["@angular/**", "@angular-devkit/**"],
       "groupName": "angular",
-      "schedule": ["on the first day of the month"]
+      "schedule": ["* 6-10 1 * *"],
+      "matchFileNames": ["static/code/stackblitz/**"]
+    },
+    {
+      "matchPackageNames": ["react", "react-dom"],
+      "groupName": "react",
+      "matchFileNames": ["static/code/stackblitz/**"]
     },
     {
       "matchPackageNames": ["react-router", "react-router-dom"],
       "groupName": "react-router",
-      "allowedVersions": "^5.0.0"
-    },
-    {
-      "matchPackageNames": ["react", "react-dom"],
-      "groupName": "react"
+      "matchFileNames": ["static/code/stackblitz/**"]
     },
     {
       "matchPackageNames": ["vite", "vite-plugin-static-copy"],
       "groupName": "vite-html",
-      "matchFileNames": [
-        "static/code/stackblitz/**/html/package.json"
-      ]
+      "matchFileNames": ["static/code/stackblitz/**/html/package.json"]
     },
     {
       "matchPackageNames": ["vite", "@vitejs/plugin-react"],
       "groupName": "vite-react",
-      "matchFileNames": [
-        "static/code/stackblitz/**/react/package.json"
-      ]
+      "matchFileNames": ["static/code/stackblitz/**/react/package.json"]
     },
     {
       "matchPackageNames": ["vite", "@vitejs/plugin-vue"],
       "groupName": "vite-vue",
-      "matchFileNames": [
-        "static/code/stackblitz/**/vue/package.json"
-      ]
+      "matchFileNames": ["static/code/stackblitz/**/vue/package.json"]
     },
     {
-      "matchPackageNames": ["vite"],
-      "allowedVersions": "^7.0.0",
-      "matchFileNames": [
-        "static/code/stackblitz/**/html/package.json",
-        "static/code/stackblitz/**/react/package.json",
-        "static/code/stackblitz/**/vue/package.json"
-      ]
-    },
-    {
-      "matchPackageNames": ["@vitejs/plugin-react"],
+      "description": "Ionic 8 supports React Router 5.",
+      "matchPackageNames": ["react-router", "react-router-dom"],
       "allowedVersions": "^5.0.0",
-      "matchFileNames": [
-        "static/code/stackblitz/**/react/package.json"
-      ]
+      "matchFileNames": ["static/code/stackblitz/v8/react/package.json"]
     },
     {
-      "matchPackagePatterns": ["@ionic/"],
+      "description": "Ionic 9 supports React Router 6.",
+      "matchPackageNames": ["react-router", "react-router-dom"],
+      "allowedVersions": "^6.0.0",
+      "matchFileNames": ["static/code/stackblitz/v9/react/package.json"]
+    },
+    {
+      "description": "Ionic 8 supports Angular v16 through v20.x.",
+      "matchPackageNames": ["@angular/**", "@angular-devkit/**"],
+      "allowedVersions": "<21.0.0",
+      "matchFileNames": ["static/code/stackblitz/v8/angular/package.json"]
+    },
+    {
+      "description": "Ionic 9 supports Angular v18 through v22.x.",
+      "matchPackageNames": ["@angular/**", "@angular-devkit/**"],
+      "allowedVersions": "<23.0.0",
+      "matchFileNames": ["static/code/stackblitz/v9/angular/package.json"]
+    },
+    {
+      "description": "Angular 20 requires typescript >=5.8 <6.0.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.0.0",
+      "matchFileNames": ["static/code/stackblitz/v8/angular/package.json"]
+    },
+    {
+      "description": "Angular 22 requires typescript >=6.0 <6.1.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7.0.0",
+      "matchFileNames": ["static/code/stackblitz/v9/angular/package.json"]
+    },
+    {
+      "matchPackageNames": ["@ionic/**"],
       "minimumReleaseAge": "0 days",
       "allowedVersions": "^8.0.0",
       "groupName": "ionic",
@@ -72,28 +114,52 @@
       ]
     },
     {
-      "matchPackagePatterns": ["@ionic/"],
+      "matchPackageNames": ["@ionic/**"],
       "minimumReleaseAge": "0 days",
-      "allowedVersions": "^7.0.0",
+      "allowedVersions": "^9.0.0",
       "groupName": "ionic",
       "matchFileNames": [
-        "static/code/stackblitz/v7/angular/package.json",
-        "static/code/stackblitz/v7/html/package.json",
-        "static/code/stackblitz/v7/react/package.json",
-        "static/code/stackblitz/v7/vue/package.json"
+        "static/code/stackblitz/v9/angular/package.json",
+        "static/code/stackblitz/v9/html/package.json",
+        "static/code/stackblitz/v9/react/package.json",
+        "static/code/stackblitz/v9/vue/package.json"
       ]
+    },
+    {
+      "matchPackageNames": ["@docusaurus/**"],
+      "groupName": "docusaurus",
+      "matchFileNames": ["package.json"]
+    },
+    {
+      "description": "Docusaurus 3 supports react 19.",
+      "matchPackageNames": ["react", "react-dom"],
+      "allowedVersions": "<20.0.0",
+      "groupName": "react-root",
+      "matchFileNames": ["package.json"]
+    },
+    {
+      "description": "Docusaurus 3 requires typescript v5.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.0.0",
+      "matchFileNames": ["package.json"]
+    },
+    {
+      "description": "Automerge minor and patch updates to the site and its workflows once CI passes. Majors and 0.x packages, where a minor can break, still need review. The StackBlitz samples are left out because CI does not install or build them.",
+      "matchFileNames": ["package.json", ".github/workflows/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^0/",
+      "automerge": true
+    },
+    {
+      "description": "A Docusaurus update can change how pages render without failing the build, so it still needs review.",
+      "matchPackageNames": ["@docusaurus/**"],
+      "automerge": false
+    },
+    {
+      "description": "CI does not install the StackBlitz samples, so lockfile maintenance leaves their lockfiles alone.",
+      "matchFileNames": ["static/code/stackblitz/**"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "enabled": false
     }
-  ],
-  "dependencyDashboard": true,
-  "minimumReleaseAge": "3 days",
-  "rebaseWhen": "never",
-  "schedule": ["every weekday before 11am"],
-  "semanticCommits": "enabled",
-  "includePaths": [
-    "static/code/stackblitz/**/*/package.json",
-    ".github/workflows/**"
-  ],
-  "ignorePaths": [
-    "static/code/stackblitz/v6/**"
   ]
 }

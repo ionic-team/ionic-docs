@@ -1,0 +1,59 @@
+---
+title: 'ion-backdrop'
+description: 'ion-backdrop is a full screen overlay that sits behind components that transition in on top of content, and can be tapped to dismiss them.'
+---
+
+import Props from '@ionic-internal/component-api/v9/backdrop/props.mdx';
+import Events from '@ionic-internal/component-api/v9/backdrop/events.mdx';
+import Methods from '@ionic-internal/component-api/v9/backdrop/methods.mdx';
+import Parts from '@ionic-internal/component-api/v9/backdrop/parts.mdx';
+import CustomProps from '@ionic-internal/component-api/v9/backdrop/custom-props.mdx';
+import Slots from '@ionic-internal/component-api/v9/backdrop/slots.mdx';
+
+import EncapsulationPill from '@components/page/api/EncapsulationPill';
+
+<EncapsulationPill type="shadow" />
+
+Backdropは、他のコンポーネントをオーバーレイするためフルスクリーンのコンポーネントです。これらは、他のコンテンツの上に遷移するコンポーネントのバックグラウンドで役立ち、そのコンポーネントを削除するために使用できます。
+
+## 基本的な使い方 {/* #basic-usage */}
+
+Backdropは、その後ろのコンテンツをクリックしたりタップしたりするのを防ぎます。デフォルトでは透明なので、下のデモではCSSで見えるようにしています。
+
+import Basic from '@site/static/usage/v9/backdrop/basic/index.mdx';
+
+<Basic />
+
+## スタイリング {/* #styling */}
+
+バックドロップは、CSSプロパティをバックドロップ要素に直接割り当てることで、カスタマイズすることができます。一般的なプロパティには `background-color`, `background`, `opacity` があります。
+
+コンテンツに `z-index` を設定し、背景よりも高い位置に表示させることができます（デフォルトは `2` です）。
+
+import Styling from '@site/static/usage/v9/backdrop/styling/index.mdx';
+
+<Styling />
+
+## プロパティ {/* #properties */}
+
+<Props />
+
+## イベント {/* #events */}
+
+<Events />
+
+## メソッド {/* #methods */}
+
+<Methods />
+
+## CSS Shadow Parts {/* #css-shadow-parts */}
+
+<Parts />
+
+## CSSカスタムプロパティ {/* #css-custom-properties */}
+
+<CustomProps />
+
+## Slots {/* #slots */}
+
+<Slots />

@@ -14,7 +14,7 @@ Vetur
 Wistia
 WCAG
 CDK
-browserslistrc
+
 actionsheet
 fabs
 datetime
@@ -26,7 +26,7 @@ searchbars
 sidemenu
 textarea
 textareas
-ionicframework
+
 appstore
 authed
 autogrow
@@ -43,6 +43,7 @@ fortawesome
 frontmatter
 fullscreen
 geolocation
+headerless
 iconset
 interactives
 isopen
@@ -53,6 +54,8 @@ jsdelivr
 keyframes
 keytool
 lifecycles
+llms
+llmstxt
 localstorage
 mobileweb
 phablet

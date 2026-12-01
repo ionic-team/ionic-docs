@@ -1,0 +1,64 @@
+---
+title: 'ion-breadcrumb'
+description: 'ion-breadcrumb is a single navigation item inside ion-breadcrumbs. It can link elsewhere in an app or be plain text, with an optional icon.'
+---
+
+import Props from '@ionic-internal/component-api/v9/breadcrumb/props.mdx';
+import Events from '@ionic-internal/component-api/v9/breadcrumb/events.mdx';
+import Methods from '@ionic-internal/component-api/v9/breadcrumb/methods.mdx';
+import Parts from '@ionic-internal/component-api/v9/breadcrumb/parts.mdx';
+import CustomProps from '@ionic-internal/component-api/v9/breadcrumb/custom-props.mdx';
+import Slots from '@ionic-internal/component-api/v9/breadcrumb/slots.mdx';
+
+import EncapsulationPill from '@components/page/api/EncapsulationPill';
+
+<EncapsulationPill type="shadow" />
+
+Breadcrumbは、Breadcrumbsコンポーネントの子であり、単一のナビゲーションアイテムです。Breadcrumbは、アプリ内の他の場所にリンクすることも、プレーンテキストにすることもできます。Breadcrumbsは、次のBreadcrumbとの間にセパレータを持ち、オプションでアイコンを含むことができます。
+
+詳細は[Breadcrumbs](./breadcrumbs.mdx)のドキュメントを参照してください。
+
+## Interfaces {/* #interfaces */}
+
+### BreadcrumbCollapsedClickEventDetail {/* #breadcrumbcollapsedclickeventdetail */}
+
+```typescript
+interface BreadcrumbCollapsedClickEventDetail {
+  collapsedBreadcrumbs?: HTMLIonBreadcrumbElement[];
+}
+```
+
+### BreadcrumbCustomEvent {/* #breadcrumbcustomevent */}
+
+必須ではありませんが、より強い型付けのために、このインターフェースを `CustomEvent` インターフェースの代わりに使用することができます。
+
+```typescript
+interface BreadcrumbCustomEvent extends CustomEvent {
+  detail: BreadcrumbCollapsedClickEventDetail;
+  target: HTMLIonBreadcrumbElement;
+}
+```
+
+## Properties {/* #properties */}
+
+<Props />
+
+## イベント {/* #events */}
+
+<Events />
+
+## メソッド {/* #methods */}
+
+<Methods />
+
+## CSS Shadow Parts {/* #css-shadow-parts */}
+
+<Parts />
+
+## CSSカスタムプロパティ {/* #css-custom-properties */}
+
+<CustomProps />
+
+## Slots {/* #slots */}
+
+<Slots />

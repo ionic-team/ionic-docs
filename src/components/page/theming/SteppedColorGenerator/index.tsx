@@ -1,6 +1,5 @@
 import React from 'react';
-import { Component, Element, Listen, State, h } from '@stencil/core';
-import { useEffect, useState } from 'react';
+import { type ComponentProps, useEffect, useState } from 'react';
 import CodeColor from '../CodeColor';
 
 import ColorDot from '../ColorDot';
@@ -10,9 +9,10 @@ import { Color } from '../_utils/color';
 
 import { generateSteppedColors } from '../_utils/index';
 import clsx from 'clsx';
+import Heading from '@theme/Heading';
 import styles from './index.module.scss';
 
-export default function ColorGenerator(props) {
+export default function ColorGenerator(props: ComponentProps<'div'> & { useTextAndBackgroundStepColors?: boolean }) {
   const [backgroundColor, setBackgroundColor] = useState('#ffffff');
   const [textColor, setTextColor] = useState('#000000');
 
@@ -30,10 +30,10 @@ export default function ColorGenerator(props) {
     <div className={clsx(props.className, 'stepped-color-generator')}>
       <div className={clsx(styles.inputRows)}>
         <ColorDot color={backgroundColor} />
-        <h3>Background</h3>
+        <Heading as="h3">Background</Heading>
         <ColorInput color={backgroundColor} setColor={setBackgroundColor} />
         <ColorDot color={textColor} />
-        <h3>Text</h3>
+        <Heading as="h3">Text</Heading>
         <ColorInput color={textColor} setColor={setTextColor} />
       </div>
       <pre className={clsx(styles.codePre)}>

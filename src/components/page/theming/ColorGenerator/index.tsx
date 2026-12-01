@@ -1,16 +1,17 @@
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import React, { Fragment, type ComponentProps, useEffect, useRef, useState } from 'react';
 
 import styles from './styles.module.scss';
 
 import { generateColor } from '../_utils/index';
+import type { GeneratedColorVariable } from '../_utils/color-variables';
 
 import clsx from 'clsx';
 
 import ColorDot from '../ColorDot';
 import ColorInput from '../ColorInput';
 
-const ColorGenerator = (props) => {
-  const [colors, setColors] = useState({
+const ColorGenerator = (props: ComponentProps<'section'>) => {
+  const [colors, setColors] = useState<Record<string, GeneratedColorVariable>>({
     primary: generateColor('#0054e9'),
     secondary: generateColor('#0163aa'),
     tertiary: generateColor('#6030ff'),
@@ -22,7 +23,7 @@ const ColorGenerator = (props) => {
     dark: generateColor('#2f2f2f'),
   });
 
-  const [activeColor, setActiveColor] = useState(null);
+  const [activeColor, setActiveColor] = useState<string | null>(null);
 
   const [cssText, setCssText] = useState('');
 
@@ -34,7 +35,7 @@ const ColorGenerator = (props) => {
   }, [cssText]);
 
   useEffect(() => {
-    setCssText(codeRef.current.textContent);
+    setCssText(codeRef.current?.textContent ?? '');
   }, [colors]);
 
   return (
@@ -44,7 +45,6 @@ const ColorGenerator = (props) => {
           const { tint, shade, value } = color;
           const nameCap = name[0].toUpperCase() + name.substring(1);
 
-          const formattedValue = value.charAt(0) === '#' ? value : '#' + value;
           const isOpen = activeColor === name ? true : false;
 
           return (
@@ -55,13 +55,13 @@ const ColorGenerator = (props) => {
             >
               <div className={styles.titleRow}>
                 <div className={styles.titleRowStart}>
-                  <ColorDot color={formattedValue} />
+                  <ColorDot color={value} />
                   {nameCap}
                 </div>
                 <div className={styles.titleRowEnd}>
                   <ColorInput
                     onClick={(event) => event.stopPropagation()}
-                    color={formattedValue}
+                    color={value}
                     setColor={(color) =>
                       setColors((colors) => {
                         colors[name] = generateColor(color);
@@ -116,7 +116,7 @@ const ColorGenerator = (props) => {
   );
 };
 
-const Caret = (props) => (
+const Caret = (props: ComponentProps<'svg'>) => (
   <svg width="10px" height="6px" viewBox="0 0 10 6" version="1.1" xmlns="http://www.w3.org/2000/svg" {...props}>
     <g
       id="Welcome"

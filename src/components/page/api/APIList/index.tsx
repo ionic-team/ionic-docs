@@ -1,9 +1,11 @@
-import React, { type ReactNode } from 'react';
+import React, { type ComponentProps, type ReactNode } from 'react';
 
+import Link from '@docusaurus/Link';
+import Heading from '@theme/Heading';
 import sidebars from '@site/sidebars';
 import clsx from 'clsx';
 
-function APIList({ sidebar, ...props }): ReactNode {
+function APIList({ sidebar, ...props }: ComponentProps<'div'> & { sidebar?: unknown }): ReactNode {
   return (
     <div {...props} className={clsx(props.className, 'api-list')}>
       {sidebars.api.map((section) => {
@@ -11,14 +13,14 @@ function APIList({ sidebar, ...props }): ReactNode {
 
         return (
           <>
-            <h4>{section.label}</h4>
+            <Heading as="h4">{section.label}</Heading>
             <ul>
               {section.items.map((item) => {
                 return (
                   item &&
                   item.replace && (
                     <li>
-                      <a href={item}>{item.replace('api/', '')}</a>
+                      <Link to={`/${item}`}>{item.replace('api/', '')}</Link>
                     </li>
                   )
                 );

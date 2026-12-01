@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import fetch from 'node-fetch';
+import { writeMarkdownHeadingId } from '@docusaurus/utils';
 
 const tag = 'latest';
 
@@ -33,12 +33,12 @@ const pluginApis = [
 async function buildPluginApiDocs(pluginId) {
   const [readme, pkgJson] = await Promise.all([getReadme(pluginId), getPkgJsonData(pluginId)]);
 
-  const apiContent = createApiPage(pluginId, readme, pkgJson);
-  const fileName = `${pluginId}.md`;
+  const apiContent = writeMarkdownHeadingId(createApiPage(pluginId, readme, pkgJson), {
+    syntax: 'mdx-comment',
+  });
+  const fileName = `${pluginId}.mdx`;
 
   writeFileSync(`docs/native/${fileName}`, apiContent);
-  writeFileSync(`versioned_docs/version-v6/native/${fileName}`, apiContent);
-  writeFileSync(`versioned_docs/version-v7/native/${fileName}`, apiContent);
   writeFileSync(`versioned_docs/version-v8/native/${fileName}`, apiContent);
 }
 

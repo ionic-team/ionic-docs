@@ -1,4 +1,5 @@
 import { writeFileSync } from 'fs';
+import { writeMarkdownHeadingId } from '@docusaurus/utils';
 import * as utils from './utils.mjs';
 import cliJSON from './data/translated-cli.json' with { type: 'json' };
 import cliOverrides from './data/meta-override.json' with { type: 'json' };
@@ -11,7 +12,6 @@ const commandToKebab = (str) =>
     .toLowerCase();
 
 (async function () {
-  // console.log(cliJSON);
   const { commands } = cliJSON;
 
   commands.map(writePage);
@@ -28,11 +28,10 @@ function writePage(page) {
     renderExamples(page),
   ].join('');
 
-  const path = `cli/commands/${commandToKebab(page.name)}.md`;
-  writeFileSync(`docs/${path}`, data);
-  writeFileSync(`versioned_docs/version-v6/${path}`, data);
-  writeFileSync(`versioned_docs/version-v7/${path}`, data);
-  writeFileSync(`versioned_docs/version-v8/${path}`, data);
+  const path = `cli/commands/${commandToKebab(page.name)}.mdx`;
+  const content = writeMarkdownHeadingId(data, { syntax: 'mdx-comment' });
+  writeFileSync(`docs/${path}`, content);
+  writeFileSync(`versioned_docs/version-v8/${path}`, content);
 }
 
 function renderFrontmatter({ name, groups }) {
@@ -119,113 +118,3 @@ function renderAdvancedOptions({ options }) {
   }
   return utils.renderOptions('Advanced Options', options);
 }
-
-// function renderProperties({ props: properties }) {
-//   if (properties.length === 0) {
-//     return "";
-//   }
-
-//   return `
-// ## Properties
-
-// ${properties
-//   .map(
-//     prop => `
-// ### ${prop.name}
-
-// | | |
-// | --- | --- |
-// | **Description** | ${prop.docs.split("\n").join("<br />")} |
-// | **Attribute** | \`${prop.attr}\` |
-// | **Type** | \`${prop.type.replace(/\|/g, "\\|")}\` |
-// | **Default** | \`${prop.default}\` |
-
-// `
-//   )
-//   .join("\n")}
-// `;
-// }
-
-// function renderEvents({ events }) {
-//   if (events.length === 0) {
-//     return "";
-//   }
-
-//   return `
-// ## Events
-
-// | Name | Description |
-// | --- | --- |
-// ${events.map(event => `| \`${event.event}\` | ${event.docs} |`).join("\n")}
-
-// `;
-// }
-
-// function renderMethods({ methods }) {
-//   if (methods.length === 0) {
-//     return "";
-//   }
-
-//   return `
-// ## Methods
-
-// ${methods
-//   .map(
-//     method => `
-// ### ${method.name}
-
-// | | |
-// | --- | --- |
-// | **Description** | ${method.docs.split("\n").join("<br />")} |
-// | **Signature** | \`${method.signature.replace(/\|/g, "\\|")}\` |
-// `
-//   )
-//   .join("\n")}
-
-// `;
-// }
-
-// function renderParts({ parts }) {
-//   if (parts.length === 0) {
-//     return "";
-//   }
-
-//   return `
-// ## CSS Shadow Parts
-
-// | Name | Description |
-// | --- | --- |
-// ${parts.map(prop => `| \`${prop.name}\` | ${prop.docs} |`).join("\n")}
-
-// `;
-// }
-
-// function renderCustomProps({ styles: customProps }) {
-//   if (customProps.length === 0) {
-//     return "";
-//   }
-
-//   return `
-// ## CSS Custom Properties
-
-// | Name | Description |
-// | --- | --- |
-// ${customProps.map(prop => `| \`${prop.name}\` | ${prop.docs} |`).join("\n")}
-
-// `;
-// }
-
-// function renderSlots({ slots }) {
-//   if (slots.length === 0) {
-//     return "";
-//   }
-
-//   return `
-// ## Slots
-
-// | Name | Description |
-// | --- | --- |
-// ${slots.map(slot => `| \`${slot.name}\` | ${slot.docs} |`).join("\n")}
-
-// `;
-// }
