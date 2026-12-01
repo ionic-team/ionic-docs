@@ -1,13 +1,10 @@
 ---
 title: Security
+description: "ユーザー入力のサニタイズ、組み込みサニタイザーからの除外など、Ionicのセキュリティ情報を確認します。Angular、React、Vueを使用したアプリのセキュリティについて学びます。"
 ---
 
 <head>
   <title>Angular、React、Vueアプリのセキュリティ - Ionic Framework</title>
-  <meta
-    name="description"
-    content="ユーザー入力のサニタイズ、組み込みサニタイザーからの除外など、Ionicのセキュリティ情報を確認します。Angular、React、Vueを使用したアプリのセキュリティについて学びます。"
-  />
 </head>
 
 import Tabs from '@theme/Tabs';
@@ -59,7 +56,7 @@ Vue は組み込みのサニタイズメソッドを提供していません。�
 
 `v-html`などのディレクティブにバインドする際のセキュリティ推奨事項については、[Vue Syntax Guide](https://vuejs.org/v2/guide/syntax.html#Raw-HTML)を参照してください。
 
-## `innerHTML`を介したカスタム HTML 解析の有効化 {/* #enabling-custom-html-parsing-via-innerhtml */} {/* cspell:disable-line */} {/* #enabling-custom-html-parsing-via-innerhtml */}
+## `innerHTML`を介したカスタム HTML 解析の有効化 {/* #enabling-custom-html-parsing-via-innerhtml */}
 
 `ion-alert`、`ion-infinite-scroll-content`、`ion-loading`、`ion-refresher-content`、`ion-select-option`、`ion-toast` は、特定のプロパティに対して文字列としてカスタム HTML を受け入れることができます。これらの文字列は `innerHTML` を使用して DOM に追加され、開発者が適切にサニタイズする必要があります。この動作はデフォルトで無効になっているため、影響を受けるコンポーネントに渡される値は常にプレーンテキストとして解釈されます。開発者は、[IonicConfig](../developing/config.mdx#ionicconfig)で `innerHTMLTemplatesEnabled: true` を設定することで、このカスタム HTML 動作を有効にできます。
 
@@ -68,7 +65,9 @@ Vue は組み込みのサニタイズメソッドを提供していません。�
 `ion-toast`などのコンポーネントに複雑な HTML を追加したい開発者は、Ionic Framework に組み込まれているサニタイザーから除外する必要があります。開発者は、アプリ全体でサニタイザーを無効にするか、ケースバイケースでバイパスすることができます。
 
 :::note
+
 サニタイズ機能をバイパスすると、アプリケーションが[XSS 攻撃](https://en.wikipedia.org/wiki/Cross-site_scripting)に対して脆弱になる可能性があります。サニタイザーを無効にする際は、十分に注意してください。
+
 :::
 
 ### 設定によるサニタイザーの無効化 {/* #disabling-the-sanitizer-via-config */}
@@ -80,11 +79,13 @@ Ionic Framework は、デフォルトで`true`に設定されている`sanitizer
 開発者は、特定のシナリオでサニタイザーから除外することも選択できます。Ionic Framework は、開発者がこれを行うことを可能にする`IonicSafeString`クラスを提供します。
 
 :::note
+
 サニタイザーをバイパスして、関連する Ionic コンポーネントでサニタイズされていないカスタム HTML を使用するには、Ionic 設定で`innerHTMLTemplatesEnabled`を`true`に設定する必要があります。
 
 `innerHTMLTemplatesEnabled`が`false`に設定されている場合、`IonicSafeString`を使用しないでください。
 
 詳細については、[Enabling Custom HTML Parsing](#enabling-custom-html-parsing-via-innerhtml)を参照してください。
+
 :::
 
 #### 使用方法 {/* #usage */}

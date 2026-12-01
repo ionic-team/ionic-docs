@@ -1,14 +1,11 @@
 ---
 title: Zoneless Change Detection
+description: "Zone.js を使わずに Ionic Angular アプリを実行する方法と、zoneless 変更検知でのオーバーレイ、ライフサイクルフック、プラットフォームイベントの扱いを説明します。"
 sidebar_label: Zoneless
 ---
 
 <head>
   <title>Zoneless Change Detection with Ionic and Angular</title>
-  <meta
-    name="description"
-    content="Run Ionic Angular apps without Zone.js. Learn the change detection contract for overlays, lifecycle hooks, and platform events when using Angular's zoneless change detection."
-  />
 </head>
 
 Angular 21 made [zoneless change detection](https://angular.dev/guide/zoneless) the default, removing the dependency on Zone.js. This guide covers what you need to know to run an Ionic Angular app without Zone.js.
@@ -28,7 +25,7 @@ You do not need to change these. Angular schedules change detection for them in 
 
 :::note[Angular 22]
 
-Angular 22 also makes `OnPush` the default change detection strategy. Under `OnPush`, synchronous state set as a plain field (including in the lifecycle hooks above) no longer re-renders on its own, even though Ionic notifies Angular. Signals still update the view. Refer to [Change detection on Angular 22](#change-detection-on-angular-22) for what this means for your app shell, and to the [OnPush Change Detection section of the Ionic 9 upgrade guide](/updating/9-0.mdx#onpush-change-detection-on-angular-22) for the migration steps.
+Angular 22 では変更検知のデフォルトが `OnPush` になります。`OnPush` では、通常のフィールドに同期的に設定した状態（上記のライフサイクルフック内での設定を含む）は、Ionic が Angular に通知しても自動で再描画されません。signals では引き続きビューが更新されます。アプリシェルへの影響は [Angular 22 の変更検知](#change-detection-on-angular-22)、移行手順は [Ionic 9 アップグレードガイドの OnPush Change Detection](../updating/9-0.mdx#onpush-change-detection-on-angular-22) を参照してください。
 
 :::
 
@@ -153,9 +150,9 @@ export class AppComponent {
 }
 ```
 
-## Change detection on Angular 22 {/* #change-detection-on-angular-22 */}
+## Angular 22 の変更検知 {/* #change-detection-on-angular-22 */}
 
-On Angular 22 a component that does not declare a strategy is `OnPush`. If your pages keep state in plain fields rather than signals, every component from your application root down to the one hosting `ion-router-outlet` or `ion-tabs` (your app shell) must stay eager. A tick starts at the application root and skips a clean `OnPush` view and everything below it, so an `OnPush` ancestor strands the page even when the page itself is eager:
+Angular 22 では戦略を指定しないコンポーネントは `OnPush` になります。ページの状態を signals ではなく通常のフィールドに保持する場合、アプリのルートから `ion-router-outlet` または `ion-tabs` を配置するコンポーネント（アプリシェル）までのすべてのコンポーネントで eager な変更検知が必要です。変更検知はルートから始まり、更新対象になっていない `OnPush` ビューとその子孫をスキップするため、祖先に `OnPush` があると、ページ自体が eager でも変更検知が届きません。
 
 ```ts
 import { ChangeDetectionStrategy, Component } from '@angular/core';
@@ -168,10 +165,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 export class AppComponent {}
 ```
 
-If other components sit between your application root and `ion-router-outlet`, each of them needs the same declaration. Pages that set state through signals, or that call `markForCheck()`, are unaffected: both mark the ancestor chain, so a tick reaches them whatever the shell declares. Converting your pages that way is the alternative to keeping the shell eager.
+アプリのルートと `ion-router-outlet` の間に他のコンポーネントがある場合も、それぞれに同じ指定が必要です。状態を signals で更新するページや `markForCheck()` を呼び出すページでは、どちらも祖先まで更新対象としてマークするため、シェルの指定にかかわらず変更検知が届きます。シェルを eager にする代わりに、ページをこの方式に移行することもできます。
 
-Hosting an `ion-nav` is fine either way, because its pages are attached as root views and are checked independently of the component hosting them.
+`ion-nav` 内のページはルートビューとして登録され、ホストコンポーネントとは独立してチェックされるため、どちらの戦略でも動作します。
 
 ## Staying on Zone.js {/* #staying-on-zonejs */}
 
-If you are not ready to adopt zoneless change detection, you can opt back into Zone.js with `provideZoneChangeDetection()`. Refer to the [Keeping Zone.js section of the Ionic 9 upgrade guide](/updating/9-0.mdx#keeping-zonejs) for the exact configuration.
+If you are not ready to adopt zoneless change detection, you can opt back into Zone.js with `provideZoneChangeDetection()`. Refer to the [Keeping Zone.js section of the Ionic 9 upgrade guide](../updating/9-0.mdx#keeping-zonejs) for the exact configuration.

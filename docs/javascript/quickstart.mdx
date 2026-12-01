@@ -1,14 +1,11 @@
 ---
 title: Ionic JavaScript Quickstart
+description: 'JavaScript と Ionic の基本から Ionic 固有の機能まで、JavaScript アプリの作成に必要な手順を説明します。'
 sidebar_label: Quickstart
 ---
 
 <head>
   <title>Ionic JavaScript Quickstart: JavaScript Basics</title>
-  <meta
-    name="description"
-    content="Ionic JavaScript Quickstart covers the basics of JavaScript and Ionic, including any Ionic-specific features. Learn how to build JavaScript apps."
-  />
 </head>
 
 import DocsCard from '@components/global/DocsCard';
@@ -16,12 +13,11 @@ import DocsCards from '@components/global/DocsCards';
 
 Welcome! This guide will walk you through the basics of Ionic JavaScript development using Vite. You'll learn how to set up your development environment, create a simple project, explore the project structure, and understand how Ionic components work. This is perfect for getting familiar with Ionic JavaScript before building your first real app.
 
-Ionic JavaScript が何であるか、そしてウェブ開発エコシステムにどのように適合するかの高レベルな概要を知りたい場合は、[Ionic JavaScript 概要](overview)を参照してください。
+Ionic JavaScript が何であるか、そしてウェブ開発エコシステムにどのように適合するかの高レベルな概要を知りたい場合は、[Ionic JavaScript 概要](./overview.mdx)を参照してください。
 
 ## Prerequisites {/* #prerequisites */}
 
-Before you begin, make sure you have Node.js and npm installed on your machine.
-You can check by running:
+まず、開発環境に Node.js と npm がインストールされていることを、次のコマンドで確認してください。
 
 ```shell
 node -v
@@ -68,11 +64,15 @@ Your new app's directory will look like this:
 ```
 
 :::warning[ファイルを削除]
+
 `counter.js` と `style.css` のファイルは削除できます。これらは使用しません。
+
 :::
 
 :::info
+
 All file paths in the examples below are relative to the project root directory.
+
 :::
 
 Let's configure the project, initialize Ionic, and add components to create our app.
@@ -227,7 +227,9 @@ customElements.define('home-page', HomePage);
 This creates a custom element called `home-page` that contains the layout for your Home page. The page uses Ionic's layout components to create a header with a toolbar and scrollable content area.
 
 :::tip[詳しく学ぶ]
-Ionic のレイアウトコンポーネントの詳細については、[Header](/api/header.mdx)、[Toolbar](/api/toolbar.mdx)、[Title](/api/title.mdx)、および[Content](/api/content.mdx)のドキュメントを参照してください。
+
+Ionic のレイアウトコンポーネントの詳細については、[Header](../api/header.mdx)、[Toolbar](../api/toolbar.mdx)、[Title](../api/title.mdx)、および[Content](../api/content.mdx)のドキュメントを参照してください。
+
 :::
 
 Next, add a `<script>` tag before the `main.js` import in `index.html` to import the Home page:
@@ -246,7 +248,7 @@ At this point your browser should be displaying the Home page.
 
 ## Add an Ionic Component {/* #add-an-ionic-component */}
 
-You can enhance your Home page with more Ionic UI components. For example, add a [Button](/api/button.mdx) to navigate to another page. Update the `HomePage` component in `HomePage.js`:
+You can enhance your Home page with more Ionic UI components. For example, add a [Button](../api/button.mdx) to navigate to another page. Update the `HomePage` component in `HomePage.js`:
 
 ```js title="src/pages/HomePage.js"
 class HomePage extends HTMLElement {
@@ -301,7 +303,7 @@ class NewPage extends HTMLElement {
 customElements.define('new-page', NewPage);
 ```
 
-This creates a page with a [Back Button](/api/back-button.mdx) in the [Toolbar](/api/toolbar.mdx). The back button will automatically handle navigation back to the previous page, or to `/` if there is no history.
+This creates a page with a [Back Button](../api/back-button.mdx) in the [Toolbar](../api/toolbar.mdx). The back button will automatically handle navigation back to the previous page, or to `/` if there is no history.
 
 Next, update the `<script>` tag which imports the Home page in the `index.html` file to also import the New page:
 
@@ -325,7 +327,9 @@ To navigate to the new page, update the button in `HomePage.js` to be inside of 
 When the button is clicked, Ionic's router will automatically navigate to the `/new` route and display the `new-page` component.
 
 :::info
-ナビゲーションは、`document.querySelector('ion-router').push('/new')` を使用してプログラムで行うこともできます。詳細は [Ionic Router ドキュメント](/api/router.mdx) を参照してください。
+
+ナビゲーションは、`document.querySelector('ion-router').push('/new')` を使用してプログラムで行うこともできます。詳細は [Ionic Router ドキュメント](../api/router.mdx) を参照してください。
+
 :::
 
 ## Add Icons to the New Page {/* #add-icons-to-the-new-page */}
@@ -373,7 +377,7 @@ class NewPage extends HTMLElement {
 customElements.define('new-page', NewPage);
 ```
 
-詳細については、[Icon ドキュメント](/api/icon.mdx) および [Ionicons ドキュメント](https://ionic.io/ionicons/) を参照してください。
+詳細については、[Icon ドキュメント](../api/icon.mdx) および [Ionicons ドキュメント](https://ionic.io/ionicons/) を参照してください。
 
 ## Call Component Methods {/* #call-component-methods */}
 
@@ -442,7 +446,7 @@ To call methods on Ionic components:
 1. Get a reference to the component element using `querySelector`
 2. Call the method directly on the element
 
-You can find available methods for each component in the [Methods](/api/content.mdx#methods) section of their API documentation.
+You can find available methods for each component in the [Methods](../api/content.mdx#methods) section of their API documentation.
 
 ## Run on a Device {/* #run-on-a-device */}
 

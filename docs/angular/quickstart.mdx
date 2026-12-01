@@ -1,14 +1,11 @@
 ---
 title: Ionic Angular Quickstart
+description: "Ionic Angularクイックスタートでは、Ionic固有の機能を含むAngularとIonicの基本をカバーします。Ionic CLIを使用してAngularアプリを構築する方法を学びます。"
 sidebar_label: Quickstart
 ---
 
 <head>
   <title>Ionic CLIを使用したIonic Angularクイックスタート: Angularの基本</title>
-  <meta
-    name="description"
-    content="Ionic Angularクイックスタートでは、Ionic固有の機能を含むAngularとIonicの基本をカバーします。Ionic CLIを使用してAngularアプリを構築する方法を学びます。"
-  />
 </head>
 
 import DocsCard from '@components/global/DocsCard';
@@ -16,12 +13,11 @@ import DocsCards from '@components/global/DocsCards';
 
 ようこそ！このガイドでは、Ionic Angular 開発の基本を説明します。開発環境のセットアップ、シンプルなプロジェクトの生成、プロジェクト構造の探索、Ionic コンポーネントの動作方法を学びます。最初の実際のアプリを構築する前に Ionic Angular に慣れるのに最適です。
 
-Ionic Angular が何であるか、そして Angular エコシステムにどのように適合するかの概要について知りたい場合は、[Ionic Angular 概要](overview)を参照してください。
+Ionic Angular が何であるか、そして Angular エコシステムにどのように適合するかの概要について知りたい場合は、[Ionic Angular 概要](./overview.mdx)を参照してください。
 
 ## 前提条件 {/* #prerequisites */}
 
-始める前に、マシンに Node.js と npm がインストールされていることを確認してください。
-次を実行して確認できます：
+始める前に、マシンに Node.js と npm がインストールされていることを確認してください。 次を実行して確認できます：
 
 ```shell
 node -v
@@ -32,7 +28,7 @@ npm -v
 
 ## Ionic CLI でプロジェクトを作成 {/* #create-a-project-with-the-ionic-cli */}
 
-まず、最新の[Ionic CLI](../cli)をインストールします：
+まず、最新の[Ionic CLI](../cli.mdx)をインストールします：
 
 ```shell
 npm install -g @ionic/cli
@@ -72,7 +68,9 @@ Your new app's directory will look like this:
 ```
 
 :::info
+
 以下の例のすべてのファイルパスは、プロジェクトのルートディレクトリを基準にしています。
+
 :::
 
 アプリの構造を理解するために、これらのファイルを見ていきましょう。
@@ -172,15 +170,17 @@ And the template, in the `home.page.html` file, uses those components:
 </ion-content>
 ```
 
-これにより、ヘッダーとスクロール可能なコンテンツエリアを持つページが作成されます。2 つ目のヘッダーは、コンテンツの先頭にあるときに iOS デバイスで表示される[折りたたみ可能な大きなタイトル](/api/title.mdx#collapsible-large-titles)を示し、その後スクロールすると最初のヘッダーに小さいタイトルを表示するように縮小されます。
+これにより、ヘッダーとスクロール可能なコンテンツエリアを持つページが作成されます。2 つ目のヘッダーは、コンテンツの先頭にあるときに iOS デバイスで表示される[折りたたみ可能な大きなタイトル](../api/title.mdx#collapsible-large-titles)を示し、その後スクロールすると最初のヘッダーに小さいタイトルを表示するように縮小されます。
 
 :::tip[詳細を学ぶ]
-Ionic のレイアウトコンポーネントに関する詳細情報は、[Header](/api/header.mdx)、[Toolbar](/api/toolbar.mdx)、[Title](/api/title.mdx)、および[Content](/api/content.mdx)のドキュメントを参照してください。
+
+Ionic のレイアウトコンポーネントに関する詳細情報は、[Header](../api/header.mdx)、[Toolbar](../api/toolbar.mdx)、[Title](../api/title.mdx)、および[Content](../api/content.mdx)のドキュメントを参照してください。
+
 :::
 
 ## Ionic コンポーネントを追加 {/* #add-an-ionic-component */}
 
-より多くの Ionic UI コンポーネントで Home ページを強化できます。たとえば、`ion-content`の最後に[Button](/api/button.mdx)を追加します：
+より多くの Ionic UI コンポーネントで Home ページを強化できます。たとえば、`ion-content`の最後に[Button](../api/button.mdx)を追加します：
 
 ```html title="src/app/home/home.page.html"
 <ion-content>
@@ -211,7 +211,7 @@ ionic generate page new
 
 A route will be automatically added to `app.routes.ts`.
 
-In `new.page.html`, you can add a [Back Button](/api/back-button.mdx) to the [Toolbar](/api/toolbar.mdx):
+In `new.page.html`, you can add a [Back Button](../api/back-button.mdx) to the [Toolbar](../api/toolbar.mdx):
 
 ```html title="src/app/new/new.page.html"
 <ion-header [translucent]="true">
@@ -257,7 +257,9 @@ import { RouterLink } from '@angular/router';
 ```
 
 :::info
-ナビゲーションは、Angular の Router サービスを使用して行うこともできます。詳細については、[Angular ナビゲーションのドキュメント](/angular/navigation.mdx#navigating-to-different-routes)を参照してください。
+
+ナビゲーションは、Angular の Router サービスを使用して行うこともできます。詳細については、[Angular ナビゲーションのドキュメント](./navigation.mdx#navigating-to-different-routes)を参照してください。
+
 :::
 
 ## 新しいページにアイコンを追加 {/* #add-icons-to-the-new-page */}
@@ -301,7 +303,7 @@ export class NewPage implements OnInit {
 
 または、`app.component.ts`でアイコンを登録して、アプリ全体で使用することもできます。
 
-詳細については、[Icon のドキュメント](/api/icon.mdx)および[Ionicons のドキュメント](https://ionic.io/ionicons/)を参照してください。
+詳細については、[Icon のドキュメント](../api/icon.mdx)および[Ionicons のドキュメント](https://ionic.io/ionicons/)を参照してください。
 
 ## コンポーネントメソッドを呼び出す {/* #call-component-methods */}
 
@@ -387,7 +389,7 @@ Ionic コンポーネントのメソッドを呼び出すには：
 1. コンポーネントの`ViewChild`参照を作成します
 2. コンポーネントインスタンスでメソッドを直接呼び出します
 
-各コンポーネントの利用可能なメソッドは、API ドキュメントの[Methods](/api/content.mdx#methods)セクションで見つけることができます。
+各コンポーネントの利用可能なメソッドは、API ドキュメントの[Methods](../api/content.mdx#methods)セクションで見つけることができます。
 
 ## デバイスで実行 {/* #run-on-a-device */}
 
@@ -414,7 +416,7 @@ ionic cap open android
 
 <DocsCards>
 
-<DocsCard header="最初のアプリを構築" href="your-first-app" icon="/icons/component-content-icon.png">
+<DocsCard header="Build Your First App" href="/angular/your-first-app" icon="/icons/component-content-icon.png">
   <p>Ionic Angularとネイティブデバイス機能を使用して実際のPhoto Galleryアプリを構築します。</p>
 </DocsCard>
 
@@ -422,20 +424,20 @@ ionic cap open android
   <p>公式Angularドキュメントから、Angularのコアコンセプト、ツール、ベストプラクティスについて詳しく学びます。</p>
 </DocsCard>
 
-<DocsCard header="ナビゲーション" href="navigation" icon="/icons/component-navigation-icon.png">
+<DocsCard header="Navigation" href="/angular/navigation" icon="/icons/component-navigation-icon.png">
   <p>Angular Routerを使用してIonic Angularアプリでルーティングとナビゲーションを処理する方法を発見します。</p>
 </DocsCard>
 
-<DocsCard header="コンポーネント" href="/components" icon="/icons/guide-components-icon.png">
+<DocsCard header="Components" href="/components" icon="/icons/guide-components-icon.png">
   <p>美しいアプリを構築するためのIonicの豊富なUIコンポーネントライブラリを探索します。</p>
 </DocsCard>
 
-<DocsCard header="テーマ設定" href="/theming/basics" icon="/icons/guide-theming-icon.png">
+<DocsCard header="Theming" href="/theming/basics" icon="/icons/guide-theming-icon.png">
   <p>Ionicの強力なテーマ設定システムを使用してアプリの外観と操作性をカスタマイズする方法を学びます。</p>
 </DocsCard>
 
-<DocsCard header="Capacitorドキュメント" href="https://capacitorjs.com/docs/" icon="/icons/guide-capacitor-icon.png">
-  Capacitorを使用してネイティブデバイス機能にアクセスし、アプリをiOS、Android、Webにデプロイする方法を探索します。
+<DocsCard header="Capacitor Documentation" href="https://capacitorjs.com/docs/" icon="/icons/guide-capacitor-icon.png">
+  <p>Capacitor で端末のネイティブ機能を利用し、アプリを iOS、Android、Web にデプロイする方法を紹介します。</p>
 </DocsCard>
 
 </DocsCards>

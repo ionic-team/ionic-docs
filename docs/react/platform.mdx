@@ -1,5 +1,5 @@
 ---
-description: Use isPlatform and getPlatforms to detect the platform an Ionic React app is running on, and customize how each platform is detected.
+description: isPlatform と getPlatforms を使って Ionic React アプリの実行環境を判別し、プラットフォームごとの検出条件をカスタマイズします。
 ---
 
 # Platform
@@ -11,7 +11,7 @@ description: Use isPlatform and getPlatforms to detect the platform an Ionic Rea
 ```tsx
 import { isPlatform } from '@ionic/react';
 
-isPlatform('ios'); // iOSデバイスで実行されてる時は true を返します
+isPlatform('ios'); // returns true when running on a iOS device
 ```
 
 ユーザー実行しているプラットフォームに応じて、isPlatform（platformName）は true または false を返します。 同じアプリが複数のプラットフォーム名に対して true を返す場合があることに注意してください。 たとえば、iPad から実行するアプリは、mobile、ios、ipad、および tablet のプラットフォーム名に対して true を返します。 さらに、アプリが Cordova から実行されている場合、cordova も true になります。
@@ -23,7 +23,7 @@ isPlatform('ios'); // iOSデバイスで実行されてる時は true を返し�
 ```tsx
 import { getPlatforms } from '@ionic/react';
 
-getPlatforms(); // iPhoneの場合 ["iphone", "ios", "mobile", "mobileweb"] を返します
+getPlatforms(); // returns ["iphone", "ios", "mobile", "mobileweb"] from an iPhone
 ```
 
 使用しているデバイスに応じて、 `getPlatforms` は複数の値を返すことができます。 それぞれの値はプラットフォームに応じて配列で返却されます。たとえば、iPhone では、mobile、ios、および iphone が返されます。
@@ -51,7 +51,7 @@ getPlatforms(); // iPhoneの場合 ["iphone", "ios", "mobile", "mobileweb"] を�
 
 ## Customizing Platform Detection Functions {/* #customizing-platform-detection-functions */}
 
-The function used to detect a specific platform can be overridden by providing an alternative function in the global [Ionic config](../developing/config). Each function takes `window` as a parameter and returns a boolean.
+The function used to detect a specific platform can be overridden by providing an alternative function in the global [Ionic config](../developing/config.mdx). Each function takes `window` as a parameter and returns a boolean.
 
 ```tsx
 setupIonicReact({

@@ -1,5 +1,6 @@
 ---
 title: 'ion-textarea'
+description: "Textareaは複数行の入力のためのものです。このコンポーネントは、Ionicのプロパティに加えて、ネイティブのtextareaの属性を受け付けます。使用方法とCSS要素については、こちらをご覧ください。"
 ---
 
 import Props from '@ionic-internal/component-api/v9/textarea/props.mdx';
@@ -11,10 +12,6 @@ import Slots from '@ionic-internal/component-api/v9/textarea/slots.mdx';
 
 <head>
   <title>Ionic Textarea Component and CSS Properties for Multi-Line Input</title>
-  <meta
-    name="description"
-    content="Textareaは複数行の入力のためのものです。このコンポーネントは、Ionicのプロパティに加えて、ネイティブのtextareaの属性を受け付けます。使用方法とCSS要素については、こちらをご覧ください。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -74,7 +71,9 @@ Material Designでは、テキストエリアの塗りつぶしスタイルが�
 iOSでは、Textareasの`mode`を`md`に設定することで、Filled Textareasを使うことができます。
 
 :::warning
+
 コンポーネント間のスタイリングの競合のため、`fill`を使用するTextareaは`ion-item`内で使用すべきではありません。
+
 :::
 
 import Fill from '@site/static/usage/v9/textarea/fill/index.mdx';
@@ -122,9 +121,11 @@ import ClearOnEditPlayground from '@site/static/usage/v9/textarea/clear-on-edit/
 この機能は、[Web Component slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots)のシミュレート版に依存しているため、実験的なものとみなされていることに注意してください。その結果、シミュレートされた動作はネイティブのスロットの動作と完全に一致するとは限りません。
 
 :::note
-ほとんどの場合、これらのスロットに配置された[Icon](./icon.mdx)コンポーネントには`aria-hidden="true"`が必要です。詳細については、[Icon アクセシビリティドキュメント](https://ionicframework.com/docs/api/icon#accessibility)を参照してください。
+
+ほとんどの場合、これらのスロットに配置された[Icon](./icon.mdx)コンポーネントには`aria-hidden="true"`が必要です。詳細については、[Icon アクセシビリティドキュメント](./icon.mdx#accessibility)を参照してください。
 
 スロットコンテンツが操作対象である場合、[Button](./button.mdx)などのインタラクティブ要素でラップする必要があります。これにより、コンテンツにタブで移動できるようになります。
+
 :::
 
 import StartEndSlots from '@site/static/usage/v9/textarea/start-end-slots/index.mdx';

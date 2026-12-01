@@ -7,7 +7,7 @@
 ### Angular
 
 1. Ionic 6 は Angular 12+ をサポートしています。 [Angular Update Guide](https://update.angular.io/) に沿って、最新バージョンの Angular に更新します。.
-2. Ionic6 の最新バージョンに更新します。
+2. Ionic 6 の最新バージョンに更新します:
 
 ```shell
 npm install @ionic/angular@6
@@ -77,7 +77,7 @@ setupIonicReact({
 
 See the [Config Documentation](../developing/config) for more examples.
 
-5.すべてのコントローラのインポートを `@ionic/core` から `@ionic/core/components` に更新します。例として、`menuController` のマイグレーションを紹介します。
+5. すべてのコントローラのインポートを `@ionic/core` から `@ionic/core/components` に更新します。例として、`menuController` のマイグレーションを紹介します。
 
 **Before**
 
@@ -310,9 +310,9 @@ npm install @ionic/core@6
 
 3. CSS 変数 `--padding-bottom`, `--padding-end`, `--padding-start`, `--padding-top`, `--placeholder-color` のすべての使用を削除します。 `ion-datetime` のパディングをカスタマイズするには、 `padding` CSS プロパティのいずれかを使用することができます。
 
-4. `open` メソッドの使用はすべて削除します。datetime をオーバーレイで表示するには、 `ion-modal` または `ion-popover` コンポーネントの中に配置する。詳細は、[ion-datetime Usage Examples](../api/datetime#usage) を参照してください。
+4. `open` メソッドの使用はすべて削除します。datetime をオーバーレイで表示するには、 `ion-modal` または `ion-popover` コンポーネントの中に配置する。詳細は、[ion-datetime Usage Examples](/api/datetime.mdx#basic-usage) を参照してください。
 
-5. `displayFormat` プロパティまたは `displayTimezone` プロパティの使用をすべて削除します。ionChange` イベントのペイロードで提供される UTC 文字列をパースするには、[date-fns](https://date-fns.org/) を使用することをお勧めします。例としては、[ion-datetime Parsing Dates Documentation](../api/datetime#parsing-dates) を参照してください。
+5. `displayFormat` プロパティまたは `displayTimezone` プロパティの使用をすべて削除します。ionChange` イベントのペイロードで提供される UTC 文字列をパースするには、[date-fns](https://date-fns.org/) を使用することをお勧めします。例としては、[ion-datetime Parsing Dates Documentation](/api/datetime.mdx#parsing-date-values) を参照してください。
 
 :::note
 マイグレーション例は [Datetime Migration Sample Application](https://github.com/ionic-team/datetime-migration-samples) をご覧ください。
@@ -457,7 +457,7 @@ Create React App (CRA) を使用している開発者にとっては、現在の
 
 それでも問題が発生する場合は、以下のことを試してみてください。
 
-1. `@babel/preset-env` が [file-relative configuration](https://babeljs.io/docs/en/config-files#file-relative-configuration) ではなく、 [project-wide configuration](https://babeljs.io/docs/en/config-files#project-wide-configuration) に含まれていることを確認します。これは通常、 `<project-root>/babel.config.json` で Babel 設定を定義することを意味します。
+1. `@babel/preset-env` が [file-relative configuration](https://babeljs.io/docs/en/config-files#project-wide-configuration) ではなく、 [project-wide configuration](https://babeljs.io/docs/en/config-files#file-relative-configuration) に含まれていることを確認します。これは通常、 `<project-root>/babel.config.json` で Babel 設定を定義することを意味します。
 
 2. `package.json` ファイルに `browserslist/test` フィールドがある場合、それが `current node` に設定されていることを確認してください。
 

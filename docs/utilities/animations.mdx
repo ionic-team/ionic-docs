@@ -1,5 +1,6 @@
 ---
 title: Animations
+description: "IonicアプリはWeb Animations APIを使用してアニメーションを構築・実行します。このユーティリティが開発者がプラットフォームに依存しない方法で複雑なアニメーションを構築できるようにする方法を学びます。"
 ---
 
 import Codepen from '@components/global/Codepen';
@@ -8,10 +9,6 @@ import TabItem from '@theme/TabItem';
 
 <head>
   <title>アニメーション: IonicアプリでWeb Animations APIを使用してアニメーションを構築・実行</title>
-  <meta
-    name="description"
-    content="IonicアプリはWeb Animations APIを使用してアニメーションを構築・実行します。このユーティリティが開発者がプラットフォームに依存しない方法で複雑なアニメーションを構築できるようにする方法を学びます。"
-  />
 </head>
 
 ## 概要 {/* #overview */}
@@ -39,7 +36,7 @@ Ionic Animations は、特定のフレームワークや Ionic アプリを必�
 }>
 <TabItem value="javascript">
 
-Ionic CoreとJavaScriptを使用する開発者は、最新バージョンの`@ionic/core`をインストールする必要があります。
+Developers using Ionic Core and JavaScript should install the latest version of `@ionic/core`.
 
 ```javascript
 import { createAnimation } from 'https://cdn.jsdelivr.net/npm/@ionic/core@latest/dist/esm/index.mjs';
@@ -56,7 +53,7 @@ const animation = createAnimation()
 </TabItem>
 <TabItem value="typescript">
 
-Ionic CoreとTypeScriptを使用する開発者は、最新バージョンの`@ionic/core`をインストールする必要があります。
+Developers using Ionic Core and TypeScript should install the latest version of `@ionic/core`.
 
 ```tsx
 import { createAnimation, Animation } from '@ionic/core';
@@ -72,7 +69,7 @@ const animation: Animation = createAnimation('')
 </TabItem>
 <TabItem value="angular">
 
-Angularを使用する開発者は、最新バージョンの`@ionic/angular`をインストールする必要があります。アニメーションは`AnimationController`の依存性注入を介して作成できます。
+Developers using Angular should install the latest version of `@ionic/angular`. Animations can be created via the `AnimationController` dependency injection.
 
 ```tsx
 
@@ -91,7 +88,7 @@ constructor(private animationCtrl: AnimationController) {
 </TabItem>
 <TabItem value="angular-standalone">
 
-Angularを使用する開発者は、最新バージョンの`@ionic/angular`をインストールする必要があります。アニメーションは`AnimationController`の依存性注入を介して作成できます。
+Developers using Angular should install the latest version of `@ionic/angular`. Animations can be created via the `AnimationController` dependency injection.
 
 ```tsx
 
@@ -110,7 +107,7 @@ constructor(private animationCtrl: AnimationController) {
 </TabItem>
 <TabItem value="react">
 
-Reactを使用する開発者は、最新バージョンの`@ionic/react`をインストールする必要があります。Reactラッパーはベータ版です。問題があればGitHubで報告してください！
+Developers using React should install the latest version of `@ionic/react`. React wrappers are in beta. Please report any issues on GitHub!
 
 ```tsx
 
@@ -133,7 +130,7 @@ import { CreateAnimation, Animation } from '@ionic/react';
 </TabItem>
 <TabItem value="vue">
 
-Ionic Vueを使用する開発者は、最新バージョンの`@ionic/vue`をインストールする必要があります。
+Developers using Ionic Vue should install the latest version of `@ionic/vue`.
 
 ```javascript
 import { createAnimation } from '@ionic/vue';
@@ -212,7 +209,7 @@ import Chain from '@site/static/usage/v9/animations/chain/index.mdx';
 
 ## ジェスチャーアニメーション {/* #gesture-animations */}
 
-Ionic Animations は、[Ionic Gestures](gestures.mdx)とシームレスに統合することで、強力なジェスチャーベースのアニメーションを作成する機能を開発者に提供します。
+Ionic Animations は、[Ionic Gestures](./gestures.mdx)とシームレスに統合することで、強力なジェスチャーベースのアニメーションを作成する機能を開発者に提供します。
 
 以下の例では、カード要素をドラッグできるトラックを作成しています。`animation`オブジェクトはカード要素を左右に移動する処理を行い、`gesture`オブジェクトは`animation`オブジェクトに移動方向を指示します。
 
@@ -323,8 +320,8 @@ interface AnimationPlayOptions {
 
 ### プロパティ {/* #properties */}
 
-| Name                           | 説明                                                     |
-| ------------------------------ | -------------------------------------------------------- |
+| Name                                                                                                                 | 説明                                                                                                                                                                                                   |
+| ------------------------------ | ------------------------------------------------- |
 | `childAnimations: Animation[]` | 指定された親アニメーションのすべての子アニメーション。   |
 | `elements: HTMLElement[]`      | アニメーションにアタッチされたすべての要素。             |
 | `parentAnimation?: Animation`  | 指定されたアニメーションオブジェクトの親アニメーション。 |
@@ -332,7 +329,7 @@ interface AnimationPlayOptions {
 ### メソッド {/* #methods */}
 
 | Name                                                                                                                 | 説明                                                                                                                                                                                                   |
-| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| --- | --- |
 | `addAnimation(animationToAdd: Animation \| Animation[]): Animation`                                                  | 1 つ以上のアニメーションをグループ化して、親アニメーションによって制御します。                                                                                                                         |
 | `addElement(el: Element \| Element[] \| Node \| Node[] \| NodeList): Animation`                                      | アニメーションに 1 つ以上の要素を追加します。                                                                                                                                                          |
 | `afterAddClass(className: string \| string[]): Animation`                                                            | アニメーション終了後に、アニメーション内のすべての要素に追加するクラスまたはクラスの配列を追加します。                                                                                                 |

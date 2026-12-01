@@ -1,5 +1,6 @@
 ---
 title: 'ion-toast'
+description: "ion-toast コンポーネントは、システムメッセージやフィードバックを表示するアプリの通知です。トーストのアラートはコンテンツの上に表示され、インタラクションを再開するには解除されます。"
 ---
 
 import Tabs from '@theme/Tabs';
@@ -14,10 +15,6 @@ import Slots from '@ionic-internal/component-api/v9/toast/slots.mdx';
 
 <head>
   <title>ion-toast: A Dismissible App Notification Alert Component</title>
-  <meta
-    name="description"
-    content="ion-toast コンポーネントは、システムメッセージやフィードバックを表示するアプリの通知です。トーストのアラートはコンテンツの上に表示され、インタラクションを再開するには解除されます。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -94,7 +91,7 @@ import StackedPlayground from '@site/static/usage/v9/toast/layout/index.mdx';
 
 ## Icons {/* #icons */}
 
-トースト内のコンテンツの横にアイコンを追加することができます。一般的に、トーストのアイコンはスタイルやコンテキストを追加するために使用されるべきで、ユーザーの注意を引いたり、トーストの優先順位を上げたりするために使用すべきではありません。より優先順位の高いメッセージをユーザーに伝えたい場合や、応答を保証したい場合は、代わりに [Alert](alert.mdx) を使用することをお勧めします。
+トースト内のコンテンツの横にアイコンを追加することができます。一般的に、トーストのアイコンはスタイルやコンテキストを追加するために使用されるべきで、ユーザーの注意を引いたり、トーストの優先順位を上げたりするために使用すべきではありません。より優先順位の高いメッセージをユーザーに伝えたい場合や、応答を保証したい場合は、代わりに [Alert](./alert.mdx) を使用することをお勧めします。
 
 import IconPlayground from '@site/static/usage/v9/toast/icon/index.mdx';
 
@@ -114,7 +111,7 @@ import ThemingPlayground from '@site/static/usage/v9/toast/theming/index.mdx';
 
 ### スクリーンリーダー {/* #screen-readers */}
 
-トーストは、スクリーンリーダーから[accessible](../reference/glossary#a11y)であるためにariaプロパティを設定しますが、これらのプロパティは、十分な説明がない場合や、トーストがアプリでどのように使用されているかに合っていない場合は、上書きすることができます。
+トーストは、スクリーンリーダーから[accessible](../reference/glossary.mdx#a11y)であるためにariaプロパティを設定しますが、これらのプロパティは、十分な説明がない場合や、トーストがアプリでどのように使用されているかに合っていない場合は、上書きすることができます。
 
 #### 役割 {/* #role */}
 
@@ -122,7 +119,7 @@ import ThemingPlayground from '@site/static/usage/v9/toast/theming/index.mdx';
 
 `aria-live`は、トーストの内容が更新されたときに、スクリーンリーダーにトーストの内容をアナウンスさせます。しかし、この属性は `'polite'` に設定されているので、スクリーンリーダーは現在のタスクを中断すべきではありません。
 
-トーストはさりげなく通知することを意図しているので、`aria-live`を`"assertive"`に設定すべきではありません。開発者が重要なメッセージでユーザーを中断させる必要がある場合は、[alert](./alert)を使用することをお勧めします。
+トーストはさりげなく通知することを意図しているので、`aria-live`を`"assertive"`に設定すべきではありません。開発者が重要なメッセージでユーザーを中断させる必要がある場合は、[alert](./alert.mdx)を使用することをお勧めします。
 
 #### トーストボタンの説明 {/* #toast-buttons-description */}
 
@@ -208,13 +205,13 @@ const toast = await toastController.create({
 
 これは完全なリストではありませんが、トーストを使用する際に従うべきガイドラインを以下に示します。
 
-- Do not require user interaction to dismiss toasts. For example, having a "Dismiss" button in the toast is fine, but the toast should also automatically dismiss on its own after a timeout period. If you need user interaction for a notification, consider using an [alert](./alert) instead.
+- Toast を閉じるためにユーザーの操作を必須にしないでください。「Dismiss」ボタンを設ける場合も、一定時間後には自動で閉じるようにします。通知への応答が必要な場合は [Alert](./alert.mdx) を検討してください。
 
-- For toasts with long messages, consider adjusting the `duration` property to allow users enough time to read the content of the toast.
+- メッセージが長い Toast では、ユーザーが読み終えられるように `duration` を調整してください。
 
-- If adding buttons to a toast, always provide alternative ways of completing the actions associated with each button. This ensures that even if the toast dismisses before a user can read it, they can still complete the actions shown in the toast.
+- Toast にボタンを追加する場合は、各ボタンの操作を別の方法でも実行できるようにしてください。Toast が読み終わる前に閉じても、ユーザーが操作を完了できます。
 
-- Avoid showing a toast with buttons from inside another overlay such as a [modal](./modal). Modals and other overlays implement [focus trapping](./modal#focus-trapping) that will prevent screen readers from moving focus to the toast to complete the actions. This may be confusing for users since the toast will still be announced by screen readers. This is true even if alternative ways of completing the actions associated with each button are implemented. Consider creating a [live region](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions) within the focus-trapped modal instead of using a toast.
+- [Modal](./modal.mdx) など別のオーバーレイ内から、ボタン付きの Toast を表示するのは避けてください。オーバーレイの [フォーカストラップ](./modal.mdx#focus-trapping) により、スクリーンリーダーは Toast を読み上げても、ボタンにフォーカスを移せません。代替の操作手段があってもユーザーが混乱する可能性があります。Toast の代わりに、フォーカスが制限されているモーダル内に [ライブリージョン](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions) を設けることを検討してください。
 
 ## Interfaces {/* #interfaces */}
 

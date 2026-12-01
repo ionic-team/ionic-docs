@@ -1,5 +1,6 @@
 ---
 title: 'ion-segment'
+description: "ion-segmentは、関連するボタンのグループを表示します（セグメントコントロールとも呼ばれます）。使用方法の詳細については、Segment API ドキュメンテーションを参照してください。"
 ---
 
 import Props from '@ionic-internal/component-api/v9/segment/props.mdx';
@@ -11,10 +12,6 @@ import Slots from '@ionic-internal/component-api/v9/segment/slots.mdx';
 
 <head>
   <title>ion-segment: API Documentation for Segmented Controls</title>
-  <meta
-    name="description"
-    content="ion-segmentは、関連するボタンのグループを表示します（セグメントコントロールとも呼ばれます）。使用方法の詳細については、Segment API ドキュメンテーションを参照してください。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -27,7 +24,7 @@ Segmentsは、関連するボタンのグループを水平方向の行に表示
 
 ## 基本的な使い方 {/* #basic-usage */}
 
-セグメントは[セグメントボタン](./segment-button)からなり、各ボタンには`value`プロパティが設定されています。セグメントの `value` プロパティをボタンの値と一致させることで、そのボタンを選択することができます。また、セグメントを無効にすることで、ユーザがセグメントと対話できないようにすることができます。
+セグメントは[セグメントボタン](./segment-button.mdx)からなり、各ボタンには`value`プロパティが設定されています。セグメントの `value` プロパティをボタンの値と一致させることで、そのボタンを選択することができます。また、セグメントを無効にすることで、ユーザがセグメントと対話できないようにすることができます。
 
 import Basic from '@site/static/usage/v9/segment/basic/index.mdx';
 
@@ -44,19 +41,21 @@ import Scrollable from '@site/static/usage/v9/segment/scrollable/index.mdx';
 ## Segments in Toolbars {/* #segments-in-toolbars */}
 
 {/* Reuse the playground from the Toolbar directory */}
+
 import Toolbar from '@site/static/usage/v9/toolbar/segments/index.mdx';
 
 <Toolbar />
 
 ## スワイプ可能なセグメント {/* #swipeable-segments */}
 
-それぞれの [セグメントボタン](./segment-button.mdx) は、セグメントがアクティブになったときに表示される [セグメントコンテンツ](./segment-content.mdx) 要素と関連付けることができます。
-要素に関連付けることができます。この方法では、各セグメントをスワイプまたはスクロールすることで、セグメントの内容が更新されます。
+それぞれの [セグメントボタン](./segment-button.mdx) は、セグメントがアクティブになったときに表示される [セグメントコンテンツ](./segment-content.mdx) 要素と関連付けることができます。 要素に関連付けることができます。この方法では、各セグメントをスワイプまたはスクロールすることで、セグメントの内容が更新されます。
 
 :::warning
+
 スワイプ可能なセグメントを使用しているときに `ion-segment` に初期値 `value` が割り当てられていない場合、セグメントのデフォルトは最初のセグメントボタンの値になります。
 
 スワイプ可能なセグメントを使用する場合、セグメントボタンを無効にすることはできません。
+
 :::
 
 import Swipeable from '@site/static/usage/v9/segment/swipeable/index.mdx';

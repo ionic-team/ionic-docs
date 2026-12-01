@@ -1,13 +1,10 @@
 ---
 title: Build Errors
+description: 'アプリのビルド時によく起きる問題と、ビルドエラーの例や解決方法を紹介します。その他の疑問は Ionic のドキュメントを参照してください。'
 ---
 
 <head>
   <title>Build Errors: Learn to Solve Common Mistakes | Ionic Framework</title>
-  <meta
-    name="description"
-    content="Solve common mistakes that can occur when building apps. View our list of potential build errors then check out our Ionic Documentation for any other questions."
-  />
 </head>
 
 ## 一般的な間違い {/* #common-mistakes */}
@@ -21,8 +18,8 @@ title: Build Errors
   selector: 'my-dir',
 })
 class MyDirective {
-  // 誤り、@Optional() とすべき
-  // @Optional はここでは何もしないため、MyDirective は parent が undefined の場合にエラーになる
+  // Wrong, should be @Optional()
+  // @Optional does nothing here, so MyDirective will error if parent is undefined
   constructor(@Optional parent: ParentComponent) {}
 }
 ```
@@ -35,24 +32,24 @@ class MyDirective {
 Cannot resolve all parameters for 'YourClass'(?). Make sure that all the parameters are decorated with Inject or have valid type annotations and that 'YourClass' is decorated with Injectable.
 ```
 
-この例外は Angular が `YourClass` のコンストラクタの 1 つ以上のパラメータについて困惑していることを意味します。[依存性を注入](https://angular.jp/docs/ts/latest/guide/dependency-injection.html) するため、Angular は 注入するパラメータの型を知る必要があります。パラメータのクラスを指定することで Angular にこのこと（タイプ）を知らせます。次の点を確認してください:
+この例外は Angular が `YourClass` のコンストラクタの 1 つ以上のパラメータについて困惑していることを意味します。[依存性を注入](https://angular.io/docs/ts/latest/guide/dependency-injection.html) するため、Angular は 注入するパラメータの型を知る必要があります。パラメータのクラスを指定することで Angular にこのこと（タイプ）を知らせます。次の点を確認してください:
 
 - パラメータのクラスをインポートします。
 - パラメータに適切な注釈をつけるか、パラメータの型を指定します。
 
 ```tsx
-import { MyService } from 'my-service'; // 私をインポートすることを忘れないで！
+import { MyService } from 'my-service'; // Don't forget to import me!
 
 @Component({
   template: `Hello World`,
 })
 export class MyClass {
-  // service は MyService のタイプです
+  // service is of type MyService
   constructor(service: MyService) {}
 }
 ```
 
-コード内の循環参照がこのエラーの原因になることがあります。循環参照は、2 つのオブジェクトが相互に依存していることを意味するため、両方を相互の前に宣言する方法はありません。この問題を回避するには、Angular に組み込まれている[`forwardRef`](https://angular.jp/docs/ts/latest/api/core/index/forwardRef-function.html) 関数を使用します。
+コード内の循環参照がこのエラーの原因になることがあります。循環参照は、2 つのオブジェクトが相互に依存していることを意味するため、両方を相互の前に宣言する方法はありません。この問題を回避するには、Angular に組み込まれている[`forwardRef`](https://angular.io/docs/ts/latest/api/core/index/forwardRef-function.html) 関数を使用します。
 
 ```ts
 import { forwardRef } from '@angular/core';
@@ -63,8 +60,8 @@ import { forwardRef } from '@angular/core';
     <icon></icon>
     <input type="button" />
   </div>`,
-  directives: [forwardRef(() => MyIcon)], // MyIcon はまだ定義されていません
-}) // forwardRef は MyIcon が必要なときに MyIcon として解決します
+  directives: [forwardRef(() => MyIcon)], // MyIcon has not been defined yet
+}) // forwardRef resolves as MyIcon when MyIcon is needed
 class MyButton {
   constructor() {}
 }
@@ -73,7 +70,7 @@ class MyButton {
   selector: 'icon',
 })
 class MyIcon {
-  constructor(containerButton: MyButton) {} // MyButton が定義されました
+  constructor(containerButton: MyButton) {} // MyButton has been defined
 }
 ```
 
@@ -92,12 +89,12 @@ import { MyService } from 'my-service';
 
 @Component({
   templateUrl: 'app/app.html',
-  providers: [MyService], // 私を忘れないで！
+  providers: [MyService], // Don't forget me!
 })
 class MyApp {}
 ```
 
-パラメータが別のコンポーネントまたは Directive（たとえば、親コンポーネント）である場合、パラメータを providers のリストに追加するとエラーはなくなりますが、これは前述の [provider の複数のインスタンス](/troubleshooting/runtime.mdx#multiple-instances-of-a-provider) と同じ効果を持ちます。ここでは、コンポーネントクラスの新しいインスタンスを作成しますが、必要なコンポーネントインスタンスへの参照は取得しません。かわりに、注入されるであろう Directive またはコンポーネントがコンポーネントで使用可能であることを確認します（たとえば、親であることを期待している場合は、実際に親であること）。これはおそらく、例を使用すると最も簡単に理解できます:
+パラメータが別のコンポーネントまたは Directive（たとえば、親コンポーネント）である場合、パラメータを providers のリストに追加するとエラーはなくなりますが、これは前述の [provider の複数のインスタンス](./runtime.mdx#multiple-instances-of-a-provider) と同じ効果を持ちます。ここでは、コンポーネントクラスの新しいインスタンスを作成しますが、必要なコンポーネントインスタンスへの参照は取得しません。かわりに、注入されるであろう Directive またはコンポーネントがコンポーネントで使用可能であることを確認します（たとえば、親であることを期待している場合は、実際に親であること）。これはおそらく、例を使用すると最も簡単に理解できます:
 
 ```tsx
 @Component({
@@ -118,17 +115,17 @@ class MyDir {
   constructor(c: MyComp) {
     // <-- This is the line of interest
 
-    // コンポーネントツリーにMyCompがなく、注入するMyCompがないため、
-    // Directiveが通常のdivにある場合のエラーのdivにある場合のエラー
+    // Errors when directive is on regular div because there is no MyComp in the
+    // component tree so there is no MyComp to inject
     console.log("Host component's name: " + c.name);
   }
 }
 
 @Component({
   template:
-    '<my-comp></my-comp>' + // MyDir コンストラクタ内ではエラーなし、MyComp は MyDir の親
-    '<my-comp my-dir></my-comp>' + // MyDir コンストラクタ内ではエラーなし、MyComp は MyDir のホスト
-    '<div my-dir></div>', // MyDir コンストラクタ内でエラー
+    '<my-comp></my-comp>' + // No error in MyDir constructor, MyComp is parent of MyDir
+    '<my-comp my-dir></my-comp>' + // No error in MyDir constructor, MyComp is host of MyDir
+    '<div my-dir></div>', // Errors in MyDir constructor
   directives: [MyComp, MyDir],
 })
 class MyApp {}
@@ -144,11 +141,11 @@ class MyApp {}
        +-------------+------------+
        |                          |
 +------+------+          +--------+--------+
-| Div (MyDir) |          | MyComp (MyDir)  |  <- MyComp は注入可能
+| Div (MyDir) |          | MyComp (MyDir)  |  <- MyComp can be injected
 +-------------+          +--------+--------+
        ^                          |
-MyComp の注入なし            +------+------+
-                           | P (MyDir)   | <- MyComp は親から注入可能
+No MyComp to inject        +------+------+
+                           | P (MyDir)   | <- MyComp can be injected from parent
                            +-------------+
 ```
 
@@ -177,7 +174,7 @@ Can't bind to 'propertyName' since it isn't a known property of the 'elementName
 これは、そのプロパティを持たない要素にプロパティをバインドしようとしたときに発生します。要素がコンポーネントの場合、または要素に 1 つ以上の Directive がある場合、コンポーネントも Directive もそのプロパティを持ちません。
 
 ```html
-<!-- div には 'foo' というプロパティがない -->
+<!-- div doesn't have a 'foo' property -->
 <div [foo]="bar"></div>
 ```
 
@@ -187,7 +184,7 @@ Can't bind to 'propertyName' since it isn't a known property of the 'elementName
 No provider for ControlContainer! (NgControlName -> ControlContainer)
 ```
 
-このエラーは、上記の `No provider` エラーのより具体的なバージョンです。これは、親の [NgForm](https://angular.jp/docs/ts/latest/api/forms/index/NgForm-directive.html) または NgFormModel を指定せずに NgControlName などのフォームコントロールを使用した場合に発生します。ほとんどの場合、これはフォームコントロールが実際のフォーム要素内にあることを確認することで解決できます。NgForm はセレクタとして `form` を使用するので、これは新しい NgForm をインスタンス化します:
+このエラーは、上記の `No provider` エラーのより具体的なバージョンです。これは、親の [NgForm](https://angular.io/docs/ts/latest/api/forms/index/NgForm-directive.html) または NgFormModel を指定せずに NgControlName などのフォームコントロールを使用した場合に発生します。ほとんどの場合、これはフォームコントロールが実際のフォーム要素内にあることを確認することで解決できます。NgForm はセレクタとして `form` を使用するので、これは新しい NgForm をインスタンス化します:
 
 ```tsx
 @Component({

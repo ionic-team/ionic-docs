@@ -10,19 +10,21 @@ This document provides an overview of how to test an application built with `@io
 
 ## Introduction {/* #introduction */}
 
-Testing is an important part of the development process, and it helps to ensure that an application is working as intended. Applications generated with the Ionic CLI are set up for unit testing with [Vitest](https://vitest.dev) and [React Testing Library](https://testing-library.com), and for end-to-end testing with [Playwright](https://playwright.dev). Unit tests live next to the code they test in `src` and end-to-end tests live in `e2e`.
+テストはアプリが意図どおりに動作することを確認するための開発工程です。Ionic CLI で生成したアプリでは、ユニットテストに [Vitest](https://vitest.dev) と [React Testing Library](https://testing-library.com)、E2E テストに [Playwright](https://playwright.dev) が設定されています。ユニットテストは `src` 内の対象コードの隣に、E2E テストは `e2e` に配置します。
 
-The generated `package.json` includes scripts for running them:
+生成される `package.json` には、これらのテストを実行するスクリプトが含まれています。
 
 | Script                    | Description                                                  |
 | ------------------------- | ------------------------------------------------------------ |
-| `npm test`                | Runs the unit tests once, then the end-to-end tests.         |
-| `npm run test:unit`       | Runs the unit tests once.                                    |
-| `npm run test:unit:watch` | Runs the unit tests and re-runs them when files change.      |
-| `npm run test:e2e`        | Runs the end-to-end tests, starting the dev server for them. |
+| `npm test`                | ユニットテストを1回実行し、続いて E2E テストを実行します。 |
+| `npm run test:unit`       | ユニットテストを1回実行します。 |
+| `npm run test:unit:watch` | ユニットテストを実行し、ファイルの変更時に再実行します。 |
+| `npm run test:e2e`        | 開発サーバーを起動して E2E テストを実行します。 |
 
 :::note
-Playwright downloads its browsers separately from the npm package. Run `npx playwright install` once before running the end-to-end tests for the first time.
+
+Playwright のブラウザーは npm パッケージとは別にダウンロードします。初回の E2E テストの前に `npx playwright install` を一度実行してください。
+
 :::
 
 ## Types of Tests {/* #types-of-tests */}
@@ -31,4 +33,4 @@ There are two types of tests that can be written:
 
 **Unit Tests**: Unit tests are used to test individual functions and components in isolation. [Jest](https://jestjs.io), [Vitest](https://vitest.dev/) and [React Testing Library](https://testing-library.com) are commonly used for unit testing.
 
-**End-to-end Tests**: End-to-end tests are used to test how different components work together in the running application. [Playwright](https://playwright.dev) and [Cypress](https://www.cypress.io) are commonly used for end-to-end testing.
+**E2E テスト**では、実行中のアプリで複数のコンポーネントがどう連携するかを検証します。よく使われるツールに [Playwright](https://playwright.dev) と [Cypress](https://www.cypress.io) があります。

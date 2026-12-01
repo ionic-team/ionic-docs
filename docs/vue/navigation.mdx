@@ -1,5 +1,6 @@
 ---
-title: Vueナビゲーション
+title: "Vueナビゲーション"
+description: 'Ionic Vue アプリでのルーティングと、Ionic と Vue Router で画面遷移を備えた複数ページのアプリを作る方法を説明します。'
 sidebar_label: ナビゲーション/ルーティング
 ---
 
@@ -7,10 +8,6 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <head>
   <title>Vue Navigation: Use Ionic + Vue Router to Create Multi-Page Apps</title>
-  <meta
-    name="description"
-    content="This Vue Navigation guide covers how routing works in Vue apps. Learn how to create multi-page apps with rich page transitions using Ionic and Vue Router."
-  />
 </head>
 
 このガイドでは、Ionic と Vue で構築されたアプリでルーティングがどのように機能するかについて説明します。
@@ -98,7 +95,7 @@ const routes: RouteRecordRaw[] = [
 
 `home` route で開始し、`detail` route に移動するボタンを追加するとします。`detail` route に移動するには、次の HTML を使用します:
 
-```html
+```vue
 <ion-button router-link="/detail">Go to detail</ion-button>
 ```
 
@@ -129,9 +126,9 @@ The `router-link` attribute can be set on any Ionic Vue component, and the route
 
 The `router-direction` attribute accepts values of `"forward"`, `"back"`, or `"root"` and is used to control the direction of the page transition.
 
-`router-animation` 属性は `AnimationBuilder` 関数を受け入れ、提供されたコンポーネントをクリックしたときのみ使用されるカスタムページ遷移を提供するために使用されます。`AnimationBuilder` 型は Ionic Animation インスタンスを返す関数です。Ionic Vue でのアニメーションの使用方法については、[Animations ドキュメント](../utilities/animations)を参照してください。
+`router-animation` 属性は `AnimationBuilder` 関数を受け入れ、提供されたコンポーネントをクリックしたときのみ使用されるカスタムページ遷移を提供するために使用されます。`AnimationBuilder` 型は Ionic Animation インスタンスを返す関数です。Ionic Vue でのアニメーションの使用方法については、[Animations ドキュメント](../utilities/animations.mdx)を参照してください。
 
-```html
+```vue
 <ion-button router-link="/page2" router-direction="back" :router-animation="myAnimation">Click Me</ion-button>
 ```
 
@@ -164,10 +161,12 @@ ionRouter.navigate('/page2', 'forward', 'replace', customAnimation);
 The example above has the app navigate to `/page2` with a custom animation that uses the forward direction. In addition, the `replace` value ensures that the app replaces the current history entry when navigating.
 
 :::note
+
 `useIonRouter` uses the Vue `inject()` function and should only be used inside of your `setup()` function.
+
 :::
 
-詳細および型情報については、[useIonRouter ドキュメント](./utility-functions#router)も参照してください。
+詳細および型情報については、[useIonRouter ドキュメント](./utility-functions.mdx#router)も参照してください。
 
 ### Navigating using `router.go` {/* #navigating-using-routergo */}
 
@@ -520,11 +519,11 @@ Components presented via `IonModal` or `IonPopover` do not typically need an `Io
 
 ### useIonRouter {/* #useionrouter */}
 
-▸ **useIonRouter**(): [`UseIonRouterResult`](utility-functions#useionrouterresult)
+▸ **useIonRouter**(): [`UseIonRouterResult`](./utility-functions.mdx#useionrouterresult)
 
 Returns the Ionic router instance, containing API methods for navigating, customizing page transitions and routing context for native features. This function can be used in combination with the [`useRouter`](https://router.vuejs.org/api/index.html#userouter) function from Vue.
 
-For example usages, please refer to our [Utility Functions](utility-functions#useionrouter).
+For example usages, please refer to our [Utility Functions](./utility-functions.mdx#useionrouter).
 
 ## URL パラメーター {/* #url-parameters */}
 

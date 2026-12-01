@@ -1,15 +1,20 @@
 ---
 title: Updating to v9
+description: 'Ionic 8 から Ionic 9 への自動移行、フレームワークごとのパッケージ更新、確認すべき破壊的変更を説明します。'
 ---
 
 # Ionic 8 から 9 へのアップデート
 
 :::note
-このガイドでは、アプリをすでに Ionic 8 の最新バージョンに更新していることを前提としています。このガイドを始める前に、[Ionic 8 へのアップグレードガイド](./8-0)に従ったことを確認してください。
+
+このガイドでは、アプリをすでに Ionic 8 の最新バージョンに更新していることを前提としています。このガイドを始める前に、[Ionic 8 へのアップグレードガイド](./8-0.mdx)に従ったことを確認してください。
+
 :::
 
 :::info[破壊的変更]
+
 Ionic 8 から Ionic 9 への**破壊的変更の完全なリスト**については、Ionic Framework リポジトリの[破壊的変更ドキュメント](https://github.com/ionic-team/ionic-framework/blob/main/BREAKING.md#version-9x)を参照してください。
+
 :::
 
 ## 自動移行 {/* #automated-migration */}
@@ -17,7 +22,9 @@ Ionic 8 から Ionic 9 への**破壊的変更の完全なリスト**につい�
 以下の変更を手作業で進める前に、Ionic の移行ツールを実行できます。このツールはアプリをスキャンし、安全に移行できる破壊的変更を自動適用したうえで、手作業が必要な残りの更新チェックリストを出力します。各項目には影響を受けるファイル、行番号、このガイドの対応セクションへのリンクが含まれます。ツールは `package.json` からフレームワークとバージョンを読み取るため、アプリに関連する移行だけを適用します。
 
 :::warning
+
 まず作業内容をコミットしてください。このツールは変更をその場で書き込み、作業ツリーに未コミットの変更がある場合や Git を使用していないプロジェクトでは、`--force` を渡さない限り実行を拒否します。Git を使って変更を元に戻せるようにしてください。
+
 :::
 
 ```shell
@@ -61,10 +68,12 @@ npm install @ionic/angular@latest @ionic/angular-server@latest @ionic/angular-to
 
 Ionic 9 は zoneless 変更検出をサポートします。Angular 21 では zoneless がデフォルトになったため、Angular 21 以降の新しい Ionic 9 アプリは最初から Zone.js なしで動作し、変更検出用のプロバイダーは不要です。
 
-Zone.js がない場合、非同期コールバック（オーバーレイ結果の await、`setTimeout`、RxJS の購読、`Platform` イベント）からコンポーネントの状態を更新しても、Angular は自動では再描画しません。そのような場合は、signal または `ChangeDetectorRef.markForCheck()` で Angular に通知する必要があります。Ionic アプリで使うパターンについては、[Zoneless 変更検出](/angular/zoneless.mdx)を参照してください。
+Zone.js がない場合、非同期コールバック（オーバーレイ結果の await、`setTimeout`、RxJS の購読、`Platform` イベント）からコンポーネントの状態を更新しても、Angular は自動では再描画しません。そのような場合は、signal または `ChangeDetectorRef.markForCheck()` で Angular に通知する必要があります。Ionic アプリで使うパターンについては、[Zoneless 変更検出](../angular/zoneless.mdx)を参照してください。
 
 :::note
+
 Angular 18 から 20 では、Zone.js が引き続き Angular のデフォルトのため、これらのバージョンでは影響はなく、対応は不要です。Angular 18 から 20 で zoneless を採用するには、`provideZonelessChangeDetection()`（Angular 18 と 19 では `provideExperimentalZonelessChangeDetection()`）を追加し、`angular.json` の `polyfills` 配列から `zone.js` を削除してください。
+
 :::
 
 ##### Zone.js を維持する {/* #keeping-zonejs */}
@@ -135,7 +144,9 @@ Angular 22 へアップグレードするときは `ng update` を実行して�
 ```
 
 :::note
+
 Ionic 自身の Angular コンポーネントはすでに `OnPush` を宣言しているため、影響はありません。Angular 18 から 21 は eager デフォルトのままで、変更は不要です。
+
 :::
 
 #### TypeScript {/* #typescript */}
@@ -152,7 +163,7 @@ Ionic 9 では、スタンドアロンコンポーネントがデフォルトの
 
 #### IonicModule の非推奨化 {/* #ionicmodule-deprecation */}
 
-`IonicModule` は Ionic 9 で非推奨となり、将来のメジャーバージョンで削除されます。引き続き完全に機能するため、直ちに対応する必要はありません。準備ができたら、スタンドアロンと NgModule ベースの両方のアプリで使える `provideIonicAngular()` へ移行してください。[Modules から Standalone への移行](/angular/build-options.mdx#migrating-from-modules-to-standalone)を参照してください。
+`IonicModule` は Ionic 9 で非推奨となり、将来のメジャーバージョンで削除されます。引き続き完全に機能するため、直ちに対応する必要はありません。準備ができたら、スタンドアロンと NgModule ベースの両方のアプリで使える `provideIonicAngular()` へ移行してください。[Modules から Standalone への移行](../angular/build-options.mdx#migrating-from-modules-to-standalone)を参照してください。
 
 #### CSS のインポート {/* #css-imports */}
 
@@ -477,7 +488,7 @@ npm install @ionic/core@latest
 `exports` フィールドはサポートされる公開エントリポイントを定義し、カバーしていないパスのインポートは失敗します。アプリが Node ESM、webpack 5、または TypeScript の `moduleResolution: "bundler"`、`"node16"`、`"nodenext"` を使い、未サポートのパスからインポートしている場合は、以下のいずれかのサブパスへ切り替えてください:
 
 | サブパス                          | 用途                                                 |
-| --------------------------------- | ---------------------------------------------------- |
+| --------------------------------- | ------------------------------------------------ |
 | `@ionic/core`                     | ルートエントリ、コントローラ、アニメーションビルダー |
 | `@ionic/core/components`          | カスタム要素のコンストラクタと共有ユーティリティ     |
 | `@ionic/core/components/ion-*.js` | 単一コンポーネントのカスタム要素コンストラクタ       |
@@ -491,7 +502,7 @@ npm install @ionic/core@latest
 
 ### ブラウザサポート {/* #browser-support */}
 
-Ionic がサポートするブラウザの一覧が変わりました。サポート対象のブラウザへアプリをデプロイしていることを確認するため、[ブラウザサポートガイド](../reference/browser-support)を確認してください。
+Ionic がサポートするブラウザの一覧が変わりました。サポート対象のブラウザへアプリをデプロイしていることを確認するため、[ブラウザサポートガイド](../reference/browser-support.mdx)を確認してください。
 
 `browserslist` または `.browserslistrc` ファイルがある場合は、次の内容で更新してください:
 
@@ -526,10 +537,10 @@ Ionic 9 は Capacitor 7 以降を公式にサポートします。ネイティ�
 ネイティブの `<img>` 要素は Ionic のカスタムイベントを発行しません。代わりに標準の DOM イベントを使用してください:
 
 | `ion-img` event  | ネイティブ `<img>` の代替                                                                                                                                                                                                                                                                                                                                |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| --- | --- |
 | `ionImgWillLoad` | ネイティブの同等機能はありません。画像がビューにスクロールインし、遅延読み込みが始まったときに発火していました。ネイティブの `loading="lazy"` ではブラウザが内部で処理します。画像がビューポートに入ろうとするタイミングを知るには、[`IntersectionObserver`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver) を使用してください。 |
-| `ionImgDidLoad`  | [`load`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/load_event)¹                                                                                                                                                                                                                                                                       |
-| `ionError`       | [`error`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/error_event)¹                                                                                                                                                                                                                                                                     |
+| `ionImgDidLoad` | [`load`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/load_event)¹ |
+| `ionError` | [`error`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/error_event)¹ |
 
 ¹ ネイティブの `load` と `error` はバブリングしませんが、Ionic のイベントはバブリングしていました。イベント委譲（親に 1 つのリスナー）を使っていた場合は、代わりに各 `<img>` でリッスンするか、キャプチャフェーズを使ってください: `parent.addEventListener('load', handler, true)`。
 
@@ -777,10 +788,10 @@ React と Vue では、`swipeBackEnabled` 設定オプションはアウトレ�
 Material Design（`md` モード）のテキストエリアの最小高さは、現在 `72px` です。デフォルトの行数では、これにより `fill` プロパティや `labelPlacement` に関係なくテキストエリアの高さが同じになります。以前の最小高さは次のとおりでした:
 
 | Fill               | Label placement         | 以前の最小高さ |
-| ------------------ | ----------------------- | -------------- |
-| default            | `start`, `end`, `fixed` | `44px`         |
-| default            | `floating`, `stacked`   | `56px`         |
-| `solid`, `outline` | any                     | `56px`         |
+| ------------------ | ----------------------- | ----------------------- |
+| default            | `start`, `end`, `fixed` | `44px`                  |
+| default            | `floating`, `stacked`   | `56px`                  |
+| `solid`, `outline` | any                     | `56px`                  |
 
 これらは最小値であり、テキストエリアが実際に描画されていた高さではありません。`start` または `end` スロットにコンテンツがあるテキストエリアは、すでに最小値より高かったため、変更の影響は異なります。たとえば、スロット付きアイコンとボタンがある `fill="solid"` のテキストエリアは、以前は `start` ラベルで `72px`、`floating` ラベルで `81px` で描画されていました。どちらも現在は `72px` なので、floating ラベルのケースは高くなるのではなく、以前より `9px` 短くなります。
 

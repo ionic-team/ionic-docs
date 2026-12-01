@@ -1,5 +1,6 @@
 ---
 title: 'ion-modal'
+description: "ion-modal は、モバイルアプリケーションのコンテンツの上に表示されるダイアログで、インタラクションを再開する前に解除する必要があります。カスタムモーダルコンポーネントについて詳しくはこちら"
 ---
 
 import Props from '@ionic-internal/component-api/v9/modal/props.mdx';
@@ -11,10 +12,6 @@ import Slots from '@ionic-internal/component-api/v9/modal/slots.mdx';
 
 <head>
   <title>ion-modal: Ionic Mobile App Custom Modal API Component</title>
-  <meta
-    name="description"
-    content="ion-modal は、モバイルアプリケーションのコンテンツの上に表示されるダイアログで、インタラクションを再開する前に解除する必要があります。カスタムモーダルコンポーネントについて詳しくはこちら"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -58,7 +55,9 @@ import ControllerExample from '@site/static/usage/v9/modal/controller/index.mdx'
 canDismiss`プロパティの使用方法には、boolean値の設定とコールバック関数の設定の2種類があります。
 
 :::note
+
 Note: シートモーダルでは、`0` ブレークポイントが設定されていない場合、スワイプ時に `canDismiss` はチェックされません。しかし、`Esc` やハードウェアのバックボタンを押すと、チェックされます。
+
 :::
 
 ### boolean値の設定 {/* #setting-a-boolean-value */}
@@ -112,7 +111,9 @@ import CanDismissChildStateExample from '@site/static/usage/v9/modal/can-dismiss
 `canDismiss` プロパティを使用して、カードモーダルをスワイプして閉じることができるかどうかを制御することができます。
 
 :::note
+
 The card display style is only available on iOS.
+
 :::
 
 import CardExample from '@site/static/usage/v9/modal/card/basic/index.mdx';
@@ -173,13 +174,13 @@ import SheetScrollingContentExample from '@site/static/usage/v9/modal/sheet/expa
 
 ## Theming {/* #theming */}
 
-[Controller modals](#controller-modals) are appended to the root of your application, outside of the component that presented them. Component-scoped styles will not reach these modals, so their styles must be applied globally, from a stylesheet that is not scoped to a component.
+[Controller で開くモーダル](#controller-modals) は、それを開いたコンポーネントの外側にあるアプリのルートに追加されます。コンポーネントに限定したスタイルは届かないため、モーダルのスタイルはグローバルなスタイルシートに記述してください。
 
-[Inline modals](#inline-modals-recommended) stay where they are declared in your template, so component-scoped styles do apply to them.
+[Inline モーダル](#inline-modals-recommended) はテンプレート内の宣言した場所に残るため、そのコンポーネントのスタイルが適用されます。
 
 ### Styling {/* #styling */}
 
-Modals expose [CSS Custom Properties](#css-custom-properties) and [CSS Shadow Parts](#css-shadow-parts) for customizing their appearance.
+モーダルの外観は [CSS Custom Properties](#css-custom-properties) と [CSS Shadow Parts](#css-shadow-parts) でカスタマイズできます。
 
 import ThemeExample from '@site/static/usage/v9/modal/styling/theming/index.mdx';
 
@@ -187,7 +188,7 @@ import ThemeExample from '@site/static/usage/v9/modal/styling/theming/index.mdx'
 
 ### Stacked Modals {/* #stacked-modals */}
 
-`ion-modal` works under the assumption that stacked modals are the same size. As a result, each subsequent modal will have no box shadow and a backdrop opacity of `0`. This is to avoid the effect of shadows and backdrops getting darker with each added modal. This can be changed by setting the `--box-shadow` and `--backdrop-opacity` CSS variables:
+`ion-modal` は、積み重ねられたモーダルは同じサイズであるという前提で動作します。その結果、後続の各モーダルはボックスシャドウを持たず、背景の不透明度は `0` になります。これは、モーダルが追加されるたびに影や背景が濃くなるのを避けるためです。これは、CSS 変数 `--box-shadow` と `--backdrop-opacity` を設定することで変更することができます。
 
 ```css
 ion-modal.stack-modal {
@@ -196,13 +197,13 @@ ion-modal.stack-modal {
 }
 ```
 
-### Sizing to Content {/* #sizing-to-content */}
+### コンテンツに高さを合わせる {/* #sizing-to-content */}
 
-A modal fills the height of its container by default. Setting the `--height` CSS variable to `auto`, `fit-content`, `min-content`, or `max-content` sizes the modal to the height of what it renders instead.
+モーダルはデフォルトでコンテナの高さまで広がります。CSS 変数 `--height` に `auto`、`fit-content`、`min-content`、`max-content` のいずれかを設定すると、表示するコンテンツの高さに合わせられます。
 
 :::warning
 
-The height must be set on the modal through the `--height` CSS variable. Setting `height` on the `content` [CSS Shadow Part](#css-shadow-parts) will still resize the modal, but any [Content](./content.mdx) inside of it will collapse to a height of `0`, leaving only the header visible.
+高さはモーダルの CSS 変数 `--height` で指定してください。`content` の [CSS Shadow Part](#css-shadow-parts) に `height` を指定してもモーダルのサイズは変わりますが、内部の [Content](./content.mdx) の高さが `0` になり、ヘッダーだけが表示されます。
 
 ```css
 /* DO NOT DO THIS */
@@ -232,7 +233,7 @@ import AnimationsExample from '@site/static/usage/v9/modal/styling/animations/in
 
 ## Custom Dialogs {/* #custom-dialogs */}
 
-`ion-modal`は、フルページビュー、カード、シートに使用されることが多いですが、カスタムダイアログに使用することも可能です。これは、[ion-alert](./alert)や[ion-loading](./loading)などのコンポーネントが提供するものより複雑なインターフェースを必要とする開発者に便利です。
+`ion-modal`は、フルページビュー、カード、シートに使用されることが多いですが、カスタムダイアログに使用することも可能です。これは、[ion-alert](./alert.mdx)や[ion-loading](./loading.mdx)などのコンポーネントが提供するものより複雑なインターフェースを必要とする開発者に便利です。
 
 import CustomDialogs from '@site/static/usage/v9/modal/custom-dialogs/index.mdx';
 
@@ -240,8 +241,8 @@ import CustomDialogs from '@site/static/usage/v9/modal/custom-dialogs/index.mdx'
 
 カスタムダイアログを作成する際に注意すべき点がいくつかあります。
 
-- `ion-content` can be used in a custom dialog, including one that is sized to its contents. The dialog's height must come from the `--height` CSS variable rather than from the dialog's children. See [Sizing to Content](#sizing-to-content).
-- Creating custom dialogs provides a way of ejecting from the default modal experience. As a result, custom dialogs should not be used with card or sheet modals.
+- `ion-content` は、コンテンツに高さを合わせる場合も含め、カスタムダイアログで使えます。ダイアログの高さは子要素ではなく CSS 変数 `--height` で指定してください。[コンテンツに高さを合わせる](#sizing-to-content) を参照してください。
+- カスタムダイアログを作成することは、デフォルトのモーダルエクスペリエンスから逃れる方法を提供します。そのため、カスタムダイアログは、カードやシートのモーダルでは使用しないでください。
 
 ## Event Handling {/* #event-handling */}
 

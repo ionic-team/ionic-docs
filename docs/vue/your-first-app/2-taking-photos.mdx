@@ -1,17 +1,14 @@
 ---
 title: Taking Photos with the Camera
+description: "iOS、Android、Web で Capacitor Camera API を使い、端末のカメラで写真を撮影する機能を追加します。"
 sidebar_label: カメラ撮影
 ---
 
 <head>
   <title>Take Photos with Camera API for iOS, Android & Web with Vue | Ionic Capacitor Camera</title>
-  <meta
-    name="description"
-    content="Add the ability to take photos with your device's camera using the Ionic Capacitor Camera API for mobile iOS, Android, and the web. Learn how here."
-  />
 </head>
 
-Now for the fun part - adding the ability to take photos with the device’s camera using the Capacitor [Camera API](/native/camera.mdx). We’ll begin with building it for the web, then make some small tweaks to make it work on mobile (iOS and Android).
+Now for the fun part - adding the ability to take photos with the device’s camera using the Capacitor [Camera API](../../native/camera.mdx). We’ll begin with building it for the web, then make some small tweaks to make it work on mobile (iOS and Android).
 
 ## Photo Gallery Composable {/* #photo-gallery-composable */}
 
@@ -122,7 +119,7 @@ export const usePhotoGallery = (): {
 };
 ```
 
-Over in the `addNewToGallery()` method, add the newly captured photo to the beginning of the `photos` array. Then, add the `photos` array to the `usePhotoGallery()` return type and return statement.
+`addNewToGallery()` メソッドで、撮影した写真を `photos` 配列の先頭に追加します。続いて、`usePhotoGallery()` の戻り値の型と return 文に `photos` 配列を追加します。
 
 ```ts
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';

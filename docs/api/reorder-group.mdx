@@ -1,5 +1,6 @@
 ---
 title: 'ion-reorder-group'
+description: "ion-reorder-groupは、Ionicアプリでion-reorderコンポーネントを使用するアイテムのためのラッパーコンポーネントです。ion-reorder-groupの使い方はこちらをご覧ください。"
 ---
 
 import Props from '@ionic-internal/component-api/v9/reorder-group/props.mdx';
@@ -11,17 +12,13 @@ import Slots from '@ionic-internal/component-api/v9/reorder-group/slots.mdx';
 
 <head>
   <title>ion-reorder-group: Wrapper Component for Reorder Items</title>
-  <meta
-    name="description"
-    content="ion-reorder-groupは、Ionicアプリでion-reorderコンポーネントを使用するアイテムのためのラッパーコンポーネントです。ion-reorder-groupの使い方はこちらをご覧ください。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
-Reorder groupは、[reorder](./reorder)コンポーネントを使用するアイテムのコンテナです。ユーザーがアイテムをドラッグしてドロップすると、`ionReorderEnd`イベントが発行されます。このイベントのハンドラを実装し、`complete`メソッドを呼び出す必要があります。
+Reorder groupは、[reorder](./reorder.mdx)コンポーネントを使用するアイテムのコンテナです。ユーザーがアイテムをドラッグしてドロップすると、`ionReorderEnd`イベントが発行されます。このイベントのハンドラを実装し、`complete`メソッドを呼び出す必要があります。
 
-`ionReorderEnd` イベントの `detail` プロパティには、`from` および `to` インデックスを含む、並べ替え操作に関するすべての関連情報が含まれています。並べ替えの文脈では、項目は `to` インデックスに `from` 移動します。並べ替えグループの使用例については、[reorder](./reorder) ドキュメントを参照してください。
+`ionReorderEnd` イベントの `detail` プロパティには、`from` および `to` インデックスを含む、並べ替え操作に関するすべての関連情報が含まれています。並べ替えの文脈では、項目は `to` インデックスに `from` 移動します。並べ替えグループの使用例については、[reorder](./reorder.mdx) ドキュメントを参照してください。
 
 ## Interfaces {/* #interfaces */}
 
@@ -89,7 +86,7 @@ interface ItemReorderCustomEvent extends CustomEvent {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 

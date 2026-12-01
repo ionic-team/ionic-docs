@@ -1,14 +1,11 @@
 ---
 title: Rapid App Development with Live Reload
+description: 'Ionic CLI の Live Reload を使い、変更をすぐに確認しながら Ionic アプリを開発する方法を説明します。'
 sidebar_label: ライブリロード
 ---
 
 <head>
   <title>Rapid App Development with Live Reload with Vue | Ionic Capacitor Camera</title>
-  <meta
-    name="description"
-    content="Use the Ionic CLI’s Live Reload functionality to boost your productivity when building Ionic apps. Learn how you can utilize rapid app development."
-  />
 </head>
 
 これまでのところ、どこでも動作するクロスプラットフォームアプリを開発するのがどれだけ簡単かを学びました。開発の経験はかなり迅速ですが、さらに速く進める方法があると言ったらどうでしょうか？
@@ -85,7 +82,7 @@ export interface UserPhoto {
 }
 ```
 
-Next, in `Tab2Page.vue`, implement the `showActionSheet()` method. We're adding two options: "Delete", which calls `deletePhoto()` from `usePhotoGallery()`, and "Cancel". The cancel button will automatically close the action sheet when assigned the "cancel" role.
+次に `Tab2Page.vue` で `showActionSheet()` メソッドを実装します。選択肢は2つです。「Delete」は `usePhotoGallery()` の `deletePhoto()` を呼び出し、「Cancel」は "cancel" ロールを指定するとアクションシートを自動で閉じます。
 
 ```vue
 <!-- ...existing code... -->
@@ -206,7 +203,9 @@ Remember that removing the photo from the `photos` array triggers the `cachePhot
 Tap on a photo again and choose the “Delete” option. The photo is deleted! Implemented much faster using Live Reload. 💪
 
 :::note
+
 このアプリの[完全なソースコード](https://github.com/ionic-team/tutorial-photo-gallery-vue)は GitHub で見つけることができます。
+
 :::
 
 In the final portion of this tutorial, we’ll walk you through the basics of the Appflow product used to build and deploy your application to users' devices.

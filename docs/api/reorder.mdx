@@ -1,5 +1,6 @@
 ---
 title: 'ion-reorder'
+description: "ion-reorderは、ion-reorder-groupの中のアイテムをドラッグ＆ドロップするために使用されるアンカーです。カスタム並び替えアイコンとアイテムの詳細については、こちらをご覧ください。"
 ---
 
 import Props from '@ionic-internal/component-api/v9/reorder/props.mdx';
@@ -11,17 +12,13 @@ import Slots from '@ionic-internal/component-api/v9/reorder/slots.mdx';
 
 <head>
   <title>ion-reorder: Drag and Drop Icon to Reorder Items</title>
-  <meta
-    name="description"
-    content="ion-reorderは、ion-reorder-groupの中のアイテムをドラッグ＆ドロップするために使用されるアンカーです。カスタム並び替えアイコンとアイテムの詳細については、こちらをご覧ください。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Reorderは、アイテムのグループ内での順序を変更するためにアイテムをドラッグできるようにするコンポーネントです。視覚的なドラッグ＆ドロップのインターフェイスを提供するために、[reorder group](./reorder-group)内で使用されなければなりません。
+Reorderは、アイテムのグループ内での順序を変更するためにアイテムをドラッグできるようにするコンポーネントです。視覚的なドラッグ＆ドロップのインターフェイスを提供するために、[reorder group](./reorder-group.mdx)内で使用されなければなりません。
 
 Reorderは、アイテムをドラッグ＆ドロップするために使用されるアンカーです。Reorderが完了すると、reorder groupから`ionReorderEnd`イベントが発行され、`complete`メソッドを呼び出す必要があります。
 
@@ -88,7 +85,9 @@ import ReorderStartEndEvents from '@site/static/usage/v9/reorder/reorder-start-e
 The `ionReorderMove` event is emitted continuously during the reorder gesture as the user drags an item. The event includes the `from` and `to` indices of the item. Unlike `ionReorderEnd`, the `from` index in this event represents the last known position of the item (which updates as the item moves), while the `to` index represents its current position. If the item has not changed position since the last event, the `from` and `to` indices will be the same. This event is useful for tracking position changes during the drag operation. For example, the ranking or numbering of items can be updated in real-time as they are being dragged to maintain a logical ascending order.
 
 :::warning
+
 Do not call the `complete` method during the `ionReorderMove` event as it can break the gesture.
+
 :::
 
 import ReorderMoveEvent from '@site/static/usage/v9/reorder/reorder-move-event/index.mdx';

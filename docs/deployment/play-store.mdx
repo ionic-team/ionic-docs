@@ -1,5 +1,6 @@
 ---
 title: Android Play Store Deployment
+description: 'Ionic アプリのリリースビルドを生成し、Google Play ストアで公開する方法を説明します。'
 sidebar_label: Android Play Store
 ---
 
@@ -8,10 +9,6 @@ import TabItem from '@theme/TabItem';
 
 <head>
   <title>Android Play Store Deployment: Publish Your Ionic Apps</title>
-  <meta
-    name="description"
-    content="Ionic documentation for Android Play Store app deployment. Read about how to generate a release build and publish your Ionic apps to the Google Play Store."
-  />
 </head>
 
 If you are using Capacitor, you can additionally refer to the Capacitor documentation for [Deploying to Google Play](https://capacitorjs.com/docs/android/deploying-to-google-play).
@@ -42,8 +39,7 @@ To generate a release build for Android, run the following cli command:
 ionic cordova build android --prod --release
 ```
 
-This will generate a release build based on the settings in the `config.xml` in the `platforms/android/app/build/outputs/apk` directory of an app.
-An Ionic app will have preset default values in this file but this can be changed to customize builds.
+これで、`config.xml` の設定に基づいて、アプリの `platforms/android/app/build/outputs/apk` ディレクトリにリリースビルドが生成されます。Ionic アプリには既定値が設定されており、ファイルを編集してビルドをカスタマイズできます。
 
 </TabItem>
 </Tabs>
@@ -66,18 +62,17 @@ If you haven't made the switch to Android app bundles yet, you will need to opt 
 
 #### New Apps {/* #new-apps */}
 
-まず、Google Play コンソールで新しいアプリを作成します。アプリの署名を有効にするには、Production、オープンテスト、クローズドテスト、または内部テストのいずれかのページにある新しいリリース画面に移動する必要があります。
-「新しいリリースを作成」ボタンを選択します（どのリリースタイプでも構いません。今は実際に新しいリリースを作成する必要はありません）：
+まず、Google Play コンソールで新しいアプリを作成します。アプリの署名を有効にするには、Production、オープンテスト、クローズドテスト、または内部テストのいずれかのページにある新しいリリース画面に移動する必要があります。 「新しいリリースを作成」ボタンを選択します（どのリリースタイプでも構いません。今は実際に新しいリリースを作成する必要はありません）：
 
-![「Google Play Console」の「Production」タブで、『新しいリリースを作成』ボタンを指し示す矢印。](https://blog.ionicframework.com/wp-content/uploads/2021/12/newapps-release-1024x561.png 'Google Play Consoleでの新しいリリース作成')
+![「Google Play Console」の「Production」タブで、『新しいリリースを作成』ボタンを指し示す矢印。](https://blog.ionicframework.com/wp-content/uploads/2021/12/newapps-release-1024x561.png 'Google Play Console New Release Creation')
 
 Under the App integrity section, click the **Change app signing key** button:
 
-![「Google Play Console」の「アプリの整合性」セクションで、「アプリ署名キーを変更」ボタンがハイライトされている。](https://blog.ionicframework.com/wp-content/uploads/2021/12/newapps-signingkey.png 'Google Play Consoleのアプリ署名キー変更オプション')
+![「Google Play Console」の「アプリの整合性」セクションで、「アプリ署名キーを変更」ボタンがハイライトされている。](https://blog.ionicframework.com/wp-content/uploads/2021/12/newapps-signingkey.png 'Google Play Console Change App Signing Key Option')
 
 Next, select the **Export and upload a key from Java Keystore** option. This is the only way in which you can retain the key and have Google Play use it for signing. If you're using Appflow to build Android apps in the cloud, this is also the required option so you can upload the keystore file to Appflow.
 
-![「Google Play Console」で「Java キーストアからキーをエクスポートしてアップロードする」オプションが表示されている。](https://blog.ionicframework.com/wp-content/uploads/2021/12/newapps-export-1024x564.png 'Google Play Consoleのキーのエクスポートとアップロード')
+![「Google Play Console」で「Java キーストアからキーをエクスポートしてアップロードする」オプションが表示されている。](https://blog.ionicframework.com/wp-content/uploads/2021/12/newapps-export-1024x564.png 'Google Play Console Export and Upload Key Option')
 
 画面の指示に従ってキーストアを生成し、同じキーストアファイルを Appflow ダッシュボードでもアプリの署名に使用できます。キーストアファイルの生成に関してサポートが必要な場合は、[Android 証明書のドキュメント](https://ionic.io/docs/appflow/package/credentials#android-certificates)を参照してください。生成された ZIP ファイルがアップロードされたら、準備完了です！キーストアファイルで署名された AAB バイナリをビルドし、それを Google Play にアップロードします。
 
@@ -87,10 +82,12 @@ As of now, existing apps aren't required to use the AAB format, but you can stil
 
 アプリ署名にオプトインするには、過去のリリースアプリを署名するために使用したアプリ署名キーをアップロードする必要があります。「セットアップ -> アプリの整合性」に移動し、次の 2 つのオプトイン方法のいずれかを選択します：**Android Studio からキーをエクスポートしてアップロード**、または**Java キーストアからキーをエクスポートしてアップロード**。キーがアップロードされたら、Play App Signing に登録できます。
 
-![Google Play コンソールでの Play アプリ署名のオプトインオプション。](https://blog.ionicframework.com/wp-content/uploads/2021/12/existingapps-optin.png 'Google Play ConsoleでPlayアプリ署名を有効化')
+![Google Play コンソールでの Play アプリ署名のオプトインオプション。](https://blog.ionicframework.com/wp-content/uploads/2021/12/existingapps-optin.png 'Google Play Console Opt-in to Play App Signing')
 
 :::tip
+
 With smaller app sizes, improved performance, and enhanced security, the AAB binary format is a win for app developers and users alike. If you have an existing Android app using the APK format, consider migrating to AAB to take advantage of all the great features it provides.
+
 :::
 
 </TabItem>
@@ -105,7 +102,9 @@ keytool -genkey -v -keystore my-release-key.keystore -alias alias_name -keyalg R
 Once that command has been ran and its prompts have been answered a file called `my-release-key.keystore` will be created in the current directory.
 
 :::warning
+
 Save this file and keep it somewhere safe. If it is lost the Google Play Store will not accept updates for this app!
+
 :::
 
 To sign the unsigned APK, run the jarsigner tool which is also included in the Android SDK:
@@ -114,9 +113,7 @@ To sign the unsigned APK, run the jarsigner tool which is also included in the A
 jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore my-release-key.keystore HelloWorld-release-unsigned.apk alias_name
 ```
 
-Finally, the zip align tool must be ran to optimize the APK.
-The `zipalign` tool can be found in `/path/to/Android/sdk/build-tools/VERSION/zipalign`.
-For example, on macOS with Android Studio installed, `zipalign` is in `~/Library/Android/sdk/build-tools/VERSION/zipalign`:
+最後に zip align ツールで APK を最適化します。`zipalign` ツールは `/path/to/Android/sdk/build-tools/VERSION/zipalign` にあります。たとえば Android Studio をインストールした macOS では、`zipalign` は `~/Library/Android/sdk/build-tools/VERSION/zipalign` にあります。
 
 ```shell
 zipalign -v 4 HelloWorld-release-unsigned.apk HelloWorld.apk
@@ -134,15 +131,16 @@ Now that a release AAB/APK has been generated, a Play Store listing can be writt
 To start, visit the [Google Play Store Developer Console](https://play.google.com/apps/publish) and create a new developer account.
 
 :::note
+
 Making a developer account with Google Play costs $25 USD.
+
 :::
 
 Once a developer account has been created, go ahead and click the `Create an Application`
 
-![「CREATE APPLICATION」ボタンがハイライトされている Google Play ストア デベロッパー コンソール。](/img/publishing/newAppGPlay.png 'Google Playストアのアプリケーション作成ボタン')
+![「CREATE APPLICATION」ボタンがハイライトされている Google Play ストア デベロッパー コンソール。](/img/publishing/newAppGPlay.png 'Google Play Store Create Application Button')
 
-Be sure to fill out the description for the app along with providing screenshots and additional info.
-When ready, upload the signed release AAB/APK that was generated and publish the app.
+アプリの説明を記入し、スクリーンショットなどの必要な情報を追加します。準備ができたら、生成した署名済みのリリース用 AAB または APK をアップロードして公開します。
 
 ## Updating an app {/* #updating-an-app */}
 
@@ -152,14 +150,18 @@ When ready, upload the signed release AAB/APK that was generated and publish the
 <TabItem value="capacitor" label="Capacitor" default>
 
 :::note
+
 In order for the Google Play Store to accept updated AAB/APK, the `android/app/build.gradle` file will need to be edited to increment the `versionCode` value, then rebuild the app for release following the instructions above.
+
 :::
 
 </TabItem>
 <TabItem value="cordova" label="Cordova">
 
 :::note
+
 In order for the Google Play Store to accept updated AAB/APK, the config.xml file will need to be edited to increment the version value, then rebuild the app for release following the instructions above.
+
 :::
 
 </TabItem>

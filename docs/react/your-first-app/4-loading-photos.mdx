@@ -1,19 +1,16 @@
 ---
-title: ファイルシステムからの写真の読み込み
+title: "ファイルシステムからの写真の読み込み"
+description: '写真の撮影とファイルへの保存に続き、Capacitor Preferences API のキーバリューストアから写真を読み込む方法を説明します。'
 sidebar_label: 写真の読み込み
 ---
 
 <head>
   <title>Loading Photos from the Filesystem with React | Ionic Capacitor Camera</title>
-  <meta
-    name="description"
-    content="We’ve implemented photo taking and saving to the filesystem, now learn how Ionic leverages Capacitor Preferences API for loading our photos in a key-value store."
-  />
 </head>
 
 We’ve implemented photo taking and saving to the filesystem. There’s one last piece of functionality missing: the photos are stored in the filesystem, but we need a way to save pointers to each file so that they can be displayed again in the photo gallery.
 
-Fortunately, this is easy: we’ll leverage the Capacitor [Preferences API](/native/preferences.mdx) to store our array of Photos in a key-value store.
+Fortunately, this is easy: we’ll leverage the Capacitor [Preferences API](../../native/preferences.mdx) to store our array of Photos in a key-value store.
 
 ## Preferences API {/* #preferences-api */}
 
@@ -236,9 +233,11 @@ export interface UserPhoto {
 ```
 
 :::note
+
 これらの手順を実行した後、壊れた画像リンクや欠落した写真が出る場合は、ブラウザのデベロッパーツールを開き、[localStorage](https://developer.chrome.com/docs/devtools/storage/localstorage)と[IndexedDB](https://developer.chrome.com/docs/devtools/storage/indexeddb)の両方をクリアする必要があります。
 
 In localStorage, look for domain `http://localhost:8100` and key `CapacitorStorage.photos`. In IndexedDB, find a store called "FileStorage". Your photos will have a key like `/DATA/123456789012.jpeg`.
+
 :::
 
 That’s it! We’ve built a complete Photo Gallery feature in our Ionic app that works on the web. Next up, we’ll transform it into a mobile app for iOS and Android!

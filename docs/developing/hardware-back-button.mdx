@@ -1,5 +1,6 @@
 ---
-title: ハードウェアの戻るボタン
+title: "ハードウェアの戻るボタン"
+description: '多くの Android 端末にあるハードウェアの戻るボタンを、Capacitor や Cordova を使う Ionic アプリで扱う方法を説明します。'
 ---
 
 import Tabs from '@theme/Tabs';
@@ -7,16 +8,14 @@ import TabItem from '@theme/TabItem';
 
 <head>
   <title>Androidデバイスでのハードウェアの戻るボタン</title>
-  <meta
-    name="description"
-    content="The hardware back button is found on most Android devices. Read to learn more about hardware back button use in Capacitor and Cordova on Ionic applications."
-  />
 </head>
 
 ハードウェアの戻るボタンは、ほとんどの Android デバイスにあります。ネイティブアプリケーションでは、これを使って、モデルを閉じたり、前のビューに移動したり、アプリを終了したりすることができる。既定値では、 戻るボタンを押すと、現在のビューがナビゲーションスタックからポップされ、前のビューが表示されます。ナビゲーションスタックに前のビューが存在しない場合は、何も起こりません。このガイドでは、ハードウェアの戻るボタンの動作をカスタマイズする方法について説明します。
 
 :::note
+
 ハードウェアの 「戻る」 ボタンとは Android デバイスの物理的な 「戻る」 ボタンのことであり、ブラウザの 「戻る」 ボタンや `ion-back-button` ボタンと混同しないでください。このガイドの情報は、Android デバイスにのみ適用されます。
+
 :::
 
 ## 概要 {/* #overview */}
@@ -32,7 +31,7 @@ Ionic Framework は、サポートされている環境でユーザーがハー�
 以下の表は、環境によってハードウェアの戻るボタンのサポートがどのように異なるかを示しています。
 
 | 環境      | 対応状況                                                                                                                |
-| --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| --- | --- |
 | Capacitor | `@capacitor/app`パッケージがインストールされている場合のみサポートされます。                                            |
 | Cordova   | サポートされています                                                                                                    |
 | ブラウザ  | `experimentalCloseWatcher`が`true`で、プラットフォームが Close Watcher API をサポートしている場合のみサポートされます。 |
@@ -47,7 +46,9 @@ Chrome は[Chrome 120](https://developer.chrome.com/blog/new-in-chrome-120)か�
 ハードウェアバックボタンを完全にサポートするには、Capacitor または Cordova の使用をお勧めします。
 
 :::note
+
 The `ionBackButton` event will not be emitted when running an app in a browser or as a PWA if Close Watcher is unsupported or `experimentalCloseWatcher` is `false`.
+
 :::
 
 ## Basic Usage {/* #basic-usage */}
@@ -390,14 +391,14 @@ useBackButton(-1, () => {
 
 アプリケーションを終了する前に、ユーザーがルート・ページにあるかどうかを確認することをお勧めします。開発者は、Ionic Angular の `IonRouterOutlet` で`canGoBack` 、 Ionic React および Ionic Vue の `IonRouter` で `canGoBack` メソッドを使用できます。
 
-In Ionic Angular, `IonRouterOutlet` can only be injected into components rendered inside the outlet. The component whose template contains `ion-router-outlet`, such as `AppComponent`, should query it with `@ViewChild`, as demonstrated in the example above.
+Ionic Angular では、`IonRouterOutlet` を注入できるのはアウトレット内に描画されるコンポーネントだけです。`AppComponent` のように自身のテンプレートに `ion-router-outlet` を配置するコンポーネントでは、上の例のように `@ViewChild` で取得します。
 
 ## 内部フレームワークハンドラ {/* #internal-framework-handlers */}
 
 次の表は、Ionic Framework が使用するすべての内部ハードウェアバックボタンイベントハンドラの一覧です。 `Propagates` 列は、その特定のハンドラが Ionic Framework に次の戻るボタンハンドラを呼び出すように指示するかどうかを示します。
 
-| Handler    | Priority | Propagates | Description                                                                                                                 |
-| ---------- | -------- | ---------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Overlays   | 100      | No         | Applies to overlay components `ion-action-sheet`, `ion-alert`, `ion-loading`, `ion-modal`, `ion-popover`, and `ion-picker`. |
-| Menu       | 99       | No         | Applies to `ion-menu`.                                                                                                      |
-| Navigation | 0        | Yes        | Applies to routing navigation (i.e. Angular Routing).                                                                       |
+| Handler | Priority | Propagates | Description |
+| --- | --- | --- | --- |
+| Overlays | 100 | No | Applies to overlay components `ion-action-sheet`, `ion-alert`, `ion-loading`, `ion-modal`, `ion-popover`, and `ion-picker`. |
+| Menu | 99 | No | Applies to `ion-menu`. |
+| Navigation | 0 | Yes | Applies to routing navigation (i.e. Angular Routing). |

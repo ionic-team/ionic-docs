@@ -1,13 +1,10 @@
 ---
-title: 基本
+title: "基本"
+description: "Ionic CLI でアプリを作成したら、次は機能とコンポーネントを構築します。Ionic Web アプリの土台を作成する方法を説明します。"
 ---
 
 <head>
   <title>アプリ開発の基本 | Ionic Web アプリの土台を作成する</title>
-  <meta
-    name="description"
-    content="Ionic CLI でアプリを作成したら、次は機能とコンポーネントを構築します。Ionic Web アプリの土台を作成する方法を説明します。"
-  />
 </head>
 
 Ionic CLI でアプリを作成したら、次は機能やコンポーネントのビルドを開始します。アプリの大部分は `src/app/` ディレクトリで開発することになります。
@@ -45,10 +42,12 @@ src/
 ## 新しい機能を生成する {/* #generating-new-features */}
 
 :::note
+
 This command is only supported in Ionic Angular.
+
 :::
 
-Ionic CLI は、[`ionic generate`](/cli/commands/generate.mdx)コマンドを使用して新しいアプリ機能を生成できます。コマンドラインで`ionic generate`を実行すると、生成可能な利用可能な機能をリストする選択プロンプトが表示されます。
+Ionic CLI は、[`ionic generate`](../cli/commands/generate.mdx)コマンドを使用して新しいアプリ機能を生成できます。コマンドラインで`ionic generate`を実行すると、生成可能な利用可能な機能をリストする選択プロンプトが表示されます。
 
 ```shell-session
 $ ionic generate
@@ -65,7 +64,9 @@ $ ionic generate
 選択後、Ionic CLI は名前の入力を求めるプロンプトを表示します。この名前にはパスを指定することができ、整理されたプロジェクト構造内で簡単に機能を生成することができます。
 
 :::note
+
 `portfolio/intro` のような任意のレベルのネストが可能です。例えば、`ionic g component "portfolio/intro/About Me"`とすることで、コンポーネントを簡単にページにスコープすることができます。
+
 :::
 
 ```shell-session
@@ -92,4 +93,4 @@ Ionic CLI は、ベストプラクティスに近づけるために、基礎と�
 
 新しいページ用のファイルとディレクトリを作成した後、CLI は新しいページを含めるためにルーター設定も更新します。これにより、開発ライフサイクルを進めるために必要な手作業が軽減されます。
 
-詳細については、コマンドラインから`ionic g --help`を実行するか、[`ionic generate` documentation](/cli/commands/generate.mdx)を参照してください。
+詳細については、コマンドラインから`ionic g --help`を実行するか、[`ionic generate` documentation](../cli/commands/generate.mdx)を参照してください。

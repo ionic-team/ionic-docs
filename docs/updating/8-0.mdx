@@ -1,15 +1,20 @@
 ---
 title: Updating to v8
+description: 'Ionic 7 から Ionic 8 にアップデートする際の、フレームワークごとのパッケージ更新とコードで確認すべき破壊的変更を説明します。'
 ---
 
 # Ionic 7 から 8 への更新
 
 :::note
-このガイドでは、アプリをすでに Ionic 7 の最新バージョンに更新していることを前提としています。このガイドを始める前に、[Ionic 7 へのアップグレードガイド](./7-0)に従ったことを確認してください。
+
+このガイドでは、アプリをすでに Ionic 7 の最新バージョンに更新していることを前提としています。このガイドを始める前に、[Ionic 7 へのアップグレードガイド](./7-0.mdx)に従ったことを確認してください。
+
 :::
 
 :::info[破壊的変更]
+
 Ionic 7 から Ionic 8 への**破壊的変更の完全なリスト**については、Ionic Framework リポジトリの[破壊的変更ドキュメント](https://github.com/ionic-team/ionic-framework/blob/main/BREAKING.md#version-8x)を参照してください。
+
 :::
 
 ## はじめに {/* #getting-started */}
@@ -18,7 +23,7 @@ Ionic 7 から Ionic 8 への**破壊的変更の完全なリスト**につい�
 
 1. Ionic 8 は Angular 16 以上をサポートしています。[Angular 更新ガイド](https://update.angular.io/)に従って、Angular を最新バージョンにアップデートしてください。
 
-2. Ionic 8 の最新バージョンにアップデートする:
+2. Ionic 8 を最新バージョンに更新してください:
 
 ```shell
 npm install @ionic/angular@latest
@@ -128,7 +133,7 @@ Ionic Framework バージョン 8 では、ダークパレットがインポー�
 
 新しいダークパレットファイルを含めるための移行は、破壊的な変更を引き起こす可能性は低いですが、カスタム CSS 変数が`body`要素に設定されている場合、これらの新しいセレクタが予期しない上書きを引き起こす可能性があります。グローバルなアプリケーション変数が設定されている箇所については、代わりに`:root`セレクタをターゲットにするよう更新することを推奨します。
 
-新しいダークパレットファイルに関する詳細は、[ダークモードのドキュメント](../theming/dark-mode)を参照してください。
+新しいダークパレットファイルに関する詳細は、[ダークモードのドキュメント](../theming/dark-mode.mdx)を参照してください。
 
 ### ステップカラートークン {/* #step-color-tokens */}
 
@@ -164,7 +169,7 @@ button { color: var(--ion-color-step-400); }
 button { color: var(--ion-text-color-step-600); /* 1000 - 400 = 600 */ }
 ```
 
-The [stepped color generator](../theming/themes#stepped-color-generator) has been updated to generate text and background color stepped variables.
+The [stepped color generator](../theming/themes.mdx#stepped-color-generator) has been updated to generate text and background color stepped variables.
 
 ### ダイナミックフォント {/* #dynamic-font */}
 
@@ -176,7 +181,7 @@ The [stepped color generator](../theming/themes#stepped-color-generator) has bee
 
 動的フォントスケーリングを無効にしたい開発者は、グローバルスタイルシートで`--ion-dynamic-font: initial;`を設定できます。ただし、拡大フォントサイズに依存するユーザーにとってアクセシビリティ上の課題を引き起こす可能性があるため、これは推奨されません。
 
-動的フォントに関する詳細は、[動的フォントのスケーリングに関するドキュメント](../layout/dynamic-font-scaling)を参照してください。
+動的フォントに関する詳細は、[動的フォントのスケーリングに関するドキュメント](../layout/dynamic-font-scaling.mdx)を参照してください。
 
 ### (Angular のみ) `angular.json` CSS のインポート順 {/* #angular-only-angularjson-css-import-order */}
 
@@ -200,7 +205,7 @@ The [stepped color generator](../theming/themes#stepped-color-generator) has bee
 
 ### ブラウザサポート {/* #browser-support */}
 
-Ionic がサポートするブラウザのリストが変更されました。アプリをサポートされているブラウザにデプロイしていることを確認するために、[ブラウザサポートガイド](../reference/browser-support)を確認してください。
+Ionic がサポートするブラウザのリストが変更されました。アプリをサポートされているブラウザにデプロイしていることを確認するために、[ブラウザサポートガイド](../reference/browser-support.mdx)を確認してください。
 
 `browserslist` または `.browserslistrc` ファイルをお持ちの場合、次の内容で更新してください:
 
@@ -235,7 +240,7 @@ iOS >=15
 
 ### Picker {/* #picker */}
 
-1. Ionic 8 ではインライン `ion-picker` コンポーネントが同梱されるようになりました。従来のピッカーを引き続き使用したい開発者は、`ion-picker` の使用を `ion-picker-legacy` に更新してください。`pickerController` のインポートは変更されません。なお、`ion-picker-legacy` コンポーネントは今後の Ionic のメジャーリリースで削除される予定です。使用方法については [ピッカーのドキュメント](../api/picker) を参照してください。
+1. Ionic 8 ではインライン `ion-picker` コンポーネントが同梱されるようになりました。従来のピッカーを引き続き使用したい開発者は、`ion-picker` の使用を `ion-picker-legacy` に更新してください。`pickerController` のインポートは変更されません。なお、`ion-picker-legacy` コンポーネントは今後の Ionic のメジャーリリースで削除される予定です。使用方法については [ピッカーのドキュメント](../api/picker.mdx) を参照してください。
 
 ### Toast {/* #toast */}
 

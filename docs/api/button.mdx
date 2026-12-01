@@ -1,5 +1,6 @@
 ---
 title: 'ion-button'
+description: "ion-button は、標準的なボタン機能が必要な場所で使用するためのクリック可能な要素を提供します。カスタム CSS プロパティを使用して、ボタン要素をデザインし、スタイルを設定します。"
 ---
 
 import Props from '@ionic-internal/component-api/v9/button/props.mdx';
@@ -11,10 +12,6 @@ import Slots from '@ionic-internal/component-api/v9/button/slots.mdx';
 
 <head>
   <title>ion-button: Style Buttons with Custom CSS Properties</title>
-  <meta
-    name="description"
-    content="ion-button は、標準的なボタン機能が必要な場所で使用するためのクリック可能な要素を提供します。カスタム CSS プロパティを使用して、ボタン要素をデザインし、スタイルを設定します。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -92,7 +89,9 @@ import CSSProps from '@site/static/usage/v9/button/theming/css-properties/index.
 テキストが長すぎて収まらない場合、ボタンテキストは自動的に次の行に折り返されません。テキストを折り返すには、`ion-text-wrap`クラスを追加して、`white-space`プロパティを`"normal"`に設定します。これは将来のメジャーリリースでデフォルトになる予定である。
 
 :::info
+
 max-width`スタイルは、デモのためだけに下のボタンに設定されています。テキストラッピングは動的なボタン幅で動作します。
+
 :::
 
 import TextWrapping from '@site/static/usage/v9/button/text-wrapping/index.mdx';

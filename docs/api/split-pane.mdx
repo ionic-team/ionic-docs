@@ -1,5 +1,6 @@
 ---
 title: 'ion-split-pane'
+description: "ion-split-paneは、マルチビューのアプリレイアウトを作成する際に便利です。これにより、メニューなどのUI要素を、ビューポートの幅が広がるにつれて表示することができます。"
 ---
 
 import Props from '@ionic-internal/component-api/v9/split-pane/props.mdx';
@@ -11,25 +12,22 @@ import Slots from '@ionic-internal/component-api/v9/split-pane/slots.mdx';
 
 <head>
   <title>ion-split-pane: Split Plane for Menus and Multi-View Layouts</title>
-  <meta
-    name="description"
-    content="ion-split-paneは、マルチビューのアプリレイアウトを作成する際に便利です。これにより、メニューなどのUI要素を、ビューポートの幅が広がるにつれて表示することができます。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-分割ペインは、マルチビューレイアウトを作成する際に便利です。
-メニューのようなUI要素は、分割されたペインで表示することができます。ビューポートの幅が大きくなるにつれて表示されます。
+分割ペインは、マルチビューレイアウトを作成する際に便利です。 メニューのようなUI要素は、分割されたペインで表示することができます。ビューポートの幅が大きくなるにつれて表示されます。
 
 デバイスの画面幅が特定のサイズより小さい場合、分割ペインは縮小され、メニューは非表示になります。これは、ブラウザで提供され、アプリストアを通じてスマートフォンやタブレットにデプロイされるアプリを作成するのに理想的な動作です。
 
 ## 基本的な使い方 {/* #basic-usage */}
 
 :::note
+
 このデモでは、`when`プロパティを`'xs'`に設定しているため、スプリットペインが常に表示されます。小さいビューポートでスプリットペインを折りたたむ場合、この設定は必要ありません。詳細については、[ブレークポイントの設定](#setting-breakpoints)を参照してください。
+
 :::
 
 import Basic from '@site/static/usage/v9/split-pane/basic/index.mdx';

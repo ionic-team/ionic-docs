@@ -1,14 +1,11 @@
 ---
 title: Progressive Web Apps in Vue
+description: "vue add コマンドで PWA プラグインをインストールし、既存の Vue プロジェクトに PWA 機能を追加する方法を説明します。"
 sidebar_label: Progressive Web Apps
 ---
 
 <head>
   <title>Vue PWA | Add Progressive Web Apps to Vue.js Projects | Ionic</title>
-  <meta
-    name="description"
-    content="Run the 'vue add' command to install the progressive web app plugin. Learn more about how to add PWA to your existing Vue project."
-  />
 </head>
 
 ## Making your Vue app a PWA with Vite {/* #making-your-vue-app-a-pwa-with-vite */}
@@ -42,7 +39,9 @@ PWA のデプロイ方法に関しては、[Vite PWA「デプロイ」ガイド]
 ## Making your Vue app a PWA with Vue CLI {/* #making-your-vue-app-a-pwa-with-vue-cli */}
 
 :::note
+
 Ionic CLI v7 以降、Ionic Vue スターターアプリは Vue CLI ではなく Vite で提供されます。Vite の指示については、[Vite での Vue アプリの PWA 化](#making-your-vue-app-a-pwa-with-vite)を参照してください。
+
 :::
 
 The two main requirements of a PWA are a [Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers/) and a [Web Application Manifest](https://developers.google.com/web/fundamentals/web-app-manifest/). While it's possible to add both of these to an app manually, the Vue CLI has some utilities for adding this for you.
@@ -54,7 +53,9 @@ vue add pwa
 ```
 
 :::note
+
 変更する前に、現在の状況を必ず Git にコミットしてください。
+
 :::
 
 これが完了すると、Vue の CLI は新しく `registerServiceWorker.ts` を作成します。それを `main.ts` ファイルにインポートします。
@@ -165,7 +166,9 @@ npm install -g firebase-tools
 ```
 
 :::note
+
 firebase-tools を初めて使用する場合は、`firebase login` コマンドで Google アカウントにログインしてください。
+
 :::
 
 Firebase CLI をインストールしたら、Ionic プロジェクト内で `firebase init` を実行します。CLI に質問が表示されます。
@@ -179,7 +182,9 @@ Firebase プロジェクトを新規作成するか、既存のプロジェク�
 **「公開ディレクトリとして何を使用しますか？」** `dist` を選択してください。
 
 :::note
+
 次の質問に回答すると、アプリでルーティング、ハードリロード、ディープリンクが機能するようになります。
+
 :::
 
 **「シングルページアプリとして構成しますか（すべての URL を `/index.html` に書き換えますか）？」** 「はい」を選択します。

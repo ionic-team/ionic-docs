@@ -1,14 +1,11 @@
 ---
 title: Ionic React Quickstart
+description: "Ionic Reactクイックスタートでは、Ionic固有の機能を含むReactとIonicの基本をカバーします。Ionic CLIを使用してReactアプリを構築する方法を学びます。"
 sidebar_label: Quickstart
 ---
 
 <head>
   <title>Ionic CLIを使用したIonic Reactクイックスタート: Reactの基本</title>
-  <meta
-    name="description"
-    content="Ionic Reactクイックスタートでは、Ionic固有の機能を含むReactとIonicの基本をカバーします。Ionic CLIを使用してReactアプリを構築する方法を学びます。"
-  />
 </head>
 
 import DocsCard from '@components/global/DocsCard';
@@ -16,12 +13,11 @@ import DocsCards from '@components/global/DocsCards';
 
 ようこそ！このガイドでは、Ionic React 開発の基本を説明します。開発環境のセットアップ、シンプルなプロジェクトの生成、プロジェクト構造の探索、Ionic コンポーネントの動作方法を学びます。最初の実際のアプリを構築する前に Ionic React に慣れるのに最適です。
 
-Ionic React が何であり、React のエコシステムにどのように適合するかの概要を知りたい場合は、[Ionic React の概要](overview) を参照してください。
+Ionic React が何であり、React のエコシステムにどのように適合するかの概要を知りたい場合は、[Ionic React の概要](./overview.mdx) を参照してください。
 
 ## 前提条件 {/* #prerequisites */}
 
-始める前に、マシンに Node.js と npm がインストールされていることを確認してください。
-次を実行して確認できます：
+始める前に、マシンに Node.js と npm がインストールされていることを確認してください。 次を実行して確認できます：
 
 ```shell
 node -v
@@ -32,7 +28,7 @@ Node.js と npm を持っていない場合は、[Node.js をダウンロード]
 
 ## Ionic CLI でプロジェクトを作成 {/* #create-a-project-with-the-ionic-cli */}
 
-まず、最新の[Ionic CLI](../cli)をインストールします：
+まず、最新の[Ionic CLI](../cli.mdx)をインストールします：
 
 ```shell
 npm install -g @ionic/cli
@@ -68,7 +64,9 @@ Your new app's directory will look like this:
 ```
 
 :::info
+
 以下の例のすべてのファイルパスは、プロジェクトのルートディレクトリを基準にしています。
+
 :::
 
 アプリの構造を理解するために、これらのファイルを見ていきましょう。
@@ -150,15 +148,17 @@ const Home: React.FC = () => {
 export default Home;
 ```
 
-これにより、ヘッダーとスクロール可能なコンテンツ領域を持つページが作成されます。`IonPage` コンポーネントは基本的なページ構造を提供し、すべてのページで使用する必要があります。二つ目のヘッダーは [折りたたみ可能な大きなタイトル](/api/title.mdx#collapsible-large-titles) を表示し、iOS デバイスではコンテンツの上部にあるときに表示され、その後スクロールすると最初のヘッダーに小さいタイトルとして凝縮されます。
+これにより、ヘッダーとスクロール可能なコンテンツ領域を持つページが作成されます。`IonPage` コンポーネントは基本的なページ構造を提供し、すべてのページで使用する必要があります。二つ目のヘッダーは [折りたたみ可能な大きなタイトル](../api/title.mdx#collapsible-large-titles) を表示し、iOS デバイスではコンテンツの上部にあるときに表示され、その後スクロールすると最初のヘッダーに小さいタイトルとして凝縮されます。
 
 :::tip[詳細を見る]
-Ionic のレイアウトコンポーネントに関する詳細情報は、[Header](/api/header.mdx)、[Toolbar](/api/toolbar.mdx)、[Title](/api/title.mdx)、および[Content](/api/content.mdx)のドキュメントを参照してください。
+
+Ionic のレイアウトコンポーネントに関する詳細情報は、[Header](../api/header.mdx)、[Toolbar](../api/toolbar.mdx)、[Title](../api/title.mdx)、および[Content](../api/content.mdx)のドキュメントを参照してください。
+
 :::
 
 ## Ionic コンポーネントを追加 {/* #add-an-ionic-component */}
 
-より多くの Ionic UI コンポーネントで Home ページを強化できます。たとえば、`Home.tsx`の`IonContent`の最後に[Button](/api/button.mdx)をインポートして追加します：
+より多くの Ionic UI コンポーネントで Home ページを強化できます。たとえば、`Home.tsx`の`IonContent`の最後に[Button](../api/button.mdx)をインポートして追加します：
 
 ```tsx title="src/pages/Home.tsx"
 import { IonButton, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
@@ -216,10 +216,12 @@ const New: React.FC = () => {
 export default New;
 ```
 
-これにより、[Toolbar](/api/toolbar.mdx)に[Back Button](/api/back-button.mdx)を持つページが作成されます。戻るボタンは、前のページへのナビゲーション、または履歴がない場合は`/`へのナビゲーションを自動的に処理します。
+これにより、[Toolbar](../api/back-button.mdx)に[Back Button](../api/toolbar.mdx)を持つページが作成されます。戻るボタンは、前のページへのナビゲーション、または履歴がない場合は`/`へのナビゲーションを自動的に処理します。
 
 :::warning
+
 独自のページを作成する際は、常に`IonPage`をルートコンポーネントとして使用してください。これは、ページ間の適切な遷移、Ionic コンポーネントが依存する基本 CSS スタイリング、アプリ全体での一貫したレイアウト動作に不可欠です。
+
 :::
 
 ## Navigate to the New Page {/* #navigate-to-the-new-page */}
@@ -247,7 +249,9 @@ Once that is done, update the button in `Home.tsx`:
 ```
 
 :::info
-ナビゲーションは `useIonRouter` hook を使用してプログラムで行うこともできます。詳細は [React Navigation のドキュメント](/react/utility-functions.mdx#useionrouter)を参照してください。
+
+ナビゲーションは `useIonRouter` hook を使用してプログラムで行うこともできます。詳細は [React Navigation のドキュメント](./utility-functions.mdx#useionrouter)を参照してください。
+
 :::
 
 ## 新しいページにアイコンを追加 {/* #add-icons-to-the-new-page */}
@@ -270,7 +274,7 @@ import { heart, logoIonic } from 'ionicons/icons';
 
 インポートされた SVG 参照を渡していることに注意してください。文字列としてのアイコン名**ではありません**。
 
-詳細については、[Icon のドキュメント](/api/icon.mdx)および[Ionicons のドキュメント](https://ionic.io/ionicons/)を参照してください。
+詳細については、[Icon のドキュメント](../api/icon.mdx)および[Ionicons のドキュメント](https://ionic.io/ionicons/)を参照してください。
 
 ## コンポーネントメソッドを呼び出す {/* #call-component-methods */}
 
@@ -335,7 +339,7 @@ To call methods on Ionic components:
 
 このパターンは、React refs がコンポーネントインスタンスを`.current`プロパティに保存するために必要です。
 
-各コンポーネントの利用可能なメソッドは、API ドキュメントの[Methods](/api/content.mdx#methods)セクションで見つけることができます。
+各コンポーネントの利用可能なメソッドは、API ドキュメントの[Methods](../api/content.mdx#methods)セクションで見つけることができます。
 
 ## デバイスで実行 {/* #run-on-a-device */}
 
@@ -362,7 +366,7 @@ ionic cap open android
 
 <DocsCards>
 
-<DocsCard header="最初のアプリを構築" href="your-first-app" icon="/icons/component-content-icon.png">
+<DocsCard header="Build Your First App" href="/react/your-first-app" icon="/icons/component-content-icon.png">
   <p>Ionic Reactとネイティブデバイス機能を使用して実際のPhoto Galleryアプリを構築します。</p>
 </DocsCard>
 
@@ -370,18 +374,18 @@ ionic cap open android
   <p>公式Reactドキュメントから、Reactのコアコンセプト、ツール、ベストプラクティスについて詳しく学びます。</p>
 </DocsCard>
 
-<DocsCard header="ナビゲーション" href="navigation" icon="/icons/component-navigation-icon.png">
+<DocsCard header="Navigation" href="/react/navigation" icon="/icons/component-navigation-icon.png">
   <p>React Routerを使用してIonic Reactアプリでルーティングとナビゲーションを処理する方法を発見します。</p>
 </DocsCard>
 
-<DocsCard header="コンポーネント" href="/components" icon="/icons/guide-components-icon.png">
+<DocsCard header="Components" href="/components" icon="/icons/guide-components-icon.png">
   <p>美しいアプリを構築するためのIonicの豊富なUIコンポーネントライブラリを探索します。</p>
 </DocsCard>
 
-<DocsCard header="テーマ設定" href="/theming/basics" icon="/icons/guide-theming-icon.png">
+<DocsCard header="Theming" href="/theming/basics" icon="/icons/guide-theming-icon.png">
   <p>Ionicの強力なテーマ設定システムを使用してアプリの外観と操作性をカスタマイズする方法を学びます。</p>
 </DocsCard>
-{/* prettier-ignore */}
+
 <DocsCard header="Capacitorドキュメント" href="https://capacitorjs.com/docs/" icon="/icons/guide-capacitor-icon.png">
   <p>Capacitorを使用してネイティブデバイス機能にアクセスし、アプリをiOS、Android、Webにデプロイする方法を探索します。</p>
 </DocsCard>

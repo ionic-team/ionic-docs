@@ -1,5 +1,6 @@
 ---
 title: 'ion-router'
+description: "ion-router は、Ionic のナビゲーションアウトレットである ion-tabs と ion-router-outlet のための URL コーディネーターです。ルーターコンポーネントは vanilla と Stencil JavaScript 内のルーティングを処理します。"
 ---
 
 import Props from '@ionic-internal/component-api/v9/router/props.mdx';
@@ -11,10 +12,6 @@ import Slots from '@ionic-internal/component-api/v9/router/slots.mdx';
 
 <head>
   <title>ion-router: Router Component to Coordinate URL Navigation</title>
-  <meta
-    name="description"
-    content="ion-router は、Ionic のナビゲーションアウトレットである ion-tabs と ion-router-outlet のための URL コーディネーターです。ルーターコンポーネントは vanilla と Stencil JavaScript 内のルーティングを処理します。"
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -22,11 +19,12 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 ルーターは、vanilla と Stencil での JavaScriptプロジェクト内でルーティングを処理するためのコンポーネントです。
 
 :::note
-注意: このコンポーネントは、vanilla と Stencil での JavaScriptプロジェクトでのみ使用してください。フレームワーク固有のルーティングソリューションについては、[Angular](../angular/navigation)、[React](../react/navigation)、[Vue](../vue/navigation)のルーティングガイドを参照してください。
+
+注意: このコンポーネントは、vanilla と Stencil での JavaScriptプロジェクトでのみ使用してください。フレームワーク固有のルーティングソリューションについては、[Angular](../angular/navigation.mdx)、[React](../react/navigation.mdx)、[Vue](../vue/navigation.mdx)のルーティングガイドを参照してください。
+
 :::
 
-アプリケーションはコードベースに単一の `ion-router` コンポーネントを持たなければなりません。
-このコンポーネントは、ブラウザの履歴とのすべての対話を制御し、イベント・システムを介して更新を集約します。
+アプリケーションはコードベースに単一の `ion-router` コンポーネントを持たなければなりません。 このコンポーネントは、ブラウザの履歴とのすべての対話を制御し、イベント・システムを介して更新を集約します。
 
 `ion-router` は、`ion-tabs` と `ion-router-outlet` という Ionic のナビゲーションアウトレットのための URL コーディネーターです。
 
