@@ -41,7 +41,7 @@ jobs:
       # デプロイ
       - name: deploy
         run: |
-          npx netlify-cli@23.7.3 deploy \
+          npx netlify-cli@23.15.1 deploy \
             --site ${{ secrets.NETLIFY_SITE_ID }} \
             --dir www/ \
             --auth ${{ secrets.NETLIFY_TOKEN }} \
