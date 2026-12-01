@@ -18,7 +18,7 @@ import TabItem from '@theme/TabItem';
 
 `inputmode` はグローバル属性であるため、通常の入力エレメントに加えて、`ion-input` や `ion-textarea` などの Ionic コンポーネントでも使用できます。
 
-特定のデータ型を必要とする入力では、代わりに `type` 属性を使用する必要があります。たとえば、email の入力では、 `inputmode.` を指定するのではなく、`type="email"` を使用する必要があります。これは、入力されるデータが常に email の形式になるためです。一方、input が email またはユーザー名を受け入れる場合は、入力されるデータが常に `type="email"` になるとは限らないため、 `inputmode=”email”` を使用するのが適切です。
+特定のデータ型を _必須_ とする入力欄には `type` 属性を使います。たとえば、メールアドレスが必須なら、`inputmode.` を指定する代わりに `type="email"` を使います。入力値は必ずメールアドレスになるためです。一方、メールアドレスとユーザー名のどちらも受け付ける場合は、`inputmode=”email”` が適しています。
 
 許可されている値の一覧については、[inputmode ドキュメント](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode)を参照してください。
 
@@ -70,9 +70,9 @@ Capacitor や Cordova でアプリを実行する際、特定のテーマでキ�
 
 Capacitor や Cordova でアプリを実行する際、アクセサリーバーを非表示にすることが可能です。この設定に関する詳細は、[Capacitor Keyboard Documentation](https://capacitorjs.com/docs/apis/keyboard#keyboard-configuration-ios-only-)を参照してください。
 
-## キーボードのライフサイクルイベント {/* #keyboard-lifecycle-events */}
+## キーボードの lifecycle event {/* #keyboard-lifecycle-events */}
 
-画面キーボードの表示を検出すると、隠れてしまう入力欄の位置を調整できます。Capacitor や Cordova のアプリでは、通常はネイティブのキーボードプラグインでライフサイクルイベントを監視します。モバイルブラウザーや PWA では、対応環境で [Visual Viewport API](https://developer.mozilla.org/en-US/docs/Web/API/Visual_Viewport_API) を利用できます。Ionic Framework は両方の方式をラップし、`window` で `ionKeyboardDidShow` と `ionKeyboardDidHide` イベントを発行します。`ionKeyboardDidShow` のイベントデータにはキーボードの高さの概算値がピクセル単位で含まれます。
+画面キーボードの表示を検出すると、隠れてしまう入力欄の位置を調整できます。Capacitor や Cordova のアプリでは、通常はネイティブのキーボードプラグインで lifecycle event を監視します。モバイルブラウザーや PWA では、対応環境で [Visual Viewport API](https://developer.mozilla.org/en-US/docs/Web/API/Visual_Viewport_API) を利用できます。Ionic Framework は両方の方式をラップし、`window` で `ionKeyboardDidShow` と `ionKeyboardDidHide` イベントを発行します。`ionKeyboardDidShow` のイベントデータにはキーボードの高さの概算値がピクセル単位で含まれます。
 
 ### Usage {/* #usage-2 */}
 

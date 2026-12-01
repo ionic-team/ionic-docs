@@ -53,7 +53,7 @@ Ionic は、Web 技術（HTML、CSS、JavaScript）を使用して、高性能�
 
 ## 概要 {/* #overview */}
 
-Ionic は、アプリのフロントエンド UX と UI インタラクションに焦点を当てています — UI コントロール、インタラクション、ジェスチャー、アニメーション。学習が容易で、[Angular](./angular/overview.mdx)、[React](./react/overview.mdx)、[Vue](./vue/overview.mdx)などの他のライブラリやフレームワークと統合できます。また、シンプルな[script include](./intro/cdn.mdx)を使用して、フロントエンドフレームワークなしでスタンドアロンで使用することもできます。Ionic について詳しく知りたい場合は、[基本を説明する動画](https://youtu.be/p3AN3igqiRc)を作成しました。
+Ionic は、アプリのフロントエンド UX と UI インタラクションに焦点を当てています — UI コントロール、インタラクション、ジェスチャー、アニメーション。学習が容易で、[Angular](./angular/overview.mdx)、[React](./react/overview.mdx)、[Vue](./vue/overview.mdx)などの他のライブラリやフレームワークと統合できます。また、シンプルな[script include](./intro/cdn.mdx)を使用して、フロントエンドフレームワークなしで standalone で使用することもできます。Ionic について詳しく知りたい場合は、[基本を説明する動画](https://youtu.be/p3AN3igqiRc)を作成しました。
 
 ### どこでもひとつのコードで {/* #one-codebase-running-everywhere */}
 
@@ -91,15 +91,15 @@ Ionic Framework はシンプルさを念頭に置いて構築されているの�
 
 ## Framework の互換性 {/* #framework-compatibility */}
 
-Ionic の過去のリリースは Angular と密結合されていましたが、フレームワークのバージョン 4.x からはスタンドアロンの[Web Component](https://developer.mozilla.org/en-US/docs/Web/Web_Components)ライブラリとして動作するように再設計され、Angular のような最新の JavaScript フレームワークと併用できるようになりました。Ionic は React や Vue を含むほとんどのフロントエンドフレームワークで使用できますが、Web コンポーネントを完全にサポートするには shim が必要なフレームワークもあります。
+Ionic の過去のリリースは Angular と密結合されていましたが、フレームワークのバージョン 4.x からは standalone の[Web Component](https://developer.mozilla.org/en-US/docs/Web/Web_Components)ライブラリとして動作するように再設計され、Angular のような最新の JavaScript フレームワークと併用できるようになりました。Ionic は React や Vue を含むほとんどのフロントエンドフレームワークで使用できますが、Web Component を完全にサポートするには shim が必要なフレームワークもあります。
 
 ### JavaScript {/* #javascript */}
 
-Ionic Framework を [Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) に移行する主な目標のひとつは、コンポーネントをホストする単一フレームワークのハード要件を取り除くことだった。これにより、コアコンポーネントは、script タグだけで Web ページ内でスタンドアロンで動作できるようになりました。フレームワークを使って作業することは大規模なチームや大規模なアプリにとっては素晴らしいことですが、Ionic を WordPress のようなコンテキストでも、単一ページのスタンドアロンライブラリとして使用することが可能になりました。
+Ionic Framework を [Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) に移行する主な目標のひとつは、コンポーネントをホストする単一フレームワークのハード要件を取り除くことだった。これにより、コアコンポーネントは、script タグだけで Web ページ内で standalone で動作できるようになりました。フレームワークを使って作業することは大規模なチームや大規模なアプリにとっては素晴らしいことですが、Ionic を WordPress のようなコンテキストでも、単一ページの standalone ライブラリとして使用することが可能になりました。
 
 ### Angular {/* #angular */}
 
-Angular は常に Ionic の素晴らしさの中心にありました。コアコンポーネントはスタンドアロンの Web Component ライブラリとして動作するように書かれていますが、 `@ionic/angular` パッケージは Angular エコシステムとの統合を簡単にします。 `@ionic/angular` は Ionic 2/3 に期待されるすべての機能を含んでおり、Angular ルータのようなコア Angular ライブラリと統合されています。
+Angular は常に Ionic の素晴らしさの中心にありました。コアコンポーネントは standalone の Web Component ライブラリとして動作するように書かれていますが、 `@ionic/angular` パッケージは Angular エコシステムとの統合を簡単にします。 `@ionic/angular` は Ionic 2/3 に期待されるすべての機能を含んでおり、Angular router のようなコア Angular ライブラリと統合されています。
 
 ### React {/* #react */}
 
@@ -119,7 +119,7 @@ Ionic は現在、人気の Vue3 ライブラリを公式にサポートして�
 
 ## Appflow {/* #appflow */}
 
-Ionic アプリの構築、デプロイ、ライフサイクルを通じた管理を支援するために、私たちは ** オープンソースフレームワーク** とは分離した [Appflow](https://ionic.io/appflow) と呼んでいる製品アプリ用の商用サービスを提供しています。
+Ionic アプリの構築、デプロイ、lifecycle を通じた管理を支援するために、私たちは ** オープンソースフレームワーク** とは分離した [Appflow](https://ionic.io/appflow) と呼んでいる製品アプリ用の商用サービスを提供しています。
 
 Appflow は、開発者とチームがネイティブアプリのビルドをコンパイルし、一元化されたダッシュボードから Ionic アプリにライブコードアップデートをデプロイするのを支援する。アプリストアへの直接公開、ワークフローの自動化、シングルサインオン(SSO)、接続されたサービスや統合へのアクセスなど、より高度な機能を利用するには、オプションの有償アップグレードを利用できます。
 
@@ -140,6 +140,6 @@ Ionic の開発者は世界 200 か国以上に何百万人もいます。コミ
 
 ## ライセンス {/* #license */}
 
-Ionic Framework は無料のオープンソースプロジェクトで、 [MIT license](https://opensource.org/licenses/MIT) ライセンスの下で公開されています。つまり、個人的なプロジェクトや商用プロジェクトで無料で利用できます。MIT ライセンスは、jQuery や Ruby on Rails などの人気プロジェクトで使用されているのと同じライセンスです。
+Ionic UI Toolkit は [MIT ライセンス](https://opensource.org/licenses/MIT)で公開されている無料のオープンソースプロジェクトです。個人・商用のどちらのプロジェクトでも無料で使えます。jQuery や Ruby on Rails も同じ MIT ライセンスを採用しています。
 
 [ionic-docs](https://github.com/ionic-team/ionic-docs) リポジトリにあるドキュメントの内容は、[Apache 2 ライセンス](https://www.apache.org/licenses/LICENSE-2.0) で提供されています。

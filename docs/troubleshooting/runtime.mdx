@@ -17,11 +17,11 @@ description: 'Ionic アプリで画面が真っ白になる、プラグインが
 
 原因はいくつか考えられます。[Ionic フォーラム](https://forum.ionicframework.com) で解決策が見つからない場合は、以下を確認してください。
 
-- ポリフィルには古い android のブラウザ/バージョンは含まれない
+- polyfill には古い android のブラウザ/バージョンは含まれない
 
-`@angular/cli@7.3` 以上のプロジェクトの場合、ポリフィルは自動的に含まれます。その前に作成されたプロジェクトでは、ポリフィルを手動で有効にする必要があります。
+`@angular/cli@7.3` 以上のプロジェクトの場合、polyfill は自動的に含まれます。その前に作成されたプロジェクトでは、polyfill を手動で有効にする必要があります。
 
-`src/polyfills.ts` にて、Android 4.4 をサポートするために ES6 ポリフィルをすべて有効にする必要があります。
+`src/polyfills.ts` にて、Android 4.4 をサポートするために ES6 polyfill をすべて有効にする必要があります。
 
 あるいは、プロジェクトを更新して、`@angular/cli` パッケージと `@angular-devkit` パッケージの最新リリースを使用し、`angular.json` のビルドオプションオブジェクトに `es5BrowserSupport` オプションを含めることもできます:
 
@@ -37,26 +37,26 @@ description: 'Ionic アプリで画面が真っ白になる、プラグインが
     "production": {
 ```
 
-これにより、古いブラウザに必要なポリフィルが自動的に追加されます。
+これにより、古いブラウザに必要な polyfill が自動的に追加されます。
 
-## ディレクティブが動作しない {/* #directive-not-working */}
+## directive が動作しない {/* #directive-not-working */}
 
 :::note
 
-なぜ私のカスタムコンポーネント/ディレクティブは動作しないのでしょうか？
+なぜ私のカスタムコンポーネント/directive は動作しないのでしょうか？
 
 :::
 
 あなたが確認できるものがいくつか存在します。
 
-- セレクタにスペルミスがない
-- 属性、要素、クラスとして、セレクタを正確に使用している
-- セレクタの構文が適切:
-  - 属性セレクタの場合は `[attr]`
-  - 要素セレクタの場合は `element`
-  - クラスセレクタの場合は `.class`
+- selector にスペルミスがない
+- 属性、要素、クラスとして、selector を正確に使用している
+- selector の構文が適切:
+  - 属性 selector の場合は `[attr]`
+  - 要素 selector の場合は `element`
+  - class selector の場合は `.class`
 
-以下に、属性セレクタの例を挙げます:
+以下に、属性 selector の例を挙げます:
 
 ```tsx
 @Directive({
@@ -102,7 +102,7 @@ class MyPage { }
 
 :::note
 
-Why does Angular change detection run very frequently when my components are initializing?
+なぜ、コンポーネントの初期化時に、Angular の変更検出が頻繁に実行されるのでしょうか？
 
 :::
 
@@ -158,7 +158,7 @@ EXCEPTION: Error: Uncaught (in promise): TypeError: undefined is not an object
 
 ## provider の複数のインスタンス {/* #multiple-instances-of-a-provider */}
 
-あなたは provider をすべてのコンポーネントで利用可能にしたいので、すべてのコンポーネントに provider を注入した場合、 provider の複数のインスタンスが生成されます。 子コンポーネントで使用できるようにする場合は、親コンポーネントに一度だけ Provider を 注入する必要があります。
+あなたは provider をすべてのコンポーネントで利用可能にしたいので、すべてのコンポーネントに provider を注入した場合、 provider の複数のインスタンスが生成されます。 子コンポーネントで使用できるようにする場合は、親コンポーネントに一度だけ provider を注入する必要があります。
 
 ```tsx
 let id = 0;
@@ -199,10 +199,10 @@ class MyApp {
 
 ## 関数のコールバックで`this`にアクセスすると`undefined`が返されます {/* #accessing-this */}
 
-Certain components, such as [counterFormatter on ion-input](../api/input.mdx#prop-counter-formatter) and [pinFormatter on ion-range](../api/range.mdx#prop-pin-formatter), allow developers to pass callbacks. It's important that you bind the correct `this` value if you plan to access `this` from within the context of the callback. You may need to access `this` when using Angular components or when using class components in React. There are two ways to bind `this`:
+[counterFormatter on ion-input](../api/input.mdx#prop-counter-formatter)や[pinFormatter on ion-range](../api/range.mdx#prop-pin-formatter)といったコンポーネントでは、開発者がコールバックを通じてデータを処理することができます。コールバックの中で`this`を利用する場合、正しい`this`の値を指定することが重要です。Angular のコンポーネントを使用する際や、React でクラスコンポーネントを使用する際にも、`this`にアクセスする必要があるかもしれません。`this`をバインドする方法は 2 つあります。
 
-The first way to bind `this` is to use the `bind()` method on a function instance. If you want to pass a callback called `counterFormatterFn`, then you would write `counterFormatterFn.bind(this)`.
+`this`をバインドする最初の方法は、関数インスタンスに対して`bind()`メソッドを使用することです。もし、`counterFormatterFn`という名前のコールバックを渡したい場合は、`counterFormatterFn.bind(this)`と書きます。
 
-The second way to bind `this` is to use an [arrow function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) when defining the callback. This works because JavaScript does not create a new `this` binding for arrow functions.
+`this` をバインドするもう 1 つの方法は、コールバックを[アロー関数](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) で定義することです。JavaScript はアロー関数に対して新しい `this` バインディングを作成しないため、この方法が使えます。
 
-See its [MDN page](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this) for more information on how `this` works in JavaScript.
+`this`が JavaScript でどのように機能するかについては、[MDN のページ](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this)をご覧ください。

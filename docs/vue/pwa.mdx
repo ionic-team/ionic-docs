@@ -8,17 +8,17 @@ sidebar_label: Progressive Web Apps
   <title>Vue PWA | Add Progressive Web Apps to Vue.js Projects | Ionic</title>
 </head>
 
-## Making your Vue app a PWA with Vite {/* #making-your-vue-app-a-pwa-with-vite */}
+## Vite を使って、自分の Vue アプリを PWA にする方法 {/* #making-your-vue-app-a-pwa-with-vite */}
 
-The two main requirements of a PWA are a [Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers/) and a [Web Application Manifest](https://developers.google.com/web/fundamentals/web-app-manifest/). While it's possible to add both of these to an app manually, we recommend using the [Vite PWA Plugin](https://vite-pwa-org.netlify.app/) instead.
+PWA の 2 つの主要な要件は、[Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers/)と[Web Application Manifest](https://developers.google.com/web/fundamentals/web-app-manifest/)です。これらを手動でアプリに追加することも可能ですが、代わりに[Vite PWA Plugin](https://vite-pwa-org.netlify.app/)を使用することをお勧めします。
 
-To get started, install the `vite-plugin-pwa` package:
+始めるには、`vite-plugin-pwa`パッケージをインストールしてください。
 
 ```shell
 npm install -D vite-plugin-pwa
 ```
 
-Next, update your `vite.config.js` or `vite.config.ts` file and add `vite-plugin-pwa`:
+次に、`vite.config.js`や`vite.config.ts`ファイルを更新し、`vite-plugin-pwa`を追加してください。
 
 ```javascript
 import { defineConfig } from 'vite';
@@ -30,13 +30,13 @@ export default defineConfig({
 });
 ```
 
-This minimal configuration allows your application to generate the Web Application Manifest and Service Worker on build.
+この最小限の構成により、アプリケーションはビルド時に Web Application Manifest や Service Worker を自動的に生成できます。
 
-Vite PWA プラグインの設定に関する詳細は、[Vite PWA「はじめに」ガイド](https://vite-pwa-org.netlify.app/guide/)を参照してください。
+Vite PWA Plugin の設定については、[Vite PWA の Getting Started ガイド](https://vite-pwa-org.netlify.app/guide/)を参照してください。
 
-PWA のデプロイ方法に関しては、[Vite PWA「デプロイ」ガイド](https://vite-pwa-org.netlify.app/deployment/)を参照してください。
+PWA のデプロイ手順は、[Vite PWA の Deploy ガイド](https://vite-pwa-org.netlify.app/deployment/)を参照してください。
 
-## Making your Vue app a PWA with Vue CLI {/* #making-your-vue-app-a-pwa-with-vue-cli */}
+## Vue CLI を使って、自分の Vue アプリを PWA にする方法 {/* #making-your-vue-app-a-pwa-with-vue-cli */}
 
 :::note
 
@@ -44,7 +44,7 @@ Ionic CLI v7 以降、Ionic Vue スターターアプリは Vue CLI ではなく
 
 :::
 
-The two main requirements of a PWA are a [Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers/) and a [Web Application Manifest](https://developers.google.com/web/fundamentals/web-app-manifest/). While it's possible to add both of these to an app manually, the Vue CLI has some utilities for adding this for you.
+PWA の 2 つの主要な要件は、[Service Worker](https://developers.google.com/web/fundamentals/primers/service-workers/)と[Web Application Manifest](https://developers.google.com/web/fundamentals/web-app-manifest/)です。これらを手動でアプリに追加することも可能ですが、Vue CLI には、これらの設定を自動的に行うためのツールがあります。
 
 既存のプロジェクトの場合は、 `vue add` コマンドを実行して、Vue の PWA プラグインをインストールできます。
 
@@ -151,7 +151,7 @@ Service Worker に加えて、Vue PWA プラグインはアプリケーション
 
 ### Deploying {/* #deploying */}
 
-Firebase, Vercel, Netlify,さらには Azure Static Web Apps など、さまざまなホストを使用することができる。いずれの場合も、同様のセットアッププロセスを完了する必要があります。このガイドでは、ホストの例として Firebase を使用します。このガイドに加えて、 [Vue CLI docs](https://cli.vuejs.org/guide/deployment.html) のドキュメントには、さまざまなプロバイダーにデプロイするためのガイドも含まれています。
+Firebase, Vercel, Netlify,さらには Azure Static Web Apps など、さまざまなホストを使用することができる。いずれの場合も、同様のセットアッププロセスを完了する必要があります。このガイドでは、ホストの例として Firebase を使用します。このガイドに加えて、 [Vue CLI docs](https://cli.vuejs.org/guide/deployment.html) のドキュメントには、さまざまな provider にデプロイするためのガイドも含まれています。
 
 #### Firebase {/* #firebase */}
 
@@ -173,13 +173,13 @@ firebase-tools を初めて使用する場合は、`firebase login` コマンド
 
 Firebase CLI をインストールしたら、Ionic プロジェクト内で `firebase init` を実行します。CLI に質問が表示されます。
 
-**「このフォルダーに設定する Firebase CLI の機能を選択してください」** 「Hosting: Firebase Hosting 用のファイルを設定し、必要に応じて GitHub Actions によるデプロイを設定する」を選択します。
+**"Which Firebase CLI features do you want to set up for this folder?"** 「Hosting: Configure files for Firebase Hosting and (optionally) set up GitHub Action deploys」を選択します。
 
 Firebase プロジェクトを新規作成するか、既存のプロジェクトを選択します。
 
-**「このディレクトリのデフォルト Firebase プロジェクトを選択してください」** Firebase の Web サイト上で作成したプロジェクトを選択します。
+**"Select a default Firebase project for this directory:"** Firebase の Web サイト上で作成したプロジェクトを選択します。
 
-**「公開ディレクトリとして何を使用しますか？」** `dist` を選択してください。
+**"What do you want to use as your public directory?"** 「dist」と入力します。
 
 :::note
 
@@ -187,21 +187,21 @@ Firebase プロジェクトを新規作成するか、既存のプロジェク�
 
 :::
 
-**「シングルページアプリとして構成しますか（すべての URL を `/index.html` に書き換えますか）？」** 「はい」を選択します。
+**Configure as a single-page app (rewrite all urls to /index.html)?"** 「Yes」を選択します。
 
-**「ファイル `build/index.html` はすでに存在します。上書きしますか？」** 「いいえ」と入力します。
+**"File build/index.html already exists. Overwrite?"** 「No」と入力します。
 
-**「GitHub を使用して自動ビルドとデプロイを設定しますか？」** 「はい」と入力します。
+**Set up automatic builds and deploys with Github?** 「Yes」と入力します。
 
-**「どの GitHub リポジトリに GitHub ワークフローを設定しますか？」** プロジェクト名を入力します。
+**For which GitHub repository would you like to set up a Github Workflow?** プロジェクト名を入力します。
 
-**「デプロイのたびにビルドスクリプトを実行するようワークフローを設定しますか？」** 「はい」と入力します。
+**Set up the workflow to run a build script before every deploy?** 「Yes」と入力します。
 
-**「デプロイの前に毎回実行するスクリプトは何ですか？」** `npm ci && npm run build` と入力します。
+**What script should be run before every deploy?** `npm ci && npm run build` と入力します。
 
-**「PR がマージされたときに、サイトのライブチャンネルへ自動的にデプロイしますか？」** 「はい」と入力します。
+**Set up automatic deployment to your sites live channel when a PR is merged?** 「Yes」と入力します。
 
-**「サイトのライブチャンネルに関連付ける GitHub ブランチ名は何ですか？」** プロジェクトのメインブランチ名を入力します。
+**What is the name of the get hooked branch associated with your sites live channel?** プロジェクトのメインブランチ名を入力します。
 
 `firebase.json` という設定ファイルが生成されるので、アプリの設定にあわせて変更します。
 

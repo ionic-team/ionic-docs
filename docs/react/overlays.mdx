@@ -3,21 +3,21 @@ sidebar_label: Overlays
 description: 'Ionic React でオーバーレイ用の Hook またはインラインコンポーネントを使い、モーダル、アラート、アクションシートなどを表示します。'
 ---
 
-# Using Overlay Components in React
+# React でオーバーレイコンポーネントを使用する方法
 
-For Ionic React, there are two techniques you can use to display overlay components like modals, alerts, action sheets, etc. In this guide, we will go over both of them.
+Ionic React でモーダル、アラート、アクションシートなどのオーバーレイを表示する方法は 2 通りあります。このガイドではその両方を説明します。
 
 ## Overlay Hooks {/* #overlay-hooks */}
 
-Starting in Ionic React 5.6, we introduced new React hooks you can use to control displaying and dismissing overlays. These hooks provide a programmatic way of controlling the overlays, as well as a way to use overlays outside of your Ionic Page without the need of a state management system.
+Ionic React 5.6 で、オーバーレイの表示と終了を制御する React hook が追加されました。コードからオーバーレイを操作でき、状態管理システムを導入せずに Ionic Page の外でも使用できます。
 
-To use one of the overlay hooks, you import the hook for the overlay you want to use from `@ionic/react`. For example, if we want to use the Alert overlay, we import `useIonAlert`:
+オーバーレイの hook を使うには、表示したいオーバーレイに対応する hook を `@ionic/react` からインポートします。たとえば Alert には `useIonAlert` を使います。
 
 ```tsx
 import { useIonAlert } from '@ionic/react';
 ```
 
-The hooks return an array, where the first item in the array is the method to present the hook, and the second is the method to dismiss the hook:
+hook は配列を返します。最初の要素はオーバーレイを表示するメソッド、2 番目は閉じるメソッドです。
 
 ```tsx
 const [showAlert, hideAlert] = useIonAlert();
@@ -25,19 +25,19 @@ const [showAlert, hideAlert] = useIonAlert();
 
 :::note
 
-Overlays often dismiss themselves when the user is done interacting with them, so you might not need to use dismiss/hide method.
+オーバーレイは、ユーザーがそれらを操作した後、自動的に非表示になります。そのため、dismiss/hide メソッドを使う必要はないかもしれません。
 
 :::
 
-To display the overlay, you use the present method, which we destructured to the name `showAlert`. The method takes in a set of parameters that vary depending on each overlay, but generally, they can either take in a simple set of common parameters or an object to specify additional options.
+オーバーレイを表示するには、分割代入で `showAlert` という名前を付けた present メソッドを使います。引数はオーバーレイの種類によって異なりますが、通常は共通の引数を渡すか、追加オプションを指定するオブジェクトを渡せます。
 
 ```tsx
 showAlert('Hello!', [{ text: 'Ok' }]);
 ```
 
-For `useIonAlert`, the first parameter is the message to display, and the second is an array of `AlertButtons` to customize the buttons the alert will show.
+`useIonAlert` の第 1 引数は表示するメッセージ、第 2 引数はアラートに表示するボタンを設定する `AlertButtons` の配列です。
 
-Alternatively, you can pass in an AlertOptions config object to provide additional parameters, such as a CSS class to add to the markup, a header for the alert, and a callback that gets called when the alert is dismissed:
+また、AlertOptions コンフィギュレーションモデルを渡すことで、マークアップに追加する CSS クラスや、アラートのヘッダー、そしてアラートが解除されたときに呼び出されるコールバックなど、さらに多くのパラメータを指定することができます。
 
 ```tsx
 showAlert({
@@ -49,7 +49,7 @@ showAlert({
 });
 ```
 
-Overlay hooks that display additional custom components as part of their markup, such as [modals](../api/modal.mdx) and [popovers](../api/popover.mdx), take in a couple of additional parameters when initializing their hooks. The first parameter is the component you want your overlay to display, and the second is an object of additional props you want to pass into the component when it gets constructed:
+[モーダル](../api/modal.mdx) や [ポップオーバー](../api/popover.mdx) のようにマークアップ内にカスタムコンポーネントを表示するオーバーレイでは、hook の初期化時に追加の引数を 2 つ渡します。第 1 引数は表示するコンポーネント、第 2 引数はそのコンポーネントの生成時に渡す追加の props をまとめたオブジェクトです。
 
 ```tsx
 const [present, dismiss] = useIonModal(({ name }: { name: string }) => <div>Hello {name}.</div>, {
@@ -57,7 +57,7 @@ const [present, dismiss] = useIonModal(({ name }: { name: string }) => <div>Hell
 });
 ```
 
-That second argument, `componentProps`, is type checked against the props the component declares, so passing a prop the component does not accept, or omitting one it requires, is a compile error. The component must declare its props type; the hook does not infer it from `componentProps`. That can be an annotation on the parameter, as above, or on the component itself:
+第 2 引数の `componentProps` は、コンポーネントが宣言した props の型と照合されます。受け取れない prop を渡したり、必須の prop を省略したりするとコンパイルエラーになります。コンポーネントは props の型を宣言する必要があります。hook が `componentProps` から推論することはありません。上の例のように引数に型を付けるか、コンポーネント自体に指定します。
 
 ```tsx
 const Greeting: React.FC<{ name: string }> = ({ name }) => <div>Hello {name}.</div>;
@@ -65,21 +65,21 @@ const Greeting: React.FC<{ name: string }> = ({ name }) => <div>Hello {name}.</d
 const [present, dismiss] = useIonModal(Greeting, { name: 'Dave' });
 ```
 
-Passing a JSX element instead of a component binds the props to the element, and `componentProps` is not type checked.
+コンポーネントの代わりに JSX 要素を渡すと、props はその要素にバインドされ、`componentProps` は型チェックされません。
 
 ## Overlay Components {/* #overlay-components */}
 
-Overlays can also be displayed by using components from `@ionic/react`. The components take a `isOpen` prop that you provide to control if the overlay is currently being displayed or not. When `isOpen` switches from true to false (and vise versa), Ionic will open/close the overlay with the appropriate animation. You can also supply any other additional config options as props to the overlay:
+`@ionic/react` のコンポーネントでもオーバーレイを表示できます。`isOpen` prop でオーバーレイの表示状態を指定します。`isOpen` が true から false に変わると Ionic はアニメーション付きでオーバーレイを閉じ、逆に変わると開きます。他の設定オプションも props として渡せます。
 
 ```tsx
 <IonAlert isOpen={showAlert} message="Hello!" buttons={[{ text: 'Ok' }]} onDidDismiss={() => setShowAlert(false)} />
 ```
 
-Above, the `showAlert` boolean is a piece of state provided from your application.
+上記の`showAlert`という boolean 値は、アプリケーションから提供される状態情報です。
 
-When the overlay is dismissed, it is important to tie into the `onDidDismiss` callback and set your state variable to indicate that the overlay is no longer presenting. Ionic React looks for changes to the `isOpen` prop to determine if the overlay should be displayed or not.
+オーバーレイが閉じたら、`onDidDismiss` コールバック内で state 変数を更新し、表示が終了したことを反映してください。Ionic React は `isOpen` prop の変化を見て、オーバーレイを表示するかどうかを判断します。
 
-For overlays that display custom components, such as [modals](../api/modal.mdx) and [popovers](../api/popover.mdx), you provide the component as a child to the overlay component:
+[モーダル](../api/modal.mdx) や [ポップオーバー](../api/popover.mdx) にカスタムコンポーネントを表示する場合は、オーバーレイコンポーネントの子として渡します。
 
 ```tsx
 <IonModal isOpen={showModal}>
@@ -89,13 +89,13 @@ For overlays that display custom components, such as [modals](../api/modal.mdx) 
 
 :::note
 
-The Overlay Components are still a valid way of displaying overlays and are in no way a deprecated method. Use whichever method best fits your application.
+オーバーレイコンポーネントを使用することは、依然として有効な方法です。したがって、これは廃止された方法というわけではありません。アプリケーションに最も適した方法を選んでください。
 
 :::
 
 ## Docs for Overlays in Ionic {/* #docs-for-overlays-in-ionic */}
 
-フックおよびコンポーネントの両方のアプローチの完全なドキュメントと使用例については、Ionic の各オーバーレイのドキュメントページをご覧ください。
+hook およびコンポーネントの両方のアプローチの完全なドキュメントと使用例については、Ionic の各オーバーレイのドキュメントページをご覧ください。
 
 - [Action Sheet](../api/action-sheet.mdx)
 - [Alert](../api/alert.mdx)

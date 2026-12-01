@@ -9,9 +9,9 @@ description: 'アプリのビルド時によく起きる問題と、ビルドエ
 
 ## 一般的な間違い {/* #common-mistakes */}
 
-### デコレーターにて丸括弧を忘れる {/* #forgetting-parentheses-on-a-decorator */}
+### decorator にて丸括弧を忘れる {/* #forgetting-parentheses-on-a-decorator */}
 
-デコレーターはアノテーションの後に丸括弧 `()` を持つべきです。いくつか例を示します: `@Injectable()`, `@Optional()`, `@Input()`, など。
+decorator はアノテーションの後に丸括弧 `()` を持つべきです。いくつか例を示します: `@Injectable()`, `@Optional()`, `@Input()`, など。
 
 ```tsx
 @Directive({
@@ -26,13 +26,13 @@ class MyDirective {
 
 ## 一般的なエラー {/* #common-errors */}
 
-### すべてのパラメータを解決できない {/* #cannot-resolve-all-parameters */}
+### Cannot Resolve all Parameters {/* #cannot-resolve-all-parameters */}
 
 ```shell
 Cannot resolve all parameters for 'YourClass'(?). Make sure that all the parameters are decorated with Inject or have valid type annotations and that 'YourClass' is decorated with Injectable.
 ```
 
-この例外は Angular が `YourClass` のコンストラクタの 1 つ以上のパラメータについて困惑していることを意味します。[依存性を注入](https://angular.io/docs/ts/latest/guide/dependency-injection.html) するため、Angular は 注入するパラメータの型を知る必要があります。パラメータのクラスを指定することで Angular にこのこと（タイプ）を知らせます。次の点を確認してください:
+この例外は Angular が `YourClass` の constructor の 1 つ以上のパラメータについて困惑していることを意味します。[依存性を注入](https://angular.io/docs/ts/latest/guide/dependency-injection.html) するため、Angular は 注入するパラメータの型を知る必要があります。パラメータのクラスを指定することで Angular にこのこと（タイプ）を知らせます。次の点を確認してください:
 
 - パラメータのクラスをインポートします。
 - パラメータに適切な注釈をつけるか、パラメータの型を指定します。
@@ -94,7 +94,7 @@ import { MyService } from 'my-service';
 class MyApp {}
 ```
 
-パラメータが別のコンポーネントまたは Directive（たとえば、親コンポーネント）である場合、パラメータを providers のリストに追加するとエラーはなくなりますが、これは前述の [provider の複数のインスタンス](./runtime.mdx#multiple-instances-of-a-provider) と同じ効果を持ちます。ここでは、コンポーネントクラスの新しいインスタンスを作成しますが、必要なコンポーネントインスタンスへの参照は取得しません。かわりに、注入されるであろう Directive またはコンポーネントがコンポーネントで使用可能であることを確認します（たとえば、親であることを期待している場合は、実際に親であること）。これはおそらく、例を使用すると最も簡単に理解できます:
+パラメータが別のコンポーネントまたは directive（たとえば、親コンポーネント）である場合、パラメータを providers のリストに追加するとエラーはなくなりますが、これは前述の [provider の複数のインスタンス](./runtime.mdx#multiple-instances-of-a-provider) と同じ効果を持ちます。ここでは、コンポーネントクラスの新しいインスタンスを作成しますが、必要なコンポーネントインスタンスへの参照は取得しません。かわりに、注入されるであろう directive またはコンポーネントがコンポーネントで使用可能であることを確認します（たとえば、親であることを期待している場合は、実際に親であること）。これはおそらく、例を使用すると最も簡単に理解できます:
 
 ```tsx
 @Component({
@@ -131,7 +131,7 @@ class MyDir {
 class MyApp {}
 ```
 
-以下に、使用可能な注入するものの図を示します:
+どの injector を利用できるかを次の図に示します。
 
 ```
                  +-------+
@@ -149,7 +149,7 @@ No MyComp to inject        +------+------+
                            +-------------+
 ```
 
-前の例を拡張するために、コンポーネント/Directive の参照を常に期待しているわけではない場合には、Angular の `@Option` アノテーションを使うことができます:
+先ほどの例で、コンポーネントや directive の参照が存在しない場合もあるなら、Angular の `@Optional` アノテーションを使えます。
 
 ```tsx
 @Directive({
@@ -165,26 +165,26 @@ class MyDir {
 }
 ```
 
-### 既知のプロパティではないため、`propertyName` にバインドできない {/* #cant-bind-to-propertyname-since-it-isnt-a-known-property */}
+### Can't bind to 'propertyName' since it isn't a known property {/* #cant-bind-to-propertyname-since-it-isnt-a-known-property */}
 
 ```shell
 Can't bind to 'propertyName' since it isn't a known property of the 'elementName' element and there are no matching directives with a corresponding property
 ```
 
-これは、そのプロパティを持たない要素にプロパティをバインドしようとしたときに発生します。要素がコンポーネントの場合、または要素に 1 つ以上の Directive がある場合、コンポーネントも Directive もそのプロパティを持ちません。
+これは、そのプロパティを持たない要素にプロパティをバインドしようとしたときに発生します。要素がコンポーネントの場合、または要素に 1 つ以上の directive がある場合、コンポーネントも directive もそのプロパティを持ちません。
 
 ```html
 <!-- div doesn't have a 'foo' property -->
 <div [foo]="bar"></div>
 ```
 
-### ControlContainer の Provider がない {/* #no-provider-for-controlcontainer */}
+### No provider for ControlContainer {/* #no-provider-for-controlcontainer */}
 
 ```shell
 No provider for ControlContainer! (NgControlName -> ControlContainer)
 ```
 
-このエラーは、上記の `No provider` エラーのより具体的なバージョンです。これは、親の [NgForm](https://angular.io/docs/ts/latest/api/forms/index/NgForm-directive.html) または NgFormModel を指定せずに NgControlName などのフォームコントロールを使用した場合に発生します。ほとんどの場合、これはフォームコントロールが実際のフォーム要素内にあることを確認することで解決できます。NgForm はセレクタとして `form` を使用するので、これは新しい NgForm をインスタンス化します:
+このエラーは、上記の `No provider` エラーのより具体的なバージョンです。これは、親の [NgForm](https://angular.io/docs/ts/latest/api/forms/index/NgForm-directive.html) または NgFormModel を指定せずに NgControlName などのフォームコントロールを使用した場合に発生します。ほとんどの場合、これはフォームコントロールが実際のフォーム要素内にあることを確認することで解決できます。NgForm は selector として `form` を使用するので、これは新しい NgForm をインスタンス化します:
 
 ```tsx
 @Component({
@@ -195,10 +195,10 @@ No provider for ControlContainer! (NgControlName -> ControlContainer)
 })
 ```
 
-### コンポーネントファクトリがない {/* #no-component-factory-found */}
+### No Component Factory Found {/* #no-component-factory-found */}
 
 ```shell
 No component factory found for <component name>
 ```
 
-このエラーは、ngModule にインポートおよび追加されていない Component、Provider Pipe、Directive を使用しようとしたときに発生します。新しい Component、Provider、Pipe、Directive をアプリケーションに追加する場合は必ず、Angular がそれを使えるようにするために、`src/app/app.module.ts` ファイル内の `ngModule` に追加する必要があります。このエラーを修正するには、問題の Component、Provider、Pipe、Directive を app.module ファイルにインポートし、Provider の場合は `providers` 配列に追加、Component、Pipe、Directive の場合は宣言配列と `entryComponents` 配列の両方に追加します。
+このエラーは、ngModule にインポートして追加していない component、provider、pipe、directive を使おうとしたときに発生します。これらをアプリに追加する際は、Angular から使えるように `src/app/app.module.ts` の `ngModule` にも追加します。修正するには、対象を app.module ファイルにインポートし、provider なら `providers` 配列に、component、pipe、directive なら declarations 配列と `entryComponents` 配列の両方に追加してください。

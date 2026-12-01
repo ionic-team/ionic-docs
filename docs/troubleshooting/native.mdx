@@ -4,7 +4,7 @@ description: 'コード署名、Xcode のビルドエラー 65、Google Play Ser
 ---
 
 <head>
-  <title>Native App Errors: How to Resolve Native Errors on Ionic Apps</title>
+  <title>ネイティブアプリのエラー：Ionic アプリにおけるネイティブエラーをどう解決するか</title>
 </head>
 
 ## コードの署名エラー {/* #code-signing-errors */}
@@ -29,15 +29,15 @@ iOS デバイスでアプリケーションを実行するには、プロビジ�
    $ ionic capacitor open ios
    ```
 
-   Cordova の場合、Xcode を開きます。**ファイル（File）** &raquo; **開く（Open）** からアプリケーションを見つけます。アプリケーション内の `platforms/ios` ディレクトリを開きます。
+   Cordova の場合、Xcode を開きます。**File** &raquo; **Open** からアプリケーションを見つけます。アプリケーション内の `platforms/ios` ディレクトリを開きます。
 
-3. **プロジェクトナビゲータでプロジェクトのルートを選択してプロジェクトエディタを開きます。識別情報（Identity）セクションで、設定したパッケージ ID がバンドル識別子と一致していることを確認します。**
+3. **Project navigator でプロジェクトのルートを選び、プロジェクトエディタを開きます。Identity セクションで、設定した Package ID が Bundle Identifier と一致していることを確認します。**
 
-   ![Xcodeで表示されるiOSアプリのIdentityセクションには、表示名、バンドル識別子、バージョン、ビルドのフィールドがあります。](/img/running/ios-xcode-identity-setup.png 'Xcode Identity Section')
+   ![Xcode の Identity セクションに、iOS アプリの Display Name、Bundle Identifier、Version、Build が表示されています。](/img/running/ios-xcode-identity-setup.png 'Xcode Identity Section')
 
-4. **同じプロジェクトエディタの署名（Signing）セクションで、署名を自動管理（Automatically manage signing）が有効になっていることを確認します。** その後、開発チームを選択します。開発チームを設定すると、Xcode はプロビジョニングと署名を自動的に準備しようとします。
+4. **同じプロジェクトエディタの Signing セクションで、Automatically manage signing が有効であることを確認します。** 次に Development Team を選びます。選択したチームに合わせて、Xcode がプロビジョニングと署名を自動で設定します。
 
-   ![Xcodeで「署名を自動的に管理」を有効にし、開発チームが選択されている署名セクションを表示している。](/img/running/ios-xcode-signing-setup.png 'Xcode Signing Section')
+   ![Xcode の Signing セクションで「Automatically manage signing」が有効になり、Development Team が選択されています。](/img/running/ios-xcode-signing-setup.png 'Xcode Signing Section')
 
 ## Xcode のビルドエラー 65 {/* #xcode-build-error-65 */}
 
@@ -58,7 +58,7 @@ ionic cordova prepare ios
 ionic cordova build ios --prod
 ```
 
-Once these commands have been ran a fresh build can be done.
+これらのコマンドを実行した後であれば、新しいビルドを行うことができます。
 
 ## Google Play Services のバージョンが衝突 {/* #clashing-google-play-services-versions */}
 

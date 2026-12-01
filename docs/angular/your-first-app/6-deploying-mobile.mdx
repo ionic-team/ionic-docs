@@ -5,37 +5,37 @@ sidebar_label: モバイルへのデプロイ
 ---
 
 <head>
-  <title>Adding Mobile Support with Angular | Ionic Capacitor Camera</title>
+  <title>Angular アプリにモバイル対応を追加する | Ionic Capacitor Camera</title>
 </head>
 
-Since we added Capacitor to our project when it was first created, there’s only a handful of steps remaining until the Photo Gallery app is on our device!
+Capacitor をプロジェクトに追加して以来、Photo Gallery アプリがデバイスに実装されるまでには、ほんの数ステップしか残っていません！
 
 ## Capacitor Setup {/* #capacitor-setup */}
 
 Capacitor は Ionic の公式アプリランタイムで、Web アプリを iOS、Android などのネイティブプラットフォームに簡単にデプロイできるようにします。過去に Cordova を使用したことがある場合は、Capacitor と Cordova の[違い](https://capacitorjs.com/docs/cordova#differences-between-capacitor-and-cordova)についてさらに読むことを検討してください。
 
-If you’re still running `ionic serve` in the terminal, cancel it. Complete a fresh build of the Ionic project, fixing any errors that it reports:
+もし、依然としてターミナルで`ionic serve`を実行しているのであれば、その実行を中止してください。その後、Ionic プロジェクトの再構築を行い、表示されるエラーをすべて修正してください。
 
 ```shell
 ionic build
 ```
 
-Next, create both the iOS and Android projects:
+次に、iOS と Android の両方のプロジェクトを作成します。
 
 ```shell
 ionic cap add ios
 ionic cap add android
 ```
 
-Both android and ios folders at the root of the project are created. These are entirely standalone native projects that should be considered part of your Ionic app (i.e., check them into source control, edit them using their native tooling, etc.).
+プロジェクトのルートにある「android」と「ios」のフォルダが作成されています。これらは完全に独立したネイティブプロジェクトであり、Ionic アプリの一部として考えるべきです。つまり、ソースコードをソース管理システムに保存したり、ネイティブのツールを使って編集したりする必要があります。
 
-Every time you perform a build (e.g. `ionic build`) that updates your web directory (default: `www`), you'll need to copy those changes into your native projects:
+いつでも、`ionic build`などのコマンドを実行してウェブディレクトリを更新すると、その変更内容をネイティブプロジェクトにもコピーする必要があります。デフォルトでは、ウェブディレクトリは`www`です。
 
 ```shell
 ionic cap copy
 ```
 
-Note: After making updates to the native portion of the code (such as adding a new plugin), use the `sync` command:
+注：コードのネイティブ部分に更新を加えた後（例えば、新しいプラグインを追加した場合）、`sync`コマンドを使用してください。
 
 ```shell
 ionic cap sync
@@ -45,69 +45,69 @@ ionic cap sync
 
 :::important
 
-To build an iOS app, you’ll need a Mac computer.
+iOS アプリを作成するには、Mac コンピュータが必要です。
 
 :::
 
-Capacitor iOS apps are configured and managed through Xcode (Apple’s iOS/Mac IDE), with dependencies managed by [CocoaPods](https://cocoapods.org/). Before running this app on an iOS device, there's a couple of steps to complete.
+Capacitor の iOS アプリは、Xcode（Apple の iOS/Mac 用 IDE）を通じて構成および管理されます。依存関係は[CocoaPods](https://cocoapods.org/)を使って管理されます。このアプリを iOS デバイス上で実行する前には、いくつかの手順を踏む必要があります。
 
-First, run the Capacitor `open` command, which opens the native iOS project in Xcode:
+まず、Capacitor の`open`コマンドを実行します。これにより、iOS 用のネイティブプロジェクトが Xcode で開かれます。
 
 ```shell
 ionic cap open ios
 ```
 
-一部のネイティブプラグインを動作させるためには、ユーザーの権限設定が必要です。私たちのフォトギャラリーアプリでは、これにはカメラプラグインが含まれます：iOS では、`Camera.getPhoto()` が最初に呼び出された後、自動的にモーダルダイアログが表示され、ユーザーにアプリによるカメラの使用許可を求めます。この権限は「プライバシー - カメラ使用」と表示されます。設定するには、`Info.plist` ファイルを修正する必要があります（[iOS 構成の詳細](https://capacitorjs.com/docs/ios/configuration)）。アクセスするには、「Info」をクリックし、「カスタム iOS ターゲットのプロパティ」を展開します。
+一部のネイティブプラグインには権限の設定が必要です。フォトギャラリーで使う Camera プラグインでは、初めて `Camera.getPhoto()` を呼び出したときに iOS がダイアログを表示し、カメラへのアクセスを求めます。この権限の設定名は「Privacy - Camera Usage」です。設定するには `Info.plist` を編集します（[iOS の設定について](https://capacitorjs.com/docs/ios/configuration)）。Xcode で「Info」をクリックし、「Custom iOS Target Properties」を展開してください。
 
-![The Info.plist file in Xcode showing the NSCameraUsageDescription key added for camera access.](/img/guides/first-app-cap-ng/xcode-info-plist.png 'Xcode Info.plist Configuration')
+![Xcode における Info.plist ファイルには、カメラの使用に関する情報を記載する NSCameraUsageDescription キーが追加されていることが表示されています。](/img/guides/first-app-cap-ng/xcode-info-plist.png 'Xcode Info.plist Configuration')
 
-Each setting in `Info.plist` has a low-level parameter name and a high-level name. By default, the property list editor shows the high-level names, but it's often useful to switch to showing the raw, low-level names. To do this, right-click anywhere in the property list editor and toggle "Raw Keys/Values."
+`Info.plist` の各設定には、内部で使うパラメーター名と表示用の名前があります。プロパティリストエディターはデフォルトで表示用の名前を使います。実際のキー名を確認するには、エディター内で右クリックし、「Raw Keys/Values」を切り替えます。
 
-Add the `NSCameraUsageDescription` Key and set the Value to something that describes why the app needs to use the camera, such as "To Take Photos." The Value field is displayed to the app user when the permission prompt opens.
+`NSCameraUsageDescription` キーを追加し、Value に「To Take Photos.」など、アプリがカメラを必要とする理由を入力します。アクセス許可を求めるダイアログに、この Value の内容が表示されます。
 
-Follow the same process to add the other two Keys required of the Camera plugin: `NSPhotoLibraryAddUsageDescription` and `NSPhotoLibraryUsageDescription`.
+同じ手順で、Camera プラグインに必要な残り 2 つのキー、`NSPhotoLibraryAddUsageDescription` と `NSPhotoLibraryUsageDescription` を追加します。
 
-Next, click on `App` in the Project Navigator on the left-hand side, then within the `Signing & Capabilities` section, select your Development Team.
+左側の Project Navigator で `App` をクリックし、`Signing & Capabilities` セクションで Development Team を選択します。
 
-![The Xcode interface displaying the Signing and Capabilities tab for an iOS app project.](/img/guides/first-app-cap-ng/xcode-signing.png 'Xcode Signing & Capabilities')
+![iOS アプリのプロジェクトを Xcode で開き、Signing & Capabilities タブを表示した画面。](/img/guides/first-app-cap-ng/xcode-signing.png 'Xcode Signing & Capabilities')
 
-With permissions in place and Development Team selected, we are ready to try out the app on a real device! Connect an iOS device to your Mac computer, select it (`App -> Matthew’s iPhone` for me) then click the "Build" button to build, install, and launch the app on your device:
+権限が設定され、Development Team が選択されたら、実際のデバイスでアプリを試す準備が整いました！iOS デバイスを Mac コンピュータに接続し、そのデバイスを選択します（`App -> Matthew’s iPhone`）。その後、「Build」ボタンをクリックして、アプリをデバイス上で構築、インストール、実行します。
 
-![Xcode toolbar highlighting the Build button used to compile and run an iOS app.](/img/guides/first-app-cap-ng/xcode-build-button.png 'Xcode Build Button')
+![iOS アプリをビルドして実行する Build ボタンを示した Xcode のツールバー。](/img/guides/first-app-cap-ng/xcode-build-button.png 'Xcode Build Button')
 
-Upon tapping the Camera button on the Photo Gallery tab, the permission prompt will display. Tap OK, then take a picture with the Camera. Afterward, the photo shows in the app!
+Photo Gallery タブで Camera ボタンをタップすると、カメラへのアクセス許可を求められます。OK をタップして写真を撮ると、アプリにその写真が表示されます。
 
-![Two iPhones side by side, one showing the camera permission prompt and the other displaying a photo taken with the app.](/img/guides/first-app-cap-ng/ios-permissions-photo.png 'iOS Camera Permission Prompt and Photo Result')
+![二台の iPhone が並んでいる。一方の iPhone には、カメラの使用許可のプロンプトが表示されており、もう一方の iPhone には、そのアプリを使って撮影した写真が表示されている。](/img/guides/first-app-cap-ng/ios-permissions-photo.png 'iOS Camera Permission Prompt and Photo Result')
 
 ## Android Deployment {/* #android-deployment */}
 
-Capacitor Android apps are configured and managed through Android Studio. Before running this app on an Android device, there's a couple of steps to complete.
+Capacitor の Android アプリは Android Studio で設定・管理します。このアプリを Android デバイスで実行する前に、いくつか準備が必要です。
 
-First, run the Capacitor `open` command, which opens the native Android project in Android Studio:
+まず、Capacitor の`open`コマンドを実行します。これにより、Android Studio でネイティブな Android プロジェクトが開きます。
 
 ```shell
 ionic cap open android
 ```
 
-Similar to iOS, we must enable the correct permissions to use the Camera. Configure these in the `AndroidManifest.xml` file. Android Studio will likely open this file automatically, but in case it doesn't, locate it under `android/app/src/main/`.
+iOS と同様に、カメラを使用するためには、正しい権限を許可する必要があります。これらの設定は、`AndroidManifest.xml`ファイル内で行います。Android Studio が自動的にこのファイルを開くと思いますが、そうでない場合は、`android/app/src/main/`ディレクトリ下でそのファイルを探してください。
 
-![Android Studio editor showing the AndroidManifest.xml file with camera permissions.](/img/guides/first-app-cap-ng/android-manifest.png 'Android Manifest Permissions')
+![Android Studio のエディターで、Camera permissions に関する情報が記載されている AndroidManifest.xml ファイルが表示されています。](/img/guides/first-app-cap-ng/android-manifest.png 'Android Manifest Permissions')
 
-Scroll to the `Permissions` section and ensure these entries are included:
+`Permissions`のセクションまでスクロールし、以下の項目が含まれていることを確認してください。
 
 ```xml
 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
-Save the file. With permissions in place, we are ready to try out the app on a real device! Connect an Android device to your computer. Within Android Studio, click the "Run" button, select the attached Android device, then click OK to build, install, and launch the app on your device.
+ファイルを保存しましょう。権限が設定されたら、実際のデバイスでアプリを試す準備が整いました！Android デバイスをコンピューターに接続してください。Android Studio 内で「Run」ボタンをクリックし、接続されている Android デバイスを選択した後、OK をクリックして、アプリをデバイス上で実行させます。
 
-![The Android Studio interface with arrows pointing to the Run button and the connected device.](/img/guides/first-app-cap-ng/android-device.png 'Android Studio Run Configuration')
+![Android Studio のインターフェースでは、「Run」ボタンを指している矢印や、接続されているデバイスが表示されています。](/img/guides/first-app-cap-ng/android-device.png 'Android Studio Run Configuration')
 
-Once again, upon tapping the Camera button on the Photo Gallery tab, the permission prompt should be displayed. Tap OK, then take a picture with the Camera. Afterward, the photo should appear in the app.
+同様に、Photo Gallery タブで Camera ボタンをタップすると、アクセス許可を求められます。OK をタップして写真を撮ると、アプリにその写真が表示されます。
 
-![Two Android phones side by side, one showing the camera permission prompt and the other displaying a photo taken with the app.](/img/guides/first-app-cap-ng/android-permissions-photo.png 'Android Permissions and Photo Capture')
+![2 台の Android スマートフォンが並んでいる。一方にはカメラの使用許可のプロンプトが表示されており、もう一方にはそのアプリで撮影された写真が表示されている。](/img/guides/first-app-cap-ng/android-permissions-photo.png 'Android Permissions and Photo Capture')
 
-Our Photo Gallery app has just been deployed to Android and iOS devices. 🎉
+Photo Gallery アプリを Android と iOS の実機にデプロイできました。🎉
 
-In the final portion of this tutorial, we’ll use the Ionic CLI’s Live Reload functionality to quickly implement photo deletion - thus completing our Photo Gallery feature.
+このチュートリアルの最後の部分では、Ionic CLI の Live Reload 機能を使って、写真の削除処理を迅速に実行します。そうすることで、Photo Gallery 機能を完成させることができます。

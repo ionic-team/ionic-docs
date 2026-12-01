@@ -35,7 +35,7 @@ import InlineToastTriggerExample from '@site/static/usage/v9/toast/inline/basic/
 
 `ion-toast` の `isOpen` プロパティは、開発者がアプリケーションの状態からトーストの表示状態を制御できるようにするものです。つまり、`isOpen` を `true` に設定するとトーストが表示され、`isOpen` を `false` に設定するとトーストは破棄されます。
 
-`isOpen` は一方通行のデータバインディングを使用しているため、トーストが破棄されたときに自動的に `false` に設定されることはありません。開発者は `ionToastDidDismiss` または `didDismiss` イベントをリスニングして `isOpen` を `false` に設定する必要があります。この理由は、`ion-toast` の内部がアプリケーションの状態と密接に結合するのを防ぐためである。一方通行のデータバインディングでは、トーストはリアクティブ変数が提供するブーリアン値だけを気にすればよい。一方通行のデータバインディングでは、トーストはブーリアン値とリアクティブ変数の存在の両方に関心を持つ必要があります。これは、非決定的な動作につながり、アプリケーションのデバッグを困難にします。
+`isOpen` は一方向のデータバインディングを使うため、toast を閉じても自動的に `false` には戻りません。`ionToastDidDismiss` または `didDismiss` イベントを受け取ったときに、`isOpen` を `false` に設定してください。これにより、`ion-toast` の内部実装がアプリの状態に強く依存するのを防げます。一方向のバインディングなら、toast は reactive 変数が返す boolean 値だけを扱います。双方向の場合は、その値に加えて変数自体の有無も扱う必要があり、動作が予測しづらく、デバッグが難しくなることがあります。
 
 import InlineToastIsOpenExample from '@site/static/usage/v9/toast/inline/is-open/index.mdx';
 
@@ -63,11 +63,11 @@ import ButtonsPlayground from '@site/static/usage/v9/toast/buttons/index.mdx';
 
 ## ポジショニング {/* #positioning */}
 
-トーストは、ビューポートの上部、下部、中部に配置することができます。位置は作成時に渡すことができます。指定できる値は `top`, `bottom`, `middle` です。位置が指定されない場合、トーストはビューポートの一番下に表示されます。
+トーストは、viewport の上部、下部、中部に配置することができます。位置は作成時に渡すことができます。指定できる値は `top`, `bottom`, `middle` です。位置が指定されない場合、トーストは viewport の一番下に表示されます。
 
 ### 相対的な位置 {/* #relative-positioning */}
 
-トーストがヘッダー、フッター、[FAB](./fab.mdx)のようなナビゲーション要素と一緒に表示される場合、デフォルトではトーストはこれらの要素と重なるかもしれません。これは `positionAnchor` プロパティを使って修正することができます。`position="top"`を使用するとトーストは選択した要素に対して相対的な位置になり、`position="bottom"`を使用するとその下に、`position="bottom"`を使用するとその上に表示されます。`position="middle"`を使用する場合、`positionAnchor`プロパティは無視されます。
+Toast をヘッダー、フッター、[FAB](./fab.mdx) などと一緒に表示すると、デフォルトではこれらの要素と重なることがあります。`positionAnchor` プロパティに要素への参照または ID を渡すと、その要素を基準に配置できます。`position="top"` なら要素の下、`position="bottom"` なら要素の上に表示されます。`position="middle"` の場合、`positionAnchor` は無視されます。
 
 import PositionAnchor from '@site/static/usage/v9/toast/position-anchor/index.mdx';
 
@@ -253,15 +253,15 @@ interface ToastOptions {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -269,7 +269,7 @@ interface ToastOptions {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

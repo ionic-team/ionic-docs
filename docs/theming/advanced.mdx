@@ -14,13 +14,13 @@ CSS ベースのテーマ設定では、CSS ファイルをロードするか、
 
 ## `theme-color` Meta {/* #theme-color-meta */}
 
-メタタグの `theme-color` は、ブラウザがページや周囲のインターフェイスの表示をカスタマイズするために使用する色を示します。この種類の meta タグはメディアクエリも受け付けることができ、開発者はライトモードとダークモードの両方でテーマカラーを設定することができます。
+メタタグの `theme-color` は、ブラウザがページや周囲のインターフェイスの表示をカスタマイズするために使用する色を示します。この種類の meta タグは media query も受け付けることができ、開発者はライトモードとダークモードの両方でテーマカラーを設定することができます。
 
 メタタグ `theme-color` の `content` 値には、有効な [CSS Color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) を含める必要があり、CSS Variables を含めることはできません。
 
 :::note
 
-`Theme-color`メタは、Web ブラウザまたは PWA として実行するときにインターフェースのテーマを制御し、アプリが Capacitor または Cordova を使用してデプロイされるときには影響しません。ステータスバーの下の領域をカスタマイズしたい場合は、[Capacitor Status Bar Plugin](https://capacitorjs.com/docs/apis/status-bar)を使用することをお勧めします。
+`theme-color` メタは、Web ブラウザまたは PWA として実行するときにインターフェースのテーマを制御し、アプリが Capacitor または Cordova を使用してデプロイされるときには影響しません。ステータスバーの下の領域をカスタマイズしたい場合は、[Capacitor Status Bar Plugin](https://capacitorjs.com/docs/apis/status-bar)を使用することをお勧めします。
 
 :::
 
@@ -33,7 +33,7 @@ CSS ベースのテーマ設定では、CSS ファイルをロードするか、
 
 | Light Mode | Dark Mode |
 | --- | --- |
-| ![The light mode theme color in a browser interface.](/img/theming/theme-color-light.png 'Light Mode Theme Color') | ![The dark mode theme color in a browser interface.](/img/theming/theme-color-dark.png 'Dark Mode Theme Color') |
+| ![ブラウザーに表示されたライトモードのテーマカラー。](/img/theming/theme-color-light.png 'Light Mode Theme Color') | ![ブラウザーに表示されたダークモードのテーマカラー。](/img/theming/theme-color-dark.png 'Dark Mode Theme Color') |
 
 macOS Monterey 以降の Safari では、`theme-color`メタを使用してツールバーをカスタマイズすることもできます。
 
@@ -59,29 +59,29 @@ iOS 15 と macOS の Safari は自動的に適切なテーマカラーを決定�
 | --- | --- |
 | `--ion-font-family` | アプリのフォントファミリー |
 | `--ion-statusbar-padding` | アプリのステータスバーの上部パディング |
-| `--ion-safe-area-top` | アプリのセーフエリアインセット上部を調整 |
-| `--ion-safe-area-right` | アプリのセーフエリアインセット右側を調整 |
-| `--ion-safe-area-bottom` | アプリのセーフエリアインセット下部を調整 |
-| `--ion-safe-area-left` | アプリのセーフエリアインセット左側を調整 |
+| `--ion-safe-area-top` | アプリの safe area inset 上部を調整 |
+| `--ion-safe-area-right` | アプリの safe area inset 右側を調整 |
+| `--ion-safe-area-bottom` | アプリの safe area inset 下部を調整 |
+| `--ion-safe-area-left` | アプリの safe area inset 左側を調整 |
 | `--ion-margin` | [Margin 属性](../layout/css-utilities.mdx#margin)のマージンを調整 |
 | `--ion-padding` | [Padding 属性](../layout/css-utilities.mdx#padding)のパディングを調整 |
 | `--ion-placeholder-opacity` | input、textarea、searchbar、select コンポーネントで使用されるプレースホルダーの不透明度を調整 |
 
 ### グリッド変数 {/* #grid-variables */}
 
-| Name                           | 説明                                        |
-| ------------------------------ | ------------------------------------------- |
-| `--ion-grid-columns`           | グリッドの列数                              |
-| `--ion-grid-padding-xs`        | xs ブレークポイントのグリッドのパディング   |
-| `--ion-grid-padding-sm`        | sm ブレークポイントのグリッドのパディング   |
-| `--ion-grid-padding-md`        | md ブレークポイントのグリッドのパディング   |
-| `--ion-grid-padding-lg`        | lg ブレークポイントのグリッドのパディング   |
-| `--ion-grid-padding-xl`        | xl ブレークポイントのグリッドのパディング   |
-| `--ion-grid-column-padding-xs` | xs ブレークポイントのグリッド列のパディング |
-| `--ion-grid-column-padding-sm` | sm ブレークポイントのグリッド列のパディング |
-| `--ion-grid-column-padding-md` | md ブレークポイントのグリッド列のパディング |
-| `--ion-grid-column-padding-lg` | lg ブレークポイントのグリッド列のパディング |
-| `--ion-grid-column-padding-xl` | xl ブレークポイントのグリッド列のパディング |
+| Name                           | 説明                                   |
+| ------------------------------ | -------------------------------------- |
+| `--ion-grid-columns`           | グリッドの列数                         |
+| `--ion-grid-padding-xs`        | xs breakpoint のグリッドのパディング   |
+| `--ion-grid-padding-sm`        | sm breakpoint のグリッドのパディング   |
+| `--ion-grid-padding-md`        | md breakpoint のグリッドのパディング   |
+| `--ion-grid-padding-lg`        | lg breakpoint のグリッドのパディング   |
+| `--ion-grid-padding-xl`        | xl breakpoint のグリッドのパディング   |
+| `--ion-grid-column-padding-xs` | xs breakpoint のグリッド列のパディング |
+| `--ion-grid-column-padding-sm` | sm breakpoint のグリッド列のパディング |
+| `--ion-grid-column-padding-md` | md breakpoint のグリッド列のパディング |
+| `--ion-grid-column-padding-lg` | lg breakpoint のグリッド列のパディング |
+| `--ion-grid-column-padding-xl` | xl breakpoint のグリッド列のパディング |
 
 ## 既知の変数の制限 {/* #known-limitations-with-variables */}
 
@@ -134,9 +134,9 @@ body {
 }
 ```
 
-### メディアクエリ内の変数 {/* #variables-in-media-queries */}
+### media query 内の変数 {/* #variables-in-media-queries */}
 
-[メディアクエリ](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries)内の CSS 変数は現在サポートされていませんが、この問題を解決する[カスタムメディアクエリ](https://drafts.csswg.org/mediaqueries-5/#custom-mq)と[カスタム環境変数](https://drafts.csswg.org/css-env-1/)を追加するための公開草案があります。ただし、現在のサポート状態では、次の機能は動作しません。
+[media query](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries)内の CSS 変数は現在サポートされていませんが、この問題を解決する[カスタム media query](https://drafts.csswg.org/mediaqueries-5/#custom-mq)と[カスタム環境変数](https://drafts.csswg.org/css-env-1/)を追加するための公開草案があります。ただし、現在のサポート状態では、次の機能は動作しません。
 
 ```css
 :root {

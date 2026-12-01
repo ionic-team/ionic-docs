@@ -1,6 +1,6 @@
 ---
 title: 'ion-nav'
-description: 'ion-navは、任意のコンポーネントをロードしたり、新しいコンポーネントをスタックにPushするために単独で利用できます。ナビビューをロードしたり、他をプッシュしても、ルータ全体に影響を与えることはありません。'
+description: 'ion-nav は任意のコンポーネントを読み込み、新しいコンポーネントをスタックに push できます。Nav のビューを読み込んだり別のビューを push したりしても、アプリ全体のルーターには影響しません。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/nav/props.mdx';
@@ -18,7 +18,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Navは、任意のコンポーネントをロードし、スタックに新しいコンポーネントを追加するためのスタンドアロンコンポーネントです。
+Navは、任意のコンポーネントをロードし、スタックに新しいコンポーネントを追加するための standalone コンポーネントです。
 
 Router Outletとは異なり、Navは特定のルーターに縛られることはありません。つまり、Navコンポーネントをロードし、他のコンポーネントをスタックにプッシュしても、アプリ全体のルーターには影響しない。例えば、新しいコンポーネントを`ion-nav`にプッシュして、URLが更新されることを期待するべきではありません。これは、アプリのURLに関連付けずに、独自のサブナビゲーションが必要なモーダルがあるような使用例に適しています。
 
@@ -38,7 +38,7 @@ import NavLinkExample from '@site/static/usage/v9/nav/nav-link/index.mdx';
 
 ## Navigation within a Modal {/* #navigation-within-a-modal */}
 
-Modal can use Nav to offer a linear navigation that is independent of the URL.
+Modal では、URL とは無関係な、線形なナビゲーションを提供するために Nav を利用することができます。
 
 :::note
 
@@ -66,11 +66,11 @@ interface NavCustomEvent extends CustomEvent {
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -78,7 +78,7 @@ interface NavCustomEvent extends CustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

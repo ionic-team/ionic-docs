@@ -5,13 +5,13 @@ sidebar_label: クイックスタート
 ---
 
 <head>
-  <title>Ionic Vue Quickstart Using Ionic CLI: Vue Basics</title>
+  <title>Ionic Vue のクイックスタート：Ionic CLI を使った Vue の基本操作</title>
 </head>
 
 import DocsCard from '@components/global/DocsCard';
 import DocsCards from '@components/global/DocsCards';
 
-Welcome! This guide will walk you through the basics of Ionic Vue development. You'll learn how to set up your development environment, generate a simple project, explore the project structure, and understand how Ionic components work. This is perfect for getting familiar with Ionic Vue before building your first real app.
+ようこそ！このガイド書では、Ionic Vue の開発の基本について説明します。開発環境の設定方法、簡単なプロジェクトの作成方法、プロジェクトの構造の理解方法、そして Ionic コンポーネントの仕組みについても学ぶことができます。これは、最初の実際のアプリを作る前に、Ionic Vue に慣れるのに最適な方法です。
 
 Ionic Vue が何であり、Vue エコシステムにどのように適合するかの概要を知りたい場合は、[Ionic Vue 概要](./overview.mdx)を参照してください。
 
@@ -28,13 +28,13 @@ Node.js と npm をまだ持っていない場合は、[Node.js をダウンロ�
 
 ## Create a Project with the Ionic CLI {/* #create-a-project-with-the-ionic-cli */}
 
-First, install the latest [Ionic CLI](../cli.mdx):
+まず、最新の[Ionic CLI](../cli.mdx)をインストールします：
 
 ```shell
 npm install -g @ionic/cli
 ```
 
-Then, run the following commands to create and run a new project:
+次に、次のコマンドを実行して新しいプロジェクトを作成し、実行します：
 
 ```shell
 ionic start myApp blank --type vue
@@ -43,13 +43,13 @@ cd myApp
 ionic serve
 ```
 
-After running `ionic serve`, your project will open in the browser.
+`ionic serve`を実行すると、プロジェクトがブラウザで開きます。
 
-![Screenshot of the Ionic Vue Home page](/img/guides/quickstart/home-page.png 'Ionic Vue Home Component')
+![Ionic Vue の Home ページのスクリーンショットです。](/img/guides/quickstart/home-page.png 'Ionic Vue Home Component')
 
 ## Explore the Project Structure {/* #explore-the-project-structure */}
 
-Your new app's directory will look like this:
+新しいアプリのディレクトリは、次のようになります：
 
 ```shell
 └── src/
@@ -63,15 +63,15 @@ Your new app's directory will look like this:
 
 :::info
 
-All file paths in the examples below are relative to the project root directory.
+以下の例のすべてのファイルパスは、プロジェクトのルートディレクトリを基準にしています。
 
 :::
 
-Let's walk through these files to understand the app's structure.
+アプリの構造を理解するために、これらのファイルを見ていきましょう。
 
 ## View the App Component {/* #view-the-app-component */}
 
-The root of your app is defined in `App.vue`:
+あなたのアプリのルートコードは、`App.vue`というファイルに定義されています。
 
 ```vue title="src/App.vue"
 <template>
@@ -85,11 +85,11 @@ import { IonApp, IonRouterOutlet } from '@ionic/vue';
 </script>
 ```
 
-This sets up the root of your application, using Ionic's `ion-app` and `ion-router-outlet` components. The router outlet is where your pages will be displayed.
+これにより、Ionic の`ion-app`と`ion-router-outlet`コンポーネントを使用してアプリケーションのルートが設定されます。router outlet は、ページが表示される場所です。
 
 ## View Routes {/* #view-routes */}
 
-Routes are defined in `router/index.ts`:
+ルートは、`router/index.ts`に定義されています。
 
 ```ts title="src/router/index.ts"
 import { createRouter, createWebHistory } from '@ionic/vue-router';
@@ -117,11 +117,11 @@ const router = createRouter({
 export default router;
 ```
 
-When you visit the root URL (`/`), the `HomePage` component will be loaded.
+ルート URL（`/`）にアクセスすると、`HomePage`コンポーネントが読み込まれます。
 
 ## View the Home Page {/* #view-the-home-page */}
 
-The Home page component, defined in `HomePage.vue`, imports the Ionic components and defines the page template:
+`HomePage.vue`で定義されている Home ページコンポーネントは、Ionic の各コンポーネントをインポートし、ページのテンプレートを定義しています。
 
 ```vue title="src/views/HomePage.vue"
 <template>
@@ -169,7 +169,7 @@ Ionic レイアウトコンポーネントに関する詳細な情報につい�
 
 ## Add an Ionic Component {/* #add-an-ionic-component */}
 
-You can enhance your Home page with more Ionic UI components. For example, add a [Button](../api/button.mdx) at the end of the `ion-content`:
+より多くの Ionic UI コンポーネントで Home ページを強化できます。たとえば、`ion-content`の最後に[Button](../api/button.mdx)を追加します：
 
 ```vue title="src/views/HomePage.vue"
 <ion-content>
@@ -179,7 +179,7 @@ You can enhance your Home page with more Ionic UI components. For example, add a
 </ion-content>
 ```
 
-Then, import the `IonButton` component in the `<script>` tag:
+次に、`<script>`タグ内で`IonButton`コンポーネントをインポートします。
 
 ```vue title="src/views/HomePage.vue"
 <script setup lang="ts">
@@ -189,7 +189,7 @@ import { IonButton, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from 
 
 ## Add a New Page {/* #add-a-new-page */}
 
-Create a new page at `NewPage.vue`:
+`NewPage.vue`というファイルに新しいページを作成します。
 
 ```vue title="src/views/NewPage.vue"
 <template>
@@ -218,23 +218,23 @@ import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, Io
 </script>
 ```
 
-This creates a page with a [Back Button](../api/back-button.mdx) in the [Toolbar](../api/toolbar.mdx). The back button will automatically handle navigation back to the previous page, or to `/` if there is no history.
+これにより、[Toolbar](../api/back-button.mdx)に[Back Button](../api/toolbar.mdx)を持つページが作成されます。戻るボタンは、前のページへのナビゲーション、または履歴がない場合は`/`へのナビゲーションを自動的に処理します。
 
 :::warning
 
-When creating your own pages, always use `ion-page` as the root component. This is essential for proper transitions between pages, base CSS styling that Ionic components depend on, and consistent layout behavior across your app.
+独自のページを作成する際は、常に`ion-page`を root コンポーネントとして使用してください。これは、ページ間の適切な遷移、Ionic コンポーネントが依存する基本 CSS スタイリング、アプリ全体での一貫したレイアウト動作に不可欠です。
 
 :::
 
 ## Navigate to the New Page {/* #navigate-to-the-new-page */}
 
-To navigate to the new page, create a route for it by first importing it at the top of `router/index.ts` after the `HomePage` import:
+新しいページに移動するために、まず、`router/index.ts`ファイルの上部に、`HomePage`のインポートの後にその新しいページ用のルートを作成します。
 
 ```ts title="src/router/index.ts"
 import NewPage from '../views/NewPage.vue';
 ```
 
-Then, add its route in the `routes` array:
+次に、そのルートを `routes` 配列に追加します。
 
 ```ts title="src/router/index.ts"
 const routes: RouteRecordRaw[] = [
@@ -255,7 +255,7 @@ const routes: RouteRecordRaw[] = [
 ];
 ```
 
-Once that is done, update the button in `HomePage.vue`:
+それが完了したら、`HomePage.vue`ファイル内のボタンを更新してください。
 
 ```vue title="src/views/HomePage.vue"
 <ion-button router-link="/new">Navigate</ion-button>
@@ -269,9 +269,9 @@ Once that is done, update the button in `HomePage.vue`:
 
 ## Add Icons to the New Page {/* #add-icons-to-the-new-page */}
 
-Ionic Vue comes with [Ionicons](https://ionic.io/ionicons/) pre-installed. You can use any icon by setting the `icon` property of the `ion-icon` component.
+Ionic Vue には、[Ionicons](https://ionic.io/ionicons/)が事前にインストールされています。`ion-icon`コンポーネントの`icon`プロパティを設定することで、任意のアイコンを使用できます。
 
-Update the imports in `NewPage.vue` to import `IonIcon` and the `heart` and `logoIonic` icons:
+`NewPage.vue`のインポートを更新して、`IonIcon`と`heart`および`logoIonic`アイコンをインポートします：
 
 ```vue title="src/views/NewPage.vue"
 <script setup lang="ts">
@@ -280,22 +280,22 @@ import { heart, logoIonic } from 'ionicons/icons';
 </script>
 ```
 
-Then, include them inside of the `ion-content`:
+次に、それらを`ion-content`内に含めます：
 
 ```vue title="src/views/NewPage.vue"
 <ion-icon :icon="heart"></ion-icon>
 <ion-icon :icon="logoIonic"></ion-icon>
 ```
 
-Note that we are passing the imported SVG reference, **not** the icon name as a string.
+インポートされた SVG 参照を渡していることに注意してください。文字列としてのアイコン名**ではありません**。
 
 詳細は [アイコンのドキュメント](../api/icon.mdx) と [Ionicons のドキュメント](https://ionic.io/ionicons/) を参照してください。
 
 ## Call Component Methods {/* #call-component-methods */}
 
-Let's add a button that can scroll the content area to the bottom.
+コンテンツ領域を下部にスクロールできるボタンを追加しましょう。
 
-Update `NewPage.vue` to include a ref on `ion-content` and a button and some items after the existing icons:
+`NewPage.vue`ファイルを更新し、`ion-content`に ref を設定し、既存のアイコンの後ろにボタンやいくつかのアイテムを追加してください。
 
 ```vue title="src/views/NewPage.vue"
 <ion-content ref="content">
@@ -308,7 +308,7 @@ Update `NewPage.vue` to include a ref on `ion-content` and a button and some ite
 </ion-content>
 ```
 
-In the script section, add the new component imports and define the `scrollToBottom` function:
+スクリプトの部分では、新しいコンポーネントのインポートを追加し、`scrollToBottom`関数を定義してください。
 
 ```vue title="src/views/NewPage.vue"
 <script setup lang="ts">
@@ -338,17 +338,17 @@ const scrollToBottom = () => {
 
 To call methods on Ionic components:
 
-1. Create a `ref` for the component
-2. Access the underlying Web Component via `$el`
-3. Call the method on the Web Component
+1. このコンポーネントのための`ref`を作成します。
+2. `$el`を通じて、その下位の Web Component にアクセスできます。
+3. Web Component 上のそのメソッドを呼び出します。
 
-This pattern is necessary because Ionic components are built as Web Components. The `$el` property gives you access to the actual Web Component instance where the methods are defined.
+このパターンが必要なのは、Ionic コンポーネントが Web Components として実装されているためです。`$el` プロパティから、メソッドが定義されている Web Component のインスタンスにアクセスできます。
 
-You can find available methods for each component in the [Methods](../api/content.mdx#methods) section of their API documentation.
+各コンポーネントの利用可能なメソッドは、API ドキュメントの[Methods](../api/content.mdx#methods)セクションで見つけることができます。
 
 ## Run on a Device {/* #run-on-a-device */}
 
-Ionic's components work everywhere: on iOS, Android, and PWAs. To deploy to mobile, use [Capacitor](https://capacitorjs.com):
+Ionic のコンポーネントは、iOS、Android、PWA のどこでも動作します。モバイルにデプロイするには、[Capacitor](https://capacitorjs.com)を使用します：
 
 ```shell
 ionic build
@@ -356,7 +356,7 @@ ionic cap add ios
 ionic cap add android
 ```
 
-Open the native projects in their IDEs:
+ネイティブプロジェクトを IDE で開きます：
 
 ```shell
 ionic cap open ios
@@ -367,9 +367,9 @@ ionic cap open android
 
 ## Build with TypeScript or JavaScript {/* #build-with-typescript-or-javascript */}
 
-Ionic Vue projects are created with TypeScript by default, but you can easily convert to JavaScript if you prefer. After generating a blank Ionic Vue app, follow these steps:
+Ionic Vue プロジェクトは、デフォルトでは TypeScript で作成されますが、好みに応じて JavaScript に変換することもできます。空白の Ionic Vue アプリを生成した後、以下の手順に従ってください。
 
-1. Remove the TypeScript dependencies:
+1. TypeScript の依存関係を解除してください。
 
 ```shell
 npm uninstall --save typescript @types/node @ionic/eslint-config @vue/eslint-config-typescript vue-tsc
@@ -377,7 +377,7 @@ npm uninstall --save typescript @types/node @ionic/eslint-config @vue/eslint-con
 
 2. `.ts` ファイルの拡張子を `.js` に変更します。後で削除する `src/vite-env.d.ts` は除きます。空の Ionic Vue アプリで対象となるのは `src/router/index.ts`、`src/main.ts`、`vite.config.ts`、`playwright.config.ts`、および `tests` ディレクトリ内のファイルです。
 
-3. In `index.html`, change the imported `<script>` file from `/src/main.ts` to `/src/main.js`.
+3. `index.html`ファイルでは、インポートした`<script>`ファイルの場所を `/src/main.ts` から `/src/main.js` に変更してください。
 
 4. `eslint.config.js` の内容を以下に置き換え、TypeScript と `@ionic/eslint-config` の設定を削除します。
 
@@ -416,7 +416,7 @@ export default [
 
 5. `src/router/index.js` から `RouteRecordRaw[]` の型注釈と `RouteRecordRaw` の import を削除します。
 
-6. Remove `lang="ts"` from the `script` tags in any of your Vue components that have them. In a blank Ionic Vue app, this should only be `src/App.vue` and `src/views/HomePage.vue`.
+6. 、`lang="ts"`というタグを、Vue コンポーネント内でこのタグがある場所にある`script`タグから削除してください。空の Ionic Vue アプリケーションでは、このタグは`src/App.vue`と`src/views/HomePage.vue`にのみ存在するはずです。
 
 7. `tsconfig.json`、`tsconfig.node.json`、`tsconfig.e2e.json`、`src/vite-env.d.ts` を削除します。
 
@@ -428,20 +428,20 @@ export default [
 
 ## Explore More {/* #explore-more */}
 
-This guide covered the basics of creating an Ionic Vue app, adding navigation, and introducing Capacitor for native builds. To dive deeper, check out:
+このガイドでは、Ionic Vue アプリを作成する基本的な方法、ナビゲーションの追加方法、そしてネイティブアプリの構築に使用される Capacitor について説明しました。さらに詳しく知りたい場合は、以下をご覧ください。
 
 <DocsCards>
 
 <DocsCard header="Build Your First App" href="/vue/your-first-app" icon="/icons/component-content-icon.png">
-  <p>Build a real Photo Gallery app with Ionic Vue and native device features.</p>
+  <p>Ionic Vue を使って、実際の Photo Gallery アプリを作成し、ネイティブデバイスの機能も活用しましょう。</p>
 </DocsCard>
 
 <DocsCard header="Vue Documentation" href="https://vuejs.org/guide/introduction.html" icon="/icons/logo-vue-icon.png">
-  <p>Learn more about Vue's core concepts, tools, and best practices from the official Vue documentation.</p>
+  <p>Vue の基本概念、ツール、ベストプラクティスを公式ドキュメントで学びます。</p>
 </DocsCard>
 
 <DocsCard header="Navigation" href="/vue/navigation" icon="/icons/component-navigation-icon.png">
-  <p>Discover how to handle routing and navigation in Ionic Vue apps using the Vue Router.</p>
+  <p>Vue Router を使った Ionic Vue アプリのルーティングとナビゲーションを学びます。</p>
 </DocsCard>
 
 <DocsCard header="Components" href="/components" icon="/icons/guide-components-icon.png">
@@ -449,11 +449,11 @@ This guide covered the basics of creating an Ionic Vue app, adding navigation, a
 </DocsCard>
 
 <DocsCard header="Theming" href="/theming/basics" icon="/icons/guide-theming-icon.png">
-  <p>Learn how to customize the look and feel of your app with Ionic's powerful theming system.</p>
+  <p>Ionic のテーマ設定を使ってアプリの外観や操作感をカスタマイズする方法を学びます。</p>
 </DocsCard>
 
 <DocsCard header="Capacitor Documentation" href="https://capacitorjs.com/docs/" icon="/icons/guide-capacitor-icon.png">
-  <p>Explore how to access native device features and deploy your app to iOS, Android, and the web with Capacitor.</p>
+  <p>Capacitor で端末機能を使い、iOS、Android、Web にデプロイする方法を学びます。</p>
 </DocsCard>
 
 </DocsCards>

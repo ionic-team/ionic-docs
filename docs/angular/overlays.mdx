@@ -8,11 +8,11 @@ sidebar_label: Overlays
   <title>Angular Overlay Components: Modals, Popovers with Custom Injectors</title>
 </head>
 
-Ionic provides overlay components such as modals and popovers that display content on top of your application. In Angular, these overlays can be created using controllers like `ModalController` and `PopoverController`.
+Ionic では、アプリケーションの上にコンテンツを表示するためのオーバーレイコンポーネントが提供されています。Angular では、これらのオーバーレイコンポーネントは、`ModalController`や`PopoverController`といった controller を使って作成できます。
 
 ## Creating Overlays {/* #creating-overlays */}
 
-Overlays can be created programmatically using their respective controllers:
+オーバーレイは、それぞれの controller を使ってプログラム的に作成することができます。
 
 ```typescript
 import { Component } from '@angular/core';
@@ -40,21 +40,21 @@ export class HomeComponent {
 
 ## Custom Injectors {/* #custom-injectors */}
 
-By default, overlay components use the root injector for dependency injection. This means that services or tokens provided at the route level or within a specific component tree are not accessible inside the overlay.
+デフォルトでは、オーバーレイコンポーネントは依存性の注入に root injector を使います。個々の route や特定のコンポーネントツリーで提供されるサービスや token には、オーバーレイの中からアクセスできません。
 
-The `injector` option allows you to pass a custom Angular `Injector` when creating a modal or popover. This enables overlay components to access services and tokens that are not available in the root injector.
+モーダルやポップオーバーを作成するときに、`injector` オプションで Angular のカスタム `Injector` を渡せます。これにより、オーバーレイコンポーネントから root injector にないサービスや token にもアクセスできます。
 
 ### Use Cases {/* #use-cases */}
 
-Custom injectors are useful when you need to:
+カスタム injector は、次のような場合に役立ちます。
 
-- Access route-scoped services from within an overlay
-- Use Angular CDK's `Dir` directive for bidirectional text support
-- Access any providers that are not registered at the root level
+- オーバーレイ内から、特定の route で提供されるサービスを使いたい場合
+- 双方向テキストに対応するために Angular CDK の `Dir` directive を使いたい場合
+- アプリの root に登録されていない provider にアクセスしたい場合
 
 ### Usage {/* #usage */}
 
-To use a custom injector, pass it to the `create()` method:
+カスタム injector を使うには、`create()` メソッドに渡します。
 
 ```typescript
 import { Component, Injector } from '@angular/core';
@@ -83,7 +83,7 @@ export class FeatureComponent {
 }
 ```
 
-The modal component can now inject `MyRouteService`:
+これで、モーダルコンポーネントは、`MyRouteService`を注入することができます。
 
 ```typescript
 import { Component, inject } from '@angular/core';
@@ -98,9 +98,9 @@ export class MyModalComponent {
 }
 ```
 
-### Creating a Custom Injector {/* #creating-a-custom-injector */}
+### カスタム injector の作成 {/* #creating-a-custom-injector */}
 
-You can also create a custom injector with specific providers:
+特定の provider を指定してカスタム injector を作成することもできます。
 
 ```typescript
 import { Component, Injector } from '@angular/core';
@@ -136,9 +136,9 @@ export class FeatureComponent {
 }
 ```
 
-### Using with Angular CDK Directionality {/* #using-with-angular-cdk-directionality */}
+### Angular CDK の Directionality との併用 {/* #using-with-angular-cdk-directionality */}
 
-A common use case is providing the Angular CDK `Dir` directive to overlays for bidirectional text support:
+よくある使い方としては、Angular CDK の`Dir` directive をオーバーレイに適用し、双方向テキストのサポートを行うというものです。
 
 ```typescript
 import { Component, Injector } from '@angular/core';
@@ -168,7 +168,7 @@ export class FeatureComponent {
 
 ### Popover Controller {/* #popover-controller */}
 
-The `PopoverController` supports the same `injector` option:
+`PopoverController`も、同じ`injector`オプションをサポートしています。
 
 ```typescript
 import { Component, Injector } from '@angular/core';
@@ -198,12 +198,12 @@ export class FeatureComponent {
 
 ## Angular Options Types {/* #angular-options-types */}
 
-Ionic Angular exports its own `ModalOptions` and `PopoverOptions` types that extend the core options with Angular-specific properties like `injector`:
+Ionic Angular では、コアのオプションを拡張する独自の`ModalOptions`や`PopoverOptions`という型を提供しています。これらの型には、`injector`のような Angular 特有のプロパティが含まれています。
 
-- `ModalOptions` - Extends core `ModalOptions` with the `injector` property
-- `PopoverOptions` - Extends core `PopoverOptions` with the `injector` property
+- `ModalOptions` – コアの`ModalOptions`を拡張し、`injector`プロパティを追加しています。
+- `PopoverOptions` – コアの`PopoverOptions`を拡張し、`injector`プロパティを追加しています。
 
-These types are exported from `@ionic/angular` and `@ionic/angular/lazy`:
+これらの型は、`@ionic/angular`および`@ionic/angular/lazy`からエクスポートされています。
 
 ```typescript
 import type { ModalOptions, PopoverOptions } from '@ionic/angular';

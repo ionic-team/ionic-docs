@@ -7,10 +7,10 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 <head>
-  <title>Androidデバイスでのハードウェアの戻るボタン</title>
+  <title>Android デバイスでの Capacitor と Cordova のハードウェア戻るボタン</title>
 </head>
 
-ハードウェアの戻るボタンは、ほとんどの Android デバイスにあります。ネイティブアプリケーションでは、これを使って、モデルを閉じたり、前のビューに移動したり、アプリを終了したりすることができる。既定値では、 戻るボタンを押すと、現在のビューがナビゲーションスタックからポップされ、前のビューが表示されます。ナビゲーションスタックに前のビューが存在しない場合は、何も起こりません。このガイドでは、ハードウェアの戻るボタンの動作をカスタマイズする方法について説明します。
+ハードウェアの戻るボタンは、ほとんどの Android デバイスにあります。ネイティブアプリケーションでは、これを使って、モーダルを閉じたり、前のビューに移動したり、アプリを終了したりすることができる。既定値では、 戻るボタンを押すと、現在のビューがナビゲーションスタックからポップされ、前のビューが表示されます。ナビゲーションスタックに前のビューが存在しない場合は、何も起こりません。このガイドでは、ハードウェアの戻るボタンの動作をカスタマイズする方法について説明します。
 
 :::note
 
@@ -47,7 +47,7 @@ Chrome は[Chrome 120](https://developer.chrome.com/blog/new-in-chrome-120)か�
 
 :::note
 
-The `ionBackButton` event will not be emitted when running an app in a browser or as a PWA if Close Watcher is unsupported or `experimentalCloseWatcher` is `false`.
+ブラウザーまたは PWA としてアプリを実行する際、Close Watcher がサポートされていないか、`experimentalCloseWatcher` が `false` の場合、`ionBackButton` イベントは発行されません。
 
 :::
 
@@ -391,7 +391,7 @@ useBackButton(-1, () => {
 
 アプリケーションを終了する前に、ユーザーがルート・ページにあるかどうかを確認することをお勧めします。開発者は、Ionic Angular の `IonRouterOutlet` で`canGoBack` 、 Ionic React および Ionic Vue の `IonRouter` で `canGoBack` メソッドを使用できます。
 
-Ionic Angular では、`IonRouterOutlet` を注入できるのはアウトレット内に描画されるコンポーネントだけです。`AppComponent` のように自身のテンプレートに `ion-router-outlet` を配置するコンポーネントでは、上の例のように `@ViewChild` で取得します。
+Ionic Angular では、`IonRouterOutlet` を注入できるのは outlet 内に描画されるコンポーネントだけです。`AppComponent` のように自身のテンプレートに `ion-router-outlet` を配置するコンポーネントでは、上の例のように `@ViewChild` で取得します。
 
 ## 内部フレームワークハンドラ {/* #internal-framework-handlers */}
 

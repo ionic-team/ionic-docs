@@ -11,7 +11,7 @@ sidebar_label: Quickstart
 import DocsCard from '@components/global/DocsCard';
 import DocsCards from '@components/global/DocsCards';
 
-Welcome! This guide will walk you through the basics of Ionic JavaScript development using Vite. You'll learn how to set up your development environment, create a simple project, explore the project structure, and understand how Ionic components work. This is perfect for getting familiar with Ionic JavaScript before building your first real app.
+ようこそ！このガイドでは、Vite を使った Ionic JavaScript 開発の基本について説明します。開発環境の設定方法、簡単なプロジェクトの作成方法、プロジェクトの構造の理解方法、そして Ionic コンポーネントの仕組みについても学びます。これは、最初の実際のアプリを作る前に、Ionic JavaScript に慣れるのに最適な方法です。
 
 Ionic JavaScript が何であるか、そしてウェブ開発エコシステムにどのように適合するかの高レベルな概要を知りたい場合は、[Ionic JavaScript 概要](./overview.mdx)を参照してください。
 
@@ -28,7 +28,7 @@ Node.js と npm を持っていない場合は、[Node.js をダウンロード]
 
 ## Create a Project with Vite {/* #create-a-project-with-vite */}
 
-First, create a new Vite project with vanilla JavaScript:
+まず、vanilla JavaScript を使用して、新しい Vite プロジェクトを作成します。
 
 ```shell
 npm create vite@latest my-app -- --template vanilla
@@ -36,24 +36,24 @@ npm create vite@latest my-app -- --template vanilla
 cd my-app
 ```
 
-Install the project dependencies and Ionic Core:
+プロジェクトに必要な依存関係をインストールし、Ionic Core も同時にインストールしてください。
 
 ```shell
 npm install
 npm install @ionic/core
 ```
 
-After installation, start the development server:
+インストールが完了したら、開発用のサーバーを起動してください。
 
 ```shell
 npm run dev
 ```
 
-Open your browser and visit the URL shown in the console.
+ブラウザを開き、コンソールに表示されている URL にアクセスしてください。
 
 ## Explore the Project Structure {/* #explore-the-project-structure */}
 
-Your new app's directory will look like this:
+新しいアプリのディレクトリは、次のようになります：
 
 ```shell
 ├── index.html
@@ -71,11 +71,11 @@ Your new app's directory will look like this:
 
 :::info
 
-All file paths in the examples below are relative to the project root directory.
+以下の例のすべてのファイルパスは、プロジェクトのルートディレクトリを基準にしています。
 
 :::
 
-Let's configure the project, initialize Ionic, and add components to create our app.
+では、プロジェクトを設定し、Ionic を初期化して、アプリを作成するために必要なコンポーネントを追加してみましょう。
 
 ## Configure Vite {/* #configure-vite */}
 
@@ -85,7 +85,7 @@ Install the `vite-plugin-static-copy` package:
 npm install vite-plugin-static-copy --save-dev
 ```
 
-Add a `vite.config.js` file at the project root with the following:
+プロジェクトのルートディレクトリに、`vite.config.js`というファイルを以下の内容で作成してください。
 
 ```js title="vite.config.js"
 import { defineConfig } from 'vite';
@@ -116,11 +116,11 @@ export default defineConfig({
 });
 ```
 
-This copies the necessary Ionic files that Capacitor will need to work with lazy loaded Ionic components.
+これにより、Capacitor が遅延ロードされた Ionic コンポーネントを正常に動作させるために必要な Ionic ファイルがコピーされます。
 
 ## Initialize Ionic {/* #initialize-ionic */}
 
-Replace the contents of `main.js` with the following:
+`main.js`の中身を、以下の内容に置き換えてください。
 
 ```js title="src/main.js"
 // Load Ionic
@@ -148,11 +148,11 @@ import '@ionic/core/css/flex-utils.css';
 import '@ionic/core/css/display.css';
 ```
 
-This initializes Ionic based on the environment and then imports all of the available CSS files.
+これにより、Ionic は環境に応じて初期化され、利用可能なすべての CSS ファイルが読み込まれます。
 
 ## Add the App Component {/* #add-the-app-component */}
 
-Update your `index.html` to configure the metadata and use Ionic components:
+`index.html`を更新し、メタデータを設定し、Ionic コンポーネントを使用してください。
 
 ```html title="index.html"
 <!DOCTYPE html>
@@ -180,11 +180,11 @@ Update your `index.html` to configure the metadata and use Ionic components:
 </html>
 ```
 
-This sets up the root of your application, using Ionic's `ion-app`, `ion-router`, and `ion-router-outlet` components. The key change is replacing the default `<div id="app">` with Ionic's routing and layout components. The router outlet is where your pages will be displayed.
+これで Ionic の `ion-app`、`ion-router`、`ion-router-outlet` コンポーネントを使ったアプリのルートが構成できました。主な変更点は、デフォルトの `<div id="app">` を Ionic のルーティングとレイアウトのコンポーネントに置き換えたことです。ページは router outlet に表示されます。
 
 ## View Routes {/* #view-routes */}
 
-Routes are defined in the `index.html` using `ion-route` components inside the `ion-router`:
+ルートは、`index.html`ファイル内で、`ion-router`内の`ion-route`コンポーネントを使って定義されます。
 
 ```html title="index.html"
 <ion-router>
@@ -193,11 +193,11 @@ Routes are defined in the `index.html` using `ion-route` components inside the `
 </ion-router>
 ```
 
-When you visit the root URL (`/`), the `home-page` component will be loaded. When you visit the `/new` URL, the `new-page` component will be loaded. We will define these components next.
+root URL（`/`）にアクセスすると、`home-page`コンポーネントが読み込まれます。一方、`/new`という URL にアクセスすると、`new-page`コンポーネントが読み込まれます。これらのコンポーネントについては、後ほど定義します。
 
 ## Add the Home Page {/* #add-the-home-page */}
 
-Create a new directory called `pages` inside the `src` folder, then add a file called `HomePage.js` in that directory with the following content:
+`src`フォルダ内に`pages`という名前の新しいディレクトリを作成します。そのディレクトリに`HomePage.js`という名前のファイルを追加してください。ファイル内の内容は以下の通りです：
 
 ```js title="src/pages/HomePage.js"
 class HomePage extends HTMLElement {
@@ -224,7 +224,7 @@ class HomePage extends HTMLElement {
 customElements.define('home-page', HomePage);
 ```
 
-This creates a custom element called `home-page` that contains the layout for your Home page. The page uses Ionic's layout components to create a header with a toolbar and scrollable content area.
+Home ページのレイアウトを含む `home-page` という Custom Element を作成します。Ionic のレイアウトコンポーネントを使い、ツールバー付きのヘッダーとスクロール可能なコンテンツ領域を配置しています。
 
 :::tip[詳しく学ぶ]
 
@@ -232,7 +232,7 @@ Ionic のレイアウトコンポーネントの詳細については、[Header]
 
 :::
 
-Next, add a `<script>` tag before the `main.js` import in `index.html` to import the Home page:
+次に、`index.html`ファイル内で`main.js`のインポートの前に`<script>`タグを追加します。これにより、Home ページが正しくインポートされます。
 
 ```html title="index.html"
 <script type="module">
@@ -242,13 +242,13 @@ Next, add a `<script>` tag before the `main.js` import in `index.html` to import
 <script type="module" src="/src/main.js"></script>
 ```
 
-At this point your browser should be displaying the Home page.
+この時点で、お使いのブラウザには Home ページが表示されているはずです。
 
-![Screenshot of the Ionic Core Home page](/img/guides/quickstart/unstyled-home-page.png 'Ionic Core Home Component')
+![Ionic Core の Home ページのスクリーンショットです。](/img/guides/quickstart/unstyled-home-page.png 'Ionic Core Home Component')
 
 ## Add an Ionic Component {/* #add-an-ionic-component */}
 
-You can enhance your Home page with more Ionic UI components. For example, add a [Button](../api/button.mdx) to navigate to another page. Update the `HomePage` component in `HomePage.js`:
+Home ページを、より多くの Ionic UI コンポーネントでカスタマイズすることができます。例えば、別のページに移動するための[Button](../api/button.mdx)を追加することができます。また、`HomePage.js`内の`HomePage`コンポーネントも更新する必要があります。
 
 ```js title="src/pages/HomePage.js"
 class HomePage extends HTMLElement {
@@ -279,7 +279,7 @@ customElements.define('home-page', HomePage);
 
 ## Add a New Page {/* #add-a-new-page */}
 
-Add a new file named `NewPage.js` to `src/pages` with the following content:
+`src/pages`ディレクトリに、`NewPage.js`という名前の新しいファイルを作成してください。ファイル内の内容は以下の通りです：
 
 ```js title="src/pages/NewPage.js"
 class NewPage extends HTMLElement {
@@ -303,9 +303,9 @@ class NewPage extends HTMLElement {
 customElements.define('new-page', NewPage);
 ```
 
-This creates a page with a [Back Button](../api/back-button.mdx) in the [Toolbar](../api/toolbar.mdx). The back button will automatically handle navigation back to the previous page, or to `/` if there is no history.
+これにより、[Toolbar](../api/back-button.mdx)に[Back Button](../api/toolbar.mdx)を持つページが作成されます。戻るボタンは、前のページへのナビゲーション、または履歴がない場合は`/`へのナビゲーションを自動的に処理します。
 
-Next, update the `<script>` tag which imports the Home page in the `index.html` file to also import the New page:
+次に、`index.html` ファイルで Home ページをインポートしている `<script>` タグを更新し、New ページもインポートします。
 
 ```html title="index.html"
 <script type="module">
@@ -316,7 +316,7 @@ Next, update the `<script>` tag which imports the Home page in the `index.html` 
 
 ## Navigate to the New Page {/* #navigate-to-the-new-page */}
 
-To navigate to the new page, update the button in `HomePage.js` to be inside of an `ion-router-link`:
+新しいページに移動するには、`HomePage.js`ファイル内のボタンを、`ion-router-link`の内部に配置してください。
 
 ```html title="src/pages/HomePage.js"
 <ion-router-link href="/new">
@@ -324,7 +324,7 @@ To navigate to the new page, update the button in `HomePage.js` to be inside of 
 </ion-router-link>
 ```
 
-When the button is clicked, Ionic's router will automatically navigate to the `/new` route and display the `new-page` component.
+ボタンをクリックすると、Ionic のルーターが自動的に`/new`というルートに移動し、`new-page`コンポーネントが表示されます。
 
 :::info
 
@@ -334,9 +334,9 @@ When the button is clicked, Ionic's router will automatically navigate to the `/
 
 ## Add Icons to the New Page {/* #add-icons-to-the-new-page */}
 
-Ionic JavaScript comes with [Ionicons](https://ionic.io/ionicons/) support. To use icons, you need to import them, register them with `addIcons`, and then use them with the `ion-icon` component.
+Ionic JavaScript には、[Ionicons](https://ionic.io/ionicons/)のサポートが含まれています。アイコンを使用するには、まずそれらをインポートし、`addIcons`で登録した後、`ion-icon`コンポーネントを使ってアイコンを表示します。
 
-Add the necessary imports and register the icons in `main.js`:
+必要なインポートを追加し、`main.js`内でアイコンを登録してください。
 
 ```js title="src/main.js"
 // ...Ionic initialization
@@ -350,7 +350,7 @@ addIcons({ heart, logoIonic });
 // ...CSS imports
 ```
 
-Next, update `NewPage.js` to include the icons:
+次に、`NewPage.js`を更新し、アイコンを追加してください。
 
 ```js title="src/pages/NewPage.js"
 class NewPage extends HTMLElement {
@@ -381,7 +381,7 @@ customElements.define('new-page', NewPage);
 
 ## Call Component Methods {/* #call-component-methods */}
 
-Let's add a button that can scroll the content area to the bottom. Update `NewPage.js` to include scrollable content and a scroll button:
+コンテンツエリアを下部にスクロールできるボタンを追加しましょう。`NewPage.js`ファイルを更新し、スクロール可能なコンテンツとスクロールボタンを追加してください。
 
 ```js title="src/pages/NewPage.js"
 class NewPage extends HTMLElement {
@@ -443,14 +443,14 @@ customElements.define('new-page', NewPage);
 
 To call methods on Ionic components:
 
-1. Get a reference to the component element using `querySelector`
-2. Call the method directly on the element
+1. `querySelector`を使って、そのコンポーネント要素への参照を取得します。
+2. その要素に対して、そのメソッドを直接呼び出すことができます。
 
-You can find available methods for each component in the [Methods](../api/content.mdx#methods) section of their API documentation.
+各コンポーネントの利用可能なメソッドは、API ドキュメントの[Methods](../api/content.mdx#methods)セクションで見つけることができます。
 
 ## Run on a Device {/* #run-on-a-device */}
 
-Ionic's components work everywhere: on iOS, Android, and PWAs. To deploy to mobile, use [Capacitor](https://capacitorjs.com):
+Ionic のコンポーネントは、iOS、Android、PWA のどこでも動作します。モバイルにデプロイするには、[Capacitor](https://capacitorjs.com)を使用します：
 
 ```shell
 npm install @capacitor/core @capacitor/cli @capacitor/ios @capacitor/android
@@ -462,7 +462,7 @@ npx cap add ios
 npx cap add android
 ```
 
-Open the native projects in their IDEs:
+ネイティブプロジェクトを IDE で開きます：
 
 ```shell
 npx cap open ios
@@ -473,16 +473,16 @@ npx cap open android
 
 ## Framework Integrations {/* #framework-integrations */}
 
-Ionic Core also works with other frameworks and libraries that support custom elements, such as [Alpine.js](https://alpinejs.dev/), [Lit](https://lit.dev/), and [Svelte](https://svelte.dev/). However, when using Ionic Core with these libraries, you won't have the built-in form and routing capabilities that are tightly coupled with Ionic's official Angular, React, and Vue framework integrations, and will need to use their respective routing and form solutions instead.
+Ionic Core は、[Alpine.js](https://alpinejs.dev/)、[Lit](https://lit.dev/)、[Svelte](https://svelte.dev/)といった、Custom Element をサポートする他のフレームワークやライブラリとも連携できます。しかし、Ionic Core をこれらのライブラリと組み合わせて使用すると、Ionic の公式な Angular、React、Vue フレームワークと密接に連携している機能や、フォーム処理やルーティング機能は利用できなくなります。そのため、それぞれのライブラリのルーティングやフォーム処理の機能を利用する必要があります。
 
 ## Explore More {/* #explore-more */}
 
-This guide covered the basics of creating an Ionic JavaScript app with Vite, adding navigation, and introducing Capacitor for native builds. To dive deeper, check out:
+このガイドでは、Vite で Ionic JavaScript アプリを作成し、ナビゲーションを追加して、ネイティブビルド用に Capacitor を導入する基本を説明しました。詳しくは以下を参照してください。
 
 <DocsCards>
 
 <DocsCard header="Vite Documentation" href="https://vite.dev/guide/" icon="/icons/logo-vite-icon.png">
-  <p>Learn advanced Vite configuration and optimization techniques for Ionic JavaScript apps.</p>
+  <p>Ionic JavaScript アプリ向けの高度な Vite の設定や最適化技術を学びましょう。</p>
 </DocsCard>
 
 <DocsCard
@@ -490,11 +490,11 @@ This guide covered the basics of creating an Ionic JavaScript app with Vite, add
   href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
   icon="/icons/logo-javascript-icon.png"
 >
-  <p>Learn more about JavaScript's core concepts, tools, and best practices from MDN Web Docs.</p>
+  <p>JavaScript のコア概念やツール、ベストプラクティスについて、MDN Web Docs でさらに詳しく学びましょう。</p>
 </DocsCard>
 
 <DocsCard header="Navigation" href="/api/router" icon="/icons/component-navigation-icon.png">
-  <p>Discover how to handle routing and navigation in Ionic JavaScript apps using the Ionic Router.</p>
+  <p>Ionic Router を使った Ionic JavaScript アプリのルーティングとナビゲーションを学びます。</p>
 </DocsCard>
 
 <DocsCard header="Components" href="/components" icon="/icons/guide-components-icon.png">
@@ -502,11 +502,11 @@ This guide covered the basics of creating an Ionic JavaScript app with Vite, add
 </DocsCard>
 
 <DocsCard header="Theming" href="/theming/basics" icon="/icons/guide-theming-icon.png">
-  <p>Learn how to customize the look and feel of your app with Ionic's powerful theming system.</p>
+  <p>Ionic のテーマ設定を使ってアプリの外観や操作感をカスタマイズする方法を学びます。</p>
 </DocsCard>
 
 <DocsCard header="Capacitor Documentation" href="https://capacitorjs.com/docs/" icon="/icons/guide-capacitor-icon.png">
-  <p>Explore how to access native device features and deploy your app to iOS, Android, and the web with Capacitor.</p>
+  <p>Capacitor で端末機能を使い、iOS、Android、Web にデプロイする方法を学びます。</p>
 </DocsCard>
 
 </DocsCards>

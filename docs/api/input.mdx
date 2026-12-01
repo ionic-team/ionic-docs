@@ -39,7 +39,7 @@ import Types from '@site/static/usage/v9/input/types/index.mdx';
 ラベルは、入力を説明するために使用されるべきです。これらは視覚的に使用することができ、また、ユーザーが入力に集中しているときには、スクリーンリーダーによって読み上げられます。これにより、ユーザーは入力の意図を理解しやすくなる。Inputにはラベルを割り当てる方法がいくつかあります：
 
 - `label`プロパティ：プレーンテキストのラベルに使用する。
-- `label`スロット: カスタム HTML ラベルに使用する（実験的）。
+- `label` slot: カスタム HTML ラベルに使用する（実験的）。
 - `aria-label`: スクリーンリーダー用のラベルとして使用されるが、ラベルは表示されない。
 
 ### Label Placement {/* #label-placement */}
@@ -52,9 +52,9 @@ import LabelPlacement from '@site/static/usage/v9/input/label-placement/index.md
 
 ### Label Slot （実験的） {/* #label-slot-experimental */}
 
-プレーンテキストのラベルは `label` プロパティを通して渡されるべきですが、カスタム HTML が必要な場合は、代わりに `label` スロットを通して渡すことができます。
+プレーンテキストのラベルは `label` プロパティを通して渡されるべきですが、カスタム HTML が必要な場合は、代わりに `label` slot を通して渡すことができます。
 
-この機能は [Web Component slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots) のシミュレート版に依存しているため、実験的なものであることに注意してください。そのため、シミュレートされた動作はネイティブのスロットの動作と完全に一致するとは限りません。
+この機能は [Web Component slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots) のシミュレート版に依存しているため、実験的なものであることに注意してください。そのため、シミュレートされた動作はネイティブの slot の動作と完全に一致するとは限りません。
 
 import LabelSlot from '@site/static/usage/v9/input/label-slot/index.mdx';
 
@@ -120,7 +120,7 @@ import CounterAlignment from '@site/static/usage/v9/input/counter-alignment/inde
 
 ## Filtering User Input {/* #filtering-user-input */}
 
-開発者は `ionInput` イベントを使用して、キー入力などのユーザー入力に応答して入力値を更新することができます。これは、無効な文字や不要な文字をフィルタリングするのに便利です。
+`ionInput` イベントを使うと、`keypress` などのユーザー操作に応じて入力値を更新できます。無効な文字や不要な文字を除外するのに便利です。
 
 ステート変数に値を格納する場合、ステート変数と `ion-input` コンポーネントの値の両方を更新することを推奨します。これにより、状態変数と `ion-input` コンポーネントの値が確実に同期されます。
 
@@ -144,21 +144,21 @@ import Masking from '@site/static/usage/v9/input/mask/index.mdx';
 
 :::note
 
-Please submit bug reports with Maskito to the [Maskito Github repository](https://github.com/taiga-family/maskito/issues). For technical support, please use the [Ionic Forum](https://forum.ionicframework.com/) or [Ionic Discord](http://chat.ionicframework.com/).
+Maskito に関するバグ報告は、[Maskito の GitHub リポジトリ](https://github.com/taiga-family/maskito/issues)にご提出ください。技術的なサポートについては、[Ionic Forum](https://forum.ionicframework.com/)または[Ionic Discord](http://chat.ionicframework.com/)をご利用ください。
 
 :::
 
 ## Start and End Slots (experimental) {/* #start-and-end-slots-experimental */}
 
-`start`スロットと `end`スロットはInputの両側にアイコン、ボタン、接頭辞/接尾辞テキストを配置するために使用することができます。
+`start` slot と `end` slot はInputの両側にアイコン、ボタン、接頭辞/接尾辞テキストを配置するために使用することができます。
 
-この機能は [Web Component slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots) のシミュレート版に依存しているため、実験的なものであることに注意してください。そのため、シミュレートされた動作はネイティブのスロットの動作と完全に一致するとは限りません。
+この機能は [Web Component slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots) のシミュレート版に依存しているため、実験的なものであることに注意してください。そのため、シミュレートされた動作はネイティブの slot の動作と完全に一致するとは限りません。
 
 :::note
 
-ほとんどの場合、これらのスロットに配置された[Icon](./icon.mdx)コンポーネントは`aria-hidden="true"`を持つべきです。詳細については、[Iconアクセシビリティのドキュメント](./icon.mdx#accessibility)を参照してください。
+ほとんどの場合、これらの slot に配置された[Icon](./icon.mdx)コンポーネントは`aria-hidden="true"`を持つべきです。詳細については、[Iconアクセシビリティのドキュメント](./icon.mdx#accessibility)を参照してください。
 
-If slot content is meant to be interacted with, it should be wrapped in an interactive element such as a [Button](./button.mdx). This ensures that the content can be tabbed to.
+slot コンテンツが操作対象である場合、[Button](./button.mdx)などのインタラクティブ要素でラップする必要があります。これにより、コンテンツにタブで移動できるようになります。
 
 :::
 
@@ -182,9 +182,9 @@ import Colors from '@site/static/usage/v9/input/theming/colors/index.mdx';
 
 <Colors />
 
-### CSSカスタムプロパティ {/* #css-custom-properties */}
+### CSS Custom Properties {/* #css-custom-properties */}
 
-Inputはscoped encapsulationを採用しており、実行時に各スタイルに追加のクラスを付加することで、CSSを自動的にスコープ化します。CSSでscopedセレクタを上書きするには、[higher specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) セレクタが必要です。そのため、クラスを追加してカスタマイズすることをお勧めします。
+Input は scoped encapsulation を使い、実行時に各スタイルにクラスを追加して CSS の適用範囲を限定します。scoped selector を上書きするには、[詳細度の高い](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) selector が必要です。`ion-input` を直接指定してもスタイルは変更できないため、クラスを追加してカスタマイズすることをおすすめします。
 
 import CSSProps from '@site/static/usage/v9/input/theming/css-properties/index.mdx';
 
@@ -215,11 +215,11 @@ interface InputCustomEvent extends CustomEvent {
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -227,7 +227,7 @@ interface InputCustomEvent extends CustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties-1 */}
+## CSS Custom Properties {/* #css-custom-properties-1 */}
 
 <CustomProps />
 

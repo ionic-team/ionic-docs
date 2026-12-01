@@ -1,6 +1,6 @@
 ---
 title: 'ion-item'
-description: 'iOS/Android用ion-item要素は、テキスト、アイコン、画像、その他のカスタム要素を含みます。これらはリストに配置され、入力、削除、編集などが可能です。'
+description: 'iOS/Android用ion-item要素は、テキスト、アイコン、画像、その他の Custom Element を含みます。これらはリストに配置され、入力、削除、編集などが可能です。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/item/props.mdx';
@@ -24,7 +24,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-アイテムは、テキスト、アイコン、アバター、画像、Input、その他のネイティブまたはカスタム要素を含むことができる要素です。アイテムは他のアイテムと一緒に[リスト](./list.mdx)の行としてのみ使用してください。アイテムはスワイプ、削除、並び替え、編集などができます。
+アイテムは、テキスト、アイコン、アバター、画像、Input、その他のネイティブまたは Custom Element を含むことができる要素です。アイテムは他のアイテムと一緒に[List](./list.mdx)の行としてのみ使用してください。アイテムはスワイプ、削除、並び替え、編集などができます。
 
 ## 基本的な使い方 {/* #basic-usage */}
 
@@ -62,7 +62,7 @@ import Basic from '@site/static/usage/v9/item/basic/index.mdx';
   }
 />
 
-下の例では、ビジュアルをサポートする2つのリストを作成しています。最初のリストはアイコンを使い、2番目のリストはアバターを使います。ビジュアルは装飾的なものなので、すべて `aria-hidden="true"` を指定しています。さらに、これらは `start` スロットで一貫して表示されます。
+下の例では、ビジュアルをサポートする2つのリストを作成しています。最初のリストはアイコンを使い、2番目のリストはアバターを使います。ビジュアルは装飾的なものなので、すべて `aria-hidden="true"` を指定しています。さらに、これらは `start` slot で一貫して表示されます。
 
 import SupportingVisuals from '@site/static/usage/v9/item/content-types/supporting-visuals/index.mdx';
 
@@ -108,7 +108,7 @@ import Text from '@site/static/usage/v9/item/content-types/text/index.mdx';
 
 ### メタデータ {/* #metadata */}
 
-メタデータは、ステータステキストやカウントのようなアイテムの追加コンテキストを提供します。[バッジ](./badge.mdx)や[注記](./note.mdx)のようなコンポーネントは、メタデータを表示する素晴らしい方法です。
+メタデータは、ステータステキストやカウントのようなアイテムの追加コンテキストを提供します。[Badge](./badge.mdx)や[Note](./note.mdx)のようなコンポーネントは、メタデータを表示する素晴らしい方法です。
 
 <BestPracticeFigure
   text="表示するメタデータは、その項目に特に関係のある情報に絞ります。"
@@ -148,7 +148,7 @@ import Text from '@site/static/usage/v9/item/content-types/text/index.mdx';
 
 以下の例では、異なる種類のメタデータを持つ2つのリストを作成している。最初のリストは[Note](./note.mdx)を使って、それぞれのToDoリストにいくつのタスクがあるかを表示している。
 
-つ目のリストは、iOSのメールアプリを真似て受信トレイを表示しています。このリストでは、"開始"スロットに "未読メッセージ"インジケータ、"終了"スロットにタイムスタンプとカスタム詳細アイコンを含むカスタムメタデータを使用しています。"未読メッセージ"インジケータは、未読メッセージにユーザーの注意を引くために青くハイライトされ、タイムスタンプはより控えめです。
+2 つ目のリストは、iOS のメールアプリの受信トレイを模したものです。「start」slot には未読を示す印を、「end」slot にはタイムスタンプとカスタムの詳細アイコンを配置しています。未読のメッセージに気付きやすいように印は青く強調し、タイムスタンプは控えめに表示しています。
 
 import Metadata from '@site/static/usage/v9/item/content-types/metadata/index.mdx';
 
@@ -276,7 +276,7 @@ import Controls from '@site/static/usage/v9/item/content-types/controls/index.md
 
 ## クリック可能なItems {/* #clickable-items */}
 
-`href`、`button`、`routerLink` のいずれかのプロパティが設定されている場合、item は「clickable（クリック可能）」と見なされます。clickable な item には、操作可能であることを示す視覚的な違いがいくつかあります。例えば、`md` mode では操作時に ripple エフェクトが適用され、`ios` mode では操作時にハイライトされ、デフォルトで [detail arrow](#detail-arrows) が表示されます。
+`href`、`button`、`routerLink` のいずれかのプロパティが設定されている場合、item は「clickable（クリック可能）」と見なされます。clickable な item には、操作可能であることを示す視覚的な違いがいくつかあります。例えば、`md` mode では操作時に ripple エフェクトが適用され、`ios` mode では操作時にハイライトされ、`ios` mode ではデフォルトで [detail arrow](#detail-arrows) が表示されます。
 
 import Clickable from '@site/static/usage/v9/item/clickable/index.mdx';
 
@@ -290,7 +290,7 @@ Item は `routerLink` プロパティを使用したクライアントサイド�
 
 <TabItem value="angular">
 
-Angular では、`routerLink` は `@angular/router` が提供するディレクティブです。Ionic コンポーネントで使用する場合は、`routerDirection` と `routerAnimation` のサポートを有効にするため、`@ionic/angular` から `IonRouterLink` も import します。
+Angular では、`routerLink` は `@angular/router` が提供する directive です。Ionic コンポーネントで使用する場合は、`routerDirection` と `routerAnimation` のサポートを有効にするため、`@ionic/angular` から `IonRouterLink` も import します。
 
 ```html
 <ion-list>
@@ -394,7 +394,7 @@ import DetailArrows from '@site/static/usage/v9/item/detail-arrows/index.mdx';
 
 ## Item Lines {/* #item-lines */}
 
-アイテムはデフォルトで下部のボーダーを挿入して表示します。ボーダーは左側にパディングを持ち、 `"start"` スロットにスロットされたコンテンツの下に表示されることはありません。 `lines` プロパティを `"full"` または `"none"` に変更すると、それぞれ全幅のボーダーが表示され、ボーダーを表示しないようになります。
+デフォルトでは、アイテムの下部に左余白のある罫線が表示されます。`"start"` slot のコンテンツの下には罫線が表示されません。`lines` プロパティを `"full"` にすると全幅に表示され、`"none"` にすると非表示になります。
 
 import Lines from '@site/static/usage/v9/item/lines/index.mdx';
 
@@ -428,7 +428,7 @@ import CSSParts from '@site/static/usage/v9/item/theming/css-shadow-parts/index.
 
 <CSSParts />
 
-### CSSカスタムプロパティ {/* #css-custom-properties */}
+### CSS Custom Properties {/* #css-custom-properties */}
 
 import CSSProps from '@site/static/usage/v9/item/theming/css-properties/index.mdx';
 
@@ -441,49 +441,49 @@ import CSSProps from '@site/static/usage/v9/item/theming/css-properties/index.md
 1. アイテムは [Lists](./list.mdx) の中だけで使用してください。
 2. リスト内のアイテムは、一貫したフォーマットで表示されるべきです。例えば、アイテムに装飾的なアイコンを表示する場合、アイコンはアイテム間で同じように配置されるべきです。
 3. アイテムは決して[入れ子になったインタラクティヴ](https://dequeuniversity.com/rules/axe/4.4/nested-interactive)をレンダリングすべきではありません。入れ子になったインタラクティブ要素が使用されている場合、スクリーンリーダーは正しいインタラクティブ要素を選択することができません。例えば、`button="true"`を持つ`ion-item`の中にボタンを置くことは避けてください。
-4. [コンテンツタイプ](#content-types)を正しく使用してください。Item コンポーネントは、[リスト](./list.mdx)内の行として設計されており、汎用コンテナとして使用すべきではありません。
+4. [コンテンツタイプ](#content-types)を正しく使用してください。Item コンポーネントは、[List](./list.mdx)内の行として設計されており、汎用コンテナとして使用すべきではありません。
 
 ## アクセシビリティ {/* #accessibility */}
 
 ### キーボードインタラクション {/* #keyboard-interactions */}
 
-An `<ion-item>` has the following keyboard interactions when any of these conditions are met:
+`<ion-item>`は、以下のいずれかの条件が満たされた場合、特定のキーボード操作が行われます。
 
-- The `button` property is set to `"true"`, rendering a native `<button>` element.
-- The `href` property is set, rendering a native `<a>` element.
-- The `routerLink` property is set, rendering a native `<a>` element.
+- `button`プロパティは`"true"`に設定されており、これによりネイティブの`<button>`要素が表示されます。
+- `href`プロパティが設定されているため、ネイティブの`<a>`要素が表示されます。
+- `routerLink`プロパティが設定されているため、ネイティブの`<a>`要素が表示されます。
 
-| Key                               | Description                                    |
-| --------------------------------- | ---------------------------------------------- |
-| <kbd>Tab</kbd>                    | Moves focus to the next focusable element.     |
-| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus to the previous focusable element. |
+| Key                               | Description                                      |
+| --------------------------------- | ------------------------------------------------ |
+| <kbd>Tab</kbd>                    | 次のフォーカス可能な要素にフォーカスを移します。 |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd> | 前のフォーカス可能な要素にフォーカスを移します。 |
 
 #### Button {/* #button */}
 
-When an `<ion-item>` renders a native `<button>` element, the keyboard interactions follow the same pattern as the [button role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/button_role#keyboard_interactions):
+`<ion-item>`がネイティブの`<button>`要素をレンダリングすると、キーボードでの操作も[「button」ロールの場合と同じパターンになります。](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/button_role#keyboard_interactions)
 
 | Key | Description |
 | --- | --- |
-| <kbd>Enter</kbd> | Activates the item, triggering its `click` event. If the item is within a form and has `type` set to `"submit"`, it submits the form. |
-| <kbd>Space</kbd> | Activates the item, triggering its `click` event. Does not submit the form, even if the item `type` is `"submit"`. |
+| <kbd>Enter</kbd> | そのアイテムをアクティブ化し、`click`イベントを発生させます。もしそのアイテムがフォーム内にあり、かつ`type`が`"submit"`に設定されている場合、そのフォームが送信されます。 |
+| <kbd>Space</kbd> | そのアイテムをアクティブ化し、`click`イベントを発生させます。たとえアイテムの`type`が`"submit"`であっても、フォームは送信されません。 |
 
 #### Anchor {/* #anchor */}
 
-When an `<ion-item>` renders a native `<a>` element, the keyboard interactions follow the same pattern as the [link role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/link_role):
+`<ion-item>` がネイティブの `<a>` 要素を描画する場合、キーボード操作は [link ロール](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/link_role) と同じパターンに従います。
 
-| Key              | Description                                                                              |
-| ---------------- | ---------------------------------------------------------------------------------------- |
-| <kbd>Enter</kbd> | Activates the item, navigating to the linked page or moving focus to the in-page target. |
+| Key              | Description                                                                                    |
+| ---------------- | ---------------------------------------------------------------------------------------------- |
+| <kbd>Enter</kbd> | 項目をアクティブにし、リンク先のページに移動するか、ページ内のリンク先にフォーカスを移します。 |
 
 ## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -491,7 +491,7 @@ When an `<ion-item>` renders a native `<a>` element, the keyboard interactions f
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties-1 */}
+## CSS Custom Properties {/* #css-custom-properties-1 */}
 
 <CustomProps />
 

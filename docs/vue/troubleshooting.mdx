@@ -4,12 +4,12 @@ description: 'Ionic Vue アプリの開発中によく起きる問題と、そ�
 ---
 
 <head>
-  <title>Ionic Troubleshooting Guide: Common Vue App Development Issues</title>
+  <title>Ionic トラブルシューティングガイド：Vue アプリ開発でよくある問題</title>
 </head>
 
-This guide covers some of the more common issues you may run into when developing with Ionic Vue.
+このガイドでは、Ionic Vue を使って開発する際に遭遇する可能性のある、一般的な問題について説明しています。
 
-Have an issue that you think should be covered here? [Let us know!](https://github.com/ionic-team/ionic-docs/issues/new?assignees=&labels=content&template=content-issue.md&title=)
+ここで取り上げるべきだと思う問題がありますか？[ぜひ教えてください！](https://github.com/ionic-team/ionic-docs/issues/new?assignees=&labels=content&template=content-issue.md&title=)
 
 ## Failed to resolve component {/* #failed-to-resolve-component */}
 
@@ -19,9 +19,9 @@ Have an issue that you think should be covered here? [Let us know!](https://gith
 
 この警告が表示された場合、`@ionic/vue`からコンポーネントをインポートしていない可能性があります。デフォルトでは、すべての Ionic Vue コンポーネントはローカルに登録されているため、使用するたびにインポートする必要があります。
 
-Without importing the component, you will only get the underlying Web Component, and Vue-specific features such as `v-model` will not work.
+コンポーネントをインポートしないと、元の Web Component だけが使用され、`v-model` などの Vue 固有の機能は動作しません。
 
-To resolve this issue, you need to import the component from `@ionic/vue` and provide it to your Vue component:
+この問題を解決するためには、`@ionic/vue`からそのコンポーネントをインポートし、それを自分の Vue コンポーネントに渡す必要があります。
 
 ```vue
 <template>
@@ -41,7 +41,7 @@ import { IonButton } from '@ionic/vue';
 `slot` attributes are deprecated  vue/no-deprecated-slot-attribute
 ```
 
-The slots that are used in Ionic Vue are [Web Component slots](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_templates_and_slots), which are different than the slots used in Vue 2. Unfortunately, the APIs for both are very similar, and your linter is likely getting the two confused.
+Ionic Vue で使うのは [Web Component の slot](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_templates_and_slots) で、Vue 2 の slot とは異なります。両者の API がよく似ているため、linter が混同している可能性があります。
 
 Ionic Vue のスターターではこのルールは無効です。手動で無効にする場合は、`eslint.config.js` に次の設定を追加します。
 
@@ -56,13 +56,13 @@ export default [
 ];
 ```
 
-If you are using VSCode and have the Vetur plugin installed, you are likely getting this warning because of Vetur, not ESLint. By default, Vetur loads the default Vue 3 linting rules and ignores any custom ESLint rules.
+もし、VSCode を使用しており、Vetur プラグインがインストールされている場合、この警告が表示されるのは、ESLint のせいではなく、Vetur のせいです。デフォルトでは、Vetur はデフォルトの Vue 3 用のチェックルールを使用し、任意の ESLint のルールは無視されます。
 
 この問題を解決するには、`vetur.validation.template: false`で Vetur のテンプレート検証をオフにする必要があります。詳細については、[Vetur Linting Guide](https://vuejs.github.io/vetur/guide/linting-error.html#linting)を参照してください。
 
 ## Method on component is not a function {/* #method-on-component-is-not-a-function */}
 
-In order to access a method on an Ionic Framework component in Vue, you will need to access the underlying Web Component instance first:
+Vue で Ionic Framework コンポーネントのメソッドを呼び出すには、まずその Web Component のインスタンスにアクセスします。
 
 ```js
 // ✅ This is correct
@@ -72,13 +72,13 @@ ionContentRef.value.$el.scrollToBottom();
 ionContentRef.value.scrollToBottom();
 ```
 
-In other framework integrations such as Ionic React, this is not needed as any `ref` you provide is automatically forwarded to the underlying Web Component instance. We are unable to do the same thing here due to limitations in how Vue manages refs.
+Ionic React などでは、指定した `ref` が Web Component のインスタンスに自動で転送されるため、この手順は不要です。Vue では ref の管理方法に制約があり、同じようには転送できません。
 
 詳細については、[Quickstart Guide](./quickstart.mdx#call-component-methods)を参照してください。
 
 ## Page transitions are not working {/* #page-transitions-are-not-working */}
 
-In order for page transitions to work correctly, each page must have an `ion-page` component at the root:
+ページの切り替えが正しく機能するためには、各ページに`ion-page`コンポーネントをルートレベルで含める必要があります。
 
 ```vue
 <template>
@@ -101,7 +101,7 @@ import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue
 
 ## Ionic events bound in JavaScript are not firing {/* #ionic-events-bound-in-javascript-are-not-firing */}
 
-When creating event listeners in JavaScript (i.e. `addEventListener`), event names should be written as kebab-case:
+JavaScript で event listener を作成する際（つまり、`addEventListener`を使う場合）、イベントの名前は kebab-case で記述する必要があります。
 
 ```javascript
 const modal = await modalController.create({
@@ -115,7 +115,7 @@ modal.addEventListener('ion-modal-did-present', () => {
 await modal.present();
 ```
 
-This is done to align with how developers bind events in their Vue templates by using kebab-case: https://vuejs.org/guide/essentials/component-basics.html#case-insensitivity
+これは、開発者が Vue テンプレート内でイベントを結びつける際に使用される kebab-case の形式に合わせるために行われます。https://vuejs.org/guide/essentials/component-basics.html#case-insensitivity
 
 ## Capacitor ネイティブビルドでの白い空白画面 {/* #blank-white-screen-in-capacitor-native-build */}
 

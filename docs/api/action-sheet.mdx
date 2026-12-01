@@ -21,7 +21,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="scoped" />
 
-Action Sheetは複数の選択肢を表示するダイアログです。アプリのコンテンツ上に表示され、ユーザが手動で破棄しないとアプリの利用を再開することはできません。`ios` modeでは、破壊的な選択肢は明示されます（コンテンツの削除などは赤字などでわかりやすく表示されます）。Action Sheetを破棄するには、背景をタップする、デスクトップのパソコンの場合はエスケープキーを押すなど、複数の選択肢があります。
+Action Sheet は複数の選択肢を表示するダイアログです。アプリのコンテンツに重なって表示され、ユーザーは閉じるまでアプリの操作を再開できません。`ios` モードでは破壊的な操作の選択肢が強調表示されます。背景をタップする、デスクトップで Escape キーを押すなどの方法で閉じられます。
 
 ## インラインアクションシート (推奨) {/* #inline-action-sheets-recommended */}
 
@@ -35,7 +35,7 @@ import Trigger from '@site/static/usage/v9/action-sheet/inline/trigger/index.mdx
 
 `ion-action-sheet` の `isOpen` プロパティは、開発者がアプリケーションの状態からアクションシートの表示状態を制御することを可能にします。つまり、`isOpen`が`true`に設定されるとアクションシートが表示され、`isOpen`が`false`に設定されるとアクションシートは解除されます。
 
-`isOpen` は一方通行のデータバインディングを使用しているため、アクションシートが終了したときに自動的に `false` に設定されることはありません。開発者は `ionActionSheetDidDismiss` または `didDismiss` イベントをリッスンして `isOpen` を `false` に設定する必要があります。この理由は、`ion-action-sheet` の内部がアプリケーションの状態と密接に結合するのを防ぐためです。一方通行のデータバインディングでは、アクションシートはリアクティブ変数が提供するブーリアン値だけを気にすればよい。一方通行のデータバインディングでは、アクションシートは、ブーリアン値とリアクティブ変数の存在の両方に関心を持つ必要があります。これは、非決定的な動作につながり、アプリケーションのデバッグを困難にします。
+`isOpen` は一方向のデータバインディングを使うため、Action Sheet を閉じても自動的に `false` には戻りません。`ionActionSheetDidDismiss` または `didDismiss` イベントを受け取ったときに、`isOpen` を `false` に設定してください。これにより、`ion-action-sheet` の内部実装がアプリの状態に強く依存するのを防げます。一方向のバインディングなら、Action Sheet は reactive 変数が返す boolean 値だけを扱います。双方向の場合は、その値に加えて変数自体の有無も扱う必要があり、動作が予測しづらく、デバッグが難しくなることがあります。
 
 import IsOpen from '@site/static/usage/v9/action-sheet/inline/isOpen/index.mdx';
 
@@ -65,7 +65,7 @@ import RoleInfo from '@site/static/usage/v9/action-sheet/role-info-on-dismiss/in
 
 ## テーマ {/* #theming */}
 
-アクションシートはscopedによるカプセル化を採用しており、実行時に各スタイルにクラスを追加することで、自動的にCSSをスコープ化します。CSSでscopedセレクタをオーバーライドするには、[higher specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) セレクタが必要です。
+アクションシートは scoped encapsulation を採用しており、実行時に各スタイルにクラスを追加することで、自動的にCSSをスコープ化します。CSSでscoped selector をオーバーライドするには、[higher specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) selector が必要です。
 
 ### スタイリング {/* #styling */}
 
@@ -87,9 +87,9 @@ import Styling from '@site/static/usage/v9/action-sheet/theming/styling/index.md
 
 <Styling />
 
-### CSSカスタムプロパティ {/* #css-custom-properties */}
+### CSS Custom Properties {/* #css-custom-properties */}
 
-[CSSカスタムプロパティ](#css-custom-properties-1) は、個々の要素を対象とすることなく、アクションシートのスタイルに使用することができます。
+[CSS custom properties](#css-custom-properties-1) は、個々の要素を対象とすることなく、アクションシートのスタイルに使用することができます。
 
 import CssCustomProperties from '@site/static/usage/v9/action-sheet/theming/css-properties/index.mdx';
 
@@ -279,15 +279,15 @@ interface ActionSheetOptions {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -295,7 +295,7 @@ interface ActionSheetOptions {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties-1 */}
+## CSS Custom Properties {/* #css-custom-properties-1 */}
 
 <CustomProps />
 

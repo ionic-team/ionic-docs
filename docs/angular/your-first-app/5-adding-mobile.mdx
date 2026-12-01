@@ -8,15 +8,15 @@ strip_number_prefixes: false
   <title>モバイルデバイス機能の追加 with Angular | Ionic Capacitor Camera</title>
 </head>
 
-Our photo gallery app won’t be complete until it runs on iOS, Android, and the web - all using one codebase. All it takes is some small logic changes to support mobile platforms, installing some native tooling, then running the app on a device. Let’s go!
+1 つのコードベースで iOS、Android、Web のすべてで動作すれば、フォトギャラリーアプリの完成です。モバイル対応に必要な処理を少し変更し、ネイティブツールをインストールして、実機でアプリを動かしましょう。
 
 ## Import Platform API {/* #import-platform-api */}
 
-Let’s start with making some small code changes - then our app will “just work” when we deploy it to a device.
+まずは、いくつか小さなコードの変更を行いましょう。そうすれば、デバイスにアプリをデプロイしたときに、アプリが正常に動作するようになります。
 
-Import the Ionic [Platform API](../platform.mdx) into `photo.service.ts`, which is used to retrieve information about the current device. In this case, it’s useful for selecting which code to execute based on the platform the app is running on (web or mobile).
+Ionic [Platform API](../platform.mdx)を、`photo.service.ts`ファイルにインポートしましょう。この API を使えば、現在のデバイスに関する情報を取得することができます。この機能は、アプリが動作しているプラットフォーム（ウェブかモバイルか）に基づいて、どのコードを実行するかを決定するのに役立ちます。
 
-Add `Platform` to the imports at the top of the file and a new property `platform` to the `PhotoService` class. We'll also need to update the constructor to set the user's platform.
+ファイルの上部にあるインポートのリストに`Platform`を追加し、`PhotoService`クラスには新しいプロパティ`platform`を追加します。また、constructor を更新して、ユーザーのプラットフォームを設定する必要があります。
 
 ```ts
 import { Injectable, inject, signal } from '@angular/core';
@@ -44,9 +44,9 @@ export class PhotoService {
 
 ## Platform-specific Logic {/* #platform-specific-logic */}
 
-First, we’ll update the photo saving functionality to support mobile. In the `savePicture()` method, check which platform the app is running on. If it’s “hybrid” (Capacitor, the native runtime), then read the photo file into base64 format using the `Filesystem.readFile()` method. Otherwise, use the same logic as before when running the app on the web.
+まず、写真を保存する処理をモバイルに対応させます。`savePicture()` メソッド内で、アプリが動作しているプラットフォームを確認します。「hybrid」（ネイティブランタイムの Capacitor）であれば、`Filesystem.readFile()` メソッドで写真ファイルを base64 形式に読み込みます。Web で実行している場合はこれまでと同じ処理を使います。
 
-Update `savePicture()` to look like the following:
+`savePicture()`のコードを以下のように更新してください。
 
 ```ts
 // CHANGE: Update the `savePicture()` method
@@ -83,7 +83,7 @@ private async savePicture(photo: Photo) {
 }
 ```
 
-When running on mobile, set `filepath` to the result of the `writeFile()` operation - `savedFile.uri`. When setting the `webviewPath`, use the special `Capacitor.convertFileSrc()` method ([details on the File Protocol](../../core-concepts/webview.mdx#file-protocol)). To use this method, we'll need to import Capacitor into `photo.service.ts`.
+モバイル端末で実行する場合は、`filepath`を`writeFile()`メソッドの結果、つまり`savedFile.uri`に設定してください。`webviewPath`を設定する際には、`Capacitor.convertFileSrc()`メソッドを使用してください（[File Protocol の詳細](../../core-concepts/webview.mdx#file-protocol)）。このメソッドを使用するには、`photo.service.ts`ファイルに Capacitor をインポートする必要があります。
 
 ```ts
 import { Injectable, inject, signal } from '@angular/core';
@@ -98,7 +98,7 @@ import { Platform } from '@ionic/angular';
 // ...existing code...
 ```
 
-Then update `savePicture()` to look like the following:
+それでは、`savePicture()`メソッドを以下のように更新してください。
 
 ```ts
 // CHANGE: Update `savePicture()` method
@@ -142,7 +142,7 @@ private async savePicture(photo: Photo) {
 }
 ```
 
-Next, add a new bit of logic in the `loadSaved()` method. On mobile, we can directly point to each photo file on the Filesystem and display them automatically. On the web, however, we must read each image from the Filesystem into base64 format. This is because the Filesystem API uses [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) under the hood. Update the `loadSaved()` method:
+次に `loadSaved()` メソッドに処理を追加します。モバイルでは Filesystem 上の各写真ファイルを直接参照すれば表示されます。Web では Filesystem API が内部で [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) を使用するため、各画像を Filesystem から base64 形式で読み込む必要があります。`loadSaved()` メソッドを更新します。
 
 ```ts
 // CHANGE: Update `loadSaved()` method
@@ -169,7 +169,7 @@ public async loadSaved(): Promise<void> {
 }
 ```
 
-Our Photo Gallery now consists of one codebase that runs on the web, Android, and iOS.
+私たちの Photo Gallery は、現在、ウェブや Android、iOS で動作する 1 つのコードベースで構成されています。
 
 ここまでで `photo.service.ts` は次のようになります。
 
@@ -294,4 +294,4 @@ export interface UserPhoto {
 }
 ```
 
-Next up, the part you’ve been waiting for - deploying the app to a device.
+次に、皆さんが待ち望んでいた部分です。つまり、アプリをデバイスに展開する部分です。

@@ -6,15 +6,15 @@ description: 'ion-virtual-scroll は Ionic 7 で削除されました。Ionic Re
 
 :::warning[`ion-virtual-scroll`を探していますか？]
 
-`ion-virtual-scroll` was deprecated in v6.0.0 and removed in v7.0.0. We recommend using the Virtuoso package detailed below.
+`ion-virtual-scroll`は、v6.0.0 以降で廃止されました。v7.0.0 以降では使用できなくなります。代わりに、以下で説明されている Virtuoso パッケージを使用することをお勧めします。
 
 :::
 
-One virtual scrolling solution to consider for your Ionic React app is [Virtuoso](https://virtuoso.dev/). This guide will go over how to install `Virtuoso` into your Ionic React application and use it with other Ionic components.
+Ionic React アプリで考慮すべきバーチャルスクロールの方法の 1 つが[Virtuoso](https://virtuoso.dev/)です。このガイドでは、`Virtuoso`を Ionic React アプリにインストールする方法や、他の Ionic コンポーネントと組み合わせて使用する方法について説明します。
 
 ## Installation {/* #installation */}
 
-To setup the virtual scroller, first install `react-virtuoso`:
+仮想スクロール器を設定するには、まず `react-virtuoso` をインストールする必要があります。
 
 ```shell
 npm install react-virtuoso
@@ -22,7 +22,7 @@ npm install react-virtuoso
 
 ## Usage {/* #usage */}
 
-There are a few components that Virtuoso includes, but this example will use the `Virtuoso` component. This component should be added inside of your `IonContent` component:
+Virtuoso にはいくつかのコンポーネントが含まれていますが、この例では`Virtuoso`コンポーネントを使用します。このコンポーネントは、`IonContent`コンポーネント内に追加する必要があります。
 
 ```tsx
 import React from 'react';
@@ -53,17 +53,17 @@ const Home: React.FC = () => (
 export default Home;
 ```
 
-After adding the `Virtuoso` component to our page, we need to define the size of the virtual scroll container. In this case, we want the container to take up the full height of the screen which we can do by adding `style={{ height: '100%' }}`.
+ページに `Virtuoso` コンポーネントを追加したら、仮想スクロールコンテナのサイズを定義します。ここでは画面の高さ全体を使うため、`style={{ height: '100%' }}` を追加します。
 
-Next, we want to define the total number of items to render via the `totalCount` property.
+次に、`totalCount` プロパティで描画する項目の総数を指定します。
 
-From there, we can use the `itemContent` property to pass a function that will be called to render each item in our virtual scroll content.
+`itemContent` プロパティには、仮想スクロール内の各項目を描画する関数を渡します。
 
-An important thing to note here is the `div` that wraps our `IonItem` component. When lazy loading Ionic components, there may be a few frames where the component is loaded but the styles have not loaded in. When this happens, the component's dimension will be `0`, and Virtuoso may throw an error. This is because Virtuoso needs distinct positions for each item it renders, and it cannot determine that when a component's dimension is `0`.
+ここで注意すべき点は、`IonItem`コンポーネントを囲む`div`要素です。Ionic コンポーネントを遅延ロードする場合、コンポーネントが読み込まれても、スタイルがまだ読み込まれていない状態になることがあります。このような場合、コンポーネントのサイズは`0`となり、Virtuoso はエラーを発生させる可能性があります。これは、Virtuoso が各アイテムに対して異なる位置を指定する必要があるからです。そして、コンポーネントのサイズが`0`の場合、Virtuoso はそのことを判断できないからです。
 
 ## Usage with Ionic Components {/* #usage-with-ionic-components */}
 
-Ionic Framework requires that features such as collapsible large titles, `ion-infinite-scroll`, `ion-refresher`, and `ion-reorder-group` be used within an `ion-content`. To use these experiences with virtual scrolling, you must add the `.ion-content-scroll-host` class to the virtual scroll viewport.
+Ionic Framework では、Collapsible Large Titles、`ion-infinite-scroll`、`ion-refresher`、`ion-reorder-group` などの機能は `ion-content` 内で使用する必要があります。仮想スクロールと併用するには、仮想スクロールの viewport に `.ion-content-scroll-host` クラスを追加してください。
 
 For example:
 

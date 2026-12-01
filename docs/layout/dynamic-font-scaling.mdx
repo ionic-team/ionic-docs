@@ -2,9 +2,9 @@
 description: 'Dynamic Font Scaling を使うと、ユーザーが Ionic アプリの文字サイズを選べます。有効にする方法、カスタムコンポーネントでの対応、プラットフォームごとの動作を説明します。'
 ---
 
-# ダイナミックフォントスケーリング
+# Dynamic Font Scaling
 
-ダイナミックフォントスケーリングは、ユーザーが画面上に表示されるテキストのサイズを選択できる機能です。これは、読みやすさのために大きなテキストが必要なユーザーを支援し、小さなテキストを読むことができるユーザーにも対応します。
+Dynamic Font Scaling は、ユーザーが画面上に表示されるテキストのサイズを選択できる機能です。これは、読みやすさのために大きなテキストが必要なユーザーを支援し、小さなテキストを読むことができるユーザーにも対応します。
 
 ## 試してみる {/* #try-it-out */}
 
@@ -22,15 +22,15 @@ import DynamicFontScaling from '@site/static/usage/v9/layout/dynamic-font-scalin
 
 <DynamicFontScaling />
 
-## Ionic でダイナミックフォントスケーリングを有効にする {/* #using-dynamic-font-scaling */}
+## Ionic で Dynamic Font Scaling を有効にする {/* #using-dynamic-font-scaling */}
 
 ### アプリケーションで有効にする {/* #enabling-in-an-application */}
 
-ダイナミックフォントスケーリング は、[typography.css](./global-stylesheets.mdx#typographycss) ファイルがインポートされている限り、デフォルトで有効になっています。このファイルをインポートすると `--ion-dynamic-font` 変数が定義され、ダイナミックフォントスケーリング が有効になります。推奨はされませんが、開発者はアプリケーションコード内でこの変数を `initial` に設定することで ダイナミックフォントスケーリング を無効にすることもできます。
+Dynamic Font Scaling は、[typography.css](./global-stylesheets.mdx#typographycss) ファイルがインポートされている限り、デフォルトで有効になっています。このファイルをインポートすると `--ion-dynamic-font` 変数が定義され、Dynamic Font Scaling が有効になります。推奨はされませんが、開発者はアプリケーションコード内でこの変数を `initial` に設定することで Dynamic Font Scaling を無効にすることもできます。
 
 ### カスタムコンポーネントへの統合 {/* #integrating-custom-components */}
 
-開発者は、`px` 単位を使用している `font-size` 宣言を [rem 単位](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units#lengths) に変更することで、カスタムコンポーネントを ダイナミックフォントスケーリングに対応させることができます。`px` から `rem` へ変換する簡単な方法は、ピクセルのフォントサイズをブラウザのデフォルトフォントサイズ（通常は `16px`）で割ることです。例えば、コンポーネントのフォントサイズが `14px` の場合、`14px / 16px = 0.875rem` として `rem` に変換できます。また、フォントサイズを上書きしている Ionic コンポーネントがある場合も、`rem` 単位を使用するよう更新する必要があります。
+開発者は、`px` 単位を使用している `font-size` 宣言を [rem 単位](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units#lengths) に変更することで、カスタムコンポーネントを Dynamic Font Scaling に対応させることができます。`px` から `rem` へ変換する簡単な方法は、ピクセルのフォントサイズをブラウザのデフォルトフォントサイズ（通常は `16px`）で割ることです。例えば、コンポーネントのフォントサイズが `14px` の場合、`14px / 16px = 0.875rem` として `rem` に変換できます。また、フォントサイズを上書きしている Ionic コンポーネントがある場合も、`rem` 単位を使用するよう更新する必要があります。
 
 もう一つ注意すべき点として、フォントサイズが大きくなった場合に対応できるよう、コンポーネントの寸法を変更する必要がある場合があります。例えば、`width` や `height` プロパティは、それぞれ `min-width` や `min-height` に変更する必要があるかもしれません。開発者は、[length 値](https://developer.mozilla.org/en-US/docs/Web/CSS/length) を使用している CSS プロパティがないかアプリケーション全体を確認し、必要に応じて `px` から `rem` への変換を行うべきです。また、大きなテキストでも読みやすくするため、長いテキストは途中で省略するのではなく次の行に折り返すことを推奨します。
 
@@ -83,7 +83,7 @@ html {
 </div>
 ```
 
-この複合効果により、ダイナミックフォントスケーリングで作業する際は、`em`単位の代わりに`rem`単位を使用することを強くお勧めします。`rem`単位は、要素のフォントサイズをルート要素（通常は`<html>`）のフォントサイズを基準に設定します。ルート要素のデフォルトフォントサイズは通常`16px`です。
+この複合効果により、Dynamic Font Scaling で作業する際は、`em`単位の代わりに`rem`単位を使用することを強くお勧めします。`rem`単位は、要素のフォントサイズをルート要素（通常は`<html>`）のフォントサイズを基準に設定します。ルート要素のデフォルトフォントサイズは通常`16px`です。
 
 次の例では、`.child`の計算されたフォントサイズは`32px`です。フォントサイズが`.parent`ではなく`html`を基準に計算されるためです。
 
@@ -97,13 +97,13 @@ html {
 }
 ```
 
-## Ionic でのダイナミックフォントスケーリングの仕組み {/* #how-dynamic-font-scaling-works-in-ionic */}
+## Ionic での Dynamic Font Scaling の仕組み {/* #how-dynamic-font-scaling-works-in-ionic */}
 
-フォントサイズを定義し、ダイナミックフォントスケーリングに参加する Ionic コンポーネントは、通常[rem 単位](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units#lengths)を使用します。これにより、各コンポーネント内のテキストがルート要素（通常は`html`要素）のフォントサイズを基準にサイズ設定されます。これは、ルート要素のフォントサイズが変更されると、すべての Ionic コンポーネント内のテキストが一貫した方法でスケールすることを意味します。これにより、各コンポーネントのフォントサイズを手動でオーバーライドする必要がなくなります。これらのコンポーネント内の一部の要素（アイコンなど）は、要素をテキストを基準にサイズ設定するために`em`単位を使用しますが、テキスト自体は`rem`単位を使用してサイズ設定されます。
+フォントサイズを定義し、Dynamic Font Scaling に参加する Ionic コンポーネントは、通常[rem 単位](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units#lengths)を使用します。これにより、各コンポーネント内のテキストがルート要素（通常は`html`要素）のフォントサイズを基準にサイズ設定されます。これは、ルート要素のフォントサイズが変更されると、すべての Ionic コンポーネント内のテキストが一貫した方法でスケールすることを意味します。これにより、各コンポーネントのフォントサイズを手動でオーバーライドする必要がなくなります。これらのコンポーネント内の一部の要素（アイコンなど）は、要素をテキストを基準にサイズ設定するために`em`単位を使用しますが、テキスト自体は`rem`単位を使用してサイズ設定されます。
 
 ### iOS {/* #ios */}
 
-Ionic のダイナミックフォントスケーリングは、[Dynamic Type](https://developer.apple.com/documentation/uikit/uifont/scaling_fonts_automatically#overview)と呼ばれる iOS 機能の上に構築されています。これを行うために、Ionic はルート要素の[font](https://developer.mozilla.org/en-US/docs/Web/CSS/font)を Apple 定義のテキストスタイルに設定します。一貫性のために、Ionic は[body](https://developer.apple.com/documentation/uikit/uifont/textstyle/1616682-body)テキストスタイルを使用します。
+Ionic の Dynamic Font Scaling は、[Dynamic Type](https://developer.apple.com/documentation/uikit/uifont/scaling_fonts_automatically#overview)と呼ばれる iOS 機能の上に構築されています。これを行うために、Ionic はルート要素の[font](https://developer.mozilla.org/en-US/docs/Web/CSS/font)を Apple 定義のテキストスタイルに設定します。一貫性のために、Ionic は[body](https://developer.apple.com/documentation/uikit/uifont/textstyle/1616682-body)テキストスタイルを使用します。
 
 Apple 定義のテキストスタイルを使用すると、Dynamic Type が有効になり、Ionic コンポーネント内のすべてのテキストがシステムレベルの設定に従ってスケールします。これらの Apple 定義フォントは Apple デバイスでのみ機能することに注意してください。その結果、アプリが`ios`モードを使用している場合でも、これらのフォントは Android デバイスでは機能しません。
 
@@ -111,7 +111,7 @@ Ionic は、アプリが`ios`モードの場合、[Apple の Human Interface Gui
 
 1. `ion-header`または`ion-footer`内のコンテンツには最大フォントサイズが設定され、`ion-header`と`ion-footer`内のコンテンツよりも重要と見なされる`ion-content`内のコンテンツが優先されます。
 2. `ion-badge`や`ion-back-button`などのコンポーネントには最小フォントサイズが設定され、読みやすさが保たれます。
-3. `ion-tab-bar`や`ion-picker`などのコンポーネント内のテキストは、Apple の Human Interface Guidelines に従ってダイナミックフォントスケーリングに参加しません。
+3. `ion-tab-bar`や`ion-picker`などのコンポーネント内のテキストは、Apple の Human Interface Guidelines に従って Dynamic Font Scaling に参加しません。
 
 ### Android Web View {/* #android-web-view */}
 
@@ -145,7 +145,7 @@ Android の Chrome Web Browser は、Android Web View とは異なる動作を�
 
 たとえば、`ios`モードは、[Apple の Human Interface Guidelines for Typography](https://developer.apple.com/design/human-interface-guidelines/typography)に従うために最大および最小フォントサイズを利用します。`md`モードは、Material Design には同じガイダンスがないため、この同じ動作を実装していません。これは、iOS デバイスで`md`モードを使用すると、ヘッダーとフッターで非常に大きなフォントサイズが許可される可能性があることを意味します。
 
-その結果、ダイナミックフォントスケーリングを使用する場合は、iOS デバイスで`ios`モードを使用し、Android デバイスで`md`モードを使用することを強くお勧めします。
+その結果、Dynamic Font Scaling を使用する場合は、iOS デバイスで`ios`モードを使用し、Android デバイスで`md`モードを使用することを強くお勧めします。
 
 ## デバイスでのフォントサイズの変更 {/* #changing-the-font-size-on-a-device */}
 
@@ -169,15 +169,15 @@ Android 上の Chrome ウェブブラウザには、システムレベルのフ�
 
 ## トラブルシューティング {/* #troubleshooting */}
 
-### ダイナミックフォントスケーリングが機能しない {/* #dynamic-font-scaling-is-not-working */}
+### Dynamic Font Scaling が機能しない {/* #dynamic-font-scaling-is-not-working */}
 
-ダイナミックフォントスケーリングがアプリに影響を与えない理由はいくつかあります。以下のリストは網羅的ではありませんが、ダイナミックフォントスケーリングが機能しない理由をデバッグするために確認すべきいくつかのことを提供します。
+Dynamic Font Scaling がアプリに影響を与えない理由はいくつかあります。以下のリストは網羅的ではありませんが、Dynamic Font Scaling が機能しない理由をデバッグするために確認すべきいくつかのことを提供します。
 
-1. 使用している Ionic のバージョンが動的フォントスケーリングに対応しているか確認してください。動的フォントスケーリングは Ionic v7.5 以降で追加されました。
-2. [typography.css](./global-stylesheets.mdx#typographycss) ファイルがインポートされているか確認してください。このファイルは動的フォントスケーリングを有効にするために必要です。
-3. ルート要素のデフォルトフォントサイズをコードが上書きしていないか確認してください。ルート要素に手動でフォントサイズを設定すると、動的フォントスケーリングが意図した通りに機能しません。
+1. 使用している Ionic のバージョンが Dynamic Font Scaling に対応しているか確認してください。Dynamic Font Scaling は Ionic v7.5 以降で追加されました。
+2. [typography.css](./global-stylesheets.mdx#typographycss) ファイルがインポートされているか確認してください。このファイルは Dynamic Font Scaling を有効にするために必要です。
+3. ルート要素のデフォルトフォントサイズをコードが上書きしていないか確認してください。ルート要素に手動でフォントサイズを設定すると、Dynamic Font Scaling が意図した通りに機能しません。
 4. Ionic コンポーネントのフォントサイズをコードが上書きしていないか確認してください。Ionic コンポーネントが `font-size` ルールを設定している場合、`rem` 単位が使用されます。しかし、アプリがそれを `px` に上書きしている場合は、そのカスタムルールを `rem` に変換する必要があります。詳細は [カスタムコンポーネントの統合](#integrating-custom-components) を参照してください。
-5. Android 用 Chrome を使用している場合、「アクセシビリティページズーム」が有効になっていることを確認してください。詳細は [Android 用 Chrome](#chrome-for-android) を参照してください。
+5. Android 用 Chrome を使用している場合、「Accessibility Page Zoom」が有効になっていることを確認してください。詳細は [Android 用 Chrome](#chrome-for-android) を参照してください。
 
 ### Android で最大および最小フォントサイズが尊重されない {/* #maximum-and-minimum-font-sizes-are-not-being-respected-on-android */}
 
@@ -185,17 +185,17 @@ Android Web View は、システムレベルのフォントスケール設定に
 
 詳細については [Android でのフォントスケーリングの仕組み](#android) を参照してください。
 
-### ダイナミックフォントスケーリングが無効でもフォントサイズが大きい/小さい {/* #font-sizes-are-largersmaller-even-with-dynamic-font-scaling-disabled */}
+### Dynamic Font Scaling が無効でもフォントサイズが大きい/小さい {/* #font-sizes-are-largersmaller-even-with-dynamic-font-scaling-disabled */}
 
-Ionic コンポーネントは、ダイナミックフォントスケーリングが無効になっている場合でも、[rem 単位](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units#lengths)を使用してフォントサイズを定義します。これにより、各コンポーネント内のテキストがルート要素（通常は`html`要素）のフォントサイズを基準にサイズ設定されます。その結果、`html`のフォントサイズが変更されると、すべての Ionic コンポーネントの計算されたフォントサイズも変更されます。
+Ionic コンポーネントは、Dynamic Font Scaling が無効になっている場合でも、[rem 単位](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units#lengths)を使用してフォントサイズを定義します。これにより、各コンポーネント内のテキストがルート要素（通常は`html`要素）のフォントサイズを基準にサイズ設定されます。その結果、`html`のフォントサイズが変更されると、すべての Ionic コンポーネントの計算されたフォントサイズも変更されます。
 
 ### スケールされた Ionic iOS コンポーネントのフォントサイズがネイティブ iOS の同等物と完全に一致しない {/* #scaled-ionic-ios-component-font-sizes-do-not-exactly-match-native-ios-equivalents */}
 
 Action Sheet などの特定のネイティブ iOS コンポーネントは、Ionic がアクセスできないプライベートフォントスケールを使用します。ネイティブの動作にできるだけ近づけようとしていますが、一部のコンポーネントのテキストは、ネイティブの対応物よりわずかに大きくまたは小さくレンダリングされる場合があります。
 
-### iOS で Ionic アプリのテキストサイズがダイナミックフォントスケーリングを有効にしたときに変更された {/* #the-text-size-in-my-ionic-app-on-ios-changed-when-enabling-dynamic-font-scaling */}
+### iOS で Ionic アプリのテキストサイズが Dynamic Font Scaling を有効にしたときに変更された {/* #the-text-size-in-my-ionic-app-on-ios-changed-when-enabling-dynamic-font-scaling */}
 
-ルート要素のデフォルトフォントサイズは通常`16px`です。ただし、iOS デバイスでのダイナミックフォントスケーリングは、デフォルトフォントサイズが`17px`の["Body"テキストスタイル](https://developer.apple.com/design/human-interface-guidelines/typography#Specifications)を利用します。Ionic コンポーネント内のテキストはルート要素のフォントサイズを基準にスケールされるため、システムレベルのテキストスケールが変更されていなくても、ダイナミックフォントスケーリングを有効にすると一部のテキストが大きくなったり小さくなったりする場合があります。
+ルート要素のデフォルトフォントサイズは通常`16px`です。ただし、iOS デバイスでの Dynamic Font Scaling は、デフォルトフォントサイズが`17px`の["Body"テキストスタイル](https://developer.apple.com/design/human-interface-guidelines/typography#Specifications)を利用します。Ionic コンポーネント内のテキストはルート要素のフォントサイズを基準にスケールされるため、システムレベルのテキストスケールが変更されていなくても、Dynamic Font Scaling を有効にすると一部のテキストが大きくなったり小さくなったりする場合があります。
 
 :::info
 

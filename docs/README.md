@@ -1,16 +1,16 @@
 # Docs folder
 
-The `/docs` folder houses all markdown files. The page structure loosely maps to the routing on the site since paths can be changed in the frontmatter.
+`/docs` フォルダーにはすべての Markdown ファイルがあります。frontmatter でパスを変更できるため、ページの構成はサイトのルーティングにおおむね対応しています。
 
 ## Versioning
 
-This folder can also contain components, assets, and whatever else is meant to be versioned when the docusaurus versioning script is run. For example, if there is a page component that is only relevant to the `layout` section in the current version of Ionic, it could be added to a `_components/` folder in `docs/layout/`. When the versioning script is run, the component will be copied to `versioned_docs/version-{X}/layout/_components/` and there will now be a separate component in `docs/layout/_components/` that can be deleted or updated to the latest version. The same concept applies to images and other files.
+このフォルダには、コンポーネントやアセット、その他、Docusaurus のバージョン管理スクリプトが実行される際にバージョン管理されるべきものが含まれています。例えば、Ionic の現在のバージョンにおいて、`layout`セクションに関連するページコンポーネントがある場合、そのコンポーネントは`docs/layout/`ディレクトリ内の`_components/`フォルダに追加されることがあります。バージョン管理スクリプトが実行されると、そのコンポーネントは`versioned_docs/version-{X}/layout/_components/`にコピーされます。そうすると、`docs/layout/_components/`には、新しいバージョンに更新したり、削除したりできる別のコンポーネントが存在するようになります。この概念は、画像やその他のファイルにも同様に適用されます。
 
-If components are meant to be shared across versions, they can be put in `src/components/`. If images and other served files are meant to be shared across versions they can be put in `static/`.
+もし、コンポーネントが異なるバージョン間で共有される必要がある場合は、`src/components/`に配置します。また、画像やその他のファイルが異なるバージョン間で共有される必要がある場合は、`static/`に配置します。
 
 ## Auto Generated Files
 
-All markdown files in these directories are generated from [scripts](/scripts):
+これらのディレクトリ内にあるすべての markdown ファイルは、[スクリプト](/scripts)から生成されています。
 
 - `docs/api/`
 - `docs/cli/commands/`

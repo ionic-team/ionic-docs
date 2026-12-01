@@ -1,6 +1,6 @@
 ---
 title: 'ion-router'
-description: 'ion-router は、Ionic のナビゲーションアウトレットである ion-tabs と ion-router-outlet のための URL コーディネーターです。ルーターコンポーネントは vanilla と Stencil JavaScript 内のルーティングを処理します。'
+description: 'ion-router は、Ionic の navigation outlet である ion-tabs と ion-router-outlet のための URL コーディネーターです。ルーターコンポーネントは vanilla と Stencil JavaScript 内のルーティングを処理します。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/router/props.mdx';
@@ -26,9 +26,9 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 アプリケーションはコードベースに単一の `ion-router` コンポーネントを持たなければなりません。 このコンポーネントは、ブラウザの履歴とのすべての対話を制御し、イベント・システムを介して更新を集約します。
 
-`ion-router` は、`ion-tabs` と `ion-router-outlet` という Ionic のナビゲーションアウトレットのための URL コーディネーターです。
+`ion-router` は、`ion-tabs` と `ion-router-outlet` という Ionic の navigation outlet のための URL コーディネーターです。
 
-つまり、`ion-router` は DOM にアクセスせず、コンポーネントを表示したり、ライフサイクルイベントを発行したりすることもありません。ブラウザの URL に基づいて、`ion-tabs` と `ion-router-outlet` に何をいつ「show」すべきかを指示するだけです。
+つまり、`ion-router` は DOM にアクセスせず、コンポーネントを表示したり、lifecycle event を発行したりすることもありません。ブラウザの URL に基づいて、`ion-tabs` と `ion-router-outlet` に何をいつ「show」すべきかを指示するだけです。
 
 コンポーネント（ロードまたは選択）と URL の関係を設定するために、`ion-router` は JSX/HTML でルートツリーを定義する宣言的な構文を使用します。
 
@@ -38,11 +38,11 @@ import BasicExample from '@site/static/usage/v9/router/basic/index.mdx';
 
 <BasicExample />
 
-## Using ion-nav within a Routed Page {/* #using-ion-nav-within-a-routed-page */}
+## ルーティングされたページ内で ion-nav を使う {/* #using-ion-nav-within-a-routed-page */}
 
-`ion-router` and [`ion-nav`](./nav.mdx) are separate systems. `ion-router` coordinates URL-based navigation through `ion-router-outlet`, while `ion-nav` manages a local stack that is independent of the URL. `ion-nav` does not integrate with `ion-router`: placing an `ion-nav` inside an `ion-router` does not turn it into a routed outlet, and pushing or popping views on an `ion-nav` never changes the URL.
+`ion-router` と [`ion-nav`](./nav.mdx) は別々の仕組みです。`ion-router` は `ion-router-outlet` を通じて URL ベースのナビゲーションを制御し、`ion-nav` は URL から独立したローカルのスタックを管理します。`ion-nav` は `ion-router` と連動しないため、`ion-router` 内に `ion-nav` を配置してもルーターの outlet にはなりません。`ion-nav` のビューを push または pop しても URL は変わりません。
 
-The two can still be composed. A routed page rendered by `ion-router-outlet` can host its own `ion-nav` for local, URL-less navigation within that page. In the example below, navigating to `/details` updates the URL, but stepping through the `ion-nav` inside that page does not.
+これら 2 つを組み合わせることは可能です。`ion-router-outlet`によってレンダリングされるページでは、そのページ内でローカルな、URL なしのナビゲーションを行うための`ion-nav`を使用できます。以下の例では、`/details`に移動すると URL が変わりますが、そのページ内の`ion-nav`は変更されません。
 
 import NavWithinPageExample from '@site/static/usage/v9/router/nav-within-page/index.mdx';
 
@@ -99,15 +99,15 @@ interface RouterCustomEvent extends CustomEvent {
 </ion-router>
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -115,7 +115,7 @@ interface RouterCustomEvent extends CustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

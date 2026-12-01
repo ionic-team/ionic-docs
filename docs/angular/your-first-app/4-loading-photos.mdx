@@ -8,13 +8,13 @@ sidebar_label: 写真の読み込み
   <title>Loading Photos from the Filesystem with Angular | Ionic Capacitor Camera</title>
 </head>
 
-We’ve implemented photo taking and saving to the filesystem. There’s one last piece of functionality missing: the photos are stored in the filesystem, but we need a way to save pointers to each file so that they can be displayed again in the photo gallery.
+写真の撮影や、ファイルシステムへの保存は実装しました。しかし、最後に残っている機能があります。写真はファイルシステムに保存されていますが、各ファイルへのポインタを保存しておく必要があります。そうすれば、再び写真ギャラリーでその写真を表示することができます。
 
-Fortunately, this is easy: we’ll leverage the Capacitor [Preferences API](../../native/preferences.mdx) to store our array of Photos in a key-value store.
+Capacitor の [Preferences API](../../native/preferences.mdx) を使えば、写真の配列をキーバリューストアに保存できます。
 
 ## Preferences API {/* #preferences-api */}
 
-Open `photo.service.ts` and begin by defining a new property in the `PhotoService` class that will act as the key for the store.
+`photo.service.ts` を開き、`PhotoService` クラスにストアのキーとして使うプロパティを定義します。
 
 ```ts
 export class PhotoService {
@@ -27,7 +27,7 @@ export class PhotoService {
 }
 ```
 
-Next, at the end of the `addNewToGallery()` method, add a call to `Preferences.set()` to save the `photos` array. By adding it here, the `photos` array is stored each time a new photo is taken. This way, it doesn’t matter when the app user closes or switches to a different app - all photo data is saved.
+次に、`addNewToGallery()`メソッドの最後に、`Preferences.set()`を呼び出して、`photos`配列を保存します。このようにして、新しい写真が撮られるたびに、`photos`配列が保存されます。そうすることで、ユーザーがアプリを閉じたり、別のアプリに切り替えたりしても、すべての写真データが保存されます。
 
 ```ts
 import { Injectable, signal } from '@angular/core';
@@ -72,7 +72,7 @@ export interface UserPhoto {
 }
 ```
 
-With the photo array data saved, create a new public method in the `PhotoService` class called `loadSaved()` that can retrieve the photo data. We use the same key to retrieve the `photos` array in JSON format, then parse it into an array:
+写真データが保存されたら、`PhotoService`クラスに`loadSaved()`という名前の新しい公開メソッドを作成します。このメソッドを使って、保存されている写真データを取得できます。JSON 形式で`photos`配列を取得する際には、同じキーを使用します。そして、その配列を実際の配列にパーサーで変換します。
 
 ```ts
 export class PhotoService {
@@ -87,7 +87,7 @@ export class PhotoService {
 }
 ```
 
-On mobile (coming up next!), we can directly set the source of an image tag - `<img src="x" />` - to each photo file on the `Filesystem`, displaying them automatically. On the web, however, we must read each image from the `Filesystem` into base64 format, using a new `base64` property on the `Photo` object. This is because the `Filesystem` API uses [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) under the hood. Add the following code to complete the `loadSaved()` method:
+モバイル（次のセクションで扱います）では、画像タグのソース `<img src="x" />` に `Filesystem` 上の各写真ファイルを直接指定すれば表示できます。Web では、`Photo` オブジェクトに新しく追加する `base64` プロパティを使い、`Filesystem` から各画像を base64 形式で読み込む必要があります。これは `Filesystem` API が内部で [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) を使用するためです。次のコードを追加して `loadSaved()` メソッドを完成させます。
 
 ```ts
 export class PhotoService {
@@ -117,7 +117,7 @@ export class PhotoService {
 }
 ```
 
-`photo.service.ts` should now look like this:
+ここまでで `photo.service.ts` は次のようになります。
 
 ```ts
 import { Injectable, signal } from '@angular/core';
@@ -215,9 +215,9 @@ export interface UserPhoto {
 }
 ```
 
-Our `PhotoService` can now load the saved images, but we'll need to update `tab2.page.ts` to put that new code to work. We'll call `loadSaved()` within the [ngOnInit](https://angular.dev/guide/components/lifecycle#ngoninit) lifecycle method so that when the user first navigates to the Photo Gallery, all photos are loaded and displayed on the screen.
+`PhotoService` が保存済みの画像を読み込めるようになりました。この処理を使うために `tab2.page.ts` を更新します。[ngOnInit](https://angular.dev/guide/components/lifecycle#ngoninit) lifecycle method の中で `loadSaved()` を呼び出すと、ユーザーが初めて Photo Gallery を開いたときにすべての写真が読み込まれ、画面に表示されます。
 
-Update `tab2.page.ts` to look like the following:
+`tab2.page.ts`のコードを以下のように更新してください。
 
 ```ts
 import type { OnInit } from '@angular/core';

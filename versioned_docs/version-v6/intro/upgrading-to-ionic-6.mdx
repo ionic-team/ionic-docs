@@ -306,13 +306,13 @@ npm install @ionic/core@6
 
 1. `placeholder`, `pickerOptions`, `pickerFormat`, `monthNames`, `monthShortNames`, `dayNames`, `dayShortNames`プロパティの使用をすべて削除してください。`ion-datetime` は、デバイスに設定されている言語と地域に応じて、コンポーネント内に表示される月名、日名、時刻を自動的にフォーマットするようになりました。詳細は、[ion-datetime Localization Documentation](../api/datetime#localization) を参照してください。
 
-2. `text` と `placeholder` の CSS シャドウパーツの使用をすべて削除します。
+2. `text` と `placeholder` の CSS Shadow Parts の使用をすべて削除します。
 
 3. CSS 変数 `--padding-bottom`, `--padding-end`, `--padding-start`, `--padding-top`, `--placeholder-color` のすべての使用を削除します。 `ion-datetime` のパディングをカスタマイズするには、 `padding` CSS プロパティのいずれかを使用することができます。
 
 4. `open` メソッドの使用はすべて削除します。datetime をオーバーレイで表示するには、 `ion-modal` または `ion-popover` コンポーネントの中に配置する。詳細は、[ion-datetime Usage Examples](/api/datetime.mdx#basic-usage) を参照してください。
 
-5. `displayFormat` プロパティまたは `displayTimezone` プロパティの使用をすべて削除します。ionChange` イベントのペイロードで提供される UTC 文字列をパースするには、[date-fns](https://date-fns.org/) を使用することをお勧めします。例としては、[ion-datetime Parsing Dates Documentation](/api/datetime.mdx#parsing-date-values) を参照してください。
+5. `displayFormat` プロパティまたは `displayTimezone` プロパティの使用をすべて削除します。`ionChange` イベントのペイロードで提供される UTC 文字列をパースするには、[date-fns](https://date-fns.org/) を使用することをお勧めします。例としては、[ion-datetime Parsing Dates Documentation](/api/datetime.mdx#parsing-date-values) を参照してください。
 
 :::note
 マイグレーション例は [Datetime Migration Sample Application](https://github.com/ionic-team/datetime-migration-samples) をご覧ください。

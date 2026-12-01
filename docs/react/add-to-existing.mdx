@@ -11,11 +11,11 @@ import DocsCards from '@components/global/DocsCards';
   <title>Add Ionic React to Existing Project: Integration Guide</title>
 </head>
 
-This guide covers how to add Ionic React to an existing React project. If you're looking to start a new project from scratch, check out the [Ionic React Quickstart](./quickstart.mdx) guide. For an overview of how Ionic React works with React, including version support and tooling, check out the [Ionic React Overview](./overview.mdx).
+このガイドでは、既存の React プロジェクトに Ionic React を追加する方法について説明しています。もし、ゼロから新しいプロジェクトを始めたい場合は、[Ionic React クイックスタート](./quickstart.mdx)ガイドをご覧ください。Ionic React が React とどのように連携しているか、バージョンサポートやツールについては、[Ionic React の概要](./overview.mdx)をご覧ください。
 
 :::tip
 
-This guide uses TypeScript examples. If you're using JavaScript, the setup process is the same, but you'll use `.jsx` file extensions instead of `.tsx`.
+このガイドでは、TypeScript を使用して例を示しています。JavaScript を使用している場合でも、設定手順は同じですが、ファイル拡張子は`.tsx`ではなく`.jsx`になります。
 
 :::
 
@@ -23,11 +23,11 @@ This guide uses TypeScript examples. If you're using JavaScript, the setup proce
 
 :::info
 
-This guide follows the structure of a React app created with Vite. If you started your React app using a different tool (such as Create React App), your file structure and setup may differ.
+このガイドは、Vite を使って作成された React アプリの構造に沿っています。もし、別のツール（例えば Create React App など）を使って React アプリを作成した場合、ファイル構造や設定は異なるかもしれません。
 
 :::
 
-Follow these steps to add Ionic React to your existing React project:
+以下の手順に従って、Ionic React を既存の React プロジェクトに追加してください。
 
 #### 1. Install the Package {/* #1-install-the-package */}
 
@@ -37,7 +37,7 @@ npm install @ionic/react
 
 #### 2. Configure Ionic React {/* #2-configure-ionic-react */}
 
-Update `src/App.tsx` to include `setupIonicReact` and import the required Ionic Framework stylesheets:
+`src/App.tsx`を更新し、`setupIonicReact`を追加し、必要な Ionic Framework のスタイルシートをインポートしてください。
 
 ```tsx title="src/App.tsx"
 // ...existing imports...
@@ -57,19 +57,19 @@ setupIonicReact();
 // ...existing app function and export...
 ```
 
-`setupIonicReact` is a function that sets up the Ionic React components to work with your app. It is required to be called before using any of the Ionic React components.
+`setupIonicReact`というのは、Ionic React コンポーネントをアプリと連携させるために必要な関数です。Ionic React コンポーネントを使用する前に、必ずこの関数を呼び出す必要があります。
 
 :::info
 
-While `core.css` is required, `normalize.css`, `structure.css`, and `typography.css` are recommended but not required. They normalize cross-browser differences, ensure proper scrolling behavior, and provide consistent typography and form styling. Without them, you may need to handle these concerns yourself. For more details, refer to [Global Stylesheets](../layout/global-stylesheets.mdx).
+`core.css`は必須ですが、`normalize.css`、`structure.css`、`typography.css`も推奨されますが、必須ではありません。これらのファイルは、異なるブラウザ間での表示の違いを修正したり、スクロールの動作を正確に保ったり、一貫したタイポグラフィやフォームのスタイルを提供する役割を果たします。これらがない場合は、これらの問題を自分で解決する必要があります。詳細については、[Global Stylesheets](../layout/global-stylesheets.mdx)を参照してください。
 
 :::
 
 ## Using Individual Components {/* #using-individual-components */}
 
-After completing the setup above, you can start using Ionic components in your existing React app. Here's an example of how to use them:
+上記の設定を完了した後、既存の React アプリで Ionic コンポーネントを使用し始めることができます。以下は、Ionic コンポーネントを使用する方法の例です。
 
-Update `src/App.tsx` to the following:
+`src/App.tsx`を以下のように更新してください。
 
 ```tsx title="src/App.tsx"
 import { IonButton, IonDatetime, setupIonicReact } from '@ionic/react';
@@ -95,21 +95,21 @@ const App: React.FC = () => (
 export default App;
 ```
 
-Visit the [components](../components.mdx) page for all of the available Ionic components.
+利用可能なすべての Ionic コンポーネントについては、[コンポーネント](../components.mdx)ページをご覧ください。
 
 :::tip
 
-If your existing React app imports a global stylesheet (such as `index.css`) in `src/main.tsx`, you may want to remove it or update any styles that conflict with Ionic Framework components. Ionic Framework includes its own CSS reset and normalization, which may conflict with existing global styles.
+既存の React アプリで `src/main.tsx` にグローバルスタイルシート（`index.css` など）をインポートしている場合は、そのインポートを削除するか、Ionic Framework コンポーネントと競合するスタイルを更新してください。Ionic Framework 独自の CSS リセットと正規化が、既存のグローバルスタイルと競合することがあります。
 
 :::
 
 ## Using Ionic Pages {/* #using-ionic-pages */}
 
-If you want to use Ionic pages with full navigation and page transitions, follow these additional setup steps.
+もし、Ionic ページを使い、完全なナビゲーション機能やページ間の遷移機能を利用したい場合は、以下の手順に従って設定を行ってください。
 
 #### 1. Add Additional Ionic Framework Stylesheets {/* #1-add-additional-ionic-framework-stylesheets */}
 
-Update the imported stylesheets in `src/App.tsx`:
+`src/App.tsx`内のインポートされたスタイルシートを更新してください。
 
 ```tsx title="src/App.tsx"
 /* Core CSS required for Ionic components to work properly */
@@ -129,18 +129,18 @@ import '@ionic/react/css/flex-utils.css';
 import '@ionic/react/css/display.css';
 ```
 
-These stylesheets set up the overall page structure and provide [CSS utilities](../layout/css-utilities.mdx) for faster development. Some stylesheets are optional. For details on which stylesheets are required, check out [Global Stylesheets](../layout/global-stylesheets.mdx).
+これらのスタイルシートは、ページの構造を定義し、より迅速な開発を可能にするための[CSS ユーティリティ](../layout/css-utilities.mdx)を提供しています。一部のスタイルシートはオプションです。どのスタイルシートが必要かについては、[グローバルスタイルシート](../layout/global-stylesheets.mdx)をご覧ください。
 
 #### 2. Set up Theming {/* #2-set-up-theming */}
 
-Create a `src/theme/variables.css` file with the following content:
+`src/theme/variables.css`というファイルを以下の内容で作成してください：
 
 ```css title="src/theme/variables.css"
 /* For information on how to create your own theme, please refer to:
 https://ionicframework.com/docs/theming/ */
 ```
 
-Then, import the file and the dark palette stylesheet in `src/App.tsx`:
+次に、ファイルと、暗い色調のパレットスタイルシートを `src/App.tsx` にインポートします。
 
 ```tsx title="src/App.tsx"
 // ...existing imports...
@@ -166,11 +166,11 @@ setupIonicReact();
 // ...existing app function and export...
 ```
 
-The `variables.css` file can be used to create custom Ionic Framework themes. The `dark.system.css` import enables [dark mode support](../theming/dark-mode.mdx) for your Ionic app when the system is set to prefer a dark appearance. You can customize the theming behavior by uncommenting different dark palette imports or adding custom CSS variables to `theme/variables.css`.
+`variables.css` ファイルでは、Ionic Framework のカスタムテーマを作成できます。`dark.system.css` をインポートすると、システムが暗い外観を優先する設定のときに Ionic アプリが[ダークモード](../theming/dark-mode.mdx) になります。別のダークパレットのインポートをコメント解除したり、`theme/variables.css` にカスタム CSS 変数を追加したりしてテーマを調整できます。
 
 #### 3. Update the App Component {/* #3-update-the-app-component */}
 
-Update `src/App.tsx` to the following:
+`src/App.tsx`を以下のように更新してください。
 
 ```tsx title="src/App.tsx"
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
@@ -223,7 +223,7 @@ export default App;
 
 #### 4. Create a Home Page {/* #4-create-a-home-page */}
 
-Create a new file at `src/pages/Home.tsx` with the following:
+`src/pages/Home.tsx`というファイルを新しく作成し、以下の内容を記述してください。
 
 ```tsx title="src/pages/Home.tsx"
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
@@ -299,17 +299,17 @@ Then, create `src/pages/Home.css`:
 
 :::important
 
-Ionic React requires React Router v6. Install the following specific versions of the router packages to set up routing with Ionic React.
+Ionic React では、React Router v6 が必要です。Ionic React でのルーティングを設定するために、以下の特定のバージョンの React Router パッケージをインストールしてください。
 
 :::
 
-Install the router packages:
+ルーター用のパッケージをインストールしてください。
 
 ```bash
 npm install @ionic/react-router react-router@6 react-router-dom@6
 ```
 
-Then, update `src/App.tsx` to add the routes for the Home page:
+次に、`src/App.tsx`を更新し、Home ページ用のルートを追加してください。
 
 ```tsx title="src/App.tsx"
 import { Route, Navigate } from 'react-router-dom';
@@ -335,16 +335,16 @@ const App: React.FC = () => (
 export default App;
 ```
 
-You're all set! Your Ionic React app is now configured with full Ionic page support. Run `npm run dev` to start your development server and view your app.
+すべての準備が整いました！これで、Ionic React アプリは、完全な Ionic ページ機能をサポートするように設定されました。開発サーバーを起動するには、`npm run dev`を実行してください。そうすると、アプリを確認できます。
 
 ## Next Steps {/* #next-steps */}
 
-Now that you have Ionic React integrated into your project, check out:
+もう、Ionic React をプロジェクトに統合したので、以下の点を確認してください：
 
 <DocsCards>
 
 <DocsCard header="Navigation" href="/react/navigation" icon="/icons/component-navigation-icon.png">
-  <p>Discover how to handle routing and navigation in Ionic React apps using the React Router.</p>
+  <p>React Router を使った Ionic React アプリのルーティングとナビゲーションを学びます。</p>
 </DocsCard>
 
 <DocsCard header="Components" href="/components" icon="/icons/guide-components-icon.png">
@@ -352,11 +352,11 @@ Now that you have Ionic React integrated into your project, check out:
 </DocsCard>
 
 <DocsCard header="Theming" href="/theming/basics" icon="/icons/guide-theming-icon.png">
-  <p>Learn how to customize the look and feel of your app with Ionic's powerful theming system.</p>
+  <p>Ionic のテーマ設定を使ってアプリの外観や操作感をカスタマイズする方法を学びます。</p>
 </DocsCard>
 
 <DocsCard header="Capacitor Documentation" href="https://capacitorjs.com/docs/" icon="/icons/guide-capacitor-icon.png">
-  <p>Explore how to access native device features and deploy your app to iOS, Android, and the web with Capacitor.</p>
+  <p>Capacitor で端末機能を使い、iOS、Android、Web にデプロイする方法を学びます。</p>
 </DocsCard>
 
 </DocsCards>

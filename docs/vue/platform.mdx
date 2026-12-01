@@ -34,26 +34,26 @@ getPlatforms(); // returns ["iphone", "ios", "mobile", "mobileweb"] from an iPho
 
 次の表に、使用可能なすべてのプラットフォーム値とその説明を示します。
 
-| Platform Name | Description                              |
-| ------------- | ---------------------------------------- |
-| android       | a device running Android                 |
-| capacitor     | a device running Capacitor               |
-| cordova       | a device running Cordova                 |
-| desktop       | a desktop device                         |
-| electron      | a desktop device running Electron        |
-| hybrid        | a device running Capacitor or Cordova    |
-| ios           | a device running iOS                     |
-| ipad          | an iPad device                           |
-| iphone        | an iPhone device                         |
-| mobile        | a mobile device                          |
-| mobileweb     | a web browser running in a mobile device |
-| phablet       | a phablet device                         |
-| pwa           | a PWA app                                |
-| tablet        | a tablet device                          |
+| Platform Name | Description                                     |
+| ------------- | ----------------------------------------------- |
+| android       | Android を搭載したデバイスです。                |
+| capacitor     | Capacitor を実行しているデバイス                |
+| cordova       | Cordova を実行しているデバイス                  |
+| desktop       | a desktop device                                |
+| electron      | Electron を使っているデスクトップデバイスです。 |
+| hybrid        | Capacitor または Cordova を実行しているデバイス |
+| ios           | iOS を搭載したデバイスです。                    |
+| ipad          | an iPad device                                  |
+| iphone        | an iPhone device                                |
+| mobile        | a mobile device                                 |
+| mobileweb     | モバイルデバイス上で動作するウェブブラウザ      |
+| phablet       | a phablet device                                |
+| pwa           | a PWA app                                       |
+| tablet        | a tablet device                                 |
 
-## Customizing Platform Detection Functions {/* #customizing-platform-detection-functions */}
+## プラットフォーム検出機能のカスタマイズ {/* #customizing-platform-detection-functions */}
 
-The function used to detect a specific platform can be overridden by providing an alternative function in the global [Ionic config](../developing/config.mdx). Each function takes `window` as a parameter and returns a boolean.
+特定のプラットフォームを検出する関数は、グローバルな [Ionic config](../developing/config.mdx) に別の関数を指定して上書きできます。各関数は引数に `window` を取り、真偽値を返します。
 
 ```tsx
 createApp(App).use(IonicVue, {

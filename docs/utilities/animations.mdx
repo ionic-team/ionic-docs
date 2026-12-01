@@ -163,11 +163,11 @@ import Basic from '@site/static/usage/v9/animations/basic/index.mdx';
 
 <Basic />
 
-## キーフレームアニメーション {/* #keyframe-animations */}
+## keyframe アニメーション {/* #keyframe-animations */}
 
-Ionic Animations では、キーフレームを使用してアニメーションの中間ステップを制御できます。ここでは任意の有効な CSS プロパティを使用でき、値として CSS 変数も使用できます。
+Ionic Animations では、keyframe を使用してアニメーションの中間ステップを制御できます。ここでは任意の有効な CSS プロパティを使用でき、値として CSS 変数も使用できます。
 
-キーフレームを記述する際、ハイフン付きの CSS プロパティはキャメルケースで記述する必要があります。たとえば、`border-radius`は`borderRadius`として記述する必要があります。これは`fromTo()`、`from()`、`to()`メソッドにも適用されます。
+keyframe では、ハイフンを含む CSS プロパティを camelCase で記述します。たとえば `border-radius` は `borderRadius` と書きます。これは `fromTo()`、`from()`、`to()` メソッドにも当てはまります。
 
 import Keyframes from '@site/static/usage/v9/animations/keyframes/index.mdx';
 
@@ -175,7 +175,7 @@ import Keyframes from '@site/static/usage/v9/animations/keyframes/index.mdx';
 
 上記の例では、カード要素は初期幅から`--width`変数で定義された幅に遷移し、その後最終的な幅に遷移します。
 
-各キーフレームオブジェクトには`offset`プロパティが含まれています。`offset`は、キーフレームステップを定義する 0 から 1 の間の値です。オフセット値は昇順でなければならず、繰り返すことはできません。
+各 keyframe オブジェクトには`offset`プロパティが含まれています。`offset`は、keyframe ステップを定義する 0 から 1 の間の値です。オフセット値は昇順でなければならず、繰り返すことはできません。
 
 ## グループ化されたアニメーション {/* #grouped-animations */}
 
@@ -187,13 +187,13 @@ import Group from '@site/static/usage/v9/animations/group/index.mdx';
 
 <Group />
 
-## Before/After フック {/* #before-and-after-hooks */}
+## Before/After hook {/* #before-and-after-hooks */}
 
-Ionic Animations は、アニメーションが実行される前とアニメーションが完了した後に要素を変更できるフックを提供します。これらのフックは、DOM の読み取りと書き込み、クラスやインラインスタイルの追加や削除に使用できます。
+Ionic Animations は、アニメーションが実行される前とアニメーションが完了した後に要素を変更できる hook を提供します。これらの hook は、DOM の読み取りと書き込み、クラスやインラインスタイルの追加や削除に使用できます。
 
-この例では、アニメーション開始前にカードの背景色を`75%`反転させるインラインフィルターを設定しています。アニメーションが終了すると、要素のボックスシャドウが`rgba(255, 0, 50, 0.4) 0px 4px 16px 6px`（赤いグロー）に設定され、インラインフィルターがクリアされます。ボックスシャドウを削除してフィルターを再度適用するには、アニメーションを停止する必要があります。
+この例では、アニメーション開始前にカードの背景色を`75%`反転させるインラインフィルターを設定しています。アニメーションが終了すると、要素の box-shadow が`rgba(255, 0, 50, 0.4) 0px 4px 16px 6px`（赤いグロー）に設定され、インラインフィルターがクリアされます。box-shadow を削除してフィルターを再度適用するには、アニメーションを停止する必要があります。
 
-フックの完全なリストについては、[Methods](#methods)を参照してください。
+hook の完全なリストについては、[Methods](#methods)を参照してください。
 
 import BeforeAndAfterHooks from '@site/static/usage/v9/animations/before-and-after-hooks/index.mdx';
 
@@ -221,9 +221,9 @@ import Gesture from '@site/static/usage/v9/animations/gesture/index.mdx';
 
 開発者は、CSS 変数を使用して、`prefers-reduced-motion`や`prefers-color-scheme`などのユーザー設定に合わせてアニメーションを調整することもできます。
 
-この方法は、初めてアニメーションを作成する際に、サポートされているすべてのブラウザで機能します。ほとんどのブラウザは、CSS 変数が変更されるとキーフレームアニメーションを動的に更新することもできます。
+この方法は、初めてアニメーションを作成する際に、サポートされているすべてのブラウザで機能します。ほとんどのブラウザは、CSS 変数が変更されると keyframe アニメーションを動的に更新することもできます。
 
-Safari は現在、キーフレームアニメーションの動的更新をサポートしていません。Safari でこのようなサポートが必要な開発者は、[MediaQueryList.addListener()](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/addListener)を使用できます。
+Safari は現在、keyframe アニメーションの動的更新をサポートしていません。Safari でこのようなサポートが必要な開発者は、[MediaQueryList.addListener()](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/addListener)を使用できます。
 
 import PreferenceBased from '@site/static/usage/v9/animations/preference-based/index.mdx';
 
@@ -290,7 +290,7 @@ type AnimationBuilder = (baseEl: any, opts?: any) => Animation;
 
 :::note
 
-`opts`は、カスタムアニメーションに固有の追加オプションです。たとえば、シートモーダルのエンターアニメーションには、現在のブレークポイントの情報が含まれます。
+`opts`は、カスタムアニメーションに固有の追加オプションです。たとえば、シートモーダルのエンターアニメーションには、現在の breakpoint の情報が含まれます。
 
 :::
 
@@ -346,14 +346,14 @@ interface AnimationPlayOptions {
 | `beforeStyles(styles: { [property: string]: any }): Animation` | アニメーション開始前に、アニメーション内のすべての要素に適用するスタイルのオブジェクトを追加します。 |
 | `direction(direction?: AnimationDirection): Animation` | アニメーションの再生方向を設定します。 |
 | `delay(delay?: number): Animation` | アニメーション開始の遅延をミリ秒で設定します。 |
-| `destroy(clearStyleSheets?: boolean): Animation` | アニメーションを破棄し、すべての要素、子アニメーション、キーフレームをクリアします。 |
+| `destroy(clearStyleSheets?: boolean): Animation` | アニメーションを破棄し、すべての要素、子アニメーション、keyframe をクリアします。 |
 | `duration(duration?: number): Animation` | アニメーションの継続時間をミリ秒で設定します。 |
 | `easing(easing?: string): Animation` | アニメーションのイージングを設定します。受け入れられるイージング値のリストについては、[Easing Effects](https://developer.mozilla.org/en-US/docs/Web/API/EffectTiming/easing#Value)を参照してください。 |
 | `from(property: string, value: any): Animation` | アニメーションの開始スタイルを設定します。 |
 | `fromTo(property: string, fromValue: any, toValue: any): Animation` | アニメーションの開始スタイルと終了スタイルを設定します。 |
 | `fill(fill?: AnimationFill): Animation` | アニメーションの実行前後で、アニメーションが要素にスタイルを適用する方法を設定します。 |
 | `iterations(iterations: number): Animation` | アニメーションサイクルが停止する前に再生される回数を設定します。 |
-| `keyframes(keyframes: any[]): Animation` | アニメーションのキーフレームを設定します。 |
+| `keyframes(keyframes: any[]): Animation` | アニメーションの keyframe を設定します。 |
 | `onFinish(callback: (didComplete: boolean, animation: Animation): void, opts?: AnimationCallbackOptions): Animation` | アニメーション終了時に実行されるコールバックを追加します。 |
 | `pause(): Animation` | アニメーションを一時停止します。 |
 | `play(opts?: AnimationPlayOptions): Promise<void>` | アニメーションを再生します。 |

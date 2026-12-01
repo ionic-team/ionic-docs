@@ -4,7 +4,7 @@ description: 'Ionic で作成した Angular アプリにはユニットテスト
 ---
 
 <head>
-  <title>Angular Unit and End-to-End Testing for Ionic App Components</title>
+  <title>Angular を使った Ionic アプリコンポーネントのユニットテストと E2E テスト</title>
 </head>
 
 Ionic CLI で `@ionic/angular` アプリを生成すると、次のユニットテストと E2E テストが設定されます。
@@ -37,7 +37,7 @@ Playwright のブラウザーは npm パッケージとは別にダウンロー�
 
 ## ユニットテスト {/* #unit-testing */}
 
-ユニットテストでは、システムの他の部分から分離して、単一のコードユニット（Component、Page、Service、Pipe など）を実行します。分離は、コードの依存関係の代わりにモックオブジェクトを注入することによって実現されます。モックオブジェクトによって、テストは依存関係の切り出しをきめ細かく制御することができます。モックによって、どの依存関係が呼び出され、何が渡されたかをテストで判断することもできます。
+ユニットテストでは、システムの他の部分から分離して、単一のコードユニット（component、page、service、pipe など）を実行します。分離は、コードの依存関係の代わりにモックオブジェクトを注入することによって実現されます。モックオブジェクトによって、テストは依存関係の切り出しをきめ細かく制御することができます。モックによって、どの依存関係が呼び出され、何が渡されたかをテストで判断することもできます。
 
 適切に記述されたユニットテストは、コードの単位とそれに含まれる機能が `describe()` コールバックによって記述されるように構成されています。コード単位とその機能の要件は、`it()` コールバックによってテストされます。`describe()` コールバックと `it()` コールバックの説明を読むと、フレーズとして意味がわかります。ネストされた `describe()` と最後の `it()` の記述をつなげると、テストケースを完全に記述する文が形成されます。
 
@@ -65,7 +65,7 @@ Vitest でモックを作る代表的な方法は2つあります。`vi.fn()` �
 
 ### 一般的なテストの構成 {/* #general-testing-structure */}
 
-ユニットテストは、エンティティ（Component、Page、Service、Pipe など）ごとに 1 つの `spec` ファイルを持つ `spec` ファイルに含まれています。`spec` ファイルは、テスト中のソースと一緒に存在し、かつその名前が付けられます。たとえば、プロジェクトに WeatherService という Service がある場合、そのコードは`weather.service.ts` という名前のファイルにあり、テストは `weather.service.spec.ts` という名前のファイルにあります。これらのファイルは両方とも同じフォルダにあります。
+ユニットテストは、エンティティ（component、page、service、pipe など）ごとに 1 つの `spec` ファイルを持つ `spec` ファイルに含まれています。`spec` ファイルは、テスト中のソースと一緒に存在し、かつその名前が付けられます。たとえば、プロジェクトに WeatherService という Service がある場合、そのコードは`weather.service.ts` という名前のファイルにあり、テストは `weather.service.spec.ts` という名前のファイルにあります。これらのファイルは両方とも同じフォルダにあります。
 
 `spec` ファイル自体には、そのテスト全体を定義するただ一つの `describe` コールが含まれています。その中には、主要な機能領域を定義する他の `describe` コールがネストされています。各 `describe` コールには、setup コードと teardown コード（一般的に `beforeEach` と `afterEach` コールによって処理される）、機能を階層的に分解した `describe` コール、また個々のテストケースを定義する `it` コールが含まれます。
 
@@ -117,7 +117,7 @@ describe('LoginPage', () => {
 
 `ionic generate page` が作成するファイルは、そのままではプロジェクトの lint 規則を満たしません。`npm run lint:fix` を実行して import を修正し、ページの空の `ngOnInit()` メソッドに処理を追加するか、`implements OnInit` とともに削除してください。
 
-コンポーネントクラスのテストを行う場合、コンポーネントオブジェクトは `component=fixture.componentInstance;` によって定義されたコンポーネントオブジェクトを使用してアクセスされます。これはコンポーネントクラスのインスタンスです。DOM テストを行う際には、`fixture.nativeElement` プロパティが使用されます。これはコンポーネントの実際の `HTMLElement`であり、テストで DOM を調べるために `HTMLElement.querySelector` などの標準の HTML API メソッドを使うことを可能にします。
+コンポーネントクラスをテストする際は、`component = fixture.componentInstance;` でクラスのインスタンスを取得します。DOM のテストでは `fixture.nativeElement` を使います。これはコンポーネントの実際の `HTMLElement` なので、`HTMLElement.querySelector` などの標準 HTML API で DOM を調べられます。
 
 リンクを含むページがルーターを必要とする場合など、ページやコンポーネントに provider が必要なときは、コンポーネントを生成する前に `TestBed.configureTestingModule` で設定します。
 
@@ -306,9 +306,9 @@ describe('IssTrackingDataService', () => {
 
 ### Pipes {/* #pipes */}
 
-pipe は、特別に定義されたインタフェースを持つ service のようなものです。このクラスには、入力値(およびその他のオプションの引数)を操作してページにレンダリングされる出力を作成するための public メソッド `transform` が含まれています。パイプをテストするには、パイプをインスタンス化し、transform メソッドを呼び出して結果を検証します。
+pipe は、特別に定義されたインタフェースを持つ service のようなものです。このクラスには、入力値(およびその他のオプションの引数)を操作してページにレンダリングされる出力を作成するための public メソッド `transform` が含まれています。pipe をテストするには、pipe をインスタンス化し、transform メソッドを呼び出して結果を検証します。
 
-簡単な例として、`Person`オブジェクトを受け取り名前をフォーマットするパイプを考えてみましょう。簡単のために、`Person`は`id`、`firstName`、`lastName`、および`middleInitial`で構成されているとします。このパイプの要件は、名前が存在しない場合でも「姓, 名 M.」の形式で名前を表示することです。例えば、このようなテストは以下のようになります:
+簡単な例として、`Person`オブジェクトを受け取り名前をフォーマットする pipe を考えてみましょう。簡単のために、`Person`は`id`、`firstName`、`lastName`、および`middleInitial`で構成されているとします。この pipe の要件は、名前が存在しない場合でも「姓, 名 M.」の形式で名前を表示することです。例えば、このようなテストは以下のようになります:
 
 ```ts
 import type { Person } from '../models/person';

@@ -1,6 +1,6 @@
 ---
 title: Zoneless Change Detection
-description: 'Zone.js を使わずに Ionic Angular アプリを実行する方法と、zoneless 変更検知でのオーバーレイ、ライフサイクルフック、プラットフォームイベントの扱いを説明します。'
+description: 'Zone.js を使わずに Ionic Angular アプリを実行する方法と、zoneless 変更検知でのオーバーレイ、lifecycle hook、プラットフォームイベントの扱いを説明します。'
 sidebar_label: Zoneless
 ---
 
@@ -8,41 +8,41 @@ sidebar_label: Zoneless
   <title>Zoneless Change Detection with Ionic and Angular</title>
 </head>
 
-Angular 21 made [zoneless change detection](https://angular.dev/guide/zoneless) the default, removing the dependency on Zone.js. This guide covers what you need to know to run an Ionic Angular app without Zone.js.
+Angular 21 では [zoneless change detection](https://angular.dev/guide/zoneless) がデフォルトになり、Zone.js への依存がなくなりました。このガイドでは、Zone.js を使わずに Ionic Angular アプリを動かすために必要なことを説明します。
 
-With Zone.js, Angular automatically re-renders after almost any asynchronous task. Without it, Angular only re-renders when you explicitly tell it the view is out of date. Most of your app keeps working unchanged, but a few patterns that relied on Zone.js need a small adjustment.
+Zone.js を使うと、Angular はほぼすべての非同期タスクの後に自動で再描画します。Zone.js を使わない場合は、ビューの更新が必要だと明示的に通知したときにだけ再描画します。アプリの大部分はそのまま動作しますが、Zone.js に依存していた処理の一部には調整が必要です。
 
-## What keeps working automatically {/* #what-keeps-working-automatically */}
+## 引き続き自動で動作するもの {/* #what-keeps-working-automatically */}
 
-You do not need to change these. Angular schedules change detection for them in a zoneless app:
+以下の処理はそのまま使えます。zoneless アプリでも Angular が変更検知をスケジュールします。
 
 - Template event bindings: `(click)`, `(ionChange)`, `(ionInput)`, and every other `(event)` handler.
-- Host listeners (`@HostListener`), including the ones Ionic's form value accessors use, so `[(ngModel)]` and reactive forms stay in sync.
-- Signal updates that are read in a template.
-- The `async` pipe.
-- Ionic page lifecycle hooks (`ionViewWillEnter`, `ionViewDidEnter`, `ionViewWillLeave`, `ionViewDidLeave`) that set state synchronously. Ionic notifies Angular after each hook runs.
+- host listener（`@HostListener`）。Ionic のフォーム用 value accessor が使うリスナーも含まれるので、`[(ngModel)]` や reactive forms との同期は維持されます。
+- テンプレート内で読み取る signal の更新。
+- `async` pipe。
+- 状態を同期的に更新する Ionic ページの lifecycle hook（`ionViewWillEnter`、`ionViewDidEnter`、`ionViewWillLeave`、`ionViewDidLeave`）。各 hook の実行後に Ionic が Angular に通知します。
 - Navigation, route transitions, and tab switching.
 
 :::note[Angular 22]
 
-Angular 22 では変更検知のデフォルトが `OnPush` になります。`OnPush` では、通常のフィールドに同期的に設定した状態（上記のライフサイクルフック内での設定を含む）は、Ionic が Angular に通知しても自動で再描画されません。signals では引き続きビューが更新されます。アプリシェルへの影響は [Angular 22 の変更検知](#change-detection-on-angular-22)、移行手順は [Ionic 9 アップグレードガイドの OnPush Change Detection](../updating/9-0.mdx#onpush-change-detection-on-angular-22) を参照してください。
+Angular 22 では変更検知のデフォルトが `OnPush` になります。`OnPush` では、通常のフィールドに同期的に設定した状態（上記の lifecycle hook 内での設定を含む）は、Ionic が Angular に通知しても自動で再描画されません。signals では引き続きビューが更新されます。app shell への影響は [Angular 22 の変更検知](#change-detection-on-angular-22)、移行手順は [Ionic 9 アップグレードガイドの OnPush Change Detection](../updating/9-0.mdx#onpush-change-detection-on-angular-22) を参照してください。
 
 :::
 
-## What needs a notification {/* #what-needs-a-notification */}
+## 通知が必要な場合 {/* #what-needs-a-notification */}
 
-When you update component state from an asynchronous callback that Angular did not wrap, nothing schedules a re-render. The state changes, but the view does not update. This applies to any Angular code, not only Ionic, and the common sources in an Ionic app are:
+Angular がラップしていない非同期コールバックからコンポーネントの状態を更新すると、再描画はスケジュールされません。状態が変わってもビューは更新されません。これは Angular コード全般に当てはまります。Ionic アプリでよくある例は次のとおりです。
 
-- Awaiting an overlay result, such as `await modal.onWillDismiss()` or `loading.onDidDismiss().then(...)`.
-- Asynchronous work started inside a lifecycle hook, for example a `setTimeout` or `fetch` in `ionViewWillEnter`.
+- `await modal.onWillDismiss()` や `loading.onDidDismiss().then(...)` など、オーバーレイの結果を待つ処理。
+- lifecycle hook 内で開始する非同期処理。たとえば `ionViewWillEnter` 内の `setTimeout` や `fetch`。
 - `Platform` event subscriptions (`backButton`, `resize`, `pause`, `resume`, keyboard events) and `Platform.ready()`.
-- Any `setTimeout`, `setInterval`, or RxJS subscription that assigns to a component field.
+- コンポーネントのフィールドに値を代入する `setTimeout`、`setInterval`、または RxJS の subscription。
 
-You can notify Angular in two ways: write to a [signal](https://angular.dev/guide/signals) that the template reads, or inject `ChangeDetectorRef` and call `markForCheck()` after the update. We recommend signals because they work the same with or without Zone.js.
+Angular に通知するには、テンプレートが読み取る [signal](https://angular.dev/guide/signals) に書き込むか、`ChangeDetectorRef` を注入して更新後に `markForCheck()` を呼び出します。Zone.js の有無にかかわらず同じように動作するため、signals を推奨します。
 
 ### Signals (recommended) {/* #signals-recommended */}
 
-Writing a signal that a template reads schedules change detection automatically, so there is nothing extra to remember after the update.
+テンプレートが読み取る signal に書き込むと、変更検知が自動的にスケジュールされます。更新後に追加の処理は必要ありません。
 
 ```ts
 import { Component, inject, signal } from '@angular/core';
@@ -73,7 +73,7 @@ export class HomePage {
 
 ### `ChangeDetectorRef.markForCheck()` {/* #changedetectorrefmarkforcheck */}
 
-If you are not using signals for a particular piece of state, inject `ChangeDetectorRef` and call `markForCheck()` after the asynchronous update. It is a no-op-or-better under Zone.js, so it is safe to leave in place if you later re-enable zones.
+特定の状態に signals を使っていない場合は、`ChangeDetectorRef` を注入し、非同期の更新後に `markForCheck()` を呼び出します。Zone.js の下でも余分な処理は発生しないか、必要な更新を促すだけなので、後から zones を再び有効にしてもそのまま使えます。
 
 ```ts
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
@@ -100,11 +100,11 @@ export class ListPage {
 
 ## Common Ionic patterns {/* #common-ionic-patterns */}
 
-These apply the two approaches above to patterns you are likely to hit in an Ionic app.
+上の 2 つの方法を、Ionic アプリでよく使うパターンに当てはめてみましょう。
 
 ### Inline overlays with dynamic content {/* #inline-overlays-with-dynamic-content */}
 
-Content projected into an inline `ion-modal` or `ion-popover` follows the same rule. If you populate it asynchronously, update a signal or call `markForCheck()`:
+インラインの `ion-modal` や `ion-popover` に投影するコンテンツにも同じルールが適用されます。非同期でコンテンツを設定する場合は、signal を更新するか `markForCheck()` を呼び出します。
 
 ```ts
 @Component({
@@ -131,11 +131,11 @@ export class InlinePage {
 }
 ```
 
-Inline overlays also expose their events as outputs (for example `ionModalDidDismiss`), which you can convert to a signal with [`toSignal`](https://angular.dev/api/core/rxjs-interop/toSignal) if you prefer a reactive style.
+インラインのオーバーレイはイベントを output（たとえば `ionModalDidDismiss`）としても公開しています。reactive に扱いたい場合は、[`toSignal`](https://angular.dev/api/core/rxjs-interop/toSignal) でイベントを signal に変換できます。
 
 ### Platform events {/* #platform-events */}
 
-`Platform` exposes its events as RxJS subjects. Update a signal inside the subscription so the view reflects the change:
+`Platform` はイベントを RxJS の Subject として公開しています。変更をビューに反映するには、subscription 内で signal を更新します。
 
 ```ts
 export class AppComponent {
@@ -152,7 +152,7 @@ export class AppComponent {
 
 ## Angular 22 の変更検知 {/* #change-detection-on-angular-22 */}
 
-Angular 22 では戦略を指定しないコンポーネントは `OnPush` になります。ページの状態を signals ではなく通常のフィールドに保持する場合、アプリのルートから `ion-router-outlet` または `ion-tabs` を配置するコンポーネント（アプリシェル）までのすべてのコンポーネントで eager な変更検知が必要です。変更検知はルートから始まり、更新対象になっていない `OnPush` ビューとその子孫をスキップするため、祖先に `OnPush` があると、ページ自体が eager でも変更検知が届きません。
+Angular 22 では戦略を指定しないコンポーネントは `OnPush` になります。ページの状態を signals ではなく通常のフィールドに保持する場合、アプリのルートから `ion-router-outlet` または `ion-tabs` を配置するコンポーネント（app shell）までのすべてのコンポーネントで eager な変更検知が必要です。変更検知はルートから始まり、更新対象になっていない `OnPush` ビューとその子孫をスキップするため、祖先に `OnPush` があると、ページ自体が eager でも変更検知が届きません。
 
 ```ts
 import { ChangeDetectionStrategy, Component } from '@angular/core';
@@ -171,4 +171,4 @@ export class AppComponent {}
 
 ## Staying on Zone.js {/* #staying-on-zonejs */}
 
-If you are not ready to adopt zoneless change detection, you can opt back into Zone.js with `provideZoneChangeDetection()`. Refer to the [Keeping Zone.js section of the Ionic 9 upgrade guide](../updating/9-0.mdx#keeping-zonejs) for the exact configuration.
+zoneless change detection への移行を見送りたい場合は、`provideZoneChangeDetection()` で Zone.js を再び有効にできます。具体的な設定は [Ionic 9 アップグレードガイドの Keeping Zone.js](../updating/9-0.mdx#keeping-zonejs) を参照してください。

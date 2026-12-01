@@ -1,6 +1,6 @@
 ---
 title: 'ion-buttons'
-description: 'Buttonsコンポーネントは、コンテナ要素です。ツールバーに配置されるボタンはion-buttons要素の中にあるべきで、名前付きスロットを使って配置することができます。'
+description: 'Buttonsコンポーネントは、コンテナ要素です。ツールバーに配置されるボタンはion-buttons要素の中にあるべきで、名前付き slot を使って配置することができます。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/buttons/props.mdx';
@@ -28,14 +28,14 @@ import Basic from '@site/static/usage/v9/buttons/basic/index.mdx';
 
 ## Buttons Placement {/* #buttons-placement */}
 
-ツールバー内のボタンは、スロットという名前を使って配置することができます。下図は各スロットの説明です。
+ツールバー内のボタンは、slot という名前を使って配置することができます。下図は各 slot の説明です。
 
-| Slot | Description |
-| --- | --- |
-| `start` | Positions to the `left` of the content in LTR, and to the `right` in RTL. |
-| `end` | Positions to the `right` of the content in LTR, and to the `left` in RTL. |
-| `secondary` | Positions element to the `left` of the content in `ios` mode, and directly to the `right` in `md` mode. |
-| `primary` | Positions element to the `right` of the content in `ios` mode, and to the far `right` in `md` mode. |
+| Slot        | Description                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------ |
+| `start`     | LTR ではコンテンツの `left` 側、RTL では `right` 側に配置します。                                |
+| `end`       | LTR ではコンテンツの `right` 側、RTL では `left` 側に配置します。                                |
+| `secondary` | `ios` モードではコンテンツの `left` 側、`md` モードではコンテンツのすぐ `right` 側に配置します。 |
+| `primary`   | `ios` モードではコンテンツの `right` 側、`md` モードでは `right` 側の端に配置します。            |
 
 import Placement from '@site/static/usage/v9/buttons/placement/index.mdx';
 
@@ -69,11 +69,11 @@ import CollapsibleLargeTitleButtons from '@site/static/usage/v9/title/collapsibl
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -81,7 +81,7 @@ import CollapsibleLargeTitleButtons from '@site/static/usage/v9/title/collapsibl
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

@@ -1,6 +1,6 @@
 ---
 title: Vue Build Options
-description: 'Ionic Vue アプリのコンポーネント登録、プリフェッチ、ビルドの最適化に関する設定を説明します。'
+description: 'Ionic Vue アプリのコンポーネント登録、prefetch、ビルドの最適化に関する設定を説明します。'
 sidebar_label: Build Options
 ---
 
@@ -11,17 +11,17 @@ sidebar_label: Build Options
 import DocsCard from '@components/global/DocsCard';
 import DocsCards from '@components/global/DocsCards';
 
-Vue gives you several tools to fine tune your application. This guide covers the build options that are most relevant to Ionic Framework.
+Vue には、アプリケーションを微調整するためのいくつかのツールがあります。このガイドでは、Ionic Framework に最も関連するビルドオプションについて説明します。
 
 ## Component Registration Strategies {/* #component-registration-strategies */}
 
 ### Local Component Registration (Recommended) {/* #local-component-registration-recommended */}
 
-By default, Ionic Framework components are registered locally. With local registration, these components are imported and provided to each Vue component you want to use them in. This is the recommended approach as it allows lazy loading and treeshaking to work properly with Ionic Framework components.
+デフォルトでは、Ionic Framework コンポーネントはローカル登録されます。使用する Vue コンポーネントごとに、必要な Ionic Framework コンポーネントをインポートして登録します。遅延読み込みと tree shaking が正しく機能するため、この方法を推奨します。
 
-The one downside to this approach is that it may be tedious to re-import your Ionic Framework components multiple times. However, we feel that the performance benefits you receive in exchange are worth it.
+この方法の欠点は、Ionic Framework のコンポーネントを何度も再インポートする必要がある点です。しかし、その代わりに得られる性能の向上は、その手間を価値があるものにしてくれます。
 
-Also note that locally registered components are not available in subcomponents. You will need to re-import the Ionic Framework components you would like to use in your subcomponent.
+また、ローカルで登録されているコンポーネントは、サブコンポーネントでは利用できません。そのため、サブコンポーネントで使用したい Ionic Framework のコンポーネントを再度インポートする必要があります。
 
 ローカルコンポーネント登録の仕組みについて見ていきましょう：
 
@@ -40,17 +40,17 @@ import SubComponent from '@/components/SubComponent.vue';
 </script>
 ```
 
-In the example above, we are using the `IonPage` and `IonContent` components. To use them, we import them from `@ionic/vue`. From there, we can use the components in our template.
+上の例では、`IonPage`と`IonContent`コンポーネントを使用しています。これらを使用するには、`@ionic/vue`からそれらをインポートする必要があります。そうすれば、テンプレート内でこれらのコンポーネントを利用することができます。
 
-Note that since we are registering these components locally, neither `IonPage` nor `IonContent` will be available in `SubComponent` unless we register them there as well.
+ここでの登録はローカル登録なので、`SubComponent` でも `IonPage` と `IonContent` を使用するには、そちらでも登録する必要があります。
 
 詳しくは、[ローカル登録 Vue ドキュメント](https://v3.vuejs.org/guide/component-registration.html#local-registration)を参照してください。
 
 ### Global Component Registration {/* #global-component-registration */}
 
-The other option for registering components is to use global registration. Global registration involves importing the components you want to use in `main.ts` and calling the `component` method on your Vue app instance.
+コンポーネントを登録する別の方法として、グローバル登録を利用することがあります。グローバル登録とは、`main.ts`に使用したいコンポーネントをインポートし、Vue アプリケーションのインスタンス上で`component`メソッドを呼び出すという方法です。
 
-While this makes it easier to add Ionic Framework components to your Vue app, global registration often is not ideal. To quote the Vue documentation: "If you're using a build system like Webpack, globally registering all components means that even if you stop using a component, it could still be included in your final build. This unnecessarily increases the amount of JavaScript your users have to download".
+グローバル登録を使うと Vue アプリに Ionic Framework コンポーネントを追加しやすくなりますが、欠点もあります。Vue のドキュメントでは「Webpack などのビルドシステムで全コンポーネントをグローバル登録すると、使わなくなったコンポーネントが最終ビルドに含まれる場合があります。その結果、ユーザーがダウンロードする JavaScript が不必要に増えます」と説明しています。
 
 グローバルコンポーネント登録の仕組みについて見ていきましょう：
 
@@ -81,7 +81,7 @@ import SubComponent from '@/components/SubComponent.vue';
 </script>
 ```
 
-In the example above, we are using the `IonPage` and `IonContent` components. To use them, we first import them from `@ionic/vue` in `main.ts`. From there, we call the `component` method on our app instance and pass it the tag name as well as the component definition. After we do that, we can use the components in the rest of our application without having to import them into each Vue component.
+上の例では、`IonPage`と`IonContent`コンポーネントを使用しています。これらを使用するには、まず`main.ts`ファイルから`@ionic/vue`モジュールからこれらのコンポーネントをインポートします。その後、アプリケーションインスタンス上で`component`メソッドを呼び出し、コンポーネントの名前と定義を渡します。そうすると、その後は、各 Vue コンポーネントにインポートする必要なく、コンポーネントをアプリケーション内で利用できます。
 
 詳しくは、[グローバル登録 Vue ドキュメント](https://v3.vuejs.org/guide/component-registration.html#global-registration)を参照してください。
 
@@ -89,9 +89,9 @@ In the example above, we are using the `IonPage` and `IonContent` components. To
 
 ### Prefetching Application JavaScript {/* #prefetching-application-javascript */}
 
-By default, the Vue CLI will automatically generate prefetch hints for the JavaScript in your application. Prefetching utilizes the browser idle time to download documents that the user might visit in the near future. When the user visits a page that requires the prefetched document, it can be served quickly from the browser's cache.
+デフォルトでは、Vue CLI がアプリの JavaScript 用の prefetch ヒントを自動生成します。prefetch はブラウザーのアイドル時間を利用して、ユーザーが近いうちに開く可能性のあるドキュメントをダウンロードします。そのドキュメントが必要なページに移動すると、ブラウザーのキャッシュからすばやく表示できます。
 
-Prefetching consumes bandwidth, so if you have a large app, you may want to disable it. You can do this by modifying or creating your `vue.config.js` file:
+prefetch 処理には帯域幅が消費されるため、アプリが複雑な場合は、この機能を無効にすることをお勧めします。これを行うには、`vue.config.js`ファイルを修正するか、新たに作成する必要があります。
 
 **vue.config.js**
 
@@ -103,4 +103,4 @@ module.exports = {
 };
 ```
 
-The configuration above will prevent all files from being prefetched and, instead, will be loaded when they are needed. You can also select certain chunks to prefetch. Check out the [Vue CLI Docs on Prefetching](https://cli.vuejs.org/guide/html-and-static-assets.html#prefetch) for more examples.
+この設定では、すべてのファイルを事前に読み込む代わりに、必要になった時点で読み込みます。特定のチャンクだけを prefetch することもできます。他の例は [Vue CLI ドキュメントの Prefetching](https://cli.vuejs.org/guide/html-and-static-assets.html#prefetch) を参照してください。

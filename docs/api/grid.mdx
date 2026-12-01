@@ -1,6 +1,6 @@
 ---
 title: 'ion-grid'
-description: 'Ion-Gridは、12カラムのレイアウトと画面サイズに応じて異なるブレークポイントを持つカスタムアプリケーションの表示レイアウトを構築するためのモバイルファーストのフレックスボックスシステムです。'
+description: 'Ion-Gridは、12カラムのレイアウトと画面サイズに応じて異なる breakpoint を持つカスタムアプリケーションの表示レイアウトを構築するためのモバイルファーストの flexbox システムです。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/grid/props.mdx';
@@ -18,7 +18,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-グリッドは、カスタムレイアウトを構築するための強力なモバイルファーストのフレックスボックスシステムです。グリッド、[row(s)](./row.mdx)、 [column(s)](./col.mdx) の 3 つのユニットで構成されています。カラムは行を埋めるように展開され、追加のカラムに合うようにサイズを変更します。これは、画面サイズに応じて異なるブレークポイントを持つ 12 列のレイアウトをベースにしています。カラムの数は、CSS を使ってカスタマイズすることができます。
+グリッドは、カスタムレイアウトを構築するための強力なモバイルファーストの flexbox システムです。グリッド、[row(s)](./row.mdx)、 [column(s)](./col.mdx) の 3 つのユニットで構成されています。カラムは行を埋めるように展開され、追加のカラムに合うようにサイズを変更します。これは、画面サイズに応じて異なる breakpoint を持つ 12 列のレイアウトをベースにしています。カラムの数は、CSS を使ってカスタマイズすることができます。
 
 ## 概要 {/* #overview */}
 
@@ -29,21 +29,21 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 - サイズが設定されていない列は、自動的に等しい幅になります。例えば、4 列がある場合、それぞれ自動的に 25％の幅になります。
 - 列の幅はパーセンテージで設定されるため、常に可変であり、親要素に対して相対的にサイズが調整されます。
 - 各列の間には余白があります。グリッドに `ion-no-padding` クラスを追加すると、グリッドと列の余白を取り除けます。適用できる他のスタイルは [CSS Utilities](../layout/css-utilities.mdx) を参照してください。
-- グリッドには、5 つのグリッド階層があります。それぞれのレスポンシブブレークポイントに対応しています：すべてのブレークポイント（超小）、小、中、大、超大です。
+- グリッドには、5 つのグリッド階層があります。それぞれのレスポンシブ breakpoint に対応しています：すべての breakpoint（超小）、小、中、大、超大です。
 - グリッドの各サイズ区分は最小幅を基準にするため、その区分以上のすべての画面幅に適用されます。たとえば `size-sm="4"` は small、medium、large、extra large の端末に適用されます。
 - グリッドは CSS 変数を通じてカスタマイズできます。詳細は[グリッドのカスタマイズ](#customizing-the-grid)を参照してください。
 
-## デフォルトのブレイキング・ポイント {/* #default-breakpoints */}
+## デフォルトの breakpoint {/* #default-breakpoints */}
 
-グリッドのデフォルトのブレークポイントと、それに対応するプロパティは以下の表で定義されています。現時点ではブレークポイントの値をカスタマイズすることはできません。カスタマイズできない理由については、[メディアクエリの変数](../theming/advanced.mdx#variables-in-media-queries)を参照してください。
+グリッドのデフォルトの breakpoint と、それに対応するプロパティは以下の表で定義されています。現時点では breakpoint の値をカスタマイズすることはできません。カスタマイズできない理由については、[media query の変数](../theming/advanced.mdx#variables-in-media-queries)を参照してください。
 
 | Name | Value | Width Property | Offset Property | Push Property | Pull Property | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| xs | 0 | `size` | `offset` | `push` | `pull` | Set columns when (min-width: 0) |
-| sm | 576px | `sizeSm` | `offsetSm` | `pushSm` | `pullSm` | Set columns when (min-width: 576px) |
-| md | 768px | `sizeMd` | `offsetMd` | `pushMd` | `pullMd` | Set columns when (min-width: 768px) |
-| lg | 992px | `sizeLg` | `offsetLg` | `pushLg` | `pullLg` | Set columns when (min-width: 992px) |
-| xl | 1200px | `sizeXl` | `offsetXl` | `pushXl` | `pullXl` | Set columns when (min-width: 1200px) |
+| xs | 0 | `size` | `offset` | `push` | `pull` | (min-width: 0)の場合に列を設定する |
+| sm | 576px | `sizeSm` | `offsetSm` | `pushSm` | `pullSm` | (min-width: 576px)の場合に列を設定する。 |
+| md | 768px | `sizeMd` | `offsetMd` | `pushMd` | `pullMd` | (min-width: 768px)の場合に列を設定する |
+| lg | 992px | `sizeLg` | `offsetLg` | `pushLg` | `pullLg` | (min-width: 992px)の場合に列を設定する。 |
+| xl | 1200px | `sizeXl` | `offsetXl` | `pushXl` | `pullXl` | (min-width: 1200px)の場合に列を設定する。 |
 
 ## 基本的な使い方 {/* #basic-usage */}
 
@@ -55,15 +55,15 @@ import Basic from '@site/static/usage/v9/grid/basic/index.mdx';
 
 ## グリッドの固定 {/* #fixed-grid */}
 
-グリッドはコンテナの幅の 100%を使用します。グリッドに`fixed`プロパティを追加することで、画面サイズに基づいて幅が設定されます。各ブレークポイントのグリッド幅は以下の表に示されていますが、カスタマイズすることも可能です。詳細については、[グリッドのカスタマイズ](#customizing-the-grid)を参照してください。以下の例を StackBlitz で開き、画面のサイズを変更してグリッド幅の変化を確認してください。
+グリッドはコンテナの幅の 100%を使用します。グリッドに`fixed`プロパティを追加することで、画面サイズに基づいて幅が設定されます。各 breakpoint のグリッド幅は以下の表に示されていますが、カスタマイズすることも可能です。詳細については、[グリッドのカスタマイズ](#customizing-the-grid)を参照してください。以下の例を StackBlitz で開き、画面のサイズを変更してグリッド幅の変化を確認してください。
 
-| Name | Value  | Description                                       |
-| ---- | ------ | ------------------------------------------------- |
-| xs   | 100%   | Width is 100% for xs screens                      |
-| sm   | 540px  | Set grid width to 540px when (min-width: 576px)   |
-| md   | 720px  | Set grid width to 720px when (min-width: 768px)   |
-| lg   | 960px  | Set grid width to 960px when (min-width: 992px)   |
-| xl   | 1140px | Set grid width to 1140px when (min-width: 1200px) |
+| Name | Value  | Description                                                |
+| ---- | ------ | ---------------------------------------------------------- |
+| xs   | 100%   | xs サイズのスクリーンでは、幅は 100％になります。          |
+| sm   | 540px  | 最小幅が 576px のとき、グリッドの幅を 540px に設定します   |
+| md   | 720px  | 最小幅が 768px のとき、グリッドの幅を 720px に設定します   |
+| lg   | 960px  | 最小幅が 992px のとき、グリッドの幅を 960px に設定します   |
+| xl   | 1140px | 最小幅が 1200px のとき、グリッドの幅を 1140px に設定します |
 
 import Fixed from '@site/static/usage/v9/grid/fixed/index.mdx';
 
@@ -91,7 +91,7 @@ import Size from '@site/static/usage/v9/grid/size/index.mdx';
 
 ### レスポンシブサイズ {/* #responsive-size */}
 
-`size`プロパティは、すべての[ブレークポイント](#default-breakpoints)でカラム幅を変更します。カラムはまた、ブレークポイント名が「size」の末尾に付加された複数のサイズプロパティを提供します。これらのプロパティを使用して、画面サイズに応じてカラムの幅を変更することができます。以下の例を StackBlitz で開き、画面のサイズを変更してカラム幅の変化を確認してください。
+`size`プロパティは、すべての[breakpoint](#default-breakpoints)でカラム幅を変更します。カラムはまた、breakpoint 名が「size」の末尾に付加された複数のサイズプロパティを提供します。これらのプロパティを使用して、画面サイズに応じてカラムの幅を変更することができます。以下の例を StackBlitz で開き、画面のサイズを変更してカラム幅の変化を確認してください。
 
 import SizeResponsive from '@site/static/usage/v9/grid/size-responsive/index.mdx';
 
@@ -111,7 +111,7 @@ import Offset from '@site/static/usage/v9/grid/offset/index.mdx';
 
 ### レスポンシブオフセット {/* #responsive-offset */}
 
-`offset`プロパティは、すべての[ブレークポイント](#default-breakpoints)で列の左マージンを変更します。列には、ブレークポイント名を"offset"の末尾に付けた複数のオフセットプロパティもあります。これらのプロパティは、画面サイズに応じて列のオフセットを変更するために使用できます。以下の例を StackBlitz で開き、画面サイズを変更して列のオフセットがどのように変化するかを確認してください。
+`offset`プロパティは、すべての[breakpoint](#default-breakpoints)で列の左マージンを変更します。列には、breakpoint 名を"offset"の末尾に付けた複数のオフセットプロパティもあります。これらのプロパティは、画面サイズに応じて列のオフセットを変更するために使用できます。以下の例を StackBlitz で開き、画面サイズを変更して列のオフセットがどのように変化するかを確認してください。
 
 import OffsetResponsive from '@site/static/usage/v9/grid/offset-responsive/index.mdx';
 
@@ -131,7 +131,7 @@ import PushPull from '@site/static/usage/v9/grid/push-pull/index.mdx';
 
 ### プッシュ＆プルのレスポンシブ対応 {/* #responsive-push--pull */}
 
-`push`および`pull`プロパティは、すべての[ブレークポイント](#default-breakpoints)で列の位置を変更します。列には、ブレークポイント名を"push" / "pull"の末尾に付けた複数の`push`および`pull`プロパティもあります。これらのプロパティは、画面サイズに応じて列の位置を変更するために使用できます。以下の例を StackBlitz で開き、画面サイズを変更して列の位置がどのように変化するかを確認してください。
+`push`および`pull`プロパティは、すべての[breakpoint](#default-breakpoints)で列の位置を変更します。列には、breakpoint 名を"push" / "pull"の末尾に付けた複数の`push`および`pull`プロパティもあります。これらのプロパティは、画面サイズに応じて列の位置を変更するために使用できます。以下の例を StackBlitz で開き、画面サイズを変更して列の位置がどのように変化するかを確認してください。
 
 import PushPullResponsive from '@site/static/usage/v9/grid/push-pull-responsive/index.mdx';
 
@@ -161,7 +161,7 @@ import HorizontalAlignment from '@site/static/usage/v9/grid/horizontal-alignment
 
 ### 固定幅 {/* #fixed-width */}
 
-固定グリッドの幅は、すべてのブレークポイントに対して`--ion-grid-width` CSS 変数で設定できます。個別のブレークポイントを上書きするには、`--ion-grid-width-{breakpoint}` CSS 変数を使用してください。各ブレークポイントのデフォルト値は、[固定グリッド](#fixed-grid)セクションに記載されています。以下の例を StackBlitz で開き、画面サイズを変更してグリッド幅がどのように変化するかを確認してください。
+固定グリッドの幅は、すべての breakpoint に対して`--ion-grid-width` CSS 変数で設定できます。個別の breakpoint を上書きするには、`--ion-grid-width-{breakpoint}` CSS 変数を使用してください。各 breakpoint のデフォルト値は、[固定グリッド](#fixed-grid)セクションに記載されています。以下の例を StackBlitz で開き、画面サイズを変更してグリッド幅がどのように変化するかを確認してください。
 
 import Width from '@site/static/usage/v9/grid/customizing/width/index.mdx';
 
@@ -177,23 +177,23 @@ import ColumnNumber from '@site/static/usage/v9/grid/customizing/column-number/i
 
 ### Padding {/* #padding */}
 
-グリッドコンテナの padding は、CSS 変数 `--ion-grid-padding` を用いてすべてのブレイクポイントに対して設定することができます。個々のブレイクポイントを上書きするには、 `--ion-grid-padding-{breakpoint}` CSS 変数を使用します。
+グリッドコンテナの padding は、CSS 変数 `--ion-grid-padding` を用いてすべての breakpoint に対して設定することができます。個々の breakpoint を上書きするには、 `--ion-grid-padding-{breakpoint}` CSS 変数を使用します。
 
-列の padding は、CSS 変数 `--ion-grid-column-padding` ですべてのブレイクポイントに対して設定できます。個々のブレイクポイントを上書きするには、 `--ion-grid-column-padding-{breakpoint}` CSS 変数を使用します。
+列の padding は、CSS 変数 `--ion-grid-column-padding` ですべての breakpoint に対して設定できます。個々の breakpoint を上書きするには、 `--ion-grid-column-padding-{breakpoint}` CSS 変数を使用します。
 
 import Padding from '@site/static/usage/v9/grid/customizing/padding/index.mdx';
 
 <Padding />
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -201,7 +201,7 @@ import Padding from '@site/static/usage/v9/grid/customizing/padding/index.mdx';
 
 <Parts />
 
-## CSS カスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

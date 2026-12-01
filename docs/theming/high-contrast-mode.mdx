@@ -112,7 +112,7 @@ import '@ionic/vue/css/palettes/high-contrast-dark.system.css';
 
 </Tabs>
 
-このアプローチは、[CSS media query for `prefers-contrast`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast)が`more`の場合にハイコントラストパレットをアクティブにします。`prefers-contrast`メディアクエリは[すべてのモダンブラウザ](https://caniuse.com/?search=prefers-contrast)でサポートされています。古いブラウザのサポートが必要な場合は、[CSS class](#css-class)アプローチを使用することをお勧めします。
+このアプローチは、[CSS media query for `prefers-contrast`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast)が`more`の場合にハイコントラストパレットをアクティブにします。`prefers-contrast`media query は[すべてのモダンブラウザ](https://caniuse.com/?search=prefers-contrast)でサポートされています。古いブラウザのサポートが必要な場合は、[CSS class](#css-class)アプローチを使用することをお勧めします。
 
 以下の例は、ハイコントラストモードを表示するタイミングを決定するためにシステム設定を使用しています。
 
@@ -215,9 +215,9 @@ Ionic には、3 つの異なる方法で有効にできる推奨のハイコン
 
 **always**ハイコントラストパレットは、以下のように動作します：
 
-1. `:root`セレクタで、すべての[modes](./colors.mdx)の[Ionic colors](./platform-styles.mdx#ionic-modes)をハイコントラストパレットに補完するように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)セレクタは、[specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、セレクタ`html`と同一です。
-2. `:root.ios`セレクタを使用して、`ios`デバイスでハイコントラストパレットの変数を設定します。
-3. `:root.md`セレクタを使用して、`md`デバイスでハイコントラストパレットの変数を設定します。
+1. `:root` selector で、すべての[modes](./colors.mdx)の[Ionic colors](./platform-styles.mdx#ionic-modes)をハイコントラストパレットに補完するように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)selector は、[specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、selector `html`と同一です。
+2. `:root.ios` selector を使用して、`ios`デバイスでハイコントラストパレットの変数を設定します。
+3. `:root.md` selector を使用して、`md`デバイスでハイコントラストパレットの変数を設定します。
 
 </TabItem>
 
@@ -227,9 +227,9 @@ Ionic には、3 つの異なる方法で有効にできる推奨のハイコン
 
 **system**ハイコントラストパレットは、以下のように動作します：
 
-1. `:root`セレクタで、すべての[modes](./colors.mdx)の[Ionic colors](./platform-styles.mdx#ionic-modes)をハイコントラストパレットに補完するように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)セレクタは、[specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、セレクタ`html`と同一です。
-2. `:root.ios`セレクタを使用して、`ios`デバイスでハイコントラストパレットの変数を設定します。
-3. `:root.md`セレクタを使用して、`md`デバイスでハイコントラストパレットの変数を設定します。
+1. `:root` selector で、すべての[modes](./colors.mdx)の[Ionic colors](./platform-styles.mdx#ionic-modes)をハイコントラストパレットに補完するように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)selector は、[specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、selector `html`と同一です。
+2. `:root.ios` selector を使用して、`ios`デバイスでハイコントラストパレットの変数を設定します。
+3. `:root.md` selector を使用して、`md`デバイスでハイコントラストパレットの変数を設定します。
 4. [CSS media query for `prefers-contrast`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast)が`more`の場合にのみ、これらの変数を適用します。
 
 </TabItem>
@@ -240,9 +240,9 @@ Ionic には、3 つの異なる方法で有効にできる推奨のハイコン
 
 **class**ハイコントラストパレットは、以下のように動作します：
 
-1. `.ion-palette-high-contrast`セレクタで、すべての[modes](./colors.mdx)の[Ionic colors](./platform-styles.mdx#ionic-modes)をハイコントラストパレットに補完するように設定します。`.ion-palette-high-contrast`クラスは、アプリの`html`要素に追加する必要があります。
-2. `.ion-palette-high-contrast.ios`セレクタを使用して、`ios`デバイスでハイコントラストパレットの変数を設定します。
-3. `.ion-palette-high-contrast.md`セレクタを使用して、`md`デバイスでハイコントラストパレットの変数を設定します。
+1. `.ion-palette-high-contrast` selector で、すべての[modes](./colors.mdx)の[Ionic colors](./platform-styles.mdx#ionic-modes)をハイコントラストパレットに補完するように設定します。`.ion-palette-high-contrast`クラスは、アプリの`html`要素に追加する必要があります。
+2. `.ion-palette-high-contrast.ios` selector を使用して、`ios`デバイスでハイコントラストパレットの変数を設定します。
+3. `.ion-palette-high-contrast.md` selector を使用して、`md`デバイスでハイコントラストパレットの変数を設定します。
 
 </TabItem>
 
