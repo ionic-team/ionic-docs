@@ -30,7 +30,7 @@ import Basic from '@site/static/usage/v9/radio/basic/index.mdx';
 
 ## Label Placement {/* #label-placement */}
 
-開発者は `labelPlacement` プロパティを使用して、ラベルをコントロールに対してどのように配置するかを制御できます。 このプロパティはフレックスボックスの `flex-direction` プロパティを反映しています。
+開発者は `labelPlacement` プロパティを使用して、ラベルをコントロールに対してどのように配置するかを制御できます。 このプロパティは flexbox の `flex-direction` プロパティを反映しています。
 
 import LabelPlacement from '@site/static/usage/v9/radio/label-placement/index.mdx';
 
@@ -38,7 +38,7 @@ import LabelPlacement from '@site/static/usage/v9/radio/label-placement/index.md
 
 ## Label Wrapping {/* #label-wrapping */}
 
-ラベルの配置に関係なく、長いテキストはデフォルトで折り返されません。ラジオの幅が制約されている場合、オーバーフローしたテキストは省略記号で切り詰められます。ラジオテキストの周りのラッパーに`ion-text-wrap`クラスを追加するか、`::part()`セレクタを使用して`label`シャドウパーツをスタイリングすることで、テキストの折り返しを有効にできます。
+ラベルの配置に関係なく、長いテキストはデフォルトで折り返されません。ラジオの幅が制約されている場合、オーバーフローしたテキストは省略記号で切り詰められます。ラジオテキストの周りのラッパーに`ion-text-wrap`クラスを追加するか、`::part()` selector を使用して`label` Shadow Parts をスタイリングすることで、テキストの折り返しを有効にできます。
 
 import LabelWrap from '@site/static/usage/v9/radio/label-wrap/index.mdx';
 
@@ -46,7 +46,7 @@ import LabelWrap from '@site/static/usage/v9/radio/label-wrap/index.mdx';
 
 ## Object Value References {/* #object-value-references */}
 
-By default, the radio group uses strict equality (`===`) to determine if an option is selected. This can be overridden by providing a property name or a function to the `compareWith` property.
+デフォルトでは、Radio Group は厳密等価演算子（`===`）で選択中のオプションを判定します。`compareWith` プロパティにプロパティ名または関数を指定すると、比較方法を変更できます。
 
 import UsingComparewith from '@site/static/usage/v9/radio/using-comparewith/index.mdx';
 
@@ -68,7 +68,7 @@ import Alignment from '@site/static/usage/v9/radio/alignment/index.mdx';
 
 ## Justification {/* #justification */}
 
-開発者は `justify` プロパティを使用して、ラベルとコントロールの行の詰め方を制御することができます。このプロパティはフレックスボックスの `justify-content` プロパティを反映しています。
+開発者は `justify` プロパティを使用して、ラベルとコントロールの行の詰め方を制御することができます。このプロパティは flexbox の `justify-content` プロパティを反映しています。
 
 import Justify from '@site/static/usage/v9/radio/justify/index.mdx';
 
@@ -90,7 +90,7 @@ import EmptySelection from '@site/static/usage/v9/radio/empty-selection/index.md
 
 ## Helper & Error Text {/* #helper--error-text */}
 
-ヘルパーテキストとエラーテキストは、`helperText`と`errorText`プロパティを使用してラジオグループ内で使用できます。エラーテキストは、`ion-invalid`と`ion-touched`クラスが`ion-radio-group`に追加されていない限り表示されません。これにより、ユーザーがデータを入力する前にエラーが表示されることはありません。
+Radio Group には `helperText` と `errorText` プロパティで補足説明とエラーテキストを設定できます。エラーテキストは `ion-invalid` と `ion-touched` の両方のクラスを `ion-radio-group` に追加したときだけ表示されます。これにより、ユーザーが入力する機会を得る前にエラーが表示されるのを防ぎます。
 
 Angularでは、これはフォームバリデーションによって自動的に行われます。JavaScript、React、Vueでは、独自のバリデーションに基づいてクラスを手動で追加する必要があります。
 
@@ -106,7 +106,7 @@ import Colors from '@site/static/usage/v9/radio/theming/colors/index.mdx';
 
 <Colors />
 
-### CSSカスタムプロパティ {/* #css-custom-properties */}
+### CSS Custom Properties {/* #css-custom-properties */}
 
 import CSSProps from '@site/static/usage/v9/radio/theming/css-properties/index.mdx';
 
@@ -122,11 +122,11 @@ import CSSParts from '@site/static/usage/v9/radio/theming/css-shadow-parts/index
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -134,7 +134,7 @@ import CSSParts from '@site/static/usage/v9/radio/theming/css-shadow-parts/index
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties-1 */}
+## CSS Custom Properties {/* #css-custom-properties-1 */}
 
 <CustomProps />
 

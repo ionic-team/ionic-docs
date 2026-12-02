@@ -45,11 +45,11 @@ ionic serve
 
 `ionic serve`を実行すると、プロジェクトがブラウザで開きます。
 
-![Screenshot of the Ionic React Home page](/img/guides/quickstart/home-page.png 'Ionic React Home Component')
+![Ionic React の Home ページのスクリーンショットです。](/img/guides/quickstart/home-page.png 'Ionic React Home Component')
 
 ## Explore the Project Structure {/* #explore-the-project-structure */}
 
-Your new app's directory will look like this:
+新しいアプリのディレクトリは、次のようになります：
 
 ```shell
 └── src/
@@ -73,7 +73,7 @@ Your new app's directory will look like this:
 
 ## View the App Component {/* #view-the-app-component */}
 
-The root of your app is defined in `App.tsx`:
+あなたのアプリのルートコードは、`App.tsx`というファイルに定義されています。
 
 ```tsx title="src/App.tsx"
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
@@ -104,7 +104,7 @@ export default App;
 
 ## View Routes {/* #view-routes */}
 
-Routes are defined within the `IonRouterOutlet` in `App.tsx`:
+ルートは、`App.tsx`内の`IonRouterOutlet`の中で定義されています。
 
 ```tsx title="src/App.tsx"
 <IonRouterOutlet>
@@ -117,7 +117,7 @@ Routes are defined within the `IonRouterOutlet` in `App.tsx`:
 
 ## View the Home Page {/* #view-the-home-page */}
 
-The Home page component, defined in `Home.tsx`, imports the Ionic components and defines the page template:
+`Home.tsx`で定義されている Home ページコンポーネントは、Ionic の各コンポーネントをインポートし、ページのテンプレートを定義しています。
 
 ```tsx title="src/pages/Home.tsx"
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
@@ -186,7 +186,7 @@ export default Home;
 
 ## Add a New Page {/* #add-a-new-page */}
 
-Create a new page at `New.tsx`:
+`New.tsx`というファイルに新しいページを作成します。
 
 ```tsx title="src/pages/New.tsx"
 import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
@@ -216,23 +216,23 @@ const New: React.FC = () => {
 export default New;
 ```
 
-これにより、[Toolbar](../api/back-button.mdx)に[Back Button](../api/toolbar.mdx)を持つページが作成されます。戻るボタンは、前のページへのナビゲーション、または履歴がない場合は`/`へのナビゲーションを自動的に処理します。
+これにより、[Toolbar](../api/toolbar.mdx) に [Back Button](../api/back-button.mdx)を持つページが作成されます。戻るボタンは、前のページへのナビゲーション、または履歴がない場合は`/`へのナビゲーションを自動的に処理します。
 
 :::warning
 
-独自のページを作成する際は、常に`IonPage`をルートコンポーネントとして使用してください。これは、ページ間の適切な遷移、Ionic コンポーネントが依存する基本 CSS スタイリング、アプリ全体での一貫したレイアウト動作に不可欠です。
+独自のページを作成する際は、常に`IonPage`を root コンポーネントとして使用してください。これは、ページ間の適切な遷移、Ionic コンポーネントが依存する基本 CSS スタイリング、アプリ全体での一貫したレイアウト動作に不可欠です。
 
 :::
 
 ## Navigate to the New Page {/* #navigate-to-the-new-page */}
 
-To navigate to the new page, create a route for it by first importing it at the top of `App.tsx` after the `Home` import:
+新しいページに移動するために、まず、`App.tsx`ファイルの上部に、`Home`のインポートの後にその新しいページ用のルートを作成します。
 
 ```tsx title="src/App.tsx"
 import New from './pages/New';
 ```
 
-Then, add its route in `IonRouterOutlet`:
+その後、そのルートを `IonRouterOutlet` に追加します。
 
 ```tsx title="src/App.tsx"
 <IonRouterOutlet>
@@ -242,7 +242,7 @@ Then, add its route in `IonRouterOutlet`:
 </IonRouterOutlet>
 ```
 
-Once that is done, update the button in `Home.tsx`:
+それが完了したら、`Home.tsx`ファイル内のボタンを更新してください。
 
 ```tsx title="src/pages/Home.tsx"
 <IonButton routerLink="/new">Navigate</IonButton>
@@ -280,7 +280,7 @@ import { heart, logoIonic } from 'ionicons/icons';
 
 コンテンツ領域を下部にスクロールできるボタンを追加しましょう。
 
-Update `New.tsx` to add a `ref` on `IonContent` and a button and some items after the existing icons:
+`New.tsx`を更新し、`IonContent`に`ref`を追加し、既存のアイコンの後ろにボタンやいくつかのアイテムを追加してください。
 
 ```tsx title="src/pages/New.tsx"
 <IonContent ref={content}>
@@ -298,7 +298,7 @@ Update `New.tsx` to add a `ref` on `IonContent` and a button and some items afte
 </IonContent>
 ```
 
-Then, add the imports for the additional components and define the `scrollToBottom` function:
+次に、その他のコンポーネントのインポートを行い、`scrollToBottom`関数を定義します。
 
 ```tsx title="src/pages/New.tsx"
 import {
@@ -334,8 +334,8 @@ export default New;
 
 To call methods on Ionic components:
 
-1. Create a `ref` for the component
-2. Call the method directly on `ref.current`
+1. このコンポーネントのための`ref`を作成します。
+2. `ref.current`に対して、そのメソッドを直接呼び出します。
 
 このパターンは、React refs がコンポーネントインスタンスを`.current`プロパティに保存するために必要です。
 
@@ -358,7 +358,7 @@ ionic cap open ios
 ionic cap open android
 ```
 
-さらに詳しくは、[Capacitor のはじめにガイド](https://capacitorjs.com/docs/getting-started/with-ionic)を参照してください。
+さらに詳しくは、[Capacitor の Getting Started ガイド](https://capacitorjs.com/docs/getting-started/with-ionic)を参照してください。
 
 ## さらに探索 {/* #explore-more */}
 

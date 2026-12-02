@@ -5,14 +5,14 @@ sidebar_label: Performance
 ---
 
 <head>
-  <title>React Performance Testing - Using Loops with Ionic App Components</title>
+  <title>React のパフォーマンステスト – Ionic アプリコンポーネントを使ったループの利用</title>
 </head>
 
 ## Loops with Ionic Components {/* #loops-with-ionic-components */}
 
-When using loops with Ionic components, we recommend using React's `key` attribute. This allows React to re-render loop elements in an efficient way by only updating the content inside of the component rather than re-creating the component altogether.
+Ionic コンポーネントを使ったループ処理を行う場合は、React の`key`属性を使用することをお勧めします。これにより、React はコンポーネント内の内容のみを更新することで、ループ要素を効率的に再レンダリングすることができます。コンポーネント全体を再作成する必要はありません。
 
-By using `key` you can provide a stable identity for each loop element so React can track insertions and deletions within the iterator. Below is an example of how to use `key`:
+`key` でループ内の各要素に安定した識別子を与えると、React が要素の挿入や削除を追跡できます。次に `key` の使用例を示します。
 
 **MyComponent.tsx**
 
@@ -39,6 +39,6 @@ export const MyComponent: React.FC = () => {
 }
 ```
 
-In this example, we have an array of objects called `items`. Each object contains a `value` and an `id`. Using the `key` attribute, we pass the `item.id` for each object. This `id` is used to provide a stable identity for each loop element.
+この例では `items` というオブジェクトの配列を使用します。各オブジェクトには `value` と `id` があります。`key` 属性に、各オブジェクトの `item.id` を渡します。この `id` により、ループ内の各要素を一貫して識別できます。
 
 詳細については、[キーを使ってリスト項目の順序を保つ React ガイド](https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key)を参照してください。

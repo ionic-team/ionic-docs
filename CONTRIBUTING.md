@@ -40,16 +40,16 @@ npm ci
 npm start
 ```
 
-#### GitHub トークン
+#### GitHub Token
 
 ドキュメントのビルドでは、Ionic Framework のリリースノートの取得に GitHub Personal Access Token を使います。ローカルではトークンがなくてもビルドできますが、リリースノートのページは空になります。Vercel のプレビューと本番のビルドにはトークンが必須です。
 
 **ローカル開発:**
 
-1. 次の条件で[詳細なパーソナルアクセストークン](https://github.com/settings/personal-access-tokens/new)を作成する:
+1. 次の条件で[fine-grained Personal Access Token](https://github.com/settings/personal-access-tokens/new)を作成する:
 
-   - **リポジトリアクセス**: 公開リポジトリ（読み取り専用）
-   - **有効期限**: 366 日（毎年更新）
+   - **Repository access**: Public repositories (read-only)
+   - **Expiration**: 366 日（毎年更新）
 
 2. トークンをシェルのプロファイルに追加します（`~/.zshrc`、`~/.bashrc`、など）：
 
@@ -61,16 +61,16 @@ npm start
 
 **Vercel:**
 
-1. 上記と同じ設定で、ただし以下の条件で[細かい粒度のパーソナルアクセストークン](https://github.com/settings/personal-access-tokens/new)を作成します:
+1. 上記と同じ設定で、ただし以下の条件で[fine-grained Personal Access Token](https://github.com/settings/personal-access-tokens/new)を作成します:
 
-   - **所有者**: ionic-team 組織（あなたの個人アカウントではありません）
+   - **Owner**: ionic-team 組織（あなたの個人アカウントではありません）
 
 2. トークンを Vercel プロジェクトの設定に追加してください:
 
    - Vercel でプロジェクトに移動する
-   - **設定 → 環境変数**に移動する
+   - **Settings → Environment Variables**に移動する
    - `GITHUB_TOKEN`をトークン値で追加する
-   - 本番およびプレビュ環境を選択する
+   - Production と Preview の環境を選択する
 
 3. トークンを有効にするためにプロジェクトを再デプロイする
 
@@ -178,7 +178,7 @@ Ionic's documentation is built using [Docusaurus](https://docusaurus.io/). The c
     - `global/` - components used globally
     - `page/` - components used on a single page or in a limited scope
   - `css/` - グローバルスタイル。詳細は [README](src/css/README.md) を参照してください
-    - `theme/` - Docusaurus テーマが生成するマークアップに適用するスタイルの上書き
+    - `theme/` - Docusaurus テーマがレンダリングするマークアップに適用するスタイルの上書き
   - `theme/` - swizzle した Docusaurus のテーマコンポーネント
 - `static/`
   - `code/` - Playground で使用する StackBlitz のプロジェクトテンプレート

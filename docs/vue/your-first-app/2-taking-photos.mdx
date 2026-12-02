@@ -8,15 +8,15 @@ sidebar_label: カメラ撮影
   <title>Take Photos with Camera API for iOS, Android & Web with Vue | Ionic Capacitor Camera</title>
 </head>
 
-Now for the fun part - adding the ability to take photos with the device’s camera using the Capacitor [Camera API](../../native/camera.mdx). We’ll begin with building it for the web, then make some small tweaks to make it work on mobile (iOS and Android).
+ここからは、Capacitor の [Camera API](../../native/camera.mdx) を使ってデバイスのカメラで写真を撮る機能を追加します。まず Web 向けに実装し、その後少し調整してモバイル（iOS と Android）にも対応させます。
 
 ## Photo Gallery Composable {/* #photo-gallery-composable */}
 
-We will create a standalone composition method paired with [Vue's Composition API](https://v3.vuejs.org/guide/composition-api-introduction.html#why-composition-api) to manage the photos for the gallery.
+ギャラリーの写真を管理するため、独立した composition method を作成し、[Vue の Composition API](https://v3.vuejs.org/guide/composition-api-introduction.html#why-composition-api) と組み合わせます。
 
-Create a new file at `src/composables/usePhotoGallery.ts` and open it up.
+`src/composables/usePhotoGallery.ts`という名前の新しいファイルを作成し、そのファイルを開きます。
 
-Next, define a new method, `usePhotoGallery()`, that will contain the core logic to take a device photo and save it to the filesystem. Let’s start by opening the device camera.
+次に、`usePhotoGallery()`という新しいメソッドを定義しましょう。このメソッドには、デバイス上の写真を撮り、それをファイルシステムに保存するためのコアロジックが含まれています。まずは、デバイスのカメラを開いてみましょう。
 
 ```ts
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
@@ -39,9 +39,9 @@ export const usePhotoGallery = (): {
 };
 ```
 
-Notice the magic here: there's no platform-specific code (web, iOS, or Android)! The Capacitor Camera plugin abstracts that away for us, leaving just one method call - `Camera.getPhoto()` - that will open up the device's camera and allow us to take photos.
+Web、iOS、Android に固有のコードはありません。Capacitor の Camera プラグインがプラットフォーム間の違いを吸収するため、`Camera.getPhoto()` を呼び出すだけでデバイスのカメラを開いて写真を撮れます。
 
-Next, in `Tab2Page.vue`, import the `usePhotoGallery()` method and destructure it to call its `addNewToGallery()` method.
+次に、`Tab2Page.vue` で `usePhotoGallery()` メソッドをインポートし、分割代入で取り出した `addNewToGallery()` メソッドを呼び出します。
 
 ```vue
 <template>
@@ -80,17 +80,17 @@ const { addNewToGallery } = usePhotoGallery();
 </script>
 ```
 
-If it's not running already, restart the development server in your browser by running `ionic serve`. On the Photo Gallery tab, click the Camera button. If your computer has a webcam of any sort, a modal window appears. Take a selfie!
+開発サーバーが起動していなければ、`ionic serve` を実行してブラウザーでアプリを開きます。Photo Gallery タブで Camera ボタンをクリックします。コンピューターに Web カメラがあればモーダルが開くので、自分の写真を撮ってみましょう。
 
-![A photo gallery app displaying a webcam selfie.](/img/guides/first-app-cap-ng/camera-web.png 'Webcam Selfie in Photo Gallery')
+![ウェブカメラで撮影した自分の写真を表示する写真ギャラリーアプリです。](/img/guides/first-app-cap-ng/camera-web.png 'Webcam Selfie in Photo Gallery')
 
-_(Your selfie is probably much better than mine)_
+_（みなさんの自撮り写真は、きっと私のものよりうまく撮れているでしょう。）_
 
-After taking a photo, it disappears right away. We need to display it within our app and save it for future access.
+写真を撮った後、その写真はすぐに消えてしまいます。ですから、アプリ内でその写真を表示し、後でアクセスできるように保存する必要があります。
 
 ## Displaying Photos {/* #displaying-photos */}
 
-To define the data structure for our photo metadata, create a new interface named `UserPhoto`. Add this interface at the very bottom of the `usePhotoGallery.ts` file, immediately after the `usePhotoGallery()` method definition.
+写真のメタデータを扱うためのデータ構造を定義するには、`UserPhoto`という名前の新しいインターフェースを作成します。このインターフェースを、`usePhotoGallery.ts`ファイルの最下部に、`usePhotoGallery()`メソッドの定義の直後に追加してください。
 
 ```ts
 export const usePhotoGallery = (): {
@@ -106,7 +106,7 @@ export interface UserPhoto {
 }
 ```
 
-Above the `addNewToGallery()` method, define an array of `UserPhoto`, which will contain a reference to each photo captured with the Camera. Make it a reactive variable using Vue's [ref method](https://vuejs.org/api/reactivity-core.html#ref).
+`addNewToGallery()` メソッドの前に、Camera で撮影した各写真への参照を持つ `UserPhoto` の配列を定義します。Vue の [ref メソッド](https://vuejs.org/api/reactivity-core.html#ref) を使って reactive な変数にします。
 
 ```ts
 export const usePhotoGallery = (): {
@@ -162,7 +162,7 @@ export const usePhotoGallery = (): {
 };
 ```
 
-`usePhotoGallery.ts` should now look like this:
+ここまでで `usePhotoGallery.ts` は次のようになります。
 
 ```ts
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
@@ -204,7 +204,7 @@ export interface UserPhoto {
 }
 ```
 
-Next, switch to `Tab2Page.vue` to display the images. We'll add a [Grid component](../../api/grid.mdx) to ensure the photos display neatly as they're added to the gallery. Inside the grid, loop through each photo in the `UserPhoto`'s `photos` array. For each item, add an `<img>` element and set its `src` property to the photo's path.
+次に、`Tab2Page.vue` で画像を表示します。ギャラリーに追加した写真が整列するように [Grid コンポーネント](../../api/grid.mdx) を追加します。グリッド内で `UserPhoto` の `photos` 配列にある写真を順に処理し、各項目に `<img>` 要素を追加して `src` プロパティに写真のパスを設定します。
 
 ```vue
 <template>
@@ -264,6 +264,6 @@ const { photos, addNewToGallery } = usePhotoGallery();
 </script>
 ```
 
-Within the web browser, click the camera button and take another photo. This time, the photo is displayed in the Photo Gallery!
+ウェブブラウザ内で、カメラのボタンをクリックして、もう一枚写真を撮ってみましょう。今度は、その写真が「Photo Gallery」に表示されます！
 
-Up next, we’ll add support for saving the photos to the filesystem, so they can be retrieved and displayed in our app at a later time.
+次に、写真をファイルシステムに保存する機能を追加します。そうすることで、後でアプリ内でその写真を閲覧したり、表示したりすることができます。

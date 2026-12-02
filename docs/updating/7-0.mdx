@@ -3,11 +3,11 @@ title: Updating to v7
 description: 'Ionic 6 から Ionic 7 にアップデートする際の、フレームワークごとのパッケージ更新とコードで確認すべき破壊的変更を説明します。'
 ---
 
-# Updating from Ionic 6 to 7
+# Ionic 6 から Ionic 7 へアップデートする方法
 
 :::note
 
-This guide assumes that you have already updated your app to the latest version of Ionic 6. Make sure you have followed the [Upgrading to Ionic 6 Guide](./6-0.mdx) before starting this guide.
+このガイドでは、アプリを最新バージョンの Ionic 6 にアップデートしていることを前提としています。このガイドを開始する前に、[Ionic 6 へのアップグレードガイド](./6-0.mdx)に従ってアプリをアップデートしていることを確認してください。
 
 :::
 
@@ -40,7 +40,7 @@ Ionic Angular Server と Ionic Angular Toolkit を使用している場合は、
 npm install @ionic/angular@7 @ionic/angular-server@7 @ionic/angular-toolkit@9
 ```
 
-> Note: `@ionic/angular-toolkit@9` requires a minimum of Angular 15. If you are still on Angular 14, then you can skip updating to `@ionic/angular-toolkit@9`.
+> 注： `@ionic/angular-toolkit@9` を使用するには、最低でも Angular 15 が必要です。もし、まだ Angular 14 を使用している場合は、 `@ionic/angular-toolkit@9` への更新を省略することができます。
 
 ### React {/* #react */}
 
@@ -114,8 +114,8 @@ iOS >=14
 
 ### Modal {/* #modal */}
 
-1. Remove any usage of the `swipeToClose` property. Card modals are swipeable by default, so you can remove `swipeToClose` if you want your card modal to remain swipeable. Use the [canDismiss](../api/modal.mdx#preventing-a-modal-from-dismissing) property if you want to prevent a modal from dismissing.
-2. Remove any code that sets the `canDismiss` property to `undefined`. The `canDismiss` property now defaults to `true`, so this code is no longer needed.
+1. `swipeToClose` プロパティの使用箇所をすべて削除します。カードモーダルはデフォルトでスワイプできるため、その動作を維持したい場合は `swipeToClose` を削除できます。モーダルが閉じないようにするには、[canDismiss](../api/modal.mdx#preventing-a-modal-from-dismissing) プロパティを使用します。
+2. `canDismiss`プロパティを`undefined`に設定するコードをすべて削除してください。`canDismiss`プロパティは現在、`true`の値に設定されているため、このコードはもはや不要です。
 
 ### Picker {/* #picker */}
 
@@ -127,7 +127,7 @@ iOS >=14
 
 ### Segment {/* #segment */}
 
-1. Remove any code that sets the `value` property to `null`. Developers should use either `''` or `undefined` instead.
+1. `value`プロパティを`null`に設定するようなコードはすべて削除してください。開発者は、`''`や`undefined`を使用するべきです。
 
 ### Slides {/* #slides */}
 
@@ -149,7 +149,7 @@ iOS >=14
 
 [Angular 移行ガイド](../angular/virtual-scroll.mdx)<br /> [React 移行ガイド](../react/virtual-scroll.mdx)<br /> [Vue 移行ガイド](../vue/virtual-scroll.mdx)
 
-## アップグレードに助けが必要？ {/* #need-help-upgrading */}
+## アップグレードでお困りの場合 {/* #need-help-upgrading */}
 
 必ず[Ionic 7 破壊的変更ガイド](https://github.com/ionic-team/ionic-framework/blob/main/BREAKING.md#version-7x)を確認してください。開発者が把握しておく必要がある可能性のあるデフォルトのプロパティや CSS 変数の値に関する変更がいくつかあります。このページには、ユーザーの操作が必要な破壊的変更のみが記載されています。
 

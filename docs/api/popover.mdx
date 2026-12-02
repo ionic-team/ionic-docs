@@ -1,6 +1,6 @@
 ---
 title: 'ion-popover'
-description: 'ion-popoverは、現在のページの上に表示されるダイアログです。iOSとAndroidデバイス用のpopover UIコンポーネントとCSSカスタムプロパティについて説明します。'
+description: 'ion-popoverは、現在のページの上に表示されるダイアログです。iOSとAndroidデバイス用のpopover UIコンポーネントと CSS custom properties について説明します。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/popover/props.mdx';
@@ -18,7 +18,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Popoverは、現在のページの上部に表示されるダイアログです。これは何にでも使用できますが、通常はナビゲーションバーに収まらないオーバーフローアクションに使用されます。
+Popoverは、現在のページに重ねて表示されるダイアログです。これは何にでも使用できますが、通常はナビゲーションバーに収まらないオーバーフローアクションに使用されます。
 
 `ion-popover` を使用するには、インラインで使用する方法と `popoverController` を使用する方法がります。それぞれの方法には異なる考慮点があるので、あなたのユースケースに最も適した方法を使用するようにしましょう。
 
@@ -30,7 +30,7 @@ Angular、React、Vue で `ion-popover` を使用する場合、渡されたコ�
 
 ### いつ使うか {/* #when-to-use */}
 
-ポップオーバーをインラインで使用することは、ポップオーバーを開くためにクリックイベントを明示的に配線したくない場合に便利です。例えば、 `trigger` プロパティを使用して、クリックされたときにポップオーバーを表示するボタンを指定することができます。また、`trigger-action` プロパティを使って、トリガーが左クリックされたとき、右クリックされたとき、ホーバーされたときにポップオーバーを表示するかどうかをカスタマイズすることができます。
+Popover をインラインで使うと、開くためのクリックイベントを明示的に登録せずに済みます。たとえば `trigger` プロパティで、クリックすると Popover が開くボタンを指定できます。`trigger-action` プロパティでは、左クリック、右クリック、ホバーのどの操作で開くかを指定できます。
 
 もし、ポップオーバーの表示と非表示を細かく制御したい場合は、 `popoverController` を使用することをお勧めします。
 
@@ -64,23 +64,23 @@ import InlineTrigger from '@site/static/usage/v9/popover/presenting/inline-trigg
 
 インラインポップオーバーは `isOpen` プロパティを `true` に設定することによっても開くことができます。この方法はトリガーよりも細かくポップオーバーをコントロールする必要がある場合に使用されます。
 
-`isOpen` は一方向のデータバインディングを使用しています。つまり、ポップオーバーが閉じられたときに自動的に `false` に設定されることはありません。開発者は `ionPopoverDidDismiss` または `didDismiss` イベントをリッスンして `isOpen` を `false` にセットする必要があります。この理由は、`ion-popover` の内部がアプリケーションの状態と密に結合されるのを防ぐためである。一方通行のデータバインディングでは、ポップオーバーはリアクティブ変数が提供するブーリアン値だけを気にすればよいのです。双方向のデータバインディングでは、ポップオーバーはブール値とリアクティブ変数の存在の両方に関心を持つ必要があります。これは非決定的な動作につながり、アプリケーションのデバッグを難しくします。
+`isOpen` は一方向のデータバインディングを使うため、popover を閉じても自動的に `false` には戻りません。`ionPopoverDidDismiss` または `didDismiss` イベントを受け取ったときに、`isOpen` を `false` に設定してください。これにより、`ion-popover` の内部実装がアプリの状態に強く依存するのを防げます。一方向のバインディングなら、popover は reactive 変数が返す boolean 値だけを扱います。双方向の場合は、その値に加えて変数自体の有無も扱う必要があり、動作が予測しづらく、デバッグが難しくなることがあります。
 
 import IsOpenTrigger from '@site/static/usage/v9/popover/presenting/inline-isopen/index.mdx';
 
 <IsOpenTrigger />
 
-## ポップオーバーコントローラ {/* #controller-popovers */}
+## Controller Popovers {/* #controller-popovers */}
 
 Ionic Framework からインポートされた `popoverController` を使用することで、`ion-popover` をプログラム的に表示することも可能です。これにより、インラインポップオーバーのカスタマイズ以上に、ポップオーバーを表示するタイミングを完全に制御することができます。
 
 ### いつ使うか {/* #when-to-use-1 */}
 
-ポップオーバーはインラインで記述することをお勧めします。ポップオーバーをインラインで書くことが現実的でない複雑なユースケースの場合にのみ `popoverController` を使用すべきです。コントローラを使用する場合、ポップオーバーは前もって作成されないので、 `trigger` や `trigger-action` などのプロパティはここでは適用されません。さらに、ネストされたポップオーバーはコントローラのアプローチと互換性がありません。なぜなら、ポップオーバーは `create` メソッドが呼ばれたときに自動的にアプリケーションのルートに追加されるからです。
+ポップオーバーはインラインで記述することをお勧めします。ポップオーバーをインラインで書くことが現実的でない複雑なユースケースの場合にのみ `popoverController` を使用すべきです。controller を使用する場合、ポップオーバーは前もって作成されないので、 `trigger` や `trigger-action` などのプロパティはここでは適用されません。さらに、ネストされたポップオーバーは controller のアプローチと互換性がありません。なぜなら、ポップオーバーは `create` メソッドが呼ばれたときに自動的にアプリケーションのルートに追加されるからです。
 
 ### React {/* #react */}
 
-コントローラの代わりに、React には `useIonPopover` というHookがあり、同じような振る舞いをします。なお、 `useIonPopover` は `<IonApp>` の子孫であることが必要です。もし、 `<IonApp>` の外側でポップオーバーを使用する必要がある場合は、代わりにインラインポップオーバーを使用することを検討してください。
+controller の代わりに、React には `useIonPopover` というHookがあり、同じような振る舞いをします。なお、 `useIonPopover` は `<IonApp>` の子孫であることが必要です。もし、 `<IonApp>` の外側でポップオーバーを使用する必要がある場合は、代わりにインラインポップオーバーを使用することを検討してください。
 
 ### 使い方 {/* #usage */}
 
@@ -90,11 +90,11 @@ import ControllerExample from '@site/static/usage/v9/popover/presenting/controll
 
 ## スタイリング {/* #styling */}
 
-ポップオーバーはアプリケーションのルートで表示されるので、アプリケーション全体を覆うように表示されます。この動作はインラインポップオーバーとコントローラから表示されるポップオーバーの両方に適用されます。そのため、カスタムポップオーバースタイリングは特定のコンポーネントにスコープすることができません。代わりに、スタイルはグローバルに適用されなければなりません。ほとんどの開発者は、カスタムスタイルを `global.css` に配置すれば十分です。
+ポップオーバーはアプリケーションのルートで表示されるので、アプリケーション全体を覆うように表示されます。この動作はインラインポップオーバーと controller から表示されるポップオーバーの両方に適用されます。そのため、カスタムポップオーバースタイリングは特定のコンポーネントにスコープすることができません。代わりに、スタイルはグローバルに適用されなければなりません。ほとんどの開発者は、カスタムスタイルを `global.css` に配置すれば十分です。
 
 :::note
 
-If you are building an Ionic Angular app, the styles need to be added to a global stylesheet file.
+Ionic の Angular アプリを構築する場合、スタイルはグローバルなスタイルシートファイルに追加する必要があります。
 
 :::
 
@@ -110,7 +110,7 @@ import Styling from '@site/static/usage/v9/popover/customization/styling/index.m
 
 ### Side {/* #side */}
 
-`side` プロパティを使用することで、基準点の上、右、左、下のいずれかにポップオーバーを配置することができます。また、LTRやRTLのモードに応じてサイドを切り替えたい場合は、 `start` や `end` を使用することができます。
+どの基準点を選んだ場合も、`side` プロパティに `top`、`right`、`left`、`bottom` を指定すると、その方向に Popover を配置できます。LTR と RTL に応じて配置する側を切り替えるには、`start` または `end` を指定します。
 
 ### Alignment {/* #alignment */}
 
@@ -202,23 +202,23 @@ type PositionAlign = 'start' | 'center' | 'end';
 
 `ion-popover` は、ポップオーバー内のフォーカス可能な要素間を移動するための基本的なキーボードをサポートしています。次の表は、それぞれのキーが何をするのかの詳細です:
 
-| Key                                  | Description                                    |
-| ------------------------------------ | ---------------------------------------------- |
-| <kbd>Tab</kbd>                       | Moves focus to the next focusable element.     |
-| <kbd>Shift</kbd> + <kbd>Tab</kbd>    | Moves focus to the previous focusable element. |
-| <kbd>Esc</kbd>                       | Closes the popover.                            |
-| <kbd>Space</kbd> or <kbd>Enter</kbd> | Clicks the focusable element.                  |
+| Key                                      | Description                                      |
+| ---------------------------------------- | ------------------------------------------------ |
+| <kbd>Tab</kbd>                           | 次のフォーカス可能な要素にフォーカスを移します。 |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd>        | 前のフォーカス可能な要素にフォーカスを移します。 |
+| <kbd>Esc</kbd>                           | ポップオーバーを閉じます。                       |
+| <kbd>Space</kbd> または <kbd>Enter</kbd> | フォーカス可能な要素をクリックします。           |
 
 `ion-popover` は、 `button` プロパティを持つ `ion-item` 要素間を移動するための矢印キーを完全にサポートしています。最も一般的な使用例としては、ドロップダウンメニューとして使用することができます。基本的なキーボードのサポートに加え、次の表ではドロップダウンメニューの矢印キーのサポートについて詳しく説明します。
 
 | Key | Description |
 | --- | --- |
-| <kbd>ArrowUp</kbd> | Moves focus to the previous focusable element. |
-| <kbd>ArrowDown</kbd> | Moves focus to the next focusable element. |
-| <kbd>Home</kbd> | Moves focus to the first focusable element. |
-| <kbd>End</kbd> | Moves focus to the last focusable element. |
-| <kbd>ArrowLeft</kbd> | When used in a child popover, closes the popover and returns focus to the parent popover. |
-| <kbd>Space</kbd>, <kbd>Enter</kbd>, and <kbd>ArrowRight</kbd> | When focusing a trigger element, opens the associated popover. |
+| <kbd>ArrowUp</kbd> | フォーカスを、前のフォーカス可能な要素に移動します。 |
+| <kbd>ArrowDown</kbd> | フォーカスを、次にフォーカス可能な要素に移動します。 |
+| <kbd>Home</kbd> | フォーカスを、最初にフォーカス可能な要素に移動します。 |
+| <kbd>End</kbd> | フォーカスを、最後にフォーカス可能な要素に移動します。 |
+| <kbd>ArrowLeft</kbd> | 子のポップオーバーで押すと、そのポップオーバーを閉じ、親のポップオーバーにフォーカスを戻します。 |
+| <kbd>Space</kbd>、<kbd>Enter</kbd>、<kbd>ArrowRight</kbd> | トリガー要素にフォーカスがあるときに押すと、対応するポップオーバーが開きます。 |
 
 ## Performance {/* #performance */}
 
@@ -238,17 +238,17 @@ import Mount from '@site/static/usage/v9/popover/performance/mount/index.mdx';
 
 - この機能はインラインポップオーバーでのみ機能します。 `popoverController`で作成されたポップオーバーは先に作成されないので、内部のコンテンツも作成されません。
 
-- 内部コンポーネントの JavaScript Framework ライフサイクルフックは、ポップオーバーが表示されたときではなく、ポップオーバーがマウントされたときにすぐに実行されます。
+- 内部コンポーネントの JavaScript Framework lifecycle hook は、ポップオーバーが表示されたときではなく、ポップオーバーがマウントされたときにすぐに実行されます。
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -256,7 +256,7 @@ import Mount from '@site/static/usage/v9/popover/performance/mount/index.mdx';
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

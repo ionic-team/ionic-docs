@@ -8,9 +8,9 @@ description: Ionic Vue アプリの描画パフォーマンスを改善する方
 
 ## v-for with Ionic Components {/* #v-for-with-ionic-components */}
 
-When using `v-for` with Ionic components, we recommend using Vue's `key` attribute. This allows Vue to re-render loop elements in an efficient way by only updating the content inside of the component rather than re-creating the component altogether.
+Ionic コンポーネントを`v-for`で使用する場合、Vue の`key`属性を使用することをお勧めします。これにより、Vue はループ要素を効率的に再レンダリングすることができます。つまり、コンポーネント全体を再作成するのではなく、コンポーネント内の内容のみを更新することができます。
 
-By using `key` you can provide a stable identity for each loop element so Vue can track insertions and deletions within the iterator. Below is an example of how to use `key`:
+`key` でループ内の各要素に安定した識別子を与えると、Vue が要素の挿入や削除を追跡できます。次に `key` の使用例を示します。
 
 ```vue
 <template>
@@ -35,6 +35,6 @@ const items = ref([
 </script>
 ```
 
-In this example, we have an array of objects called `items`. Each object contains a `value` and an `id`. Using the `key` attribute, we pass the `item.id` for each object. This `id` is used to provide a stable identity for each loop element.
+この例では `items` というオブジェクトの配列を使用します。各オブジェクトには `value` と `id` があります。`key` 属性に、各オブジェクトの `item.id` を渡します。この `id` により、ループ内の各要素を一貫して識別できます。
 
 詳細については、[リストの状態を維持する Vue ガイド](https://v3.vuejs.org/guide/list.html#maintaining-state)を参照してください。

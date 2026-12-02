@@ -527,7 +527,7 @@ For example usages, please refer to our [Utility Functions](utility-functions#us
 
 ## URL Parameters
 
-元のルーティングの例を拡張して、URL パラメータの使用方法を示しましょう。コンポーネントがルーターを直接参照する必要がないように、URL パラメータを [プロップとして渡す](https://router.vuejs.org/guide/essentials/passing-props.html) ことを推奨します。これにより、コンポーネントを孤立して再利用およびテストすることが容易になります。
+先ほどのルーティング例を拡張して URL パラメータを使います。URL パラメータを [props として渡す](https://router.vuejs.org/guide/essentials/passing-props.html) と、コンポーネントがルーターを直接参照せずに済み、再利用や単体でのテストがしやすくなるため、この方法を推奨します。
 
 ```tsx
 const routes: Array<RouteRecordRaw> = [
@@ -549,7 +549,7 @@ const routes: Array<RouteRecordRaw> = [
 ];
 ```
 
-今、`:id` を `detail` パス文字列の末尾に追加したことに注意してください。URL パラメータはルートパスの動的な部分です。ユーザーが `/details/1` のような URL に移動すると、「1」が "id" という名前のパラメータとして保存され、ルートがレンダリングされる際にコンポーネントでアクセスできます。ルートレコードに `props: true` を設定すると、Vue Router は一致した URL パラメータをプロップとしてコンポーネントに渡します。
+今、`:id` を `detail` パス文字列の末尾に追加したことに注意してください。URL パラメータはルートパスの動的な部分です。ユーザーが `/details/1` のような URL に移動すると、「1」が "id" という名前のパラメータとして保存され、ルートがレンダリングされる際にコンポーネントでアクセスできます。ルートレコードに `props: true` を設定すると、Vue Router は一致した URL パラメータを props としてコンポーネントに渡します。
 
 Let's look at how to use it in our component:
 
@@ -573,7 +573,7 @@ defineProps<{ id: string }>();
 </script>
 ```
 
-URL からの `id` パラメータはプロップとして受け取り、画面にレンダリングされます。コンポーネントはルーター自体に依存しません。
+URL からの `id` パラメータは prop として受け取り、画面にレンダリングされます。コンポーネントはルーター自体に依存しません。
 
 ## Router History
 

@@ -55,7 +55,7 @@ npm install @ionic/react@8 @ionic/react-router@8
 
 ### Vue {/* #vue */}
 
-1. Ionic 8 supports Vue 3.0.6+. Update to the latest version of Vue:
+1. Ionic 8 は、Vue 3.0.6 以降をサポートしています。最新バージョンの Vue にアップグレードしてください。
 
 ```shell
 npm install vue@^3.0.6 vue-router@^3.0.6
@@ -103,7 +103,7 @@ Ionic Framework バージョン 8 では、`core.css` がインポートされ�
 
 ### Dark Palette {/* #dark-palette */}
 
-In previous versions, it was recommended to define the dark palette in the following way:
+以前のバージョンでは、ダークパレットを以下のように定義することが推奨されていました。
 
 ```css
 @media (prefers-color-scheme: dark) {
@@ -129,17 +129,17 @@ Ionic Framework バージョン 8 では、ダークパレットがインポー�
 @import '@ionic/angular/css/palettes/dark.system.css';
 ```
 
-ダークパレットは、`body`セレクターではなく、現在`:root`セレクターに適用されています。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)セレクターは`<html>`要素を表しており、`html`セレクターと同一ですが、特異性はより高くなっています。
+ダークパレットは、`body` selector ではなく、現在`:root` selector に適用されています。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)selector は`<html>`要素を表しており、`html` selector と同一ですが、特異性はより高くなっています。
 
-新しいダークパレットファイルを含めるための移行は、破壊的な変更を引き起こす可能性は低いですが、カスタム CSS 変数が`body`要素に設定されている場合、これらの新しいセレクタが予期しない上書きを引き起こす可能性があります。グローバルなアプリケーション変数が設定されている箇所については、代わりに`:root`セレクタをターゲットにするよう更新することを推奨します。
+新しいダークパレットファイルを含めるための移行は、破壊的な変更を引き起こす可能性は低いですが、カスタム CSS 変数が`body`要素に設定されている場合、これらの新しい selector が予期しない上書きを引き起こす可能性があります。グローバルなアプリケーション変数が設定されている箇所については、代わりに`:root` selector をターゲットにするよう更新することを推奨します。
 
 新しいダークパレットファイルに関する詳細は、[ダークモードのドキュメント](../theming/dark-mode.mdx)を参照してください。
 
-### ステップカラートークン {/* #step-color-tokens */}
+### Step Color Tokens {/* #step-color-tokens */}
 
-Ionic 8 のハイコントラストパレットをより適切にサポートするため、テキスト色と背景色に個別のステップカラートークンが導入されました。以前は、テキスト色と背景色の両方が単一の `--ion-color-step-[number]` トークン群で制御されていました。
+Ionic 8 のハイコントラストパレットをより適切にサポートするため、テキスト色と背景色に個別の step color token が導入されました。以前は、テキスト色と背景色の両方が単一の `--ion-color-step-[number]` トークン群で制御されていました。
 
-上記で述べた新しくインポートされたダークパレットを使用すると、これらの新しいステップカラートークンもインポートされます。ただし、開発者はアプリケーション内で手動で定義されたステップカラートークンを更新する必要があります。
+上記で述べた新しくインポートされたダークパレットを使用すると、これらの新しい step color token もインポートされます。ただし、開発者はアプリケーション内で手動で定義された step color token を更新する必要があります。
 
 **背景色**に使用している `--ion-color-step-[number]` は、トークン名を `--ion-background-color-step-[number]` に変更することで移行できます。
 
@@ -169,19 +169,19 @@ button { color: var(--ion-color-step-400); }
 button { color: var(--ion-text-color-step-600); /* 1000 - 400 = 600 */ }
 ```
 
-The [stepped color generator](../theming/themes.mdx#stepped-color-generator) has been updated to generate text and background color stepped variables.
+[stepped color generator](../theming/themes.mdx#stepped-color-generator) が更新され、テキスト用と背景色用の stepped color 変数を生成できるようになりました。
 
-### ダイナミックフォント {/* #dynamic-font */}
+### Dynamic Font {/* #dynamic-font */}
 
-`core.css`ファイルは、デフォルトで動的フォントスケーリングを有効にするように更新されました。
+`core.css`ファイルは、デフォルトで Dynamic Font Scaling を有効にするように更新されました。
 
 `--ion-default-dynamic-font` 変数は削除され、`--ion-dynamic-font` に置き換えられました。
 
-以前にグローバルスタイルシートで動的フォントスケーリングを有効にすることでそれを選択した開発者は、カスタム CSS を削除することでデフォルト設定に戻すことができます。そうすることで、アプリケーションは以前と同様にシームレスに動的フォントスケーリングを利用し続けます。html 要素のフォントサイズを変更すると、動的フォントスケーリングの正しい動作が妨げられる可能性があるため、変更は避けることが重要です。
+以前にグローバルスタイルシートで Dynamic Font Scaling を有効にすることでそれを選択した開発者は、カスタム CSS を削除することでデフォルト設定に戻すことができます。そうすることで、アプリケーションは以前と同様にシームレスに Dynamic Font Scaling を利用し続けます。html 要素のフォントサイズを変更すると、Dynamic Font Scaling の正しい動作が妨げられる可能性があるため、変更は避けることが重要です。
 
-動的フォントスケーリングを無効にしたい開発者は、グローバルスタイルシートで`--ion-dynamic-font: initial;`を設定できます。ただし、拡大フォントサイズに依存するユーザーにとってアクセシビリティ上の課題を引き起こす可能性があるため、これは推奨されません。
+Dynamic Font Scaling を無効にしたい開発者は、グローバルスタイルシートで`--ion-dynamic-font: initial;`を設定できます。ただし、拡大フォントサイズに依存するユーザーにとってアクセシビリティ上の課題を引き起こす可能性があるため、これは推奨されません。
 
-動的フォントに関する詳細は、[動的フォントのスケーリングに関するドキュメント](../layout/dynamic-font-scaling.mdx)を参照してください。
+動的フォントに関する詳細は、[Dynamic Font Scaling に関するドキュメント](../layout/dynamic-font-scaling.mdx)を参照してください。
 
 ### (Angular のみ) `angular.json` CSS のインポート順 {/* #angular-only-angularjson-css-import-order */}
 
@@ -220,18 +220,18 @@ iOS >=15
 
 ### Checkbox {/* #checkbox */}
 
-1. Migrate any remaining instances of Checkbox to use the [modern form control syntax](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/checkbox#migrating-from-legacy-checkbox-syntax). Additionally, remove any usages of the `legacy` property as the legacy form control syntax has been removed.
+1. 残っているすべての Checkbox のインスタンスを、[最新のフォームコントロール構文](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/checkbox#migrating-from-legacy-checkbox-syntax)を使用するように移行してください。また、`legacy`プロパティの使用もすべて廃止してください。なぜなら、このレガシーなフォームコントロール構文はもう使用できないからです。
 
 ### Input {/* #input */}
 
-1. Remove any usages of the `size` property. CSS should be used to specify the visible width of the input instead.
-2. Remove any usages of the `accept` property.
-3. Migrate any remaining instances of Input to use the [modern form control syntax](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/input#migrating-from-legacy-input-syntax). Additionally, remove any usages of the `legacy` property as the legacy form control syntax has been removed.
+1. `size`プロパティの使用をすべて排除してください。代わりに、CSS を使って入力要素の可視的な幅を指定するべきです。
+2. `accept`プロパティの使用をすべて排除してください。
+3. 残っているすべての Input インスタンスを、[最新のフォームコントロール構文](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/input#migrating-from-legacy-input-syntax)を使用して移行してください。また、`legacy`プロパティの使用もすべて排除してください。なぜなら、そのレガシーなフォームコントロール構文はもう使用できないからです。
 
 ### Item {/* #item */}
 
 1. `counter` または `counterFormatter` プロパティの使用をすべて削除します。代わりに `ion-input` と `ion-textarea` の同名プロパティを使用してください。
-2. `helper` または `error` スロットの使用をすべて削除します。代わりに `ion-input` と `ion-textarea` の `helperText` と `errorText` プロパティを使用してください。
+2. `helper` または `error` slot の使用をすべて削除します。代わりに `ion-input` と `ion-textarea` の `helperText` と `errorText` プロパティを使用してください。
 3. `fill` または `shape` プロパティの使用をすべて削除します。代わりに `ion-input`、`ion-textarea`、`ion-select` の同名プロパティを使用してください。
 
 ### Nav {/* #nav */}
@@ -244,25 +244,25 @@ iOS >=15
 
 ### Toast {/* #toast */}
 
-1. `ToastButton` から `cssClass` プロパティの使用をすべて削除してください。代わりに `button` CSS シャドウパーツを使用してください。
+1. `ToastButton` から `cssClass` プロパティの使用をすべて削除してください。代わりに `button` CSS Shadow Parts を使用してください。
 
 ### Radio {/* #radio */}
 
-1. Migrate any remaining instances of Radio to use the [modern form control syntax](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/radio#migrating-from-legacy-radio-syntax). Additionally, remove any usages of the `legacy` property as the legacy form control syntax has been removed.
+1. 残っているすべての Radio のインスタンスを、[最新のフォームコントロール構文](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/radio#migrating-from-legacy-radio-syntax)に移行してください。また、`legacy`プロパティの使用もすべて削除してください。なぜなら、このレガシーなフォームコントロール構文はもう使用できないからです。
 
 ### Select {/* #select */}
 
-1. Migrate any remaining instances of Select to use the [modern form control syntax](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/select#migrating-from-legacy-select-syntax). Additionally, remove any usages of the `legacy` property as the legacy form control syntax has been removed.
+1. 残っているすべての Select インスタンスを、[最新のフォームコントロール構文](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/select#migrating-from-legacy-select-syntax)を使用するように移行してください。また、`legacy`プロパティの使用もすべて削除してください。なぜなら、そのレガシーなフォームコントロール構文はもう使用できないからです。
 
 ### Textarea {/* #textarea */}
 
-1. Migrate any remaining instances of Textarea to use the [modern form control syntax](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/textarea#migrating-from-legacy-textarea-syntax). Additionally, remove any usages of the `legacy` property as the legacy form control syntax has been removed.
+1. 残っている Textarea のインスタンスをすべて、[最新のフォームコントロールの構文形式](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/textarea#migrating-from-legacy-textarea-syntax)に移行してください。また、`legacy`プロパティの使用もすべてやめてください。なぜなら、その古いフォームコントロールの構文形式はもう使用できないからです。
 
 ### Toggle {/* #toggle */}
 
-1. Migrate any remaining instances of Toggle to use the [modern form control syntax](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/toggle#migrating-from-legacy-toggle-syntax). Additionally, remove any usages of the `legacy` property as the legacy form control syntax has been removed.
+1. 残っている Toggle のインスタンスは、[Modern Form Control Syntax](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/toggle#migrating-from-legacy-toggle-syntax)を使用して移行してください。また、`legacy`プロパティの使用もすべて削除してください。なぜなら、Legacy Form Control Syntax はもう使用できないからです。
 
-## アップグレードに関してヘルプが必要ですか? {/* #need-help-upgrading */}
+## アップグレードでお困りの場合 {/* #need-help-upgrading */}
 
 必ず[Ionic 8 Breaking Changes Guide](https://github.com/ionic-team/ionic-framework/blob/main/BREAKING.md#version-8x)を確認してください。デフォルトのプロパティや CSS 変数の値にいくつか変更があり、開発者は注意が必要な場合があります。このページには、ユーザーによる対応が必要な破壊的変更のみが記載されています。
 

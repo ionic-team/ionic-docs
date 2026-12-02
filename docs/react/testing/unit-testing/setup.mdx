@@ -1,7 +1,7 @@
 ---
 sidebar_label: Setup
 title: Ionic React Unit Testing Setup
-description: Learn how to set up unit tests for an Ionic React application.
+description: Ionic React アプリケーションで、ユニットテストをどのように設定するかを学びましょう。
 ---
 
 # Unit Testing Setup
@@ -32,9 +32,9 @@ export default defineConfig({
 });
 ```
 
-### Install React Testing Library {/* #install-react-testing-library */}
+### React Testing Library をインストールする {/* #install-react-testing-library */}
 
-React Testing Library is a set of utilities that make it easier to test React components. It's used to interact with components and test their behavior.
+React Testing Library は、React コンポーネントをテストするのを容易にするためのツール群です。これを使って、コンポーネントとやり取りを行ったり、その動作をテストしたりすることができます。
 
 ```bash
 npm install --save-dev @testing-library/react @testing-library/dom @testing-library/jest-dom
@@ -48,7 +48,7 @@ npm install --save-dev @testing-library/user-event
 
 ### Initialize Ionic React {/* #initialize-ionic-react */}
 
-Ionic React requires the `setupIonicReact` function to be called before any tests are run. Failing to do so will result in mode-based classes and platform behaviors not being applied to your components.
+Ionic React では、テストを実行する前に、`setupIonicReact`関数を呼び出す必要があります。この手順を怠ると、モードベースのクラスやプラットフォーム特有の動作がコンポーネントに適用されないことになります。
 
 `src/setupTests.ts` に次のコードを追加します。
 

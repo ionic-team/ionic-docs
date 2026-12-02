@@ -3,13 +3,13 @@ title: Updating to v5
 description: 'Ionic 4 から Ionic 5 へのアップデートに伴う API プロパティ、CSS ユーティリティ、依存パッケージの変更を説明します。'
 ---
 
-# Updating from Ionic 4 to 5
+# Ionic 4 から Ionic 5 へのアップデートについて
 
-Migrating an app from Ionic 4 to 5 requires a few updates to the API properties, CSS utilities, and the installed package dependencies.
+Ionic 4 から Ionic 5 へアプリを移行するには、API のプロパティや CSS のユーティリティ、そしてインストールされているパッケージの依存関係をいくつか更新する必要があります。
 
 :::note
 
-This guide assumes that you have already updated your app to the latest version of Ionic 4. Make sure you have followed the [Updating to Ionic 4 Guide](./4-0.mdx) before starting this guide.
+このガイドでは、アプリを Ionic 4 の最新バージョンに更新していることを前提としています。このガイドを開始する前に、[Ionic 4 へのアップデート方法についてのガイド](./4-0.mdx)に従ってください。
 
 :::
 
@@ -21,22 +21,22 @@ Ionic 4 から Ionic 5 への**非互換変更の完全なリスト**につい�
 
 ### Packages and Dependencies {/* #packages-and-dependencies */}
 
-For Angular based projects, you can simply run:
+Angular を使用したプロジェクトの場合、以下のように実行するだけでよいです。
 
 ```shell
 npm install @ionic/angular@v5-lts @ionic/angular-toolkit@4.0.0 --save
 ```
 
-For React projects, you can run:
+React プロジェクトの場合、以下のように実行できます：
 
 ```shell
 npm install @ionic/react@v5-lts @ionic/react-router@v5-lts ionicons@5.5.3
 ```
 
-For Stencil / vanilla JS projects, you can run:
+Stencil や vanilla JS を使ったプロジェクトの場合、以下のように実行できます。
 
 ```shell
 npm i @ionic/core@v5-lts --save
 ```
 
-If you would like a fresh project starter, a new project base can be created from the CLI and an existing app can be migrated over manually.
+新しいスターターを使いたい場合は、CLI でプロジェクトのひな型を作成し、そこへ既存のアプリを手動で移行できます。

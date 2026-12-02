@@ -9,29 +9,29 @@ description: 'タッチ操作対応のスライダーには Swiper.js を推奨�
 
 :::warning[`IonSlides`をお探しですか？]
 
-`IonSlides` was deprecated in v6.0.0 and removed in v7.0.0. We recommend using the Swiper.js library directly. The migration process is detailed below.
+`IonSlides` は v6.0.0 で非推奨となり、v7.0.0 で削除されました。Swiper.js ライブラリを直接使うことを推奨します。以下で移行手順を説明します。
 
 :::
 
-We recommend [Swiper.js](http://swiperjs.com/) if you need a modern touch slider component. This guide will go over how to get Swiper for React set up in your Ionic Framework application. It will also go over any migration information you may need to move from `IonSlides` to the official Swiper React integration.
+モダンなタッチスライダーコンポーネントが必要な場合は、[Swiper.js](http://swiperjs.com/)をおすすめします。このガイドでは、Ionic Framework アプリケーションに Swiper を導入する方法について説明します。また、`IonSlides`から公式の Swiper React インテグレーションに移行する際に必要な情報も説明します。
 
 :::note
 
-Swiper's React component is set to be removed in a future release of Swiper, with [Swiper Element](https://swiperjs.com/element) as the replacement. However, this guide shows how to migrate to the React component because it provides the most stable experience at the time of writing. Notably, React does not have strong support for Web Components yet.
+Swiper の React コンポーネントは、将来のバージョンで廃止される予定です。その代わりに[Swiper Element](https://swiperjs.com/element)が使われることになります。しかし、このガイドでは、React コンポーネントへの移行方法を説明しています。なぜなら、現在のところ、React コンポーネントの方がより安定した動作を提供しているからです。ただし、React にはまだ Web Components に対するサポートが十分にありません。
 
-Using Swiper's React component is **not** required to use Swiper.js with Ionic Framework.
+Ionic Framework で Swiper.js を使用する際、Swiper の React コンポーネントは**必須ではありません**。
 
 :::
 
 ## Getting Started {/* #getting-started */}
 
-First, update to the latest version of Ionic:
+まず、Ionic の最新バージョンにアップデートしてください。
 
 ```shell
 npm install @ionic/react@latest @ionic/react-router@latest
 ```
 
-Once that is done, install the Swiper dependency in your project:
+それが完了したら、プロジェクト内で Swiper の依存関係をインストールしてください。
 
 ```shell
 npm install swiper@latest
@@ -39,15 +39,15 @@ npm install swiper@latest
 
 :::note
 
-Developers using Create React App must use `react-scripts` v5.0.0+ with the latest version of Swiper.
+Create React App を使用している開発者は、Swiper の最新バージョンと共に、`react-scripts`の v5.0.0 以降を使用する必要があります。
 
 :::
 
 ## Swiping with Style {/* #swiping-with-style */}
 
-Next, we need to import the base Swiper styles. We are also going to import the styles that Ionic provides which will let us customize the Swiper styles using the same CSS Variables that we used with `IonSlides`.
+次に、基本的な Swiper のスタイルをインポートする必要があります。また、Ionic が提供するスタイルもインポートします。これにより、`IonSlides`で使用した同じ CSS 変数を使って、Swiper のスタイルをカスタマイズすることができます。
 
-We recommend importing the styles in the component in which Swiper is being used. This ensures that the styles are only loaded when needed:
+Swiper が使用されているコンポーネント内で、スタイルをインポートすることをお勧めします。これにより、スタイルは必要な時にのみ読み込まれるようになります。
 
 ```javascript
 import React from 'react';
@@ -67,13 +67,13 @@ export default Home;
 
 :::note
 
-Importing `@ionic/react/css/ionic-swiper.css` is **not** required to use Swiper.js with Ionic. This files is used for backward-compatibility with the `IonSlides` component and can be safely omitted if you prefer not to use the CSS Variables provided in the stylesheet.
+Ionic で Swiper.js を使うために `@ionic/react/css/ionic-swiper.css` のインポートは**必須ではありません**。このファイルは `IonSlides` コンポーネントとの後方互換性のために用意されています。スタイルシート内の CSS 変数を使わない場合は省略できます。
 
 :::
 
 ### Updating Selectors {/* #updating-selectors */}
 
-Previously, we were able to target `ion-slides` and `ion-slide` to apply any custom styling. The contents of those style blocks remain the same, but we need to update the selectors. Below is a list of selector changes when going from `ion-slides` to Swiper React:
+以前は、`ion-slides`や`ion-slide`をターゲットにして、任意のカスタムスタイルを適用することができました。これらのスタイルブロックの内容は変わりませんが、selector を更新する必要があります。以下は、`ion-slides`から Swiper React に移行する際の selector の変更点です。
 
 | ion-slides Selector | Swiper Selector |
 | ------------------- | --------------- |
@@ -82,9 +82,9 @@ Previously, we were able to target `ion-slides` and `ion-slide` to apply any cus
 
 ### Pre-processors (optional) {/* #pre-processors-optional */}
 
-For developers using SCSS or Less styles, Swiper also provides imports for those files.
+SCSS や Less スタイルシートを使用している開発者にとって、Swiper では、これらのファイルを利用できるようにするための機能も提供されています。
 
-For Less styles, replace `css` with `less` in the Swiper import path:
+「Less」スタイルについては、Swiper のインポートパスにおいて、`css`を`less`に置き換えてください。
 
 ```javascript
 import React from 'react';
@@ -102,7 +102,7 @@ const Home: React.FC = () => {
 export default Home;
 ```
 
-For SCSS styles replace `css` with `scss` in the Swiper import path:
+SCSS スタイルの場合、Swiper のインポートパスにおいて、`css`を`scss`に置き換えてください。
 
 ```javascript
 import React from 'react';
@@ -122,9 +122,9 @@ export default Home;
 
 ## Using Components {/* #using-components */}
 
-Swiper exports two components: `Swiper` and `SwiperSlide`. The `Swiper` component is the equivalent of `IonSlides`, and `SwiperSlide` is the equivalent of `IonSlide`.
+Swiper は、2 つのコンポーネントを提供しています。それは、`Swiper`と`SwiperSlide`です。`Swiper`コンポーネントは、`IonSlides`に相当し、`SwiperSlide`は`IonSlide`に相当します。
 
-These components are imported from `swiper/react`:
+これらのコンポーネントは、`swiper/react`からインポートされています。
 
 ```tsx
 import React from 'react';
@@ -152,11 +152,11 @@ export default Home;
 
 ## Using Modules {/* #using-modules */}
 
-By default, Swiper for React does not import any additional modules. To use modules such as Navigation or Pagination, you need to import them first.
+デフォルトでは、Swiper for React は、どのモジュールも自動的にインポートしません。Navigation や Pagination などのモジュールを使用する場合は、それらを先にインポートする必要があります。
 
-`IonSlides` automatically included the Pagination, Scrollbar, Autoplay, Keyboard, and Zoom modules. This part of the guide will show you how to install these modules.
+`IonSlides` には Pagination、Scrollbar、Autoplay、Keyboard、Zoom モジュールが自動で含まれていました。ここではこれらのモジュールのインストール方法を説明します。
 
-To begin, we need to import the modules and their corresponding CSS files from the `swiper` package:
+まず、`swiper`パッケージから、各モジュールおよびそれに対応する CSS ファイルをインポートする必要があります。
 
 ```tsx
 import React from 'react';
@@ -188,7 +188,7 @@ const Home: React.FC = () => {
 export default Home;
 ```
 
-From here, we need to provide these modules to Swiper by using the `modules` property on the `Swiper` component:
+ここからは、`Swiper`コンポーネントの`modules`プロパティを使って、これらのモジュールを Swiper に提供する必要があります。
 
 ```tsx
 import React from 'react';
@@ -220,7 +220,7 @@ const Home: React.FC = () => {
 export default Home;
 ```
 
-Finally, we can turn these features on by using the appropriate properties:
+最後に、適切なプロパティを使うことで、これらの機能を有効にすることができます。
 
 ```tsx
 import React from 'react';
@@ -267,11 +267,11 @@ export default Home;
 
 ## The IonicSlides Module {/* #the-ionicslides-module */}
 
-With `IonSlides`, Ionic automatically customized dozens of Swiper properties. This resulted in an experience that felt smooth when swiping on mobile devices. We recommend using the `IonicSlides` module to ensure that these properties are also set when using Swiper directly. However, using this module is **not** required to use Swiper.js in Ionic.
+`IonSlides` では、Ionic が Swiper の多数のプロパティを自動的に調整し、モバイルデバイスで滑らかにスワイプできるようにしていました。Swiper を直接使用する場合もこれらのプロパティを設定するには、`IonicSlides` モジュールを推奨します。ただし、Ionic で Swiper.js を使うためにこのモジュールは**必須ではありません**。
 
-It is recommended to review the [properties](https://github.com/ionic-team/ionic-framework/blob/main/core/src/components/slides/IonicSlides.ts) set by `IonicSlides` and determine which ones you would like to customize.
+`IonicSlides`によって設定される[プロパティ](https://github.com/ionic-team/ionic-framework/blob/main/core/src/components/slides/IonicSlides.ts)を確認し、どのプロパティをカスタマイズしたいかを決めておくことが推奨されます。
 
-We can install the `IonicSlides` module by importing it from `@ionic/react` and passing it in as the last item in the `modules` array:
+`IonicSlides`モジュールをインストールするには、`@ionic/react`からそのモジュールをインポートし、`modules`配列の最後の要素として指定します。
 
 ```tsx
 import React from 'react';
@@ -312,15 +312,15 @@ export default Home;
 
 :::note
 
-The `IonicSlides` module must be the last module in the array. This will let it automatically customize the settings of modules such as Pagination, Scrollbar, Zoom, and more.
+`IonicSlides`モジュールは、配列の最後に置かれる必要があります。これにより、Pagination、Scrollbar、Zoom など、他のモジュールの設定を自動的にカスタマイズすることができます。
 
 :::
 
 ## Properties {/* #properties */}
 
-Swiper options are provided as props directly on the `<Swiper>` component rather than via the `options` object in `IonSlides`.
+Swiper のオプションは `IonSlides` の `options` オブジェクトを介さず、`<Swiper>` コンポーネントに props として直接渡します。
 
-Let's say in an app with `IonSlides` we had the `slidesPerView` and `loop` options set:
+例えば、`IonSlides`を使用しているアプリにおいて、`slidesPerView`や`loop`のオプションが設定されているとします。
 
 ```tsx
 const MyComponent: React.FC = () => {
@@ -339,7 +339,7 @@ const MyComponent: React.FC = () => {
 };
 ```
 
-To migrate, we would move these options out of the `options` object and onto the `<Swiper>` component directly as properties:
+移行するためには、これらのオプションを`options`オブジェクトから直接`<Swiper>`コンポーネントのプロパティに移す必要があります。
 
 ```tsx
 const MyComponent: React.FC = () => {
@@ -353,14 +353,14 @@ const MyComponent: React.FC = () => {
 };
 ```
 
-Below is a full list of property changes when going from `IonSlides` to Swiper React:
+以下は、`IonSlides`から Swiper React へ変更する際に行われるプロパティの変更点の全リストです。
 
 | Name | Notes |
 | --- | --- |
-| options | Set each option as a property directly on the `<Swiper>` component. |
-| mode | For different styles based upon the mode, you can target the slides with `.ios .swiper` or `.md .swiper` in your CSS. |
-| pager | Use the `pagination` property instead. Requires installation of the Pagination module. |
-| scrollbar | You can continue to use the `scrollbar` property, just be sure to install the Scrollbar module first. |
+| options | 各オプションを、`<Swiper>`コンポーネント上のプロパティとして直接設定してください。 |
+| mode | モードに応じて、異なるスタイルを適用するために、CSS で`.ios .swiper`や`.md .swiper`を使ってスライドを指定することができます。 |
+| pager | 代わりに、`pagination`プロパティを使用してください。この場合、Pagination モジュールをインストールする必要があります。 |
+| scrollbar | `scrollbar`プロパティを引き続き使用することは可能ですが、必ず先に Scrollbar モジュールをインストールしてください。 |
 
 :::note
 
@@ -370,9 +370,9 @@ Swiper React で使用可能なすべてのプロパティは、[Swiper React �
 
 ## Events {/* #events */}
 
-Since the `Swiper` component is not provided by Ionic Framework, event names will not have an `onIonSlide` prefix to them.
+`Swiper`コンポーネントは Ionic Framework によって提供されていないため、イベントの名前には`onIonSlide`というプレフィックスは付きません。
 
-Let's say in an app with `IonSlides` we used the `onIonSlideDidChange` event:
+例えば、`IonSlides`を使っているアプリで、`onIonSlideDidChange`イベントを使用したとします。
 
 ```tsx
 const MyComponent: React.FC = () => {
@@ -386,7 +386,7 @@ const MyComponent: React.FC = () => {
 };
 ```
 
-To migrate, we would change the name of the event to `onSlideChange`:
+移行するためには、そのイベントの名前を`onSlideChange`に変更する必要があります。
 
 ```tsx
 const MyComponent: React.FC = () => {
@@ -400,7 +400,7 @@ const MyComponent: React.FC = () => {
 };
 ```
 
-Below is a full list of event name changes when going from `IonSlides` to Swiper React:
+以下は、`IonSlides`から Swiper React へ変更する際に発生するイベント名の変更点の一覧です。
 
 | IonSlides Event             | Swiper Event                   |
 | --------------------------- | ------------------------------ |
@@ -429,9 +429,9 @@ Swiper で使用可能なすべてのイベントは、[Swiper API のイベン�
 
 ## Methods {/* #methods */}
 
-Most methods have been removed in favor of accessing the `Swiper` props directly.
+ほとんどのメソッドは削除され、`Swiper` の props に直接アクセスするようになりました。
 
-Accessing these properties can be tricky as you want to access the properties on the Swiper instance itself, not your React component. To do this, we recommend getting a reference to the `Swiper` instance via `onSwiper`:
+これらのプロパティにアクセスするのは少し複雑です。なぜなら、React コンポーネントではなく、Swiper インスタンス自体のプロパティにアクセスしたいからです。そのためには、`onSwiper`を通じて`Swiper`インスタンスへの参照を取得することをお勧めします。
 
 ```tsx
 import React, { useState } from 'react';
@@ -452,27 +452,27 @@ const Home: React.FC = () => {
 export default Home;
 ```
 
-From here, if you wanted to access a property on the Swiper instance you would access `swiperInstance`. For example, if you wanted to check the `isBeginning` property, you could do: `swiperInstance.isBeginning`. Make sure `swiperInstance` is defined first though!
+ここから、Swiper インスタンス上のプロパティにアクセスしたい場合は、`swiperInstance`を使います。例えば、`isBeginning`というプロパティをチェックしたい場合は、`swiperInstance.isBeginning`とします。ただし、`swiperInstance`がまず定義されていることを確認してください。
 
-Below is a full list of method changes when going from `IonSlides` to Swiper React:
+以下は、`IonSlides`から Swiper React へ移行する際に行われるメソッドの変更点の全リストです。
 
-| IonSlides Method     | Notes                                                                                |
-| -------------------- | ------------------------------------------------------------------------------------ |
-| `getActiveIndex()`   | Use the `activeIndex` property instead.                                              |
-| `getPreviousIndex()` | Use the `previousIndex` property instead.                                            |
-| `getSwiper()`        | Get a reference to the Swiper instance using `onSwiper`. See example above.          |
-| `isBeginning()`      | Use the `isBeginning` property instead.                                              |
-| `isEnd()`            | Use the `isEnd` property instead.                                                    |
-| `length()`           | Use the `slides` property instead. (i.e swiperRef.slides.length)                     |
-| `lockSwipeToNext()`  | Use the `allowSlidesNext` property instead.                                          |
-| `lockSwipeToPrev()`  | Use the `allowSlidePrev` property instead.                                           |
-| `lockSwipes()`       | Use the `allowSlideNext`, `allowSlidePrev`, and `allowTouchMove` properties instead. |
-| `startAutoplay()`    | Use the `autoplay` property instead.                                                 |
-| `stopAutoplay()`     | Use the `autoplay` property instead.                                                 |
+| IonSlides Method | Notes |
+| --- | --- |
+| `getActiveIndex()` | 代わりに、`activeIndex`プロパティを使用してください。 |
+| `getPreviousIndex()` | 代わりに、`previousIndex`プロパティを使用してください。 |
+| `getSwiper()` | `onSwiper`を使って、Swiper インスタンスへの参照を取得できます。上記の例を参照してください。 |
+| `isBeginning()` | 代わりに、`isBeginning`プロパティを使用してください。 |
+| `isEnd()` | 代わりに、`isEnd`プロパティを使用してください。 |
+| `length()` | 代わりに、`slides`プロパティを使用してください。（つまり、swiperRef.slides.length） |
+| `lockSwipeToNext()` | 代わりに、`allowSlidesNext`プロパティを使用してください。 |
+| `lockSwipeToPrev()` | 代わりに、`allowSlidePrev`プロパティを使用してください。 |
+| `lockSwipes()` | 代わりに、`allowSlideNext`、`allowSlidePrev`、`allowTouchMove`というプロパティを使用してください。 |
+| `startAutoplay()` | 代わりに、`autoplay`プロパティを使用してください。 |
+| `stopAutoplay()` | 代わりに、`autoplay`プロパティを使用してください。 |
 
 ## Effects {/* #effects */}
 
-If you are using effects such as Cube or Fade, you can install them just like we did with the other modules. In this example, we will use the fade effect. To start, we will import `EffectFade` from `swiper` and provide it in the `modules` array:
+Cube や Fade といったエフェクトを使用する場合は、他のモジュールと同様に、それらをインストールすることができます。この例では、Fade エフェクトを使用します。まず、`EffectFade`を`swiper`からインポートし、`modules`配列に登録します。
 
 ```tsx
 import React from 'react';
@@ -499,7 +499,7 @@ const Home: React.FC = () => {
 export default Home;
 ```
 
-Next, we need to import the stylesheet associated with the effect:
+次に、そのエフェクトに関連するスタイルシートをインポートする必要があります。
 
 ```tsx
 import React from 'react';
@@ -527,7 +527,7 @@ const Home: React.FC = () => {
 export default Home;
 ```
 
-After that, we can activate it by setting the `effect` property on `swiper` to `"fade"`:
+その後、`swiper`の`effect`プロパティを `"fade"`に設定することで、その機能を有効にできます。
 
 ```tsx
 import React from 'react';
@@ -563,22 +563,22 @@ Swiper のエフェクトに関する詳細については、[Swiper React の�
 
 ## Wrap Up {/* #wrap-up */}
 
-Now that you have Swiper installed, there is a whole set of new Swiper features for you to enjoy. We recommend starting with the [Swiper React Introduction](https://swiperjs.com/react) and then referencing [the Swiper API docs](https://swiperjs.com/swiper-api).
+Swiper がインストールされたら、新しい機能がたくさん利用できます。まずは[Swiper React の紹介](https://swiperjs.com/react)を読んでみて、その後で[Swiper API のドキュメント](https://swiperjs.com/swiper-api)も確認してみてください。
 
 ## FAQ {/* #faq */}
 
-### Where can I find an example of this migration? {/* #where-can-i-find-an-example-of-this-migration */}
+### この移行の実装例はどこで確認できますか？ {/* #where-can-i-find-an-example-of-this-migration */}
 
-You can find a sample app with `ion-slides` and the equivalent Swiper usage at https://github.com/ionic-team/slides-migration-samples.
+`ion-slides` を使ったサンプルアプリと、同じ動作を Swiper で実装した例はこちらで確認できます: https://github.com/ionic-team/slides-migration-samples.
 
-### Where can I get help with this migration? {/* #where-can-i-get-help-with-this-migration */}
+### この移行に関して、どこで助けを得ることができますか？ {/* #where-can-i-get-help-with-this-migration */}
 
-If you are running into issues with the migration, please create a post on the [Ionic Forum](https://forum.ionicframework.com/).
+もし、移行に何か問題が発生している場合は、[Ionic Forum](https://forum.ionicframework.com/)に投稿してください。
 
-### Where do I file bug reports? {/* #where-do-i-file-bug-reports */}
+### バグ報告はどこに提出すればよいですか？ {/* #where-do-i-file-bug-reports */}
 
 問題を提出する前に、まず[Swiper Discussion Board](https://github.com/nolimits4web/swiper/discussions)または[Ionic Forum](https://forum.ionicframework.com)に投稿して、コミュニティで問題が解決できるか確認することを検討してください。
 
-Swiper ライブラリに問題が発生している場合、新しいバグは[Swiper のイシュートラッカー](https://github.com/nolimits4web/swiper/issues)に報告してください。
+Swiper ライブラリに問題が発生している場合、新しいバグは[Swiper の Issue tracker](https://github.com/nolimits4web/swiper/issues)に報告してください。
 
-`IonicSlides`モジュールに問題が発生している場合、新しいバグは[Ionic Framework のイシュートラッカー](https://github.com/ionic-team/ionic-framework/issues)に報告してください。
+`IonicSlides`モジュールに問題が発生している場合、新しいバグは[Ionic Framework の Issue tracker](https://github.com/ionic-team/ionic-framework/issues)に報告してください。

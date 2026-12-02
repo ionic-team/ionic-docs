@@ -38,9 +38,9 @@ import Toggle from '@site/static/usage/v9/accordion/toggle/index.mdx';
 
 :::caution
 
-[Input](./input.mdx) や [Textarea](./textarea.mdx) などの他のコンポーネントが発する `ionChange` イベントのほとんどはバブル化されます。その結果、アコーディオンの中で関連コンポーネントが使用されている場合、これらのイベントはバブルアップし、アコーディオングループの `ionChange` リスナーを発火させます。
+[Input](./input.mdx) や [Textarea](./textarea.mdx) などが発行する `ionChange` イベントの多くはバブリングします。そのため、Accordion 内でこれらのコンポーネントを使うと、そのイベントでも Accordion Group の `ionChange` リスナーが呼び出されます。
 
-アコーディオンの内部で `ionChange` を発する他のコンポーネントを使用する場合は、アコーディオングループの `ionChange` コールバックに、コールバックに渡されたイベントの `target` キーをチェックさせ、`ionChange` がアコーディオングループからのものであり、子孫からのものでないことを確認することをお勧めします。
+Accordion 内で `ionChange` を発行する他のコンポーネントを使う場合は、Accordion Group の `ionChange` コールバックでイベントの `target` を確認し、その `ionChange` が Accordion Group 自身のイベントか、子孫のイベントかを判別することを推奨します。
 
 :::
 
@@ -60,7 +60,7 @@ import Multiple from '@site/static/usage/v9/accordion/multiple/index.mdx';
 
 ## アコーディオンの無効化 {/* #disabling-accordions */}
 
-### アコーディオンを無効にする {/* #individual-accordion */}
+### 個別の Accordion {/* #individual-accordion */}
 
 個々のアコーディオンは、`ion-accordion` の `disabled` プロパティで無効にできます。
 
@@ -68,7 +68,7 @@ import DisableIndividual from '@site/static/usage/v9/accordion/disable/individua
 
 <DisableIndividual />
 
-### アコーディオングループ {/* #accordion-group */}
+### Accordion Group {/* #accordion-group */}
 
 アコーディオングループは、`ion-accordion-group` の `disabled` プロパティで無効にすることができます。
 
@@ -76,9 +76,9 @@ import DisableGroup from '@site/static/usage/v9/accordion/disable/group/index.md
 
 <DisableGroup />
 
-## 読み込み可能なアコーディオン {/* #readonly-accordions */}
+## 読み取り専用の Accordion {/* #readonly-accordions */}
 
-### アコーディオンを無効にする {/* #individual-accordion-1 */}
+### 個別の Accordion {/* #individual-accordion-1 */}
 
 個々のアコーディオンは、`ion-accordion` の `readonly` プロパティで無効にできます。
 
@@ -86,7 +86,7 @@ import ReadonlyIndividual from '@site/static/usage/v9/accordion/readonly/individ
 
 <ReadonlyIndividual />
 
-### アコーディオングループ {/* #accordion-group-1 */}
+### Accordion Group {/* #accordion-group-1 */}
 
 アコーディオングループは、`ion-accordion-group` の `readonly` プロパティで無効にできます。
 
@@ -100,7 +100,7 @@ import ReadonlyGroup from '@site/static/usage/v9/accordion/readonly/group/index.
 
 `header` slotは、アコーディオンを展開または折りたたむためのトグルとして使用されます。アクセシビリティとテーマ機能を利用するために、ここでは `ion-item` を使用することをお勧めします。
 
-`header`スロットで`ion-item`を使用する場合、`ion-item`の`button`プロパティは`true`に、`detail`プロパティは`false`に設定されます。さらに、`ion-item`にはトグルアイコンも自動的に追加されます。このアイコンはアコーディオンを展開または折りたたむ際に自動的に回転します。詳細については、[アイコンのカスタマイズ](#icons)を参照してください。
+`header` slot で`ion-item`を使用する場合、`ion-item`の`button`プロパティは`true`に、`detail`プロパティは`false`に設定されます。さらに、`ion-item`にはトグルアイコンも自動的に追加されます。このアイコンはアコーディオンを展開または折りたたむ際に自動的に回転します。詳細については、[アイコンのカスタマイズ](#icons)を参照してください。
 
 ### コンテンツ {/* #content */}
 
@@ -112,7 +112,7 @@ import ReadonlyGroup from '@site/static/usage/v9/accordion/readonly/group/index.
 
 組み込みの拡張スタイルには、`compact` と `inset` の 2 種類があります。この拡張スタイルは `ion-accordion-group` の `expand` プロパティによって設定されます。
 
-`expand="inset"` の場合、アコーディオングループにはborder radiusが与えられます。 `md` モードでは、アコーディオン全体を開くと下に移動します。
+`expand="inset"` の場合、Accordion Group の角が丸くなります。`md` モードでは、Accordion を開くと全体が下に移動します。
 
 import ExpansionStyles from '@site/static/usage/v9/accordion/customization/expansion-styles/index.mdx';
 
@@ -129,7 +129,7 @@ import ExpansionStyles from '@site/static/usage/v9/accordion/customization/expan
 | `.accordion-collapsing` | アコーディオンがアクティブに折りたたまれているときに適用されます。 |
 | `.accordion-collapsed`  | アコーディオンが完全に折りたたまれているときに適用されます。       |
 
-アコーディオンの特定の部分をターゲットにする必要がある場合、要素を直接ターゲットにすることをお勧めします。例えば、アコーディオンが展開されたときに `header` slot の ion-item をカスタマイズしたい場合、以下のセレクタを使用することができます。
+アコーディオンの特定の部分をターゲットにする必要がある場合、要素を直接ターゲットにすることをお勧めします。例えば、アコーディオンが展開されたときに header slot の ion-item をカスタマイズしたい場合、以下の selector を使用することができます。
 
 ```css
 ion-accordion.accordion-expanding ion-item[slot='header'],
@@ -144,7 +144,7 @@ import AdvancedExpansionStyles from '@site/static/usage/v9/accordion/customizati
 
 ### アイコン {/* #icons */}
 
-`header` slot に `ion-item` を使用する場合、自動的に `ion-icon` が追加されます。使用するアイコンの種類は `toggleIcon` プロパティで制御でき、追加するスロットも `toggleIconSlot` プロパティで制御することができます。
+`header` slot に `ion-item` を使用する場合、自動的に `ion-icon` が追加されます。使用するアイコンの種類は `toggleIcon` プロパティで制御でき、追加する slot も `toggleIconSlot` プロパティで制御することができます。
 
 アイコンを自分で管理したい場合や、`ion-icon` 以外のアイコンを使用したい場合は、icon 要素に `ion-accordion-toggle-icon` クラスを追加することができます。
 
@@ -156,7 +156,7 @@ import Icons from '@site/static/usage/v9/accordion/customization/icons/index.mdx
 
 ### テーマ {/* #theming */}
 
-`ion-accordion` はヘッダーとコンテンツ要素を囲むシェルとして機能するので、アコーディオンを簡単に好きなようにテーマ化することができます。ヘッダーのテーマは、スロットの `ion-item` をターゲットにすることで行うことができます。 `ion-item` を使用しているので、 [ion-item CSS Variables](./item.mdx#css-custom-properties) と [ion-item Shadow Parts](./item.mdx#css-shadow-parts) にもすべてアクセスすることができます。コンテンツのテイムも、`content` slotにある要素をターゲットにすることで簡単に実現できます。
+`ion-accordion` はヘッダーとコンテンツ要素を囲むシェルとして機能するので、アコーディオンを簡単に好きなようにテーマ化することができます。ヘッダーのテーマは、slot の `ion-item` をターゲットにすることで行うことができます。 `ion-item` を使用しているので、 [ion-item CSS Variables](./item.mdx#css-custom-properties) と [ion-item Shadow Parts](./item.mdx#css-shadow-parts) にもすべてアクセスすることができます。コンテンツのテイムも、`content` slotにある要素をターゲットにすることで簡単に実現できます。
 
 import Theming from '@site/static/usage/v9/accordion/customization/theming/index.mdx';
 
@@ -166,7 +166,7 @@ import Theming from '@site/static/usage/v9/accordion/customization/theming/index
 
 ### アニメーション {/* #animations */}
 
-デフォルトでは、アコーディオン・アイテムを展開したり折りたたんだりする際にアニメーションが有効になります。アニメーションは `prefers-reduced-motion` メディアクエリがサポートされ、`reduce` に設定されると自動的に無効化されます。対応していないブラウザでは、Ionic Frameworkアプリで `animated` を設定することで、アニメーションを無効にすることができます。
+デフォルトでは、アコーディオン・アイテムを展開したり折りたたんだりする際にアニメーションが有効になります。アニメーションは `prefers-reduced-motion` media query がサポートされ、`reduce` に設定されると自動的に無効化されます。対応していないブラウザでは、Ionic Frameworkアプリで `animated` を設定することで、アニメーションを無効にすることができます。
 
 import AccessibilityAnimations from '@site/static/usage/v9/accordion/accessibility/animations/index.mdx';
 
@@ -178,13 +178,13 @@ import AccessibilityAnimations from '@site/static/usage/v9/accordion/accessibili
 
 | Key | Description |
 | --- | --- |
-| <kbd>Space</kbd> or <kbd>Enter</kbd> | When focus is on the accordion header, the accordion will collapse or expand depending on the state of the component. |
-| <kbd>Tab</kbd> | Moves focus to the next focusable element. |
-| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus to the previous focusable element. |
-| <kbd>Down Arrow</kbd> | - When focus is on an accordion header, moves focus to the next accordion header. <br />- When focus is on the last accordion header, moves focus to the first accordion header. |
-| <kbd>Up Arrow</kbd> | - When focus is on an accordion header, moves focus to the previous accordion header. <br />- When focus is on the first accordion header, moves focus to the last accordion header. |
-| <kbd>Home</kbd> | When focus is on an accordion header, moves focus to the first accordion header. |
-| <kbd>End</kbd> | When focus is on an accordion header, moves focus to the last accordion header. |
+| <kbd>Space</kbd> または <kbd>Enter</kbd> | ヘッダーにフォーカスがあるときに押すと、現在の状態に応じてアコーディオンを折りたたむか展開します。 |
+| <kbd>Tab</kbd> | 次のフォーカス可能な要素にフォーカスを移します。 |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd> | 前のフォーカス可能な要素にフォーカスを移します。 |
+| <kbd>Down Arrow</kbd> | - アコーディオンのヘッダーにフォーカスがあるとき、次のヘッダーに移動します。<br />- 最後のヘッダーにいる場合は最初のヘッダーに移動します。 |
+| <kbd>Up Arrow</kbd> | - アコーディオンのヘッダーにフォーカスがあるとき、前のヘッダーに移動します。<br />- 最初のヘッダーにいる場合は最後のヘッダーに移動します。 |
+| <kbd>Home</kbd> | アコーディオンのヘッダーにフォーカスがあるとき、最初のヘッダーに移動します。 |
+| <kbd>End</kbd> | アコーディオンのヘッダーにフォーカスがあるとき、最後のヘッダーに移動します。 |
 
 ## パフォーマンス {/* #performance */}
 
@@ -200,15 +200,15 @@ import AccessibilityAnimations from '@site/static/usage/v9/accordion/accessibili
 
 3. これらの解決方法を選択できない場合、開発者は [ion-accordion-group](./accordion-group.mdx) の `animated` プロパティを使用してアニメーションを完全に無効にすることを検討することができます。
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -216,7 +216,7 @@ import AccessibilityAnimations from '@site/static/usage/v9/accordion/accessibili
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

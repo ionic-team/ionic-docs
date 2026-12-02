@@ -35,7 +35,7 @@ const BASE_URL = '/docs';
 module.exports = {
   title: 'Ionic Framework',
   tagline:
-    'Ionicは、ウェブ開発者のためのアプリプラットフォームです。1つの共有コードベースとオープンなWeb標準を使用して、素晴らしいモバイル、Web、デスクトップアプリケーションのすべてを構築できます。',
+    'Ionic は Web 開発者のためのアプリプラットフォームです。1 つのコードベースとオープンな Web 標準を使って、魅力的なモバイルアプリと Web アプリを構築できます。',
   url: 'https://ionicframework.jp',
   baseUrl: `${BASE_URL}/`,
   i18n: {

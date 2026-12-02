@@ -1,6 +1,6 @@
 ---
 title: 'ion-tabs'
-description: 'Tabsは、タブベースのナビゲーションを実装するためのトップレベルのコンポーネントです。イオンタブはスタイリングを持たず、ネイティブアプリのように動作するナビゲーションのルーター出口として機能します。'
+description: 'Tabs はタブナビゲーションを実装するトップレベルのコンポーネントです。ion-tabs 自体にスタイルはなく、ネイティブアプリのように画面を切り替える router outlet として機能します。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/tabs/props.mdx';
@@ -20,11 +20,11 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 タブは、タブベースのナビゲーションを実装するためのトップレベルのナビゲーションコンポーネントです。 このコンポーネントは、個々の[Tab](./tab.mdx)コンポーネントのコンテナである。
 
-`ion-tabs` コンポーネントはスタイルを持たず、ナビゲーションを処理するためのルータアウトレットとして動作します。また、UI フィードバックやタブを切り替えるための機構は提供しない。タブを切り替えるには、`ion-tabs` の直接の子として `ion-tab-bar` を用意しなければなりません。
+`ion-tabs` コンポーネントはスタイルを持たず、ナビゲーションを処理するための router outlet として動作します。また、UI フィードバックやタブを切り替えるための機構は提供しない。タブを切り替えるには、`ion-tabs` の直接の子として `ion-tab-bar` を用意しなければなりません。
 
-`ion-tabs` と `ion-tab-bar` はどちらもスタンドアロンな要素として利用することができます。これらは互いに依存せずに動作しますが、通常は、ネイティブアプリのように動作するタブベースのナビゲーションを実装するために一緒に使用します。
+`ion-tabs` と `ion-tab-bar` はどちらも standalone な要素として利用することができます。これらは互いに依存せずに動作しますが、通常は、ネイティブアプリのように動作するタブベースのナビゲーションを実装するために一緒に使用します。
 
-`ion-tab-bar` は、`ion-tabs` コンポーネントの適切な場所に投影するために、スロットを定義する必要があります。
+`ion-tab-bar` を `ion-tabs` 内の適切な位置に表示するには、タブバーに slot を指定する必要があります。
 
 ## Basic Usage {/* #basic-usage */}
 
@@ -36,7 +36,7 @@ import Basic from '@site/static/usage/v9/tabs/basic/index.mdx';
 
 ## ルーターとの併用 {/* #usage-with-router */}
 
-タブをIonicルーターで使用すると、タブベースのナビゲーションを実装できます。タブバーとアクティブタブはURLに基づいて自動的に解決されます。これはタブナビゲーションの最も一般的なパターンです。
+タブを Ionic router で使用すると、タブベースのナビゲーションを実装できます。タブバーとアクティブタブはURLに基づいて自動的に解決されます。これはタブナビゲーションの最も一般的なパターンです。
 
 import Router from '@site/static/usage/v9/tabs/router/index.mdx';
 
@@ -69,15 +69,15 @@ interface TabsCustomEvent extends CustomEvent {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -85,7 +85,7 @@ interface TabsCustomEvent extends CustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

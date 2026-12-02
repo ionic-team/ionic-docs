@@ -14,8 +14,8 @@ import TabItem from '@theme/TabItem';
 
 Ionic は、[Input](../api/input.mdx)、[Searchbar](../api/searchbar.mdx)、[Textarea](../api/textarea.mdx)などのコンポーネントに`setFocus` API を提供し、開発者が要素に手動でフォーカスを設定できるようにします。この API は`autofocus`属性の代わりに使用し、以下のタイミングで呼び出す必要があります：
 
-- ルーティングアプリケーションでページが入力されたときの`ionViewDidEnter`ライフサイクルイベント。
-- オーバーレイが表示されたときのオーバーレイの`didPresent`ライフサイクルイベント。
+- ルーティングアプリケーションでページが入力されたときの`ionViewDidEnter` lifecycle event。
+- オーバーレイが表示されたときのオーバーレイの`didPresent` lifecycle event。
 - アプリケーションが読み込まれたときのバニラ JavaScript アプリケーションの`appload`イベント。
 - ユーザーのジェスチャーやインタラクションの結果。
 
@@ -40,7 +40,7 @@ import Basic from '@site/static/usage/v9/input/set-focus/index.mdx';
 
 ### ルーティング {/* #routing */}
 
-開発者は、`ionViewDidEnter`ライフサイクルイベントを使用して、ページが入力されたときに要素にフォーカスを設定できます。
+開発者は、`ionViewDidEnter` lifecycle event を使用して、ページが入力されたときに要素にフォーカスを設定できます。
 
 ````mdx-code-block
 <Tabs
@@ -128,7 +128,7 @@ onIonViewDidEnter(() => {
 
 ### オーバーレイ {/* #overlays */}
 
-開発者は、`didPresent`ライフサイクルイベントを使用して、オーバーレイが表示されたときに要素にフォーカスを設定できます。
+開発者は、`didPresent` lifecycle event を使用して、オーバーレイが表示されたときに要素にフォーカスを設定できます。
 
 ````mdx-code-block
 <Tabs

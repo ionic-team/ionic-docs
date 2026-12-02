@@ -80,7 +80,7 @@ Ionic Framework では、[ISO 8601 datetime format](https://www.w3.org/TR/NOTE-d
 | タイムゾーンオフセット | `YYYY-MM-DDTHH:mm:ssTZD` | `1994-12-15T13:47:20+05:00` |
 | 時と分                 | `HH:mm`                  | `13:47`                     |
 
-年は常に 4 桁、ミリ秒は（指定する場合）常に 3 桁、その他は常に 2 桁であることに注意してください。 そのため、1 月を表す数字には `01` のように必ず先頭にゼロが付きます。 また、時刻は常に 24 時間表示で、 12 時間表示の時計では「00」は「午前 12 時」、「13」は「午後 1 時」、「23」は「午後 11 時」を意味します。
+年は常に 4 桁、ミリ秒（指定する場合）は 3 桁、それ以外は 2 桁です。そのため、1 月は `01` のように先頭にゼロを付けます。時刻は 24 時間表記です。12 時間表記では `00` は `12am`、`13` は `1pm`、`23` は `11pm` に対応します。
 
 :::note
 
@@ -92,7 +92,7 @@ Ionic Framework では、[ISO 8601 datetime format](https://www.w3.org/TR/NOTE-d
 
 <Basic />
 
-## 日付ボタンと使う {/* #usage-with-datetime-button */}
+## Datetime Button と使う {/* #usage-with-datetime-button */}
 
 モーダルやポップオーバーなどのオーバーレイで日付時刻を表示する必要がある場合は、 [ion-datetime-button](./datetime-button.mdx) を使用することをお勧めします。スペースに制約がある場合は、 `ion-datetime-button` を使用する必要があります。このコンポーネントは、現在の日付と時刻の値を表示するボタンを表示します。ボタンがタップされると、日付と時刻のピッカーがオーバーレイで表示されます。
 
@@ -100,7 +100,7 @@ Ionic Framework では、[ISO 8601 datetime format](https://www.w3.org/TR/NOTE-d
 
 すでに datetime が作成された後にプログラムで`value`が更新されると、datetime は自動的に新しい日付にジャンプします。しかし、ユーザーが datetime を操作しているときに、この方法で`value`を更新することは避けることをお勧めします。例えば、datetime の`value`が非同期処理で読み込まれる場合、値の更新が終わるまで CSS で datetime を非表示にすることをお勧めします。
 
-## 日付コンテナ {/* #date-constraints */}
+## 選択できる日付の制限 {/* #date-constraints */}
 
 ### 日付の最小値と最大値 {/* #max-and-min-dates */}
 
@@ -120,7 +120,7 @@ Ionic Framework では、[ISO 8601 datetime format](https://www.w3.org/TR/NOTE-d
 
 ### 高度な日付制限 {/* #advanced-date-constraints */}
 
-`isDateEnabled` プロパティを使用すると、開発者は `ion-datetime` をカスタマイズして、ISO 8601 の日付文字列を使用し、特定の日、日付の範囲、週末、または任意のカスタムルールを無効にできます。 `isDateEnabled` プロパティは、日付が有効かどうかを示すブール値を返す関数を受け付けます。この関数は、表示されている各日付と、その前月および翌月の日付に対して呼び出されます。カスタム実装では、画面のカクつきを避けるためにパフォーマンスを最適化する必要があります。
+`isDateEnabled` プロパティを使用すると、開発者は `ion-datetime` をカスタマイズして、ISO 8601 の日付文字列を使用し、特定の日、日付の範囲、週末、または任意のカスタムルールを無効にできます。 `isDateEnabled` プロパティは、日付が有効かどうかを示す boolean 値を返す関数を受け付けます。この関数は、表示されている各日付と、その前月および翌月の日付に対して呼び出されます。カスタム実装では、画面のカクつきを避けるためにパフォーマンスを最適化する必要があります。
 
 次の例では、週末の日付をすべて無効にする方法を示しています。より高度な日付操作を行うには、 `date-fns` のような日付ユーティリティを使用することをお勧めします。
 
@@ -150,12 +150,12 @@ Ionic Framework では、[Intl.DatetimeFormat](https://developer.mozilla.org/en-
 
 時間サイクルには 4 つのタイプがあります。
 
-| 時間サイクルの種類 | 説明                                                                           |
-| ------------------ | ------------------------------------------------------------------------------ |
-| `'h12'`            | 1〜12 を使用する時間方式。パターンの `h` に対応し、午前 12:00 から始まります。 |
-| `'h23'`            | 0〜23 を使用する時間方式。パターンの `H` に対応し、0:00 から始まります。       |
-| `'h11'`            | 0〜11 を使用する時間方式。パターンの `K` に対応し、午前 0:00 から始まります。  |
-| `'h24'`            | 1〜24 を使用する時間方式。パターンの `k` に対応し、24:00 から始まります。      |
+| 時間サイクルの種類 | 説明                                                                                   |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `'h12'`            | 1〜12 を使う 12 時間表記。パターンでは 'h' に対応し、午前 0 時を 12:00 am と表します。 |
+| `'h23'`            | 0〜23 を使う 24 時間表記。パターンでは 'H' に対応し、午前 0 時を 0:00 と表します。     |
+| `'h11'`            | 0〜11 を使う 12 時間表記。パターンでは 'K' に対応し、午前 0 時を 0:00 am と表します。  |
+| `'h24'`            | 1〜24 を使う 24 時間表記。パターンでは 'k' に対応し、午前 0 時を 24:00 と表します。    |
 
 :::note
 
@@ -165,7 +165,7 @@ Ionic Framework では、[Intl.DatetimeFormat](https://developer.mozilla.org/en-
 
 どの時間のサイクルを使用するか、もっとコントロールする必要があるシナリオがあるかもしれません。このような場合には、 `hourCycle` プロパティが役に立ちます。
 
-次の例では、 `hourCycle` プロパティを使用して、ロケールが `en-GB` であるにもかかわらず、 `ion-datetime` に 12 時間周期を使用するように強制することができます。
+次の例では、既定で 24 時間表記を使う `en-GB` ロケールでも、`hourCycle` プロパティを指定して `ion-datetime` を 12 時間表記にできます。
 
 <HourCycle />
 
@@ -177,7 +177,7 @@ Ionic Framework では、[Intl.DatetimeFormat](https://developer.mozilla.org/en-
 
 ### 時刻表記 {/* #time-label */}
 
-時刻表記は自動的にローカライズされるわけではありません。幸いなことに、Ionic では `time-label` スロットで簡単にカスタムのローカライズを提供することができます。
+時刻表記は自動的にローカライズされるわけではありません。幸いなことに、Ionic では `time-label` slot で簡単にカスタムのローカライズを提供することができます。
 
 <TimeLabel />
 
@@ -275,7 +275,7 @@ import Wheel from '@site/static/usage/v9/datetime/presentation/wheel/index.mdx';
 
 ## タイトル {/* #titles */}
 
-デフォルトでは、`ion-datetime`は、コンポーネントに関連するヘッダーやタイトルを表示しません。開発者は `showDefaultTitle` プロパティを使用して、デフォルトのタイトル/ヘッダー構成を表示することができます。また、 `title` スロットを使用して、ヘッダーに表示される内容をカスタマイズすることもできます。
+デフォルトでは、`ion-datetime`は、コンポーネントに関連するヘッダーやタイトルを表示しません。開発者は `showDefaultTitle` プロパティを使用して、デフォルトのタイトル/ヘッダー構成を表示することができます。また、 `title` slot を使用して、ヘッダーに表示される内容をカスタマイズすることもできます。
 
 ### デフォルトタイトルを表示 {/* #showing-the-default-title */}
 
@@ -297,7 +297,7 @@ Datetime はタイムゾーンを [操作したり設定したりしません](#
 
 ## ボタン {/* #buttons */}
 
-デフォルトでは、新しい日付が選択されると、新しい datetime の値で `ionChange` が発行されます。 `ionChange` を発行する前にユーザの確認を必要とする場合は、 `showDefaultButtons` プロパティを `true` に設定するか、 `buttons` スロットでカスタム確認ボタンを渡すことができます。カスタムボタンを渡す場合、 `ionChange` を発生させるために、確認ボタンは `ion-datetime` の `confirm` メソッドを呼び出す必要があります。
+デフォルトでは、新しい日付が選択されると、新しい datetime の値で `ionChange` が発行されます。 `ionChange` を発行する前にユーザの確認を必要とする場合は、 `showDefaultButtons` プロパティを `true` に設定するか、 `buttons` slot でカスタム確認ボタンを渡すことができます。カスタムボタンを渡す場合、 `ionChange` を発生させるために、確認ボタンは `ion-datetime` の `confirm` メソッドを呼び出す必要があります。
 
 ### 確認ボタンの表示 {/* #showing-confirmation-buttons */}
 
@@ -323,7 +323,7 @@ Datetime はタイムゾーンを [操作したり設定したりしません](#
 
 `highlightedDates`プロパティを使用すると、開発者は特定の日付をカスタムテキストや背景色でスタイル設定することができます。このプロパティは、日付とその色の配列として定義するか、ISO 文字列を受け取って使用する色を返すコールバックとして定義することができます。
 
-色を指定する場合は、有効な CSS カラーフォーマットを使用できます。これには、16 進コード、赤・緑・青・透明度を指定する関数、[カラーバリエーション](../theming/colors.mdx)などが含まれます。
+色は、16 進数のカラーコード、`rgba`、[色変数](../theming/colors.mdx)など、有効な CSS の色形式で指定できます。
 
 一貫したユーザーエクスペリエンスを維持するため、選択された日付のスタイルは常にカスタムハイライトよりも優先されます。
 
@@ -357,7 +357,7 @@ Ionic の強力なテーマシステムを使用すると、特定のテーマ�
 
 ### Datetime Header {/* #datetime-header */}
 
-The datetime header manages the content for the `title` slot and the selected date.
+datetime のヘッダーは、`title` slot の内容と選択した日付を管理します。
 
 :::note
 
@@ -369,19 +369,19 @@ The datetime header manages the content for the `title` slot and the selected da
 
 ### カレンダーヘッダー {/* #calendar-header */}
 
-The calendar header manages the date navigation controls (month/year picker and prev/next buttons) and the days of the week when using a grid style layout.
+カレンダーヘッダーは、グリッドスタイルのレイアウトを使用する場合における、日付のナビゲーションコントロール（月/年選択ボタンや前/次ボタン）や、曜日の表示を管理します。
 
-The header can be styled using CSS shadow parts.
+ヘッダーは、CSS の Shadow Parts を使ってスタイルを設定することができます。
 
 <CalendarHeaderStyling />
 
 ### Calendar Days {/* #calendar-days */}
 
-The calendar days in a grid-style `ion-datetime` can be styled using CSS shadow parts.
+グリッド形式の`ion-datetime`で表示されるカレンダーの日付は、CSS の Shadow Parts を使ってスタイル付けすることができます。
 
 :::note
 
-The example below selects the day 2 days ago, unless that day is in the previous month, then it selects a day 2 days in the future. This is done for demo purposes in order to show how to apply custom styling to all days, the current day, and the selected day.
+以下の例では、2 日前の日を選択しています。ただし、その日が前月に属している場合は、2 日後になる日が選択されます。これは、カスタムスタイリングを、すべての日、現在の日、そして選択された日に適用する方法を示すためのデモ目的での処理です。
 
 :::
 
@@ -389,7 +389,7 @@ The example below selects the day 2 days ago, unless that day is in the previous
 
 ### Wheel Pickers {/* #wheel-pickers */}
 
-`ion-datetime`で使用するホイールは、シャドウパーツと CSS 変数を組み合わせてスタイルを設定することができます。これは、ホイールスタイルの datetime のカラムにも、グリッドスタイルの datetime の月/年のピッカーにも適用されます。
+`ion-datetime`で使用するホイールは、Shadow Parts と CSS 変数を組み合わせてスタイルを設定することができます。これは、ホイールスタイルの datetime のカラムにも、グリッドスタイルの datetime の月/年のピッカーにも適用されます。
 
 <WheelStyling />
 
@@ -438,7 +438,7 @@ const formattedString = format(parseISO(dateFromIonDatetime), 'MMM d, yyyy');
 console.log(formattedString); // Jun 4, 2021
 ```
 
-See https://date-fns.org/docs/format for a list of all the valid format tokens.
+使用可能な書式トークンの一覧は https://date-fns.org/docs/format を参照してください。
 
 ## 高度な日時の検証および操作 {/* #advanced-datetime-validation-and-manipulation */}
 
@@ -450,26 +450,26 @@ datetime ピッカーは、正確なフォーマットを選択するシンプ�
 
 `ion-datetime` は、コンポーネント内のフォーカス可能な要素間を移動するためのフルキーボードサポートを備えています。次の表は、それぞれのキーが何をするのかの詳細です。
 
-| Key                                  | Description                                    |
-| ------------------------------------ | ---------------------------------------------- |
-| <kbd>Tab</kbd>                       | Moves focus to the next focusable element.     |
-| <kbd>Shift</kbd> + <kbd>Tab</kbd>    | Moves focus to the previous focusable element. |
-| <kbd>Space</kbd> or <kbd>Enter</kbd> | Clicks the focusable element.                  |
+| Key                                      | Description                                      |
+| ---------------------------------------- | ------------------------------------------------ |
+| <kbd>Tab</kbd>                           | 次のフォーカス可能な要素にフォーカスを移します。 |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd>        | 前のフォーカス可能な要素にフォーカスを移します。 |
+| <kbd>Space</kbd> または <kbd>Enter</kbd> | フォーカス可能な要素をクリックします。           |
 
 #### 日付の表示 {/* #date-grid */}
 
-| Key                                    | Description                                       |
-| -------------------------------------- | ------------------------------------------------- |
-| <kbd>ArrowUp</kbd>                     | Moves focus to the same day of the previous week. |
-| <kbd>ArrowDown</kbd>                   | Moves focus to the same day of the next week.     |
-| <kbd>ArrowRight</kbd>                  | Moves focus to the next day.                      |
-| <kbd>ArrowLeft</kbd>                   | Moves focus to the previous day.                  |
-| <kbd>Home</kbd>                        | Moves focus to the first day of the current week. |
-| <kbd>End</kbd>                         | Moves focus to the last day of the current week.  |
-| <kbd>PageUp</kbd>                      | Changes the grid of dates to the previous month.  |
-| <kbd>PageDown</kbd>                    | Changes the grid of dates to the next month.      |
-| <kbd>Shift</kbd> + <kbd>PageUp</kbd>   | Changes the grid of dates to the previous year.   |
-| <kbd>Shift</kbd> + <kbd>PageDown</kbd> | Changes the grid of dates to the next year.       |
+| Key                                    | Description                                |
+| -------------------------------------- | ------------------------------------------ |
+| <kbd>ArrowUp</kbd>                     | 前週の同じ曜日にフォーカスを移します。     |
+| <kbd>ArrowDown</kbd>                   | 翌週の同じ曜日にフォーカスを移します。     |
+| <kbd>ArrowRight</kbd>                  | 翌日にフォーカスを移します。               |
+| <kbd>ArrowLeft</kbd>                   | 前日にフォーカスを移します。               |
+| <kbd>Home</kbd>                        | 現在の週の最初の日にフォーカスを移します。 |
+| <kbd>End</kbd>                         | 現在の週の最後の日にフォーカスを移します。 |
+| <kbd>PageUp</kbd>                      | 日付グリッドを前月に切り替えます。         |
+| <kbd>PageDown</kbd>                    | 日付グリッドを翌月に切り替えます。         |
+| <kbd>Shift</kbd> + <kbd>PageUp</kbd>   | 日付グリッドを前年に切り替えます。         |
+| <kbd>Shift</kbd> + <kbd>PageDown</kbd> | 日付グリッドを翌年に切り替えます。         |
 
 #### 時刻、月、年のホイール {/* #time-month-and-year-wheels */}
 
@@ -496,15 +496,15 @@ interface DatetimeCustomEvent extends CustomEvent {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -512,7 +512,7 @@ interface DatetimeCustomEvent extends CustomEvent {
 
 <Parts />
 
-## CSS カスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

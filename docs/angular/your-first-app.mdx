@@ -8,7 +8,7 @@ sidebar_label: はじめてのアプリ
   <title>Angularで最初のIonicモバイルアプリを構築 | Ionic Capacitor Camera</title>
 </head>
 
-Ionic の素晴らしいところは、1 つのコードベースで、使い慣れた Web ツールと言語を使用して任意のプラットフォーム用にビルドできることです。現実的なアプリを段階的に作成しながら、Ionic アプリ開発の基礎を学びましょう。
+Ionic では、HTML、CSS、JavaScript だけで、1 つのコードベースからどのプラットフォーム向けにもビルドできます。実際に使えるアプリを順に作りながら、Ionic アプリ開発の基礎を学びましょう。
 
 3 つのプラットフォームすべてで実行されている完成したアプリは次のとおりです：
 
@@ -75,7 +75,7 @@ ionic start photo-gallery tabs --type=angular
 
 :::note
 
-`NgModules` と `Standalone` のどちらかを選択するプロンプトが表示されたら、このチュートリアルではスタンドアロンコンポーネントのアプローチを採用しているため、`Standalone` を選択します。
+`NgModules` と `Standalone` のどちらかを選択するプロンプトが表示されたら、このチュートリアルでは standalone コンポーネントのアプローチを採用しているため、`Standalone` を選択します。
 
 :::
 
@@ -103,7 +103,7 @@ npm install @capacitor/camera @capacitor/preferences @capacitor/filesystem
 npm install @ionic/pwa-elements
 ```
 
-Next, import `@ionic/pwa-elements` by editing `src/main.ts`.
+次に、`src/main.ts`を編集して、`@ionic/pwa-elements`をインポートします。
 
 ```ts
 import { bootstrapApplication } from '@angular/platform-browser';
@@ -143,7 +143,7 @@ ionic serve
 
 3 つのタブがあります。「Tab2」タブをクリックしてください。これは空白のキャンバス、つまり Photo Gallery に変換するのに最適な場所です。Ionic CLI には Live Reload 機能があるため、変更を加えて保存すると、アプリがすぐに更新されます！
 
-![Animated GIF showing the live reload feature in an Ionic app, with changes in code immediately updating the app in a web browser.](/img/guides/first-app-cap-ng/email-photogallery.gif 'Live Reload Feature in Ionic App')
+![Ionic アプリにおいて、Live Reload 機能が動作している様子が示されているアニメーション GIF です。コードに変更が加わると、その変化がすぐにウェブブラウザ上のアプリにも反映されます。](/img/guides/first-app-cap-ng/email-photogallery.gif 'Live Reload Feature in Ionic App')
 
 `/src/app/tab2/tab2.page.html`を開きます。それには以下が含まれています:
 

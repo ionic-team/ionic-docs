@@ -35,7 +35,7 @@ import BasicPlayground from '@site/static/usage/v9/textarea/basic/index.mdx';
 ラベルは、textareaを説明するために使用すべきです。視覚的に使用でき、ユーザーがtextareaにフォーカスしたときにスクリーンリーダーによって読み上げられます。これにより、ユーザーがtextareaの意図を理解しやすくなります。Textareaには、ラベルを割り当てるいくつかの方法があります：
 
 - `label` プロパティ: プレーンテキストのラベルに使用
-- `label` スロット: カスタムHTMLラベルに使用（実験的）
+- `label` slot: カスタムHTMLラベルに使用（実験的）
 - `aria-label`: スクリーンリーダーにラベルを提供するために使用されますが、表示されるラベルは追加されません
 
 ### Label Placement {/* #label-placement */}
@@ -48,9 +48,9 @@ import LabelPlacement from '@site/static/usage/v9/textarea/label-placement/index
 
 ### Label Slot (実験的) {/* #label-slot-experimental */}
 
-プレーンテキストのラベルは `label` プロパティを通して渡されるべきですが、カスタム HTML が必要な場合は、代わりに `label` スロットを通して渡すことができます。
+プレーンテキストのラベルは `label` プロパティを通して渡されるべきですが、カスタム HTML が必要な場合は、代わりに `label` slot を通して渡すことができます。
 
-この機能は、[Web Component slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots)のシミュレート版に依存しているため、実験的なものとみなされていることに注意してください。その結果、シミュレートされた動作はネイティブのスロットの動作と完全に一致するとは限りません。
+この機能は、[Web Component slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots)のシミュレート版に依存しているため、実験的なものとみなされていることに注意してください。その結果、シミュレートされた動作はネイティブの slot の動作と完全に一致するとは限りません。
 
 import LabelSlot from '@site/static/usage/v9/textarea/label-slot/index.mdx';
 
@@ -58,7 +58,7 @@ import LabelSlot from '@site/static/usage/v9/textarea/label-slot/index.mdx';
 
 ### No Visible Label {/* #no-visible-label */}
 
-ラベルの表示が必要ない場合でも、開発者は`aria-label`を指定して、textareaがスクリーンリーダーにアクセスできるようにすべきです。
+ラベルを画面に表示する必要がない場合も、スクリーンリーダーでテキストエリアを識別できるように `aria-label` を指定してください。
 
 import NoVisibleLabel from '@site/static/usage/v9/textarea/no-visible-label/index.mdx';
 
@@ -82,7 +82,7 @@ import Fill from '@site/static/usage/v9/textarea/fill/index.mdx';
 
 ## Helper & Error Text {/* #helper--error-text */}
 
-ヘルパーテキストとエラーテキストは、`helperText` と `errorText` プロパティを使って textarea 内で使用することができます。エラーテキストは、`ion-invalid` と `ion-touched` クラスが `ion-textarea` に追加されていない限り表示されません。これにより、ユーザがデータを入力する前にエラーが表示されることはありません。
+Textarea には `helperText` と `errorText` プロパティで補足説明とエラーテキストを設定できます。エラーテキストは `ion-invalid` と `ion-touched` の両方のクラスを `ion-textarea` に追加したときだけ表示されます。これにより、ユーザーが入力する機会を得る前にエラーが表示されるのを防ぎます。
 
 Angularでは、これはフォームバリデーションによって自動的に行われます。JavaScript、React、Vueでは、独自のバリデーションに基づいてクラスを手動で追加する必要があります。
 
@@ -116,15 +116,15 @@ import ClearOnEditPlayground from '@site/static/usage/v9/textarea/clear-on-edit/
 
 ## Start and End Slots (experimental) {/* #start-and-end-slots-experimental */}
 
-`start`と`end`スロットは、textareaの両側にアイコン、ボタン、またはプレフィックス/サフィックステキストを配置するために使用できます。
+`start`と`end` slot は、textareaの両側にアイコン、ボタン、またはプレフィックス/サフィックステキストを配置するために使用できます。
 
-この機能は、[Web Component slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots)のシミュレート版に依存しているため、実験的なものとみなされていることに注意してください。その結果、シミュレートされた動作はネイティブのスロットの動作と完全に一致するとは限りません。
+この機能は、[Web Component slots](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_templates_and_slots)のシミュレート版に依存しているため、実験的なものとみなされていることに注意してください。その結果、シミュレートされた動作はネイティブの slot の動作と完全に一致するとは限りません。
 
 :::note
 
-ほとんどの場合、これらのスロットに配置された[Icon](./icon.mdx)コンポーネントには`aria-hidden="true"`が必要です。詳細については、[Icon アクセシビリティドキュメント](./icon.mdx#accessibility)を参照してください。
+ほとんどの場合、これらの slot に配置された[Icon](./icon.mdx)コンポーネントには`aria-hidden="true"`が必要です。詳細については、[Icon アクセシビリティドキュメント](./icon.mdx#accessibility)を参照してください。
 
-スロットコンテンツが操作対象である場合、[Button](./button.mdx)などのインタラクティブ要素でラップする必要があります。これにより、コンテンツにタブで移動できるようになります。
+slot コンテンツが操作対象である場合、[Button](./button.mdx)などのインタラクティブ要素でラップする必要があります。これにより、コンテンツにタブで移動できるようになります。
 
 :::
 
@@ -159,15 +159,15 @@ interface TextareaCustomEvent extends CustomEvent {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -175,7 +175,7 @@ interface TextareaCustomEvent extends CustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

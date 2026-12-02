@@ -45,7 +45,7 @@ npm install @ionic/react@6 @ionic/react-router@6
 }
 ```
 
-4. あなたの `App` コンポーネントで `setupIonicReact` を呼び出して下さい。もう `setupConfig` を利用している場合は、 `setupIonicReact` に置き換えてください:
+4. `App` コンポーネントのファイルで `setupIonicReact` をインポートして呼び出します。`setupConfig` も使っている場合は、代わりに `setupIonicReact` に設定を渡してください。
 
 **Before**
 
@@ -72,7 +72,7 @@ setupIonicReact({
 ```
 
 :::note
-開発者は、 `setupIonicReact` カスタム構成を設定していない場合でも、インポートして呼び出す必要があります。
+独自の設定がなくても、`setupIonicReact` のインポートと呼び出しは必要です。
 :::
 
 See the [Config Documentation](../developing/config) for more examples.
@@ -117,7 +117,7 @@ vue upgrade --next
 npm install @ionic/vue@6 @ionic/vue-router@6
 ```
 
-4. `package.json` の`jest.config.js` か `jest` のどちらかに `transformIgnorePatterns` を含めます。
+4. 次の `transformIgnorePatterns` を、`jest.config.js` または `package.json` の `jest` フィールドに追加します。
 
 ```js title="jest.config.js"
 module.exports = {
@@ -135,7 +135,7 @@ module.exports = {
   }
 ```
 
-詳しくは [Testing section below](#testing) をご覧ください。
+詳しくは下の [Testing](#testing) を参照してください。
 
 5. Remove any usage of the `setupConfig` function previously exported from `@ionic/vue`. Set your config when installing the `IonicVue` plugin instead. See the [Config Documentation](../developing/config) for more examples.
 
@@ -177,7 +177,7 @@ module.exports = {
 これらは `ion-action-sheet`, `ion-alert`, `ion-loading`, `ion-modal`, `ion-picker`, `ion-popover`, `ion-toast` に適用されます。
 :::
 
-9.  `ion-router-outlet` を `ion-tabs` の中にいれて利用します。
+9. 使用しているすべての `ion-tabs` の中に `ion-router-outlet` を配置します。
 
 **Before**
 
@@ -306,13 +306,13 @@ npm install @ionic/core@6
 
 1. `placeholder`, `pickerOptions`, `pickerFormat`, `monthNames`, `monthShortNames`, `dayNames`, `dayShortNames`プロパティの使用をすべて削除してください。`ion-datetime` は、デバイスに設定されている言語と地域に応じて、コンポーネント内に表示される月名、日名、時刻を自動的にフォーマットするようになりました。詳細は、[ion-datetime Localization Documentation](../api/datetime#localization) を参照してください。
 
-2. `text` と `placeholder` の CSS シャドウパーツの使用をすべて削除します。
+2. `text` と `placeholder` の CSS Shadow Parts の使用をすべて削除します。
 
 3. CSS 変数 `--padding-bottom`, `--padding-end`, `--padding-start`, `--padding-top`, `--placeholder-color` のすべての使用を削除します。 `ion-datetime` のパディングをカスタマイズするには、 `padding` CSS プロパティのいずれかを使用することができます。
 
 4. `open` メソッドの使用はすべて削除します。datetime をオーバーレイで表示するには、 `ion-modal` または `ion-popover` コンポーネントの中に配置する。詳細は、[ion-datetime Usage Examples](/api/datetime.mdx#basic-usage) を参照してください。
 
-5. `displayFormat` プロパティまたは `displayTimezone` プロパティの使用をすべて削除します。ionChange` イベントのペイロードで提供される UTC 文字列をパースするには、[date-fns](https://date-fns.org/) を使用することをお勧めします。例としては、[ion-datetime Parsing Dates Documentation](/api/datetime.mdx#parsing-date-values) を参照してください。
+5. `displayFormat` プロパティまたは `displayTimezone` プロパティの使用をすべて削除します。`ionChange` イベントのペイロードで提供される UTC 文字列をパースするには、[date-fns](https://date-fns.org/) を使用することをお勧めします。例としては、[ion-datetime Parsing Dates Documentation](/api/datetime.mdx#parsing-date-values) を参照してください。
 
 :::note
 マイグレーション例は [Datetime Migration Sample Application](https://github.com/ionic-team/datetime-migration-samples) をご覧ください。
@@ -416,7 +416,7 @@ Safari >=13
 iOS >=13
 ```
 
-### テスト
+### Testing
 
 Ionic 6 は、ES モジュールとして出荷されるようになりました。ES モジュールは、すべての主要なブラウザでサポートされており、開発者のエクスペリエンスとコードのメンテナンス性を向上させることができます。Jest でテストする開発者は、Jest 27 の時点で Jest が ES Modules を完全にサポートしていないため、Jest の設定を更新する必要があります。
 
@@ -457,11 +457,11 @@ Create React App (CRA) を使用している開発者にとっては、現在の
 
 それでも問題が発生する場合は、以下のことを試してみてください。
 
-1. `@babel/preset-env` が [file-relative configuration](https://babeljs.io/docs/en/config-files#project-wide-configuration) ではなく、 [project-wide configuration](https://babeljs.io/docs/en/config-files#file-relative-configuration) に含まれていることを確認します。これは通常、 `<project-root>/babel.config.json` で Babel 設定を定義することを意味します。
+1. `@babel/preset-env` は [project-wide configuration](https://babeljs.io/docs/en/config-files#project-wide-configuration) に含めます。[file-relative configuration](https://babeljs.io/docs/en/config-files#file-relative-configuration) に含めていないか確認してください。通常は `<project-root>/babel.config.json` に Babel の設定を記述します。
 
 2. `package.json` ファイルに `browserslist/test` フィールドがある場合、それが `current node` に設定されていることを確認してください。
 
-## アップグレートへの助けが必要？
+## Need Help Upgrading?
 
 [Ionic 6 Breaking Changes Guide](https://github.com/ionic-team/ionic-framework/blob/main/BREAKING.md) を必ずご覧ください。デフォルトのプロパティと CSS 変数の値について、開発者が知っておくべき変更がいくつかありました。このページでは、ユーザーによる操作が必要な変更点のみを掲載しています。
 

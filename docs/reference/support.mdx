@@ -4,7 +4,7 @@ description: 'Ionic Framework の API は今後もすべてオープンソース
 ---
 
 <head>
-  <title>アプリ開発サポートポリシー - IonicフレームワークAPI</title>
+  <title>アプリ開発サポートポリシー - Ionic Framework API</title>
 </head>
 
 ## コミュニティメンテナンス {/* #community-maintenance */}
@@ -13,9 +13,9 @@ Ionic Framework は当初から 100%オープンソース(MIT)で、今後もオ
 
 ## Framework Maintenance and Support Status {/* #framework-maintenance-and-support-status */}
 
-Given the reality of time and resource constraints as well as the desire to keep innovating in the frontend development space, over time it becomes necessary for the Ionic team to shift focus to newer versions of the Framework. However, Ionic will do everything it can to make the transition to newer versions as smooth as possible. The Ionic team recommends updating to the newest version of the Ionic Framework for the latest features, improvements and stability updates.
+時間やリソースの限られた状況を考慮し、また、フロントエンド開発分野で常に革新を続けるというニーズもあります。そのため、時間が経つにつれて、Ionic チームはフレームワークの新しいバージョンに移行する必要があります。しかし、Ionic チームは、新しいバージョンへの移行をできるだけスムーズに行うために、全力を尽くします。Ionic チームは、最新の機能や改善点、安定性の向上のために、Ionic Framework の最新バージョンにアップグレードすることを推奨しています。
 
-The current status of each Ionic Framework version is:
+Ionic Framework の各バージョンの現在の状態は以下の通りです：
 
 | Version |     Status     |   Released   | Maintenance Ends | Ext. Support Ends |
 | :-----: | :------------: | :----------: | :--------------: | :---------------: |
@@ -34,7 +34,7 @@ The current status of each Ionic Framework version is:
 
 ## Compatibility Recommendations {/* #compatibility-recommendations */}
 
-The Ionic team has compiled a set of recommendations for using the Ionic Framework in conjunction with other contextually-relevant software. This is not meant to be a comprehensive list, but covers many common compatibility questions. The Ionic team strongly recommends reviewing your project dependencies once each quarter to keep track of new releases, features and bug fixes.
+Ionic チームは、Ionic Framework と関連ソフトウェアを併用する際の推奨事項をまとめています。ここでは互換性についてよく寄せられる質問を中心に取り上げます。新しいリリース、機能、バグ修正を把握するため、四半期に 1 回はプロジェクトの依存関係を見直すことを強く推奨します。
 
 ### Core Dependencies {/* #core-dependencies */}
 
@@ -58,9 +58,9 @@ The Ionic team has compiled a set of recommendations for using the Ionic Framewo
 
 [^4]: `@ionic/angular` and `@ionic/react` require TypeScript 5.4+. Using Angular 21 requires TypeScript 5.9 or later, and Angular 22 requires TypeScript 6.0 or later, per Angular's own requirements.
 
-**Angular 13+ Support On Older Versions of iOS**
+**古いバージョンの iOS での Angular 13 以降のサポート**
 
-Angular's support policy for iOS is the two most recent major versions. This means that changes to your Angular project may be necessary to use Ionic Angular v4-v6 on iOS 13. To support iOS 13, change the project `target` specified in `compilerOptions` in the tsconfig.json to `es5`. Without this change an error of `Unexpected token '.' in promiseReactionJob` will occur on app startup in iOS 13.
+Angular がサポートする iOS は、直近の 2 つのメジャーバージョンです。iOS 13 で Ionic Angular v4〜v6 を使用するには、Angular プロジェクトの変更が必要な場合があります。iOS 13 に対応するには、tsconfig.json の `compilerOptions` で指定するプロジェクトの `target` を `es5` に変更してください。この変更を行わないと、iOS 13 でアプリを起動したときに `Unexpected token '.' in promiseReactionJob` エラーが発生します。
 
 Ionic の後続バージョンは iOS 13 をサポートしていないことに注意してください。[モバイルサポート表](./browser-support.mdx#mobile-platforms)を参照してください。
 
@@ -109,18 +109,18 @@ Ionic の後続バージョンは iOS 13 をサポートしていないことに
 |   V4: React    |            Not supported             |           2.x+           |
 |       V3       | cordova-android 8.X, cordova-ios 5.X | Not officially supported |
 
-- As iOS and Android (and related tools) are updated, you can expect more updates for Cordova and Capacitor, so it is recommended to stay on the latest version(s) of Cordova and Capacitor.
-- Starting with Ionic v9, Capacitor 7 is the minimum officially supported version. Earlier versions of Ionic ran on Capacitor 2 and later.
+- iOS や Android（および関連するツール）が更新されるにつれて、Cordova や Capacitor もさらに更新されることでしょう。ですから、Cordova や Capacitor の最新バージョンを使用することが推奨されます。
+- Ionic v9 以降では、Capacitor 7 が公式にサポートされている最低限のバージョンとなります。以前の Ionic のバージョンでは、Capacitor 2 以降が使用されていました。
 
 ### Ionic Platform & Products {/* #ionic-platform--products */}
 
-|  Framework   |        Appflow        |          Ionic Native Premier Plugins\*           |
-| :----------: | :-------------------: | :-----------------------------------------------: |
-| V5 - Angular | `@ionic/angular` 5.X  |               Use latest available                |
-|  V5 - React  |  `@ionic/react` 5.X   |               Use latest available                |
-| V4 - Angular | `@ionic/angular` 4.X  |               Use latest available                |
-|  V4 - React  |  `@ionic/react` 4.X   |               Use latest available                |
-|      V3      | `ionic-angular` 3.9.X | Use latest; special configuration may be required |
+|  Framework   |        Appflow        |                    Ionic Native Premier Plugins\*                    |
+| :----------: | :-------------------: | :------------------------------------------------------------------: |
+| V5 - Angular | `@ionic/angular` 5.X  |                         Use latest available                         |
+|  V5 - React  |  `@ionic/react` 5.X   |                         Use latest available                         |
+| V4 - Angular | `@ionic/angular` 4.X  |                         Use latest available                         |
+|  V4 - React  |  `@ionic/react` 4.X   |                         Use latest available                         |
+|      V3      | `ionic-angular` 3.9.X | 最新のものを使用してください。特別な設定が必要になる場合もあります。 |
 
 - ネイティブ Premier プラグインのインストールには `@ionic-enterprise/cordova` が必要です。[Premier プラグインのツール設定](https://ionic.io/docs/premier-plugins/setup#install-tooling) を参照してください。
 - Capacitor プロジェクトの場合は、[Cordova プラグインの Capacitor インストールガイド](https://capacitorjs.com/docs/plugins/cordova) に従ってください
@@ -136,5 +136,5 @@ Ionic の後続バージョンは iOS 13 をサポートしていないことに
 |  V4 - React  | Not currently supported |  @awesome-cordova-plugins 5.X\*  |
 |      V3      | Not currently supported |   @awesome-cordova-plugins 4.X   |
 
-- Wrappers (and their associated plugins) are community maintained.
-- \*Cordova plugin support with Ionic Native and `@ionic/react` can be achieved using the [vanilla JavaScript implementation](../native.mdx)
+- Wrappers（およびそれに関連するプラグイン）は、コミュニティによって管理されています。
+- Cordova プラグインのサポートを、Ionic Native や`@ionic/react`を使って実現するには、[従来の JavaScript 実装](../native.mdx)を利用することができます。

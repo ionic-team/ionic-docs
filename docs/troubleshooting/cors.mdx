@@ -9,15 +9,15 @@ description: 'Web アプリのリクエストに対し、サーバーが必要�
 
 ## What is CORS? {/* #what-is-cors */}
 
-**Cross-Origin Resource Sharing (CORS)** is a mechanism that browsers and webviews — like the ones powering Capacitor and Cordova — use to restrict HTTP and HTTPS requests made from scripts to resources in a different origin for security reasons, mainly to protect your user's data and prevent attacks that would compromise your app.
+**Cross-Origin Resource Sharing（CORS）** は、ブラウザーや Capacitor、Cordova などが使用する WebView が、スクリプトから異なるオリジンのリソースへの HTTP・HTTPS リクエストを制限する仕組みです。主な目的は、ユーザーデータを保護し、アプリを侵害する攻撃を防ぐことです。
 
-In order to know if an external origin supports CORS, the server has to send some [special headers](#cors-headers) for the browser to allow the requests.
+外部オリジンが CORS をサポートすることをブラウザーに示し、リクエストを許可するには、サーバーが[特定のヘッダー](#cors-headers) を返す必要があります。
 
-An **origin** is the combination of the **protocol**, **domain**, and **port** from which your Ionic app or the external resource is served. For example, apps running in Capacitor have `capacitor://localhost` (iOS) or `http://localhost` (Android) as their origin.
+**オリジン**は、Ionic アプリや外部リソースの配信元の**プロトコル**、**ドメイン**、**ポート**の組み合わせです。たとえば Capacitor で動作するアプリのオリジンは `capacitor://localhost`（iOS）または `http://localhost`（Android）です。
 
-When the origin where your app is served (e.g. `http://localhost:8100` with `ionic serve`) and the origin of the resource being requested (e.g. `https://api.example.com`) don't match, the browser's [Same Origin Policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) takes effect and CORS is required for the request to be made.
+アプリを配信するオリジン（例: `ionic serve` 使用時の `http://localhost:8100`）とリクエスト先のリソースのオリジン（例: `https://api.example.com`）が異なる場合、ブラウザーの[同一オリジンポリシー](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) が適用され、リクエストには CORS が必要です。
 
-CORS errors are common in web apps when a cross-origin request is made but the server doesn't return the required headers in the response (is not CORS-enabled):
+CORS エラーは、クロスオリジンリクエストが送信されても、サーバーが必要なヘッダーをレスポンスに返さない場合に発生することが多いです。つまり、サーバーが CORS 機能を有効にしていない場合です。
 
 :::note
 
@@ -25,22 +25,22 @@ XMLHttpRequest cannot load https://api.example.com. No 'Access-Control-Allow-Ori
 
 :::
 
-## How does CORS work {/* #how-does-cors-work */}
+## CORS の仕組み {/* #how-does-cors-work */}
 
 ### Request with preflight {/* #request-with-preflight */}
 
-By default, when a web app tries to make a cross-origin request the browser sends a **preflight request** before the actual request. This preflight request is needed in order to know if the external resource supports CORS and if the actual request can be sent safely, since it may impact user data.
+デフォルトでは、Web アプリがクロスオリジンリクエストを行うと、ブラウザーは実際のリクエストに先立ち **preflight request**を送信します。ユーザーデータに影響することがあるため、外部リソースが CORS に対応し、実際のリクエストを安全に送信できるか確認するためです。
 
-A preflight request is sent by the browser if:
+次のいずれかに該当すると、ブラウザーは preflight request を送信します。
 
-- **The method is:**
+- **メソッドが次のいずれかであること**
   - PUT
   - DELETE
   - CONNECT
   - OPTIONS
   - TRACE
   - PATCH
-- **Or if it has a header other than:**
+- **または、次のもの以外のヘッダーがある場合**
   - Accept
   - Accept-Language
   - Content-Language
@@ -50,15 +50,15 @@ A preflight request is sent by the browser if:
   - Save-Data
   - Viewport-Width
   - Width
-- **Or if it has a `Content-Type` header other than:**
+- **または、`Content-Type` ヘッダーの値が次のもの以外の場合**
   - application/x-www-form-urlencoded
   - multipart/form-data
   - text/plain
-- Or if a `ReadableStream` or event listeners in `XMLHttpRequestUpload` are used.
+- または、`ReadableStream` を使用するか、`XMLHttpRequestUpload` に event listener を登録している場合。
 
-If any of the conditions above are met, a preflight request with the `OPTIONS` method is sent to the resource URL.
+上記のいずれかの条件を満たすと、リソースの URL に `OPTIONS` メソッドで preflight request を送信します。
 
-Let's suppose we are making a `POST` request to a fictional JSON API at `https://api.example.com` with a `Content-Type` of `application/json`. The preflight request would be like this (some default headers omitted for clarity):
+たとえば、`https://api.example.com` にある架空の JSON API に、`Content-Type` を `application/json` に設定して `POST` リクエストを送るとします。preflight request は次のようになります（見やすくするため、一部のデフォルトヘッダーは省略しています）。
 
 ```http
 OPTIONS / HTTP/1.1
@@ -68,9 +68,9 @@ Access-Control-Request-Method: POST
 Access-Control-Request-Headers: Content-Type
 ```
 
-If the server is CORS enabled, it will parse the `Access-Control-Request-*` headers and understand that a `POST` request is trying to be made from `http://localhost:8100` with a custom `Content-Type`.
+CORS が有効なサーバーは `Access-Control-Request-*` ヘッダーを読み、`http://localhost:8100` からカスタムの `Content-Type` を指定した `POST` リクエストを送ろうとしていることを把握します。
 
-The server will then respond to this preflight with which origins, methods, and headers are allowed by using the `Access-Control-Allow-*` headers:
+サーバーはこの preflight に対し、`Access-Control-Allow-*` ヘッダーで許可するオリジン、メソッド、ヘッダーを返します。
 
 ```http
 HTTP/1.1 200 OK
@@ -79,19 +79,19 @@ Access-Control-Allow-Methods: GET, POST, OPTIONS
 Access-Control-Allow-Headers: Content-Type
 ```
 
-If the returned origin and method don't match the ones from the actual request, or any of the headers used are not allowed, the request will be blocked by the browser and an error will be shown in the console. Otherwise, the request will be made after the preflight.
+レスポンスで許可されたオリジンやメソッドが実際のリクエストと一致しない場合や、使用するヘッダーのいずれかが許可されていない場合、ブラウザーはリクエストをブロックし、コンソールにエラーを表示します。それ以外の場合は、preflight の後に実際のリクエストを送信します。
 
-In our example, since the API expects JSON, all `POST` requests will have a `Content-Type: application/json` header and always be preflighted.
+この例の API は JSON を受け取るため、すべての `POST` リクエストに `Content-Type: application/json` ヘッダーが付き、毎回 preflight が行われます。
 
 ### Simple requests {/* #simple-requests */}
 
-Some requests are always considered safe to send and don't need a preflight if they meet all of the following conditions:
+次の条件をすべて満たすリクエストは常に安全に送信できると見なされ、preflight は不要です。
 
-- **The method is:**
+- **メソッドが次のいずれかであること**
   - GET
   - HEAD
   - POST
-- **Have only these headers:**
+- **次のヘッダーだけを含むこと**
   - Accept
   - Accept-Language
   - Content-Language
@@ -105,9 +105,9 @@ Some requests are always considered safe to send and don't need a preflight if t
   - application/x-www-form-urlencoded
   - multipart/form-data
   - text/plain
-- No `ReadableStream` or event listeners in `XMLHttpRequestUpload` are used.
+- `ReadableStream` は使用せず、`XMLHttpRequestUpload` に event listener を登録していないこと。
 
-In our example API, `GET` requests don't need to be preflighted because no JSON data is being sent, and so the app doesn't need to use the `Content-Type: application/json` header. They will always be simple requests.
+この例の API では、`GET` リクエストで JSON データを送らないため、アプリは `Content-Type: application/json` ヘッダーを使う必要がありません。常に simple request として扱われ、preflight は不要です。
 
 ## CORS Headers {/* #cors-headers */}
 
@@ -115,41 +115,41 @@ In our example API, `GET` requests don't need to be preflighted because no JSON 
 
 | Header | Value | Description |
 | --- | --- | --- |
-| **Access-Control-Allow-Origin** | `origin` or `*` | Specifies the origin to be allowed, like `http://localhost:8100` or `*` to allow all origins. |
-| **Access-Control-Allow-Methods** | `methods` | Which methods are allowed when accessing the resource: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTIONS`, `TRACE`, `PATCH`. |
-| **Access-Control-Allow-Headers** | `headers` | Used in response to a preflight request to indicate which headers can be used when making the actual request, aside from the [simple headers](#simple-requests), which are always allowed. |
-| Access-Control-Allow-Credentials | `true` or `false` | Whether or not the request can be made with credentials. |
-| Access-Control-Expose-Headers | `headers` | Specifies the headers that the browser is allowed to access. |
-| Access-Control-Max-Age | `seconds` | Indicates how long the results of a preflight request can be cached. |
+| **Access-Control-Allow-Origin** | `origin` または `*` | `http://localhost:8100` のように許可するオリジンを指定します。すべてのオリジンを許可する場合は `*` を使います。 |
+| **Access-Control-Allow-Methods** | `methods` | リソースへのアクセスを許可するメソッドを指定します（`GET`、`HEAD`、`POST`、`PUT`、`DELETE`、`CONNECT`、`OPTIONS`、`TRACE`、`PATCH`）。 |
+| **Access-Control-Allow-Headers** | `headers` | preflight へのレスポンスで、実際のリクエストに使用できるヘッダーを示します。常に許可される [simple headers](#simple-requests) は除きます。 |
+| Access-Control-Allow-Credentials | `true` または `false` | 認証情報を含むリクエストを許可するかどうかを示します。 |
+| Access-Control-Expose-Headers | `headers` | ブラウザーからアクセスできるヘッダーを指定します。 |
+| Access-Control-Max-Age | `seconds` | preflight の結果をキャッシュできる期間を示します。 |
 
 ### Browser Headers (Request) {/* #browser-headers-request */}
 
-The browser automatically sends the appropriate headers for CORS in every request to the server, including the preflight requests. Please note that the headers below are for reference only, and **should not be set in your app code** (the browser will ignore them).
+ブラウザーは preflight を含め、サーバーへの各リクエストに適切な CORS ヘッダーを自動で付けます。以下のヘッダーは参考情報です。**アプリのコードでは設定しないでください**（設定してもブラウザーは無視します）。
 
 #### All Requests {/* #all-requests */}
 
-| Header     | Value    | Description                          |
-| ---------- | -------- | ------------------------------------ |
-| **Origin** | `origin` | Indicates the origin of the request. |
+| Header     | Value    | Description                      |
+| ---------- | -------- | -------------------------------- |
+| **Origin** | `origin` | リクエストのオリジンを示します。 |
 
 #### Preflight Requests {/* #preflight-requests */}
 
 | Header | Value | Description |
 | --- | --- | --- |
-| **Access-Control-Request-Method** | `method` | Used to let the server know what method will be used when the actual request is made. |
-| Access-Control-Request-Headers | `headers` | Used to let the server know what non-simple headers will be used when the actual request is made. |
+| **Access-Control-Request-Method** | `method` | 実際のリクエストが送信される際に、どのメソッドが使用されるかをサーバーに通知するために使用されます。 |
+| Access-Control-Request-Headers | `headers` | 実際のリクエストが送信される際に、どのような非シンプルなヘッダが使用されるかをサーバーに知らせるために使用されます。 |
 
 ## Solutions for CORS Errors {/* #solutions-for-cors-errors */}
 
-### A. Enabling CORS in a server you control {/* #a-enabling-cors-in-a-server-you-control */}
+### A. 自分が管理しているサーバーで CORS を有効にする {/* #a-enabling-cors-in-a-server-you-control */}
 
-The correct and easiest solution is to enable CORS by returning the [right response headers](#server-headers-response) from the web server or backend and responding to preflight requests, as it allows to keep using `XMLHttpRequest`, `fetch`, or abstractions like `HttpClient` in Angular.
+最も簡単で適切な解決方法は、Web サーバーまたはバックエンドが[適切なレスポンスヘッダー](#server-headers-response) を返して preflight request に応答し、CORS を有効にすることです。これにより `XMLHttpRequest`、`fetch`、あるいは Angular の `HttpClient` などの抽象化を引き続き使用できます。
 
-Ionic apps may be run from different origins, but only one origin can be specified in the `Access-Control-Allow-Origin` header. Therefore we recommend checking the value of the `Origin` header from the request and reflecting it in the `Access-Control-Allow-Origin` header in the response.
+Ionic アプリはさまざまなオリジンで実行されますが、`Access-Control-Allow-Origin` ヘッダーには 1 つのオリジンしか指定できません。そのため、リクエストの `Origin` ヘッダーの値を確認し、レスポンスの `Access-Control-Allow-Origin` ヘッダーに反映することを推奨します。
 
-Please note that all of the `Access-Control-Allow-*` headers have to be sent from the server, and don't belong in your app code.
+すべての`Access-Control-Allow-*`ヘッダーは、サーバー側から送信される必要があります。これらは、アプリケーションのコード内には含めるべきではありません。
 
-Here are some of the origins your Ionic app may be served from:
+Ionic アプリの配信元となるオリジンの例を以下に示します。
 
 #### Capacitor {/* #capacitor */}
 
@@ -158,7 +158,7 @@ Here are some of the origins your Ionic app may be served from:
 | iOS      | `capacitor://localhost` |
 | Android  | `http://localhost`      |
 
-Replace `localhost` with your own hostname if you have changed the default in the Capacitor config.
+もし、Capacitor の設定でデフォルトの値を変更した場合は、`localhost`を自分のホスト名に置き換えてください。
 
 #### Ionic WebView 3.x plugin on Cordova {/* #ionic-webview-3x-plugin-on-cordova */}
 
@@ -167,7 +167,7 @@ Replace `localhost` with your own hostname if you have changed the default in th
 | iOS      | `ionic://localhost` |
 | Android  | `http://localhost`  |
 
-Replace `localhost` with your own hostname if you have changed the default in the plugin config.
+もし、プラグインの設定でデフォルトの値を変更した場合は、`localhost`の部分を自分のホスト名に置き換えてください。
 
 #### Ionic WebView 2.x plugin on Cordova {/* #ionic-webview-2x-plugin-on-cordova */}
 
@@ -176,7 +176,7 @@ Replace `localhost` with your own hostname if you have changed the default in th
 | iOS      | `http://localhost:8080` |
 | Android  | `http://localhost:8080` |
 
-Replace port `8080` with your own if you have changed the default in the plugin config.
+プラグイン設定でデフォルトのポートを変更した場合は、`8080` を使用中のポート番号に置き換えてください。
 
 #### Local development in the browser {/* #local-development-in-the-browser */}
 
@@ -185,13 +185,13 @@ Replace port `8080` with your own if you have changed the default in the plugin 
 | `ionic serve`                 | `http://localhost:8100` or `http://YOUR_MACHINE_IP:8100` |
 | `npm run start` or `ng serve` | `http://localhost:4200` for Ionic Angular apps.          |
 
-Port numbers can be higher if you are serving multiple apps at the same time.
+同時に複数のアプリケーションを提供している場合、ポート番号はより大きくなることがあります。
 
-Allowing any origin with `Access-Control-Allow-Origin: *` is guaranteed to work in all scenarios but may have security implications — like some CSRF attacks — depending on how the server controls access to resources and use sessions and cookies.
+`Access-Control-Allow-Origin: *` ですべてのオリジンを許可するとどの環境でも動作しますが、サーバー側のリソースへのアクセス制御やセッション、Cookie の扱いによっては、一部の CSRF 攻撃などのセキュリティ上の問題が生じる可能性があります。
 
-For more information on how to enable CORS in different web and app servers, please check [enable-cors.org](https://enable-cors.org)
+さまざまなウェブサーバーやアプリケーションサーバーで CORS を有効にする方法について詳しく知りたい場合は、[enable-cors.org](https://enable-cors.org)をご覧ください。
 
-CORS can be easily enabled in Express/Connect apps with the [cors](https://github.com/expressjs/cors) middleware:
+CORS は、Express/Connect アプリにおいて、[cors](https://github.com/expressjs/cors)ミドルウェアを使えば簡単に有効にすることができます。
 
 ```javascript
 const express = require('express');
@@ -229,9 +229,9 @@ app.listen(3000, () => {
 });
 ```
 
-### B. Working around CORS in a server you can't control {/* #b-working-around-cors-in-a-server-you-cant-control */}
+### B. コントロールできないサーバー上で、CORS を回避する方法 {/* #b-working-around-cors-in-a-server-you-cant-control */}
 
-#### Don't leak your keys! {/* #dont-leak-your-keys */}
+#### 鍵を紛失しないようにしてください！ {/* #dont-leak-your-keys */}
 
 サードパーティ API に接続しようとしている場合は、まずそのドキュメントで、アプリ（クライアント側）から直接使用しても安全で、秘密鍵や認証情報が漏れないことを確認してください。これらは JavaScript コードで平文で読まれる可能性があります。多くの API は、重要な情報やキーを保護するために、開発者がサーバー側で使用するように強制する目的で CORS をサポートしていません。
 
@@ -239,11 +239,11 @@ app.listen(3000, () => {
 
 ##### Capacitor Applications (Recommended) {/* #capacitor-applications-recommended */}
 
-For Capacitor applications, use the [Capacitor HTTP API](https://capacitorjs.com/docs/apis/http). This API patches `fetch` and `XMLHttpRequest` to use native libraries. Please note that if you also deploy the application to a web-based context such as PWA or the local development server (via `ionic serve` for example) you still need to implement CORS for those scenarios.
+Capacitor アプリでは [Capacitor HTTP API](https://capacitorjs.com/docs/apis/http) を使います。この API は `fetch` と `XMLHttpRequest` にパッチを適用し、ネイティブライブラリを使えるようにします。PWA やローカル開発サーバー（例: `ionic serve`）のように Web 上でも動かす場合は、そちらでは引き続き CORS に対応する必要があります。
 
 ##### Legacy Cordova Applications {/* #legacy-cordova-applications */}
 
-For legacy Cordova applications, use the [HTTP plugin with the Awesome Cordova Plugins wrapper](https://danielsogl.gitbook.io/awesome-cordova-plugins/http). Please note that this plugin doesn't work in the browser, so the development and testing of the app must always be done in a device or simulator going forward.
+レガシーな Cordova アプリケーションの場合は、[Awesome Cordova Plugins のラッパーを使用した HTTP プラグイン](https://danielsogl.gitbook.io/awesome-cordova-plugins/http)を使用してください。ただし、このプラグインはブラウザでは動作しないため、アプリの開発やテストは、将来的には必ずデバイスやシミュレータ上で行う必要があります。
 
 ```tsx
 import { Component } from '@angular/core';
@@ -279,19 +279,19 @@ export class HomePage {
 
 #### 2. Native + PWAs {/* #2-native--pwas */}
 
-Send the requests through an HTTP/HTTPS proxy that bypasses them to the external resources and adds the necessary CORS headers to the responses. This proxy must be trusted or under your control, as it will be intercepting most traffic made by the app.
+リクエストを、外部リソースに転送する HTTP/HTTPS プロキシを通して送信します。また、レスポンスには必要な CORS ヘッダーも付加されます。このプロキシは、アプリから送信されるほとんどのトラフィックを傍受するため、信頼できるものでなければなりません。
 
-Also, keep in mind that the browser or webview will not receive the original HTTPS certificates but the one being sent from the proxy if it's provided. URLs may need to be rewritten in your code in order to use the proxy.
+ブラウザーや WebView が受け取るのは元の HTTPS 証明書ではなく、プロキシが提供する証明書です。プロキシを使うためにコード内の URL を書き換える必要がある場合もあります。
 
-Check [cors-anywhere](https://github.com/Rob--W/cors-anywhere/) for a Node.js CORS proxy that can be deployed in your own server. Using free hosted CORS proxies in production is not recommended.
+[cors-anywhere](https://github.com/Rob--W/cors-anywhere/)をチェックしてみてください。これは、自分のサーバーにデプロイできる Node.js 用の CORS プロキシです。実際のプロジェクトで無料で提供されている CORS プロキシを使用するのはお勧めできません。
 
 ### C. Disabling CORS or browser web security {/* #c-disabling-cors-or-browser-web-security */}
 
-Please be aware that CORS exists for a reason (security of user data and to prevent attacks against your app). **It's not possible or advisable to try to disable CORS**.
+CORS はユーザーデータを保護し、アプリを狙う攻撃を防ぐためにあります。**CORS の無効化はできず、試みることも推奨しません**。
 
-Older webviews like `UIWebView` on iOS don't enforce CORS but are deprecated and are very likely to disappear soon. Modern webviews like iOS `WKWebView` or Android `WebView` (both used by Capacitor) do enforce CORS and provide huge security and performance improvements.
+iOS の `UIWebView` など古い WebView は CORS を適用しませんが、すでに非推奨で、近く使えなくなる可能性が高いものです。Capacitor が使用する iOS の `WKWebView` や Android の `WebView` など、新しい WebView は CORS を適用し、セキュリティとパフォーマンスも大きく向上しています。
 
-If you are developing a PWA or testing in the browser, using the `--disable-web-security` flag in Google Chrome or an extension to disable CORS is a really bad idea. You will be exposed to all kind of attacks, you can't ask your users to take the risk, and your app won't work once in production.
+もし、PWA を開発している場合や、ブラウザでテストを行っている場合には、`--disable-web-security`フラグを使用して Google Chrome で CORS を無効化することは、非常に悪いアイデアです。そうすると、あらゆる種類の攻撃にさらされることになります。ユーザーにそのようなリスクを負わせることはできませんし、実際の運用時にはアプリが正常に動作しなくなってしまいます。
 
 ##### Sources {/* #sources */}
 

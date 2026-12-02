@@ -1,18 +1,18 @@
 ---
 title: React Lifecycle
-description: 'Ionic React アプリで Ionic のライフサイクルイベントを使う方法と、React コンポーネントのライフサイクルについて説明します。'
-sidebar_label: ライフサイクル
+description: 'Ionic React アプリで Ionic の lifecycle event を使う方法と、React コンポーネントの lifecycle について説明します。'
+sidebar_label: Lifecycle
 ---
 
 <head>
   <title>React Lifecycle: A Guide to Ionic React App Component Lifecycles</title>
 </head>
 
-このガイドでは、Ionic React アプリケーションで Ionic のライフサイクルイベントを利用する方法について説明します。
+このガイドでは、Ionic React アプリケーションで Ionic の lifecycle event を利用する方法について説明します。
 
-## Ionic のライフサイクルメソッド {/* #ionic-lifecycle-methods */}
+## Ionic の lifecycle method {/* #ionic-lifecycle-methods */}
 
-Ionic は、アプリで利用できるいくつかのライフサイクルメソッドを提供します:
+Ionic は、アプリで利用できるいくつかの lifecycle method を提供します:
 
 | イベント名         | 説明                                                                     |
 | ------------------ | ------------------------------------------------------------------------ |
@@ -21,13 +21,13 @@ Ionic は、アプリで利用できるいくつかのライフサイクルメ�
 | `ionViewWillLeave` | コンポーネントを離脱するアニメーションが **はじまる時に** 発火します。   |
 | `ionViewDidLeave`  | コンポーネントを離脱するアニメーションが **終了した時に**発火します。    |
 
-これらのライフサイクルは、ルーターによって直接マッピングされたコンポーネントに対してのみ呼び出されます。つまり、`/pageOne`が`PageOneComponent`にマッピングされた場合、Ionic ライフサイクルは`PageOneComponent`で呼び出されますが、`PageOneComponent`がレンダリングする子コンポーネントでは呼び出されません。
+これらの lifecycle は、ルーターによって直接マッピングされたコンポーネントに対してのみ呼び出されます。つまり、`/pageOne`が`PageOneComponent`にマッピングされた場合、Ionic lifecycle は`PageOneComponent`で呼び出されますが、`PageOneComponent`がレンダリングする子コンポーネントでは呼び出されません。
 
 これらのメソッドにアクセスする方法は、クラスベースのコンポーネントを使用しているか、機能的なコンポーネントを使用しているかによって異なります。以下では、両方の方法について説明します。
 
-## クラスベースのコンポーネントにおけるライフサイクルメソッド {/* #lifecycle-methods-in-class-based-components */}
+## クラスベースのコンポーネントにおける lifecycle method {/* #lifecycle-methods-in-class-based-components */}
 
-クラスベースのコンポーネントで Ionic のライフサイクルメソッドを使用するには、次のように `withIonLifeCycle` という高階コンポーネント（HOC）でコンポーネントをラップする必要があります:
+クラスベースのコンポーネントで Ionic の lifecycle method を使用するには、次のように `withIonLifeCycle` という高階コンポーネント（HOC）でコンポーネントをラップする必要があります:
 
 ```tsx
 export default withIonLifeCycle(HomePage);
@@ -39,7 +39,7 @@ export default withIonLifeCycle(HomePage);
 
 :::
 
-そして、クラスコンポーネントに適切なライフサイクルメソッドを追加すると、イベントが発生した時に HOC がそのメソッドを呼び出します。以下は、各ライフサイクルメソッドを実装したコンポーネント全体です:
+そして、クラスコンポーネントに適切な lifecycle method を追加すると、イベントが発生した時に HOC がそのメソッドを呼び出します。以下は、各 lifecycle method を実装したコンポーネント全体です:
 
 ```tsx
 import React from 'react';
@@ -79,9 +79,9 @@ class HomePage extends React.Component {
 export default withIonLifeCycle(HomePage);
 ```
 
-## Function ベースのコンポーネントにおけるライフサイクルメソッド {/* #lifecycle-methods-in-functional-components */}
+## Function ベースのコンポーネントにおける lifecycle method {/* #lifecycle-methods-in-functional-components */}
 
-Ionic React は、ファンクションコンポーネントで使用できる各ライフサイクルメソッドのフックをエクスポートします。各フックは、イベントが発生したときに呼び出すメソッドを実行します。
+Ionic React は、ファンクションコンポーネントで使用できる各 lifecycle method の hook をエクスポートします。各 hook は、イベントが発生したときに呼び出すメソッドを実行します。
 
 ```tsx
 import {
@@ -134,7 +134,7 @@ export default HomePage;
 
 :::
 
-Developers can also optionally pass reactive dependencies to each lifecycle hook. These are then passed to the underlying [React useEffect hook](https://react.dev/reference/react/useEffect#useeffect):
+各 lifecycle hook には reactive な依存値を任意で渡せます。これらの値は内部で [React の useEffect hook](https://react.dev/reference/react/useEffect#useeffect) に渡されます。
 
 ```tsx
 const [data, setData] = useState('foo');
@@ -144,13 +144,13 @@ useIonViewDidEnter(() => {
 }, [data]);
 ```
 
-## React ライフサイクルメソッド {/* #react-lifecycle-methods */}
+## React lifecycle method {/* #react-lifecycle-methods */}
 
-React のすべてのライフサイクルメソッド（ `componentDidMount` 、`componentWillUnmount` など）も使用できます。 ただし、Ionic React はページのライフタイムを管理するため、特定のイベントが期待どおりに発生しない場合があります。 たとえば、最初にページが表示されたときは `componentDidMount` が起動しますが、ページから移動した時に Ionic はページを DOM ツリーに保持しているため、その後の当該ページへのアクセスでは `componentDidMount` を再度呼び出さない場合があります。 このシナリオは、Ionic ライフサイクルメソッドが存在する主な理由であり、ネイティブフレームワークのイベントが発生しない場合にビューが開始および終了するときにロジックを呼び出す方法を提供します。
+React のすべての lifecycle method（ `componentDidMount` 、`componentWillUnmount` など）も使用できます。 ただし、Ionic React はページのライフタイムを管理するため、特定のイベントが期待どおりに発生しない場合があります。 たとえば、最初にページが表示されたときは `componentDidMount` が起動しますが、ページから移動した時に Ionic はページを DOM ツリーに保持しているため、その後の当該ページへのアクセスでは `componentDidMount` を再度呼び出さない場合があります。 このシナリオは、Ionic lifecycle method が存在する主な理由であり、ネイティブフレームワークのイベントが発生しない場合にビューが開始および終了するときにロジックを呼び出す方法を提供します。
 
-## 各ライフサイクルメソッドのガイドライン {/* #guidance-for-each-lifecycle-method */}
+## 各 lifecycle method のガイドライン {/* #guidance-for-each-lifecycle-method */}
 
-以下は、各ライフサイクルイベントのユースケースに関するヒントです。
+以下は、各 lifecycle event のユースケースに関するヒントです。
 
 - `ionViewWillEnter` - `ionViewWillEnter`はビューがナビゲートされるたびに（初期化されているかどうかに関わらず）呼び出されるため、サービスからデータをロードする良い方法です。
 - `ionViewDidEnter` - データをロードするときに`ionViewWillEnter`を使用してパフォーマンスの問題が発生した場合、代わりに`ionViewDidEnter`でデータ呼び出しを行うことができます。ただし、このイベントはページがユーザーに表示された後にしか発火しないため、読み込みインジケーターやスケルトンスクリーンを使用すると、トランジション完了後にコンテンツが不自然にちらつくのを防ぐことができます。

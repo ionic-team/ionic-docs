@@ -1,6 +1,6 @@
 ---
 title: 'ion-range'
-description: 'ion-rangeは、スライダーを動かして値の範囲を選択することができます。2つのノブを使用できますが、1つは値を制御し、ラベルはどちらか一方に置くことができます。'
+description: 'ion-range では、スライダーを動かして指定範囲内の値を選べます。通常は 1 つのノブで値を操作しますが、2 つのノブも使えます。ラベルはスライダーのどちら側にも配置できます。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/range/props.mdx';
@@ -18,7 +18,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Rangeスライダは、スライダノブを動かして、ユーザーが値の範囲を選択できるようにするものです。デフォルトでは、1つのノブがレンジの値を制御します。この動作は [dual knobs](#dual-knobs) を使ってカスタマイズすることができます。
+Range スライダーでは、ノブを動かして指定範囲内の値を選べます。デフォルトでは 1 つのノブで値を操作します。この動作は [dual knobs](#dual-knobs) を使って変更できます。
 
 デフォルトでは、Rangeスライダーの最小値は`0`、最大値は`100`です。これは `min` と `max` プロパティで設定することができます。
 
@@ -27,12 +27,12 @@ Rangeスライダは、スライダノブを動かして、ユーザーが値の
 ラベルは、範囲を説明するために使用されるべきです。それらは視覚的に使用することができ、また、ユーザーがRangeをフォーカスしてるときに、スクリーンリーダーによって読み上げられます。これにより、ユーザーは範囲の意図を理解しやすくなります。範囲にはラベルを割り当てるいくつかの方法があります：
 
 - `label`プロパティ：プレーンテキストのラベルに使用する。
-- `label`スロット：カスタム HTML ラベルに使用する。
+- `label` slot：カスタム HTML ラベルに使用する。
 - `aria-label`: スクリーンリーダー用のラベルとして使用されるが、ラベルは表示されない。
 
 ### Label Placement {/* #label-placement */}
 
-以下のデモでは、`labelPlacement` プロパティを使用して、範囲に対するラベルの位置を変更しています。ここでは `label` プロパティを使用しているが、`labelPlacement` は `label` スロットでも使用できます。
+以下のデモでは、`labelPlacement` プロパティを使用して、範囲に対するラベルの位置を変更しています。ここでは `label` プロパティを使用しているが、`labelPlacement` は `label` slot でも使用できます。
 
 import LabelsPlayground from '@site/static/usage/v9/range/labels/index.mdx';
 
@@ -40,7 +40,7 @@ import LabelsPlayground from '@site/static/usage/v9/range/labels/index.mdx';
 
 ### Label Slot {/* #label-slot */}
 
-プレーンテキストのラベルは `label` プロパティで渡すべきであるが、カスタムHTMLが必要な場合は、代わりに `label` スロットで渡すことができます。
+プレーンテキストのラベルは `label` プロパティで渡すべきであるが、カスタムHTMLが必要な場合は、代わりに `label` slot で渡すことができます。
 
 import LabelSlotPlayground from '@site/static/usage/v9/range/label-slot/index.mdx';
 
@@ -48,7 +48,7 @@ import LabelSlotPlayground from '@site/static/usage/v9/range/label-slot/index.md
 
 ### No Visible Label {/* #no-visible-label */}
 
-もし表示するラベルが必要ない場合でも、開発者は`aria-label`を与えるべきです。
+ラベルを画面に表示する必要がない場合も、スクリーンリーダーで Range を識別できるように `aria-label` を指定してください。
 
 import NoVisibleLabel from '@site/static/usage/v9/range/no-visible-label/index.mdx';
 
@@ -56,9 +56,9 @@ import NoVisibleLabel from '@site/static/usage/v9/range/no-visible-label/index.m
 
 ## Decorations {/* #decorations */}
 
-装飾的な要素は、範囲の `start` または `end` スロットに渡すことができます。これは、音量の小さいアイコンや大きいアイコンのようなアイコンを追加するのに便利です。これらの要素は装飾的なものなので、スクリーンリーダーのような支援技術によってアナウンスされるべきではありません。
+Range の `start` または `end` slot には装飾用の要素を配置できます。たとえば、小音量や大音量を示すアイコンを追加できます。装飾用の要素はスクリーンリーダーなどの支援技術で読み上げられないようにしてください。
 
-ドキュメントの方向性が左から右に設定されている場合、`start`位置にスロットされたコンテンツは範囲の左に表示され、`end`位置にスロットされたコンテンツは範囲の右に表示されます。右から左(rtl)の方向性の場合、`start`位置にスロットされたコンテンツは範囲の右側に表示され、`end`位置にスロットされたコンテンツは範囲の左側に表示されます。
+文書の書字方向が左から右の場合、`start` slot のコンテンツは range の左側、`end` slot のコンテンツは右側に表示されます。右から左（rtl）の場合は、`start` slot が右側、`end` slot が左側になります。
 
 import DecorationsPlayground from '@site/static/usage/v9/range/slots/index.mdx';
 
@@ -112,7 +112,7 @@ import IonKnobMoveEvent from '@site/static/usage/v9/range/ion-knob-move-event/in
 
 ## テーマ {/* #theming */}
 
-### CSSカスタムプロパティ {/* #css-custom-properties */}
+### CSS Custom Properties {/* #css-custom-properties */}
 
 Rangeには、アプリケーションのデザインに合わせてRangeコンポーネントの外観を素早くテーマ化してカスタマイズするための[CSS Variables](#css-custom-properties)が含まれています。
 
@@ -124,7 +124,7 @@ import CSSProps from '@site/static/usage/v9/range/theming/css-properties/index.m
 
 Rangeには [CSS Shadow Parts](#css-shadow-parts) があり、Rangeコンポーネント内の特定の要素ノードを完全にカスタマイズすることができます。CSS Shadow Partsは最も多くのカスタマイズ機能を提供し、Rangeコンポーネントで高度なスタイリングが必要な場合に推奨されるアプローチです。
 
-When `dualKnobs` is enabled, additional Shadow Parts are exposed to allow each knob to be styled independently. These are available in two forms: **static identity parts** (`A` and `B`) and **dynamic position parts** (`lower` and `upper`). The A and B parts always refer to the same physical knobs, even if the knobs cross. In contrast, the lower and upper parts reflect the current value position and automatically swap if the knobs cross. This allows styling by consistent identity or by relative value within the range.
+`dualKnobs` を有効にすると、各ノブに個別のスタイルを適用できる Shadow Parts が追加されます。**ノブを識別する固定のパーツ**（`A` と `B`）と、**位置に応じて変わるパーツ**（`lower` と `upper`）の 2 種類があります。ノブが交差しても A と B はそれぞれ同じノブを指します。一方、lower と upper は現在の値の大小に対応し、ノブが交差すると自動で入れ替わります。これにより、特定のノブにも、範囲内の相対的な位置にもスタイルを適用できます。
 
 import CSSParts from '@site/static/usage/v9/range/theming/css-shadow-parts/index.mdx';
 
@@ -175,15 +175,15 @@ interface RangeCustomEvent extends CustomEvent {
 type RangeValue = number | { lower: number; upper: number };
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -191,7 +191,7 @@ type RangeValue = number | { lower: number; upper: number };
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties-1 */}
+## CSS Custom Properties {/* #css-custom-properties-1 */}
 
 <CustomProps />
 

@@ -1,6 +1,6 @@
 ---
 title: 'ion-split-pane'
-description: 'ion-split-paneは、マルチビューのアプリレイアウトを作成する際に便利です。これにより、メニューなどのUI要素を、ビューポートの幅が広がるにつれて表示することができます。'
+description: 'ion-split-paneは、マルチビューのアプリレイアウトを作成する際に便利です。これにより、メニューなどのUI要素を、viewport の幅が広がるにつれて表示することができます。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/split-pane/props.mdx';
@@ -18,15 +18,15 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-分割ペインは、マルチビューレイアウトを作成する際に便利です。 メニューのようなUI要素は、分割されたペインで表示することができます。ビューポートの幅が大きくなるにつれて表示されます。
+分割ペインは、マルチビューレイアウトを作成する際に便利です。 メニューのようなUI要素は、分割されたペインで表示することができます。viewport の幅が大きくなるにつれて表示されます。
 
-デバイスの画面幅が特定のサイズより小さい場合、分割ペインは縮小され、メニューは非表示になります。これは、ブラウザで提供され、アプリストアを通じてスマートフォンやタブレットにデプロイされるアプリを作成するのに理想的な動作です。
+デバイスの画面幅が特定のサイズより小さい場合、Split Pane は折りたたまれ、メニューは非表示になります。これは、ブラウザで提供され、アプリストアを通じてスマートフォンやタブレットにデプロイされるアプリを作成するのに理想的な動作です。
 
 ## 基本的な使い方 {/* #basic-usage */}
 
 :::note
 
-このデモでは、`when`プロパティを`'xs'`に設定しているため、スプリットペインが常に表示されます。小さいビューポートでスプリットペインを折りたたむ場合、この設定は必要ありません。詳細については、[ブレークポイントの設定](#setting-breakpoints)を参照してください。
+このデモでは、`when`プロパティを`'xs'`に設定しているため、スプリットペインが常に表示されます。小さい viewport でスプリットペインを折りたたむ場合、この設定は必要ありません。詳細については、[breakpoint の設定](#setting-breakpoints)を参照してください。
 
 :::
 
@@ -34,9 +34,9 @@ import Basic from '@site/static/usage/v9/split-pane/basic/index.mdx';
 
 <Basic />
 
-## ブレイキング・ポイントを決める {/* #setting-breakpoints */}
+## breakpoint を決める {/* #setting-breakpoints */}
 
-デフォルトでは、画面が992pxを超えると分割ペインが拡張表示されます。これをカスタマイズするには、 `when` プロパティにブレークポイントを渡します。`when` プロパティには、真偽値、有効なメディア・クエリー、またはIonicの事前定義サイズのいずれかを指定できます。
+デフォルトでは、画面が992pxを超えると分割ペインが拡張表示されます。これをカスタマイズするには、 `when` プロパティに breakpoint を渡します。`when` プロパティには、真偽値、有効なメディア・クエリー、またはIonicの事前定義サイズのいずれかを指定できます。
 
 ```html
 <!-- can be "xs", "sm", "md", "lg", or "xl" -->
@@ -46,31 +46,31 @@ import Basic from '@site/static/usage/v9/split-pane/basic/index.mdx';
 <ion-split-pane when="(min-width: 40px)"></ion-split-pane>
 ```
 
-| Size | Value                 | Description                                                           |
-| ---- | --------------------- | --------------------------------------------------------------------- |
-| `xs` | `(min-width: 0px)`    | Show the split-pane when the min-width is 0px (meaning, always)       |
-| `sm` | `(min-width: 576px)`  | Show the split-pane when the min-width is 576px                       |
-| `md` | `(min-width: 768px)`  | Show the split-pane when the min-width is 768px                       |
-| `lg` | `(min-width: 992px)`  | Show the split-pane when the min-width is 992px (default break point) |
-| `xl` | `(min-width: 1200px)` | Show the split-pane when the min-width is 1200px                      |
+| Size | Value                 | Description                                                                     |
+| ---- | --------------------- | ------------------------------------------------------------------------------- |
+| `xs` | `(min-width: 0px)`    | 画面幅が 0px 以上のとき（常に）split-pane を表示します。                        |
+| `sm` | `(min-width: 576px)`  | 画面幅が 576px 以上のときに split-pane を表示します。                           |
+| `md` | `(min-width: 768px)`  | 画面幅が 768px 以上のときに split-pane を表示します。                           |
+| `lg` | `(min-width: 992px)`  | 画面幅が 992px 以上のときに split-pane を表示します（デフォルトのbreakpoint）。 |
+| `xl` | `(min-width: 1200px)` | 画面幅が 1200px 以上のときに split-pane を表示します。                          |
 
 ## テーマ {/* #theming */}
 
-### CSSカスタムプロパティ {/* #css-custom-properties */}
+### CSS Custom Properties {/* #css-custom-properties */}
 
 import CSSProperties from '@site/static/usage/v9/split-pane/theming/css-properties/index.mdx';
 
 <CSSProperties />
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -78,10 +78,10 @@ import CSSProperties from '@site/static/usage/v9/split-pane/theming/css-properti
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties-1 */}
+## CSS Custom Properties {/* #css-custom-properties-1 */}
 
 <CustomProps />
 
-## スロット {/* #slots */}
+## Slots {/* #slots */}
 
 <Slots />

@@ -47,11 +47,11 @@ ionic serve
 
 `ionic serve`を実行すると、プロジェクトがブラウザで開きます。
 
-![Screenshot of the Ionic Angular Home page](/img/guides/quickstart/home-page.png 'Ionic Angular Home Component')
+![Ionic Angular の Home ページのスクリーンショットです。](/img/guides/quickstart/home-page.png 'Ionic Angular Home Component')
 
 ## Explore the Project Structure {/* #explore-the-project-structure */}
 
-Your new app's directory will look like this:
+新しいアプリのディレクトリは、次のようになります：
 
 ```shell
 └── src/
@@ -77,7 +77,7 @@ Your new app's directory will look like this:
 
 ## View the App Component {/* #view-the-app-component */}
 
-The root of your app is defined in `app.component.ts`:
+あなたのアプリのルートコードは、`app.component.ts`というファイルに定義されています。
 
 ```ts title="src/app/app.component.ts"
 import { Component } from '@angular/core';
@@ -101,11 +101,11 @@ And its template in `app.component.html`:
 </ion-app>
 ```
 
-これにより、Ionic の`ion-app`と`ion-router-outlet`コンポーネントを使用してアプリケーションのルートが設定されます。ルーターアウトレットは、ページが表示される場所です。
+これにより、Ionic の`ion-app`と`ion-router-outlet`コンポーネントを使用してアプリケーションのルートが設定されます。router outlet は、ページが表示される場所です。
 
 ## View Routes {/* #view-routes */}
 
-Routes are defined in `app.routes.ts`:
+ルートは、`app.routes.ts`に定義されています。
 
 ```ts title="src/app/app.routes.ts"
 import type { Routes } from '@angular/router';
@@ -127,7 +127,7 @@ export const routes: Routes = [
 
 ## View the Home Page {/* #view-the-home-page */}
 
-The Home page component, defined in `home.page.ts`, imports the Ionic components it uses:
+`home.page.ts`で定義されている Home ページコンポーネントは、使用する Ionic コンポーネントをインポートしています。
 
 ```ts title="src/app/home/home.page.ts"
 import { Component } from '@angular/core';
@@ -144,7 +144,7 @@ export class HomePage {
 }
 ```
 
-And the template, in the `home.page.html` file, uses those components:
+そして、`home.page.html`ファイル内のテンプレートでは、これらのコンポーネントが使用されています。
 
 ```html title="src/app/home/home.page.html"
 <ion-header [translucent]="true">
@@ -190,7 +190,7 @@ Ionic のレイアウトコンポーネントに関する詳細情報は、[Head
 </ion-content>
 ```
 
-Then, import the `IonButton` component in `home.page.ts`:
+次に、`home.page.ts`ファイルに`IonButton`コンポーネントをインポートします。
 
 ```ts title="src/app/home/home.page.ts"
 import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
@@ -203,15 +203,15 @@ import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/a
 
 ## Add a New Page {/* #add-a-new-page */}
 
-To add a new page, generate it with the CLI:
+新しいページを追加するには、CLI を使ってそのページを生成してください。
 
 ```shell
 ionic generate page new
 ```
 
-A route will be automatically added to `app.routes.ts`.
+そのルートは、自動的に `app.routes.ts` に追加されます。
 
-In `new.page.html`, you can add a [Back Button](../api/back-button.mdx) to the [Toolbar](../api/toolbar.mdx):
+`new.page.html` で [Toolbar](../api/toolbar.mdx) に [Back Button](../api/back-button.mdx) を追加できます。
 
 ```html title="src/app/new/new.page.html"
 <ion-header [translucent]="true">
@@ -224,7 +224,7 @@ In `new.page.html`, you can add a [Back Button](../api/back-button.mdx) to the [
 </ion-header>
 ```
 
-And import `IonBackButton` and `IonButtons` in `new.page.ts`:
+また、`new.page.ts`の中で`IonBackButton`と`IonButtons`をインポートしてください。
 
 ```ts title="src/app/new/new.page.ts"
 import { IonBackButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
@@ -239,7 +239,7 @@ import { IonBackButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar 
 
 ## Navigate to the New Page {/* #navigate-to-the-new-page */}
 
-To navigate to the new page, update the button in `home.page.html`:
+新しいページに移動するには、`home.page.html`ファイル内のボタンを更新してください。
 
 ```html title="src/app/home/home.page.html"
 <ion-button [routerLink]="['/new']">Navigate</ion-button>
@@ -275,7 +275,7 @@ Ionic Angular には[Ionicons](https://ionic.io/ionicons/)がプリインスト�
 </ion-content>
 ```
 
-You'll also need to import and register these icons in `new.page.ts`:
+また、`new.page.ts`ファイル内で、これらのアイコンをインポートし、登録する必要があります。
 
 ```ts title="src/app/new/new.page.ts"
 // ...existing imports...
@@ -289,7 +289,7 @@ import { heart, logoIonic } from 'ionicons/icons';
 })
 ```
 
-Then, update the constructor of the page to use `addIcons`:
+次に、ページの constructor を更新して、`addIcons`を使用できるようにします。
 
 ```ts title="src/app/new/new.page.ts"
 export class NewPage implements OnInit {
@@ -309,7 +309,7 @@ export class NewPage implements OnInit {
 
 コンテンツ領域を下部にスクロールできるボタンを追加しましょう。
 
-Update the `ion-content` in your `new.page.html` to include a button and some items after the existing icons:
+`new.page.html`の`ion-content`を更新し、既存のアイコンの後ろにボタンやいくつかのアイテムを追加してください。
 
 ```html title="src/app/new/new.page.html"
 <ion-content [fullscreen]="true" #content>
@@ -333,7 +333,7 @@ Update the `ion-content` in your `new.page.html` to include a button and some it
 </ion-content>
 ```
 
-In the component, add the `ViewChild` import, the new component imports and define the `scrollToBottom` function:
+このコンポーネントでは、`ViewChild`のインポートを追加します。新しいコンポーネントでは、`scrollToBottom`関数がインポートされ、定義されます。
 
 ```ts title="src/app/new/new.page.ts"
 import { Component, OnInit, ViewChild } from '@angular/core';
@@ -408,7 +408,7 @@ ionic cap open ios
 ionic cap open android
 ```
 
-詳細については、[Capacitor の入門ガイド](https://capacitorjs.com/docs/getting-started/with-ionic)を参照してください。
+詳細については、[Capacitor の Getting Started ガイド](https://capacitorjs.com/docs/getting-started/with-ionic)を参照してください。
 
 ## さらに探索 {/* #explore-more */}
 

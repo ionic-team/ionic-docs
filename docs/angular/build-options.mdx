@@ -7,37 +7,37 @@ import TabItem from '@theme/TabItem';
 
 # Build Options
 
-Developers have two options for using Ionic components: Standalone or Modules. This guide covers both options as well as the benefits and downsides of each approach.
+Ionic コンポーネントの使い方には Standalone と Modules の 2 通りがあります。このガイドでは、それぞれの方法と利点、制約を説明します。
 
-The Standalone approach uses modern Angular APIs and is the recommended way to build Ionic applications. The Modules approach, including `IonicModule`, is **deprecated** and will be removed in a future major release. New projects should use the Standalone approach. Existing apps will continue to work but should plan to migrate. Refer to [Migrating from Modules to Standalone](#migrating-from-modules-to-standalone) for migration guidance.
+Standalone は新しい Angular API を利用する方式で、Ionic アプリの開発に推奨されます。`IonicModule` を含む Modules 方式は**非推奨**で、今後のメジャーリリースで削除される予定です。新規プロジェクトには Standalone を使用してください。既存のアプリは引き続き動作しますが、移行を計画してください。手順は [Modules から Standalone への移行](#migrating-from-modules-to-standalone) を参照してください。
 
 ## Standalone {/* #standalone */}
 
 :::info
 
-Ionic UI components as Angular standalone components is supported starting in Ionic v7.5.
+Ionic v7.5 から、Ionic UI コンポーネントを Angular の standalone コンポーネントとして利用できます。
 
 :::
 
 ### Overview {/* #overview */}
 
-Developers can use Ionic components as standalone components to take advantage of treeshaking and newer Angular features. This option involves importing specific Ionic components in the Angular components you want to use them in. Developers can use Ionic standalone components even if their Angular application is NgModule-based.
+Ionic コンポーネントを standalone コンポーネントとして使うと、tree shaking や新しい Angular の機能を利用できます。この方式では、使用する Ionic コンポーネントを、それを使う Angular コンポーネントで個別にインポートします。NgModule ベースの Angular アプリでも Ionic の standalone コンポーネントを使用できます。
 
-Ionic のスタンドアロンコンポーネントを利用するために、Ionic アプリを更新する方法については、[スタンドアロン移行ガイド](#migrating-from-modules-to-standalone)を参照してください。
+Ionic の standalone コンポーネントを利用するために、Ionic アプリを更新する方法については、[standalone 移行ガイド](#migrating-from-modules-to-standalone)を参照してください。
 
 **Benefits**
 
-1. Enables treeshaking so the final build output only includes the code necessary to run your app which reduces overall build size.
-2. Avoids the use of NgModules to streamline the development experience and make your code easier to understand.
-3. Allows developers to also use newer Angular features such as [ESBuild](https://angular.io/guide/esbuild).
+1. tree shaking により、アプリの実行に必要なコードだけがビルド結果に含まれ、全体のサイズを削減できます。
+2. NgModules を使わないため、開発手順が簡単になり、コードも理解しやすくなります。
+3. [ESBuild](https://angular.io/guide/esbuild) など、Angular の新しい機能も利用できます。
 
 **Drawbacks**
 
-1. Ionic components need to be imported into every Angular component they are used in which can be time consuming to set up.
+1. Ionic コンポーネントを使用する Angular コンポーネントごとにインポートする必要があり、設定に時間がかかる場合があります。
 
 :::info[Code splitting]
 
-Ionic ships standalone components from a single entry point (`@ionic/angular`). Bundlers such as Webpack and esbuild cannot split code from a single entry point across separate chunks, so the Ionic components you import are included in the main bundle rather than in the chunk for the route or component where they are used. Unused components are still tree-shaken out of the build.
+Ionic は単一の entry point（`@ionic/angular`）から standalone コンポーネントを提供しています。Webpack や esbuild などの bundler は、単一の entry point のコードを複数のチャンクに分割できません。そのため、インポートした Ionic コンポーネントは、使用するルートやコンポーネントのチャンクではなくメインバンドルに含まれます。未使用のコンポーネントは tree shaking で除外されます。
 
 :::
 
@@ -45,13 +45,13 @@ Ionic ships standalone components from a single entry point (`@ionic/angular`). 
 
 :::warning
 
-All Ionic imports should be imported from the `@ionic/angular` submodule. This includes imports such as components, directives, providers, and types. Importing from `@ionic/angular/lazy` may pull in lazy loaded Ionic code which can interfere with treeshaking.
+コンポーネント、directive、provider、型など、Ionic からのインポートにはすべて `@ionic/angular` サブモジュールを使用してください。`@ionic/angular/lazy` からインポートすると遅延読み込み用の Ionic コードが取り込まれ、tree shaking を妨げることがあります。
 
 :::
 
 **Bootstrapping and Configuration**
 
-Ionic Angular needs to be configured when the Angular application calls `bootstrapApplication` using the `provideIonicAngular` function. Developers can pass any [IonicConfig](../developing/config.mdx#ionicconfig) values as an object in this function. Note that `provideIonicAngular` needs to be called even if no custom config is passed.
+Angular アプリケーションが`bootstrapApplication`を呼び出す際には、`provideIonicAngular`関数を使用して Ionic Angular を設定する必要があります。開発者は、この関数内で任意の[IonicConfig](../developing/config.mdx#ionicconfig)値をオブジェクトとして渡すことができます。ただし、カスタム設定が渡されていなくても、`provideIonicAngular`を呼び出す必要があります。
 
 ```typescript title="main.ts"
 import { enableProdMode, importProvidersFrom } from '@angular/core';
@@ -73,7 +73,7 @@ bootstrapApplication(AppComponent, {
 
 **Components**
 
-In the example below, we are importing `IonContent` and `IonButton` from `@ionic/angular` and passing them to `imports` for use in the component template. We would get a compiler error if these components were not imported and provided to the `imports` array.
+次の例では、`@ionic/angular` から `IonContent` と `IonButton` をインポートし、コンポーネントのテンプレートで使えるよう `imports` に渡しています。これらをインポートして `imports` 配列に追加しておかないと、コンパイルエラーになります。
 
 ```typescript title="home.page.ts"
 import { Component } from '@angular/core';
@@ -93,11 +93,11 @@ export class HomePage {
 
 **Icons**
 
-The icon SVG data needs to be defined in the Angular component so it can be loaded correctly. Developers can use the `addIcons` function from `ionicons` to map the SVG data to a string name. Developers can then reference the icon by its string name using the `name` property on `IonIcon`.
+アイコンを正しく読み込むには、Angular コンポーネントで SVG データを定義します。`ionicons` の `addIcons` 関数を使うと、SVG データに文字列の名前を割り当てられます。その名前を `IonIcon` の `name` プロパティに指定してアイコンを参照できます。
 
-We recommend calling `addIcons` in the Angular component `constructor` so the data is only added if the Angular component is being used.
+Angular コンポーネントの`constructor`内で`addIcons`を呼び出すことをお勧めします。これにより、Angular コンポーネントが使用されている場合にのみデータが追加されます。
 
-For developers using Ionicons 7.2 or newer, passing only the SVG data will cause the string name to be automatically generated.
+Ionicons 7.2 以降を使用している開発者については、SVG データのみを渡すことで、文字列の名前が自動的に生成されます。
 
 ```typescript title="home.page.ts"
 import { Component } from '@angular/core';
@@ -125,7 +125,7 @@ export class HomePage {
 }
 ```
 
-Icons can also be registered in entry points such as `app.component.ts` to avoid the need to call `addIcons` multiple times. Developers should be aware that the initial application chunk may increase because the registered icons will need to be loaded at application start. However, if your application uses a small number of icons the impact of this may be minimal.
+`app.component.ts` などの entry point でアイコンを登録すると、`addIcons` を何度も呼び出さずに済みます。登録したアイコンはアプリ起動時に読み込まれるため、初期チャンクのサイズが大きくなる場合があります。使用するアイコンが少なければ、影響はわずかです。
 
 ```typescript title="app.component.ts"
 import { Component } from '@angular/core';
@@ -150,7 +150,7 @@ export class AppComponent {
 }
 ```
 
-Icons registered in an application entry point can then be referenced by name anywhere in the application.
+アプリケーションの entry point に登録されているアイコンは、アプリケーション内のどこでもその名前で参照することができます。
 
 ```html title="home.page.html"
 <!--
@@ -162,7 +162,7 @@ Icons registered in an application entry point can then be referenced by name an
 
 **Routing**
 
-Developers who wish to use `routerLink`, `routerAction`, or `routerDirection` on Ionic components should import the `IonRouterLink` directive. Developers who wish to use these routing features on anchor (`<a>`) elements should import `IonRouterLinkWithHref` instead.
+Ionic コンポーネントで `routerLink`、`routerAction`、`routerDirection` を使う場合は、`IonRouterLink` directive をインポートします。アンカー要素（`<a>`）でこれらの機能を使う場合は、`IonRouterLinkWithHref` をインポートします。
 
 ```typescript title="home.page.ts"
 import { Component } from '@angular/core';
@@ -189,7 +189,7 @@ export class HomePage {}
 
 **Testing**
 
-Ionic Angular's standalone components use ES Modules. As a result, developers using Jest should ensure that ES Modules are transpiled to a format that Jest can use. Developers using Jest should add the following to their Jest config:
+Ionic Angular の standalone コンポーネントは ES Modules を使用します。Jest でテストする場合は、ES Modules を Jest が扱える形式にトランスパイルするよう、Jest の設定に以下を追加してください。
 
 <Tabs groupId="package-manager" defaultValue="npm" values={[{ value: 'npm', label: 'npm' }, { value: 'pnpm', label: 'pnpm' }]}>
 <TabItem value="npm">
@@ -214,13 +214,13 @@ Ionic Angular's standalone components use ES Modules. As a result, developers us
 
 :::warning
 
-All Ionic imports should be imported from the `@ionic/angular` submodule. This includes imports such as components, directives, providers, and types. Importing from `@ionic/angular/lazy` may pull in lazy loaded Ionic code which can interfere with treeshaking.
+コンポーネント、directive、provider、型など、Ionic からのインポートにはすべて `@ionic/angular` サブモジュールを使用してください。`@ionic/angular/lazy` からインポートすると遅延読み込み用の Ionic コードが取り込まれ、tree shaking を妨げることがあります。
 
 :::
 
 **Bootstrapping and Configuration**
 
-Ionic Angular needs to be configured in the `providers` array of `app.module.ts` using the `provideIonicAngular` function. Developers can pass any [IonicConfig](../developing/config.mdx#ionicconfig) values as an object in this function. Note that `provideIonicAngular` needs to be called even if no custom config is passed.
+Ionic Angular は、`app.module.ts`の`providers`配列内で`provideIonicAngular`関数を使用して設定する必要があります。開発者は、この関数内で[IonicConfig](../developing/config.mdx#ionicconfig)の値をオブジェクトとして渡すことができます。ただし、カスタム設定を渡さなくても、`provideIonicAngular`を呼び出す必要があります。
 
 ```typescript title="app.module.ts"
 import { NgModule } from '@angular/core';
@@ -243,7 +243,7 @@ export class AppModule {}
 
 **Components**
 
-In the example below, we are importing `IonContent` and `IonButton` from `@ionic/angular` and passing them to `imports` array in the Angular component's NgModule for use in the component template. We would get a compiler error if these components were not imported and provided to the `imports` array.
+次の例では、`@ionic/angular` から `IonContent` と `IonButton` をインポートし、テンプレートで使えるよう、Angular コンポーネントの NgModule にある `imports` 配列に渡しています。これらをインポートして `imports` 配列に追加しておかないと、コンパイルエラーになります。
 
 ```typescript title="home.module.ts"
 import { NgModule } from '@angular/core';
@@ -261,11 +261,11 @@ export class HomePageModule {}
 
 **Icons**
 
-The icon SVG data needs to be defined in the Angular component so it can be loaded correctly. Developers can use the `addIcons` function from `ionicons` to map the SVG data to a string name. Developers can then reference the icon by its string name using the `name` property on `IonIcon`. The `IonIcon` component should be added in `app.module.ts` just like the other Ionic components.
+アイコンの SVG データは、Angular コンポーネント内で定義する必要があります。そうすることで、アイコンが正しく読み込まれます。開発者は、`ionicons`ライブラリの`addIcons`関数を使用して、SVG データを文字列名に変換することができます。その後、`IonIcon`コンポーネントの`name`プロパティを使って、そのアイコンを参照することができます。`IonIcon`コンポーネントは、他の Ionic コンポーネントと同様に、`app.module.ts`ファイルに追加する必要があります。
 
-We recommend calling `addIcons` in the Angular component `constructor` so the data is only added if the Angular component is being used.
+Angular コンポーネントの`constructor`内で`addIcons`を呼び出すことをお勧めします。これにより、Angular コンポーネントが使用されている場合にのみデータが追加されます。
 
-For developers using Ionicons 7.2 or newer, passing only the SVG data will cause the string name to be automatically generated.
+Ionicons 7.2 以降を使用している開発者については、SVG データのみを渡すことで、文字列の名前が自動的に生成されます。
 
 ```typescript title="home.page.ts"
 import { Component } from '@angular/core';
@@ -290,7 +290,7 @@ export class HomePage {
 }
 ```
 
-Icons can also be registered in entry points such as `app.component.ts` to avoid the need to call `addIcons` multiple times. Developers should be aware that the initial application chunk may increase because the registered icons will need to be loaded at application start. However, if your application uses a small number of icons the impact of this may be minimal.
+`app.component.ts` などの entry point でアイコンを登録すると、`addIcons` を何度も呼び出さずに済みます。登録したアイコンはアプリ起動時に読み込まれるため、初期チャンクのサイズが大きくなる場合があります。使用するアイコンが少なければ、影響はわずかです。
 
 ```typescript title="app.component.ts"
 import { Component } from '@angular/core';
@@ -314,7 +314,7 @@ export class AppComponent {
 }
 ```
 
-Icons registered in an application entry point can then be referenced by name anywhere in the application.
+アプリケーションの entry point に登録されているアイコンは、アプリケーション内のどこでもその名前で参照することができます。
 
 ```html title="home.page.html"
 <!--
@@ -326,7 +326,7 @@ Icons registered in an application entry point can then be referenced by name an
 
 **Routing**
 
-Developers who wish to use `routerLink`, `routerAction`, or `routerDirection` on Ionic components should import the `IonRouterLink` directive. Developers who wish to use these routing features on anchor (`<a>`) elements should import `IonRouterLinkWithHref` instead.
+Ionic コンポーネントで `routerLink`、`routerAction`、`routerDirection` を使う場合は、`IonRouterLink` directive をインポートします。アンカー要素（`<a>`）でこれらの機能を使う場合は、`IonRouterLinkWithHref` をインポートします。
 
 ```typescript title="home.module.ts"
 import { NgModule } from '@angular/core';
@@ -354,7 +354,7 @@ export class HomePageModule {}
 
 **Testing**
 
-Ionic Angular's standalone components use ES Modules. As a result, developers using Jest should ensure that ES Modules are transpiled to a format that Jest can use. Developers using Jest should add the following to their Jest config:
+Ionic Angular の standalone コンポーネントは ES Modules を使用します。Jest でテストする場合は、ES Modules を Jest が扱える形式にトランスパイルするよう、Jest の設定に以下を追加してください。
 
 <Tabs groupId="package-manager" defaultValue="npm" values={[{ value: 'npm', label: 'npm' }, { value: 'pnpm', label: 'pnpm' }]}>
 <TabItem value="npm">
@@ -379,26 +379,26 @@ Ionic Angular's standalone components use ES Modules. As a result, developers us
 
 :::warning[Deprecation Notice]
 
-The Modules approach, including `IonicModule`, is **deprecated** and will be removed in a future major release. Existing applications will continue to work during the deprecation period but should migrate using the [Standalone migration guide](#migrating-from-modules-to-standalone). New applications should use the [Standalone](#standalone) approach.
+`IonicModule` を含む Modules 方式は**非推奨**で、今後のメジャーリリースで削除される予定です。既存のアプリは非推奨期間中も動作しますが、[Standalone への移行ガイド](#migrating-from-modules-to-standalone) に従って移行してください。新しいアプリには [Standalone](#standalone) 方式を使用してください。
 
 :::
 
 ### Overview {/* #overview-1 */}
 
-Developers can also use the Modules approach by importing `IonicModule` and calling `IonicModule.forRoot()` in the `imports` array in `app.module.ts`. This registers a version of Ionic where Ionic components will be lazily loaded at runtime.
+開発者は、`IonicModule`をインポートし、`app.module.ts`ファイル内の`imports`配列の中で`IonicModule.forRoot()`を呼び出すことで、Modules 方式を利用することもできます。これにより、Ionic コンポーネントが実行時に遅延ロードされるようになります。
 
 **Benefits**
 
-1. Since components are lazily loaded as needed, developers do not need to spend time manually importing and registering each Ionic component.
+1. コンポーネントは、必要に応じて遅延ロードされるため、開発者は、各 Ionic コンポーネントを手動でインポートしたり、登録したりする必要はありません。
 
 **Drawbacks**
 
-1. Lazily loading Ionic components means that the compiler does not know which components are needed at build time. This means your final application bundle may be much larger than it needs to be.
-2. Developers are unable to use newer Angular features such as [ESBuild](https://angular.io/guide/esbuild).
+1. Ionic コンポーネントを遅延読み込みする場合、コンパイラはビルド時にどのコンポーネントが必要か判断できません。そのため、最終的なアプリのバンドルが必要以上に大きくなることがあります。
+2. 開発者は、[ESBuild](https://angular.io/guide/esbuild)などの、より新しい Angular の機能を使用することができません。
 
 ### Usage {/* #usage */}
 
-In the example below, we are using `IonicModule` to create a lazily loaded version of Ionic. We can then reference any Ionic component without needing to explicitly import it.
+以下の例では、`IonicModule`を使って、Ionic のコンポーネントを遅延ロードする形で利用しています。そのため、Ionic のコンポーネントを明示的にインポートする必要はありません。
 
 ```typescript
 import { NgModule } from '@angular/core';
@@ -416,31 +416,31 @@ import { AppComponent } from './app.component';
 export class AppModule {}
 ```
 
-## Migrating from Modules to Standalone {/* #migrating-from-modules-to-standalone */}
+## Modules から Standalone への移行 {/* #migrating-from-modules-to-standalone */}
 
 :::tip
 
-Try our automated utility for migrating to standalone!
+standalone への自動移行ツールをお試しください。
 
-Refer to the [standalone migration codemods](https://github.com/ionic-team/ionic-angular-standalone-codemods) for instructions on how to get started. All issues related to the migration utility should be filed on the linked repo.
+使い方は [standalone migration codemods](https://github.com/ionic-team/ionic-angular-standalone-codemods) を参照してください。移行ツールに関する問題はリンク先のリポジトリに報告してください。
 
 :::
 
-The Standalone option is newer than the Modules option, so developers may wish to switch during the development of their application. This guide details the steps needed to migrate.
+Standalone は Modules より新しい方式です。開発中のアプリを Standalone に移行する場合の手順を以下に示します。
 
-Migrating to Ionic standalone components must be done all at the same time and cannot be done gradually. The Modules and Standalone approaches use two different build systems of Ionic that cannot be used at the same time.
+Ionic の standalone コンポーネントへの移行は、すべて同時に行われなければなりません。段階的に行うことはできません。Modules 方式と Standalone 方式では、Ionic の 2 つの異なるビルドシステムが使用されているため、同時に使用することはできません。
 
-Developers are encouraged to try the [automated migration utility](https://github.com/ionic-team/ionic-angular-standalone-codemods), though they can also follow the steps below if they would like to manually migrate their applications.
+開発者は、[自動化された移行ツール](https://github.com/ionic-team/ionic-angular-standalone-codemods)を試してみることをお勧めします。ただし、手動でアプリケーションを移行したい場合は、以下の手順に従っても構いません。
 
 ### Standalone-based Applications {/* #standalone-based-applications */}
 
-Follow these steps if your Angular application is already using the standalone architecture, and you want to use Ionic UI components as standalone components too.
+Angular アプリがすでに standalone 構成で、Ionic UI コンポーネントも standalone コンポーネントとして使いたい場合は、以下の手順に従ってください。
 
-1. Run `npm install @ionic/angular@latest` to ensure you are running the latest version of Ionic. Ionic UI Standalone Components is supported in Ionic v7.5 or newer.
+1. `npm install @ionic/angular@latest`を実行して、最新バージョンの Ionic を使用していることを確認してください。Ionic UI Standalone Components は、Ionic v7.5 以降でサポートされています。
 
-2. Run `npm install ionicons@latest` to ensure you are running the latest version of Ionicons. Ionicons v7.2 brings usability improvements that reduce the code boilerplate needed to use icons with standalone components.
+2. `npm install ionicons@latest` を実行して Ionicons を最新バージョンにします。Ionicons v7.2 では、standalone コンポーネントでアイコンを使う際の定型コードが減りました。
 
-3. Remove the `IonicModule` call in `main.ts` in favor of `provideIonicAngular` imported from `@ionic/angular`. Any config passed to `IonicModule.forRoot` can be passed as an object to this new function.
+3. `main.ts`内の`IonicModule`の呼び出しを、`@ionic/angular`からインポートされた`provideIonicAngular`に置き換えてください。`IonicModule.forRoot`に渡される設定情報は、この新しい関数にオブジェクトとして渡すことができます。
 
 ```diff title="main.ts"
 import { enableProdMode, importProvidersFrom } from '@angular/core';
@@ -468,16 +468,16 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
-4. Remove any references to `IonicModule` found elsewhere in your application.
+4. アプリケーション内の他の場所で、`IonicModule`に関する記述をすべて削除してください。
 
-5. Update any existing imports from `@ionic/angular/lazy` to import from `@ionic/angular` instead.
+5. `@ionic/angular/lazy`からの既存のインポートをすべて、`@ionic/angular`からのインポートに変更してください。
 
 ```diff
 - import { Platform } from '@ionic/angular/lazy';
 + import { Platform } from '@ionic/angular';
 ```
 
-6. Add imports for each Ionic component in the Angular component where they are used. Be sure to pass the imports to the `imports` array on your Angular component.
+6. Ionic コンポーネントで使用されているインポートを、その Angular コンポーネント内で指定してください。また、Angular コンポーネントの`imports`配列に、そのインポートを正しく渡すことも忘れないでください。
 
 ```diff title="app.component.ts"
 import { Component } from '@angular/core';
@@ -495,7 +495,7 @@ export class AppComponent {
 }
 ```
 
-7. If you are using Ionicons, define the icon SVG data used in each Angular component using `addIcons`. This allows you to continue referencing icons by string name in your component template. Note that you will need to do this for any additional icons added.
+7. Ionicons を使用している場合は、`addIcons`を使って、各 Angular コンポーネントで使用されるアイコンの SVG データを定義してください。これにより、コンポーネントのテンプレート内で、文字列でアイコンを参照し続けることができます。追加されるすべてのアイコンについても、同じ手順を実行する必要があります。
 
 ```diff title="test.component.ts"
 import { Component } from '@angular/core';
@@ -517,7 +517,7 @@ export class TestComponent {
 }
 ```
 
-8. Remove the following code from your `angular.json` file if present. Note that it may appear multiple times.
+8. `angular.json`ファイルに以下のコードが含まれている場合は、そのコードを削除してください。ただし、このコードが複数回登場する可能性があります。
 
 ```diff title="angular.json"
 - {
@@ -527,7 +527,7 @@ export class TestComponent {
 - }
 ```
 
-9. If you are using `routerLink`, `routerDirection`, or `routerAction` be sure to import the `IonRouterLink` directive for Ionic components or `IonRouterLinkWithHref` directive for `<a>` elements.
+9. `routerLink`、`routerDirection`、`routerAction`を使用する場合は、Ionic コンポーネント用の`IonRouterLink` directive や、`<a>`要素用の`IonRouterLinkWithHref` directive を必ずインポートしてください。
 
 ```diff title="test.component.ts"
 import { Component } from '@angular/core';
@@ -547,7 +547,7 @@ import { Component } from '@angular/core';
 export class TestComponent {}
 ```
 
-10. If you are using VSCode it is recommended to ignore the `@ionic/angular/common` and `@ionic/angular/lazy` module specifiers for import recommendations.
+10. VSCode を使用している場合は、`@ionic/angular/common`や`@ionic/angular/lazy`というモジュールの指定を無視することをお勧めします。
 
 ```json title=".vscode/settings.json"
 {
@@ -557,13 +557,13 @@ export class TestComponent {}
 
 ### NgModule-based Applications {/* #ngmodule-based-applications */}
 
-Follow these steps if your Angular application is still using the NgModule architecture, but you want to adopt Ionic UI components as standalone components now.
+もし、あなたの Angular アプリケーションが依然として NgModule アーキテクチャを使用している場合でも、Ionic UI コンポーネントを standalone コンポーネントとして利用したい場合は、以下の手順に従ってください。
 
-1. Run `npm install @ionic/angular@latest` to ensure you are running the latest version of Ionic. Ionic UI Standalone Components is supported in Ionic v7.5 or newer.
+1. `npm install @ionic/angular@latest`を実行して、最新バージョンの Ionic を使用していることを確認してください。Ionic UI Standalone Components は、Ionic v7.5 以降でサポートされています。
 
-2. Run `npm install ionicons@latest` to ensure you are running the latest version of Ionicons. Ionicons v7.2 brings usability improvements that reduce the code boilerplate needed to use icons with standalone components.
+2. `npm install ionicons@latest` を実行して Ionicons を最新バージョンにします。Ionicons v7.2 では、standalone コンポーネントでアイコンを使う際の定型コードが減りました。
 
-3. Remove the `IonicModule` call in `app.module.ts` in favor of `provideIonicAngular` imported from `@ionic/angular`. Any config passed to `IonicModule.forRoot` can be passed as an object to this new function.
+3. `app.module.ts`内の`IonicModule`の呼び出しを、`@ionic/angular`からインポートされた`provideIonicAngular`に置き換えてください。`IonicModule.forRoot`に渡される設定情報は、この新しい関数にオブジェクトとして渡すことができます。
 
 ```diff title="app.module.ts"
 import { enableProdMode, importProvidersFrom } from '@angular/core';
@@ -594,16 +594,16 @@ import { AppComponent } from './app/app.component';
 export class AppModule {}
 ```
 
-4. Remove any references to `IonicModule` found elsewhere in your application.
+4. アプリケーション内の他の場所で、`IonicModule`に関する記述をすべて削除してください。
 
-5. Update any existing imports from `@ionic/angular/lazy` to import from `@ionic/angular` instead.
+5. `@ionic/angular/lazy`からの既存のインポートをすべて、`@ionic/angular`からのインポートに変更してください。
 
 ```diff
 - import { Platform } from '@ionic/angular/lazy';
 + import { Platform } from '@ionic/angular';
 ```
 
-6. Add imports for each Ionic component in the NgModule for the Angular component where they are used. Be sure to pass the components to the `imports` array on the module.
+6. Angular コンポーネントで使用される各 Ionic コンポーネントの imports を、NgModule 内で指定してください。また、モジュール内の`imports`配列に、そのコンポーネントを必ず渡してください。
 
 ```diff title="app.module.ts"
 import { enableProdMode, importProvidersFrom } from '@angular/core';
@@ -628,7 +628,7 @@ import { AppComponent } from './app/app.component';
 export class AppModule {}
 ```
 
-For example, all modules that are using Ionic components need to have the Ionic components imported in their component module.
+例えば、Ionic コンポーネントを使用しているすべてのモジュールでは、そのモジュール内で Ionic コンポーネントをインポートする必要があります。
 
 ```diff title="home.module.ts"
 import { NgModule } from '@angular/core';
@@ -655,7 +655,7 @@ import { HomePageRoutingModule } from './home-routing.module';
 export class HomePageModule {}
 ```
 
-7. If you are using Ionicons, define the icon SVG data used in each Angular component using `addIcons`. This allows you to continue referencing icons by string name in your component template. Note that you will need to do this for any additional icons added. The `IonIcon` component should still be provided in the NgModule.
+7. Ionicons を使用している場合は、`addIcons`を使って、各 Angular コンポーネントで使用されるアイコンの SVG データを定義してください。これにより、コンポーネントのテンプレート内で、文字列でアイコンを参照することができます。追加されるすべてのアイコンについても同じことを行う必要があります。`IonIcon`コンポーネントは、依然として NgModule 内に含まれている必要があります。
 
 ```diff title="test.component.ts"
 import { Component } from '@angular/core';
@@ -688,7 +688,7 @@ import { TestComponent } from './test.component';
 export class TestComponentModule {}
 ```
 
-8. Remove the following code from your `angular.json` file if present. Note that it may appear multiple times.
+8. `angular.json`ファイルに以下のコードが含まれている場合は、そのコードを削除してください。ただし、このコードが複数回登場する可能性があります。
 
 ```diff title="angular.json"
 - {
@@ -698,7 +698,7 @@ export class TestComponentModule {}
 - }
 ```
 
-9. If you are using `routerLink`, `routerDirection`, or `routerAction` be sure to import the `IonRouterLink` directive for Ionic components or `IonRouterLinkWithHref` directive for `<a>` elements.
+9. `routerLink`、`routerDirection`、`routerAction`を使用する場合は、Ionic コンポーネント用の`IonRouterLink` directive や、`<a>`要素用の`IonRouterLinkWithHref` directive を必ずインポートしてください。
 
 ```diff title="test.module.ts"
 import { NgModule } from '@angular/core';
@@ -715,7 +715,7 @@ import { TestComponent } from './test.component';
 })
 ```
 
-10. If you are using VSCode it is recommended to ignore the `@ionic/angular/common` and `@ionic/angular/lazy` module specifiers for import recommendations.
+10. VSCode を使用している場合は、`@ionic/angular/common`や`@ionic/angular/lazy`というモジュールの指定を無視することをお勧めします。
 
 ```json title=".vscode/settings.json"
 {

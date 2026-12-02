@@ -34,15 +34,15 @@ import InlineModalTriggerExample from '@site/static/usage/v9/modal/inline/basic/
 
 `ion-modal` の `isOpen` プロパティを使用すると、開発者がアプリケーションの状態からモーダルの表示状態を制御することができます。つまり、 `isOpen` を `true` に設定するとモーダルが表示され、 `isOpen` を `false` に設定するとモーダルが解除されます。
 
-`isOpen` は一方向のデータバインディングを使用します。つまり、モーダルが解除されたときに自動的に `false` にセットされることはありません。開発者は `ionModalDidDismiss` または `didDismiss` イベントを監視して、 `isOpen` を `false` に設定する必要があります。この理由は、`ion-modal` の内部がアプリケーションの状態と密に結合するのを防ぐためである。一方通行のデータバインディングでは、モーダルはリアクティブ変数が提供するboolean値だけを気にすればいいです。双方向のデータバインディングでは、モーダルはboolean値とリアクティブ変数の存在の両方を考慮する必要があります。これは、非決定的な動作につながり、アプリケーションのデバッグを困難にします。
+`isOpen` は一方向のデータバインディングを使うため、modal を閉じても自動的に `false` には戻りません。`ionModalDidDismiss` または `didDismiss` イベントを受け取ったときに、`isOpen` を `false` に設定してください。これにより、`ion-modal` の内部実装がアプリの状態に強く依存するのを防げます。一方向のバインディングなら、modal は reactive 変数が返す boolean 値だけを扱います。双方向の場合は、その値に加えて変数自体の有無も扱う必要があり、動作が予測しづらく、デバッグが難しくなることがあります。
 
 import InlineModalIsOpenExample from '@site/static/usage/v9/modal/inline/is-open/index.mdx';
 
 <InlineModalIsOpenExample />
 
-## モーダルコントローラ {/* #controller-modals */}
+## Controller Modals {/* #controller-modals */}
 
-`ModalController` を使用すると、開発者はプログラムによって `ion-modal` を表示させることができます。開発者は、モーダルの表示と非表示を完全に制御することができます。
+`modalController` を使用すると、開発者はプログラムによって `ion-modal` を表示させることができます。開発者は、モーダルの表示と非表示を完全に制御することができます。
 
 import ControllerExample from '@site/static/usage/v9/modal/controller/index.mdx';
 
@@ -52,11 +52,11 @@ import ControllerExample from '@site/static/usage/v9/modal/controller/index.mdx'
 
 モーダルにデータを入力しているとき、誤ってデータが失われないようにする方法があると便利です。 `ion-modal` の `canDismiss` プロパティは、モーダルをいつ終了させるかを開発者がコントロールできるようにします。
 
-canDismiss`プロパティの使用方法には、boolean値の設定とコールバック関数の設定の2種類があります。
+`canDismiss` プロパティには boolean 値またはコールバック関数を指定できます。
 
 :::note
 
-Note: シートモーダルでは、`0` ブレークポイントが設定されていない場合、スワイプ時に `canDismiss` はチェックされません。しかし、`Esc` やハードウェアのバックボタンを押すと、チェックされます。
+Note: シートモーダルでは、`0` breakpoint が設定されていない場合、スワイプ時に `canDismiss` はチェックされません。しかし、`Esc` やハードウェアのバックボタンを押すと、チェックされます。
 
 :::
 
@@ -72,7 +72,7 @@ import CanDismissBooleanExample from '@site/static/usage/v9/modal/can-dismiss/bo
 
 ### コールバック関数を設定する {/* #setting-a-callback-function */}
 
-開発者は `canDismiss` を関数として設定することができます。この関数は、 `true` か `false` のどちらかに解決する `Promise` を返さなければなりません。もし、約束が `true` に解決されたら、モーダルは解除されます。もし、プロミスが `false` に解決された場合、モーダルは解除されません。
+`canDismiss` には関数を指定できます。この関数は `true` または `false` に解決される `Promise` を返す必要があります。結果が `true` ならモーダルは閉じ、`false` なら開いたままです。
 
 コールバック関数を設定するのは、モーダルを終了する前に確認ダイアログを表示するなど、終了条件が複雑な場合に使用する必要があります。ユーザーがこのダイアログで選択したオプションは、モーダルの終了を続行するかどうかの判断に使用されます。
 
@@ -92,7 +92,7 @@ import CanDismissPreventSwipeToCloseExample from '@site/static/usage/v9/modal/ca
 
 ### 子コンポーネントでのdismiss動作の変更 {/* #modifying-dismiss-behavior-in-child-components */}
 
-あるシナリオでは、開発者は提示されたモーダルの状態に基づいて `canDismiss` コールバックの動作をカスタマイズする必要があるかもしれません。このカスタマイズは、たとえば、モーダル内のフォームが無効な場合にモーダルが却下されないようにしたい場合に特に便利です。
+表示中のモーダルの状態に応じて、`canDismiss` コールバックの動作を変えたい場合があります。たとえば、モーダル内のフォームに入力エラーがある間は、モーダルを閉じられないようにできます。
 
 このカスタマイズを実現するために、子コンポーネントは、親コンポーネントと通信して `canDismiss` コールバックを管理する条件を更新するために、関数コールバック、イベントエミッション、その他のリアクティビティメカニズムなどのさまざまなテクニックを使用できます。
 
@@ -106,13 +106,13 @@ import CanDismissChildStateExample from '@site/static/usage/v9/modal/can-dismiss
 
 開発者は、アプリのメインコンテンツの上にカードが積み重なったようにモーダルが表示されるカードモーダルエフェクトを作成できます。カードモーダルを作成するには、開発者は `ion-modal` に `presentingElement` プロパティを設定する必要があります。
 
-開発者は、アプリのメインコンテンツの上にカードが積み重なったように表示されるカードモーダル効果を作成することができます。カードモーダルを作成するには、開発者は `ion-modal` に `presentingElement` プロパティと `swipeToClose` プロパティを設定する必要があります。
+`presentingElement` プロパティには、モーダルの下に表示する要素への参照を渡します。通常は `ion-router-outlet` への参照です。
 
 `canDismiss` プロパティを使用して、カードモーダルをスワイプして閉じることができるかどうかを制御することができます。
 
 :::note
 
-The card display style is only available on iOS.
+このカード表示のスタイルは、iOS でのみ利用可能です。
 
 :::
 
@@ -130,9 +130,9 @@ import CardExample from '@site/static/usage/v9/modal/card/basic/index.mdx';
 
 開発者は、マップアプリケーションで利用可能なドロワーコンポーネントに似たシートモーダルエフェクトを作成することができます。シートモーダルを作成するには、`ion-modal` の `breakpoints` プロパティと `initialBreakpoint` プロパティを設定する必要があります。
 
-`breakpoints`プロパティには、スワイプしたときにシートがスナップすることができる各ブレークポイントを示す配列が渡されます。 `breakpoints` プロパティが `[0, 0.5, 1]` の場合、シートをスワイプすると、モーダルの 0%、50%、100%を表示することができることを示します。モーダルが0%にスワイプされると、モーダルは自動的にディスクローズされます。 `0` ブレークポイントが含まれていない場合、スワイプ時にモーダルを解除することはできませんが、`Esc` またはハードウェアの戻るボタンを押すことで解除することができることに注意してください。
+`breakpoints`プロパティには、スワイプしたときにシートがスナップすることができる各 breakpoint を示す配列が渡されます。 `breakpoints` プロパティが `[0, 0.5, 1]` の場合、シートをスワイプすると、モーダルの 0%、50%、100%を表示することができることを示します。モーダルが0%にスワイプされると、モーダルは自動的にディスクローズされます。 `0` breakpoint が含まれていない場合、スワイプ時にモーダルを解除することはできませんが、`Esc` またはハードウェアの戻るボタンを押すことで解除することができることに注意してください。
 
-`initialBreakpoint` プロパティは、シート モーダルが表示されるときに、どのブレークポイントから開始するかを知るために必要なものです。 `initialBreakpoint` の値は、 `breakpoints` 配列にも存在する必要があります。例えば、 `breakpoints` の値が `[0, 0.5, 1]` である場合、 `initialBreakpoint` の値が `0.5` であれば、 `breakpoints` 配列に `0.5` が存在するため有効であると考えられます。 `0.25` は `breakpoints` 配列に存在しないので、 `initialBreakpoint` の値は無効になります。
+シートモーダルを表示するときの最初の breakpoint を指定するには、`initialBreakpoint` プロパティが必要です。`initialBreakpoint` の値は `breakpoints` 配列に含まれている必要があります。たとえば、`breakpoints` が `[0, 0.5, 1]` の場合、`initialBreakpoint` に `0.5` を指定できます。`0.5` は `breakpoints` 配列に含まれるためです。`initialBreakpoint` に `0.25` は指定できません。`0.25` は `breakpoints` 配列に含まれないためです。
 
 `backdropBreakpoint` プロパティは、 `ion-backdrop` がフェードインし始めるポイントをカスタマイズするために使用することができます。これは、シートの下にインタラクティブなコンテンツがあるようなインタフェースを作成する際に便利です。よくある使用例としては、シートが完全に展開されるまでマップがインタラクティブになるような、マップをオーバーレイするシートモーダルです。
 
@@ -148,9 +148,9 @@ import SheetBackgroundContentExample from '@site/static/usage/v9/modal/sheet/bac
 
 ### 任意の高さのシート {/* #custom-sheet-height */}
 
-開発者は、`breakpoints`配列の最後のブレークポイントを変更する代わりに、`--height` CSS変数を使用してシートモーダルの高さを変更すべきです。その理由は、`breakpoints`配列の最後のブレークポイントを`1`未満の値に変更すると、モーダルの一部がビューポート外でアクセスできなくなるためです。
+開発者は、`breakpoints`配列の最後の breakpoint を変更する代わりに、`--height` CSS変数を使用してシートモーダルの高さを変更すべきです。その理由は、`breakpoints`配列の最後の breakpoint を`1`未満の値に変更すると、モーダルの一部が viewport 外でアクセスできなくなるためです。
 
-次の例は、コンテンツに基づいて自動的にサイズ調整されるシートモーダルを取得する方法を示しています。最大ブレークポイントを`1`に保つことで、モーダル全体がビューポート内でアクセス可能であることを保証することに注意してください。
+次の例は、コンテンツに基づいて自動的にサイズ調整されるシートモーダルを取得する方法を示しています。最大 breakpoint を`1`に保つことで、モーダル全体が viewport 内でアクセス可能であることを保証することに注意してください。
 
 import SheetAutoHeightExample from '@site/static/usage/v9/modal/sheet/auto-height/index.mdx';
 
@@ -158,7 +158,7 @@ import SheetAutoHeightExample from '@site/static/usage/v9/modal/sheet/auto-heigh
 
 ### ハンドルの動作 {/* #handle-behavior */}
 
-シートモーダルでは、ブレークポイント間でシートをドラッグするために使用されるハンドルインジケータをオプションでレンダリングすることができます。 `handleBehavior` プロパティは、ハンドルがユーザーによってアクティブにされたときの振る舞いを設定するために使用されます。
+シートモーダルでは、breakpoint 間でシートをドラッグするために使用されるハンドルインジケータをオプションでレンダリングすることができます。 `handleBehavior` プロパティは、ハンドルがユーザーによってアクティブにされたときの振る舞いを設定するために使用されます。
 
 import SheetHandleBehaviorExample from '@site/static/usage/v9/modal/sheet/handle-behavior/index.mdx';
 
@@ -166,7 +166,7 @@ import SheetHandleBehaviorExample from '@site/static/usage/v9/modal/sheet/handle
 
 ### Scrolling content at all breakpoints {/* #scrolling-content-at-all-breakpoints */}
 
-シートモーダルは、すべてのブレークポイントでコンテンツのスクロールを許可するように設定でき、ビューポートより大きいコンテンツを表示するのに理想的です。`expandToScroll`プロパティを`false`に設定すると、コンテンツはすべてのブレークポイントでスクロール可能なままです。それ以外の場合、デフォルトでは、シートモーダルが完全に展開されている場合にのみスクロールが有効になります。
+シートモーダルは、すべての breakpoint でコンテンツのスクロールを許可するように設定でき、viewport より大きいコンテンツを表示するのに理想的です。`expandToScroll`プロパティを`false`に設定すると、コンテンツはすべての breakpoint でスクロール可能なままです。それ以外の場合、デフォルトでは、シートモーダルが完全に展開されている場合にのみスクロールが有効になります。
 
 import SheetScrollingContentExample from '@site/static/usage/v9/modal/sheet/expand-to-scroll/index.mdx';
 
@@ -188,7 +188,7 @@ import ThemeExample from '@site/static/usage/v9/modal/styling/theming/index.mdx'
 
 ### Stacked Modals {/* #stacked-modals */}
 
-`ion-modal` は、積み重ねられたモーダルは同じサイズであるという前提で動作します。その結果、後続の各モーダルはボックスシャドウを持たず、背景の不透明度は `0` になります。これは、モーダルが追加されるたびに影や背景が濃くなるのを避けるためです。これは、CSS 変数 `--box-shadow` と `--backdrop-opacity` を設定することで変更することができます。
+`ion-modal` は、積み重ねられたモーダルは同じサイズであるという前提で動作します。その結果、後続の各モーダルは box-shadow を持たず、背景の不透明度は `0` になります。これは、モーダルが追加されるたびに影や背景が濃くなるのを避けるためです。これは、CSS 変数 `--box-shadow` と `--backdrop-opacity` を設定することで変更することができます。
 
 ```css
 ion-modal.stack-modal {
@@ -248,9 +248,9 @@ import CustomDialogs from '@site/static/usage/v9/modal/custom-dialogs/index.mdx'
 
 ### Using `ionDragStart` and `ionDragEnd` {/* #using-iondragstart-and-iondragend */}
 
-The `ionDragStart` event is emitted as soon as the user begins a dragging gesture on the modal. This event fires at the moment the user initiates contact with the handle or modal surface, before any actual displacement occurs. It is particularly useful for preparing the interface for a transition, such as hiding certain interactive elements (like headers or buttons) to ensure a smooth dragging experience.
+`ionDragStart`イベントは、ユーザーがモーダルの上でドラッグを行い始めるとすぐに発行されます。このイベントは、実際の移動が起こる前の、ユーザーがモーダルの表面に触れる瞬間に発生します。このイベントは、インターフェースをスムーズに操作できるようにするために、特定のインタラクティブな要素（ヘッダーやボタンなど）を非表示にするなど、インターフェースの準備を行うのに役立ちます。
 
-The `ionDragEnd` event is emitted when the user completes the dragging gesture by releasing the modal. Like the move event, it includes the final [`ModalDragEventDetail`](#modaldrageventdetail) object. This event is commonly used to finalize state changes once the modal has come to a rest.
+`ionDragEnd`イベントは、ユーザーがモーダルを解放することでドラッグ操作を終了したときに発行されます。move イベントと同様に、このイベントには最終的な[`ModalDragEventDetail`](#modaldrageventdetail)オブジェクトが含まれています。このイベントは、モーダルが一定の位置に停止した後に、状態の変更を終了するために使用されます。
 
 import DragStartEndEvents from '@site/static/usage/v9/modal/drag-start-end-events/index.mdx';
 
@@ -258,7 +258,7 @@ import DragStartEndEvents from '@site/static/usage/v9/modal/drag-start-end-event
 
 ### Using `ionDragMove` {/* #using-iondragmove */}
 
-The `ionDragMove` event is emitted continuously while the user is actively dragging the modal. This event provides a [`ModalDragEventDetail`](#modaldrageventdetail) object containing real-time data, essential for creating highly responsive UI updates that react instantly to the user's touch. For example, the `progress` value can be used to dynamically darken a header's opacity as the modal is dragged upward.
+ユーザーがモーダルをドラッグしている間、`ionDragMove` イベントが継続的に発行されます。イベントはリアルタイムのデータを持つ [`ModalDragEventDetail`](#modaldrageventdetail) オブジェクトを提供し、タッチ操作に即座に反応する UI を実装できます。たとえば `progress` の値を使うと、モーダルを上にドラッグするにつれてヘッダーの不透明度を調整し、徐々に暗くできます。
 
 import DragMoveEvent from '@site/static/usage/v9/modal/drag-move-event/index.mdx';
 
@@ -308,7 +308,7 @@ interface ModalCustomEvent extends CustomEvent {
 
 ### ModalDragEventDetail {/* #modaldrageventdetail */}
 
-When using the `ionDragMove` and `ionDragEnd` events, the event detail contains the following properties:
+`ionDragMove`や`ionDragEnd`イベントを使用する際、イベントの詳細には以下のプロパティが含まれます：
 
 ```typescript
 interface ModalDragEventDetail {
@@ -393,7 +393,7 @@ interface ModalDragEventDetail {
 
 モーダルには `aria-modal` 属性が適用されています。この属性は、支援技術によるナビゲーションをモーダル要素のコンテンツに制限させることがあります。その結果、次や前の項目に移動するジェスチャを使用しても、モーダルの外側の要素にフォーカスが当たらない場合があります。これは、`backdropBreakpoint` プロパティを使用して、シート モーダルでバックドロップを無効にした場合にも当てはまります。
 
-開発者が手動でフォーカスを移動しても、アシストはモーダル要素のコンテンツへのナビゲーションを制限しません。ただし、Ionic では、フォーカスのトラッピングが有効になっているモーダルに対して、モーダルの外側に手動でフォーカスを移動することはサポートされていません。
+開発者が明示的にフォーカスを移動した場合、支援技術による移動範囲はモーダル内に限定されません。ただし、フォーカストラップが有効なモーダルでは、Ionic はモーダルの外へ明示的にフォーカスを移す操作をサポートしていません。
 
 詳細については、https://w3c.github.io/aria/#aria-modal を参照してください。
 
@@ -401,13 +401,13 @@ interface ModalDragEventDetail {
 
 モーダルが表示されると、フォーカスは表示されたモーダルの内側に閉じ込められます。ユーザーは、モーダル内の他のインタラクティブ要素にフォーカスを合わせることができますが、モーダルが表示されている間は、モーダルの外側のインタラクティブ要素にフォーカスを合わせることができません。複数のスタック モーダルを表示するアプリケーションでは、最後に表示されたモーダルにフォーカスが移動します。
 
-`backdropBreakpoint` プロパティによって背景が無効にされたシート モーダルは、フォーカスのトラッピングの対象にはなりません。
+`backdropBreakpoint` プロパティによってバックドロップが無効になっているシートモーダルは、フォーカスのトラッピングの対象にはなりません。
 
 ### シートモーダル {/* #sheet-modals */}
 
-シートモーダルでは、`backdropBreakpoint` プロパティが使用されているとき、ユーザがモーダルの後ろのコンテンツとインタラクトできるようにします。バックドロップは、指定された `backdropBreakpoint` までは無効になり、それ以降は有効になります。
+シートモーダルで `backdropBreakpoint` プロパティを使うと、ユーザーは背後のコンテンツを操作できます。指定した `backdropBreakpoint` の値以下ではバックドロップが無効になり、その値を超えると有効になります。
 
-バックドロップが無効になると、ユーザーはポインタやキーボードを使用して、シートモーダルの外側の要素を操作することができるようになります。入力支援は、`aria-modal` の使用により、デフォルトではシートモーダルの外側にフォーカスを当てないかもしれません。オートフォーカスなどの機能は、ユーザーに警告することなく、支援技術が 2つのインタラクティブなコンテキスト間をジャンプする原因となるため、ここでは避けることをお勧めします。
+バックドロップが無効な間は、ポインターやキーボードでシートモーダルの外側の要素を操作できます。ただし、`aria-modal` が指定されているため、支援技術ではデフォルトでシートモーダルの外側にフォーカスが移らない場合があります。オートフォーカスなどを使うと、ユーザーが気づかないうちに支援技術の操作対象がモーダルの内外を行き来する可能性があるため、ここでは使用を避けることを推奨します。
 
 ## パフォーマンス {/* #performance */}
 
@@ -427,17 +427,17 @@ import Mount from '@site/static/usage/v9/modal/performance/mount/index.mdx';
 
 - この機能はインラインモーダルでのみ動作します。 `modalController` で作成されたモーダルは先に作成されないので、インナーコンテンツも作成されません。
 
-- インナー コンポーネントの JavaScript Framework ライフサイクル フックはすべて、モーダルが表示されたときではなく、モーダルがマウントされたときに実行されます。
+- インナー コンポーネントの JavaScript Framework lifecycle hook はすべて、モーダルが表示されたときではなく、モーダルがマウントされたときに実行されます。
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -445,7 +445,7 @@ import Mount from '@site/static/usage/v9/modal/performance/mount/index.mdx';
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

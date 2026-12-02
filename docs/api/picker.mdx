@@ -26,7 +26,7 @@ import Basic from '@site/static/usage/v9/picker/basic/index.mdx';
 
 ## Prefix と Suffix コンテンツ {/* #prefix--suffix-content */}
 
-`prefix` スロットと `suffix` スロットを使用して、ピッカーに追加コンテンツを追加します。
+`prefix` slot と `suffix` slot を使用して、ピッカーに追加コンテンツを追加します。
 
 import PrefixSuffix from '@site/static/usage/v9/picker/prefix-suffix/index.mdx';
 
@@ -54,44 +54,44 @@ import ModalExample from '@site/static/usage/v9/picker/modal/index.mdx';
 
 ### Screen Readers {/* #screen-readers */}
 
-Pickerは、各[Picker Column](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/slider_role)に[`slider` role](./picker-column.mdx)を実装することで、スクリーンリーダーを使用したナビゲーションをサポートします。以下のジェスチャーを使用してPickerをナビゲートできます。
+Picker は [`slider` role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/slider_role) を各 [Picker Column](./picker-column.mdx) に実装し、スクリーンリーダーでの操作に対応しています。次のジェスチャーで Picker を操作できます。
 
-| Gesture | Function |
-| --- | --- |
-| Swipe Left | Move focus to the previous Picker Column. |
-| Swipe Right | Move focus to the next Picker Column. |
-| Swipe Up | Select the next option in the Picker Column. |
-| Swipe Down | Select the previous option in the Picker Column. |
-| Double Tap and Slide Up/Down | Adjust the selected option in the Picker Column. Can be used as an alternative to swiping up and down. |
+| Gesture                      | Function                                                                     |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| Swipe Left                   | 前の Picker Column にフォーカスを移します。                                  |
+| Swipe Right                  | 次の Picker Column にフォーカスを移します。                                  |
+| Swipe Up                     | Picker Column の次の選択肢を選択します。                                     |
+| Swipe Down                   | Picker Column の前の選択肢を選択します。                                     |
+| Double Tap and Slide Up/Down | Picker Column で選択中の項目を変更します。上下のスワイプの代わりに使えます。 |
 
 :::caution
 
-The Swipe Up and Swipe Down gestures rely on the correct key events being synthesized as noted on the [`slider` documentation](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/slider_role). [Chromium-based browsers do not synthesize keyboard events correctly](https://issues.chromium.org/issues/40816094), but the "Double Tap and Slide Up/Down" gesture can be used as an alternative until this has been implemented in Chromium-based browsers.
+Swipe Up と Swipe Down が機能するには、[`slider` のドキュメント](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/slider_role) にあるとおり、対応するキーイベントが正しく生成される必要があります。[Chromium ベースのブラウザーではキーボードイベントが正しく生成されない](https://issues.chromium.org/issues/40816094) ため、対応するまでは「Double Tap and Slide Up/Down」ジェスチャーを代わりに使えます。
 
 :::
 
 ### Keyboard Interactions {/* #keyboard-interactions */}
 
-Each [Picker Column](./picker-column.mdx) can be navigated using the keyboard when focused.
+[Picker Column](./picker-column.mdx) にフォーカスがあるときは、キーボードで操作できます。
 
-| Key                  | Description                          |
-| -------------------- | ------------------------------------ |
-| <kbd>ArrowUp</kbd>   | Scroll to the previous option.       |
-| <kbd>ArrowDown</kbd> | Scroll to the next option.           |
-| <kbd>PageUp</kbd>    | Scroll up by more than one option.   |
-| <kbd>PageDown</kbd>  | Scroll down by more than one option. |
-| <kbd>Home</kbd>      | Scroll to the first option.          |
-| <kbd>End</kbd>       | Scroll to the last option.           |
+| Key                  | Description                                  |
+| -------------------- | -------------------------------------------- |
+| <kbd>ArrowUp</kbd>   | 前のオプションまでスクロールしてください。   |
+| <kbd>ArrowDown</kbd> | 次のオプションまでスクロールしてください。   |
+| <kbd>PageUp</kbd>    | Scroll up by more than one option.           |
+| <kbd>PageDown</kbd>  | Scroll down by more than one option.         |
+| <kbd>Home</kbd>      | 最初のオプションまでスクロールしてください。 |
+| <kbd>End</kbd>       | 最後のオプションまでスクロールしてください。 |
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -99,7 +99,7 @@ Each [Picker Column](./picker-column.mdx) can be navigated using the keyboard wh
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

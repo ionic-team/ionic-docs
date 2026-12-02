@@ -10,9 +10,9 @@ sidebar_label: パフォーマンス
 
 ## \*ngFor with Ionic Components {/* #ngfor-with-ionic-components */}
 
-When using `*ngFor` with Ionic components, we recommend using Angular's `trackBy` option. This allows Angular to manage change propagation in a much more efficient way and only update the content inside of the component rather than re-create the component altogether.
+Ionic コンポーネントで`*ngFor`を使用する場合、Angular の`trackBy`オプションを利用することをお勧めします。これにより、Angular は変更の伝播をより効率的に処理できます。また、コンポーネント全体を再構築するのではなく、コンポーネント内の内容のみを更新することができます。
 
-By using `trackBy` you can provide a stable identity for each loop element so Angular can track insertions and deletions within the iterator. Below is an example of how to use `trackBy`:
+`trackBy` でループ内の各要素に安定した識別子を与えると、Angular が要素の挿入や削除を追跡できます。次に `trackBy` の使用例を示します。
 
 **home.page.html**
 
@@ -37,7 +37,7 @@ trackItems(index: number, itemObject: any) {
 }
 ```
 
-In this example, we have an array of objects called `items`. Each object contains a `value` and an `id`. Using `trackBy`, we pass a `trackItems` function which returns the `id` of each object. This `id` is used to provide a stable identity for each loop element.
+この例では、`items`という名前のオブジェクトの配列があります。各オブジェクトには、`value`と`id`という 2 つのプロパティがあります。`trackBy`を使うことで、各オブジェクトの`id`を返す`trackItems`関数を渡します。この`id`は、各要素に対して一意な識別子として使用されます。
 
 詳細については、[Angular NgForOf の変更伝播に関するドキュメント](https://angular.io/api/common/NgForOf#change-propagation)を参照してください。
 
@@ -67,6 +67,6 @@ In this example, we have an array of objects called `items`. Each object contain
 
 :::note
 
-Do you have a guide you'd like to share? Click the _Edit this page_ button below.
+共有したいガイドがありますか？ 下の _Edit this page_ ボタンをクリックしてください。
 
 :::
