@@ -95,8 +95,8 @@
 /// list matches `FRAMEWORKS` in `src/utils/frameworks.ts`.
 ///
 /// The framework tabs and playgrounds use it to show the reader's saved
-/// framework before React takes over, from the attribute the inline script in
-/// `docusaurus.config.js` sets on `<html>`.
+/// framework before the page's scripts load, from the attribute the inline
+/// script in `docusaurus.config.js` sets on `<html>`.
 @mixin each-saved-framework {
   @each $framework in angular, angular-standalone, javascript, react, vue {
     @content($framework, $framework);

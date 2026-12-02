@@ -5,8 +5,8 @@
 }
 
 /*
- * The server renders the default framework as selected. Until React takes over,
- * a switcher marked `data-framework-pending` selects the reader's saved framework
+ * The server renders the default framework as selected. Until the page's scripts
+ * load, a switcher marked `data-framework-pending` selects the reader's saved framework
  * instead, if it offers that framework.
  */
 @include mixins.each-saved-framework using ($saved, $shown) {

@@ -32,9 +32,9 @@ interface Props {
   selected: string;
   onSelect: (value: string) => void;
   /**
-   * Whether `selected` is the reader's saved framework once React reads it. The
-   * server can't read it, so until React takes over, CSS shows the saved
-   * framework instead, refer to the stylesheet.
+   * Whether `selected` is the reader's saved framework once the page's scripts
+   * read it. The server can't read it, so until the scripts load, CSS shows the
+   * saved framework instead, refer to the stylesheet.
    */
   followsSavedFramework?: boolean;
   className?: string;
