@@ -81,8 +81,7 @@ export default function FrameworkTabs({ children, defaultValue, className }: Pro
   return (
     /**
      * The server can't read the reader's saved framework, so until the page's
-     * scripts load, `data-framework-pending` lets CSS show it instead, refer to
-     * the stylesheet.
+     * scripts load, `data-framework-pending` lets the stylesheet show it instead.
      */
     <div className={clsx(styles.container, className)} data-framework-pending={isBrowser ? undefined : ''}>
       <div className={styles.switcher}>
