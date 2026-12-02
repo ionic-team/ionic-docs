@@ -268,11 +268,11 @@ test('the demo follows the site theme, including after a reset', async ({ page }
   const playground = page.locator('.playground').first();
   const demo = playground.frameLocator('iframe[src*="ionic:mode=ios"]').locator('html');
 
-  await expect(demo).toHaveClass(/ion-theme-dark/);
+  await expect(demo).toHaveClass(/ion-palette-dark/);
 
   // Marks the demo, so the check below waits for the reloaded one.
   await demo.evaluate((html) => html.setAttribute('data-before-reset', ''));
   await playground.getByRole('button', { name: 'Reset demo' }).click();
   await expect(demo).not.toHaveAttribute('data-before-reset');
-  await expect(demo).toHaveClass(/ion-theme-dark/);
+  await expect(demo).toHaveClass(/ion-palette-dark/);
 });
