@@ -220,6 +220,10 @@ type PositionAlign = 'start' | 'center' | 'end';
 | <kbd>ArrowLeft</kbd> | When used in a child popover, closes the popover and returns focus to the parent popover. |
 | <kbd>Space</kbd>, <kbd>Enter</kbd>, and <kbd>ArrowRight</kbd> | When focusing a trigger element, opens the associated popover. |
 
+### Labels {/* #labels */}
+
+Popovers have a [`dialog`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/dialog_role) role. As a result, developers **must** properly label their popovers. Set [`aria-label`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label) on `ion-popover`, or pass it in `htmlAttributes` when creating the popover with a controller. `aria-labelledby` and `aria-describedby` set on `ion-popover` do not apply to the popover, because the element with the `dialog` role is inside the popover's shadow root.
+
 ## Performance {/* #performance */}
 
 ### Mounting Inner Contents {/* #mounting-inner-contents */}
