@@ -116,6 +116,10 @@
     {
       "source": "/(.*).md",
       "headers": [{ "key": "Content-Disposition", "value": "inline" }]
+    },
+    {
+      "source": "/docs/img/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
     }
   ]
 }
