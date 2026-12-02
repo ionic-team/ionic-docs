@@ -123,12 +123,14 @@ function PlaygroundExample({
    */
   const [pickedTarget, setPickedTarget] = useState<UsageTarget | null>(null);
 
+  /**
+   * A default framework wins over the stored choice, so a page written for
+   * one framework, such as the React navigation guide, always opens on it.
+   */
+  const opensOnDefault = defaultFramework !== undefined && code[defaultFramework] !== undefined;
+
   const getUsageTarget = (): UsageTarget => {
-    /**
-     * A default framework wins over the stored choice, so a page written for
-     * one framework, such as the React navigation guide, always opens on it.
-     */
-    if (defaultFramework && code[defaultFramework] !== undefined) {
+    if (opensOnDefault) {
       return pickedTarget ?? defaultFramework;
     }
 
@@ -548,7 +550,12 @@ function PlaygroundExample({
       <div className={`playground__container ${showConsole ? 'playground__container--has-console' : ''}`}>
         <div className="playground__control-toolbar">
           <div className="playground__control-group">
-            <FrameworkSwitcher options={frameworkOptions} selected={usageTarget} onSelect={pickFramework} />
+            <FrameworkSwitcher
+              options={frameworkOptions}
+              selected={usageTarget}
+              onSelect={pickFramework}
+              followsSavedFramework={!opensOnDefault}
+            />
           </div>
           <div className="playground__control-group">
             <ToggleButton

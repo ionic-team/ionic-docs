@@ -1,0 +1,40 @@
+@use '../../../css/mixins';
+
+/* Matches the spacing of Docusaurus's tabs. */
+.container {
+  margin-bottom: var(--ifm-leading);
+}
+
+/* Scrolls sideways on narrow screens, as the playground toolbar does. */
+.switcher {
+  overflow-x: auto;
+}
+
+/* Matches the gap between Docusaurus's tabs and their panels in `src/css/theme/Tabs.scss`. */
+.panel {
+  margin-top: 0.75rem;
+}
+
+.panel > :last-child {
+  margin-bottom: 0;
+}
+
+/*
+ * The server renders the default framework's panel. Until React takes over, a
+ * group marked `data-framework-pending` shows the reader's saved framework
+ * instead, if it has a panel for it. Its switcher does the same for the buttons.
+ */
+@include mixins.each-saved-framework using ($saved, $shown) {
+  $offers: ':has(> [data-framework="#{$shown}"])';
+  @if $saved != $shown {
+    $offers: '#{$offers}:not(:has(> [data-framework="#{$saved}"]))';
+  }
+
+  :global(html[data-saved-framework='#{$saved}']) .container[data-framework-pending]#{$offers} > .panel {
+    display: none;
+
+    &[data-framework='#{$shown}'] {
+      display: block;
+    }
+  }
+}

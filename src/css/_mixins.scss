@@ -88,3 +88,19 @@
   outline: 2px solid var(--ifm-link-color);
   outline-offset: -2px;
 }
+
+/// Runs its block for each framework a reader can save, with the framework a
+/// group shows for it, the way `useFrameworkChoice` picks: the same one, or
+/// Angular for a saved Angular (Standalone) where a group has no Standalone. The
+/// list matches `FRAMEWORKS` in `src/utils/frameworks.ts`.
+///
+/// The framework tabs and playgrounds use it to show the reader's saved
+/// framework before React takes over, from the attribute the inline script in
+/// `docusaurus.config.js` sets on `<html>`.
+@mixin each-saved-framework {
+  @each $framework in angular, angular-standalone, javascript, react, vue {
+    @content($framework, $framework);
+  }
+
+  @content(angular-standalone, angular);
+}

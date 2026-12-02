@@ -25,7 +25,8 @@ const ANGULAR_STANDALONE: Framework = 'angular-standalone';
 
 /**
  * The key Docusaurus stores `<Tabs groupId="framework">` under. A translation's
- * pages still use those tabs, so keeping the key keeps them in sync too.
+ * pages still use those tabs, so keeping the key keeps them in sync too. The
+ * inline script in `docusaurus.config.js` reads it before the page paints.
  */
 const STORAGE_KEY = 'docusaurus.tab.framework';
 

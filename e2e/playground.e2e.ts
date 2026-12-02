@@ -106,6 +106,26 @@ test.describe('framework choice', () => {
     await expect(frameworkTab(page.locator('.playground').first(), 'React')).toHaveAttribute('aria-selected', 'true');
   });
 
+  test('is shown before the page loads its scripts', async ({ page }) => {
+    await page.addInitScript(() => {
+      // Demo frames share the origin, so only the page itself saves the pick.
+      if (window === window.top) {
+        localStorage.setItem('docusaurus.tab.framework', 'react');
+      }
+    });
+    // Without its bundles, the page stays as the server rendered it.
+    await page.route('**/assets/js/**', (route) => route.abort());
+    await page.goto('utilities/gestures');
+
+    // The selected look is the only cue before hydration, since `aria-selected` still names the server's default.
+    const docsTabs = docsFrameworkTabs(page).first();
+    await expect(docsTabs.getByRole('tab', { name: 'React', exact: true })).toHaveCSS('font-weight', '500');
+    await expect(docsTabs.getByRole('tab', { name: 'JavaScript', exact: true })).toHaveCSS('font-weight', '400');
+    await expect(page.locator('[role=tabpanel][data-framework=react]').first()).toBeVisible();
+    await expect(page.locator('[role=tabpanel][data-framework=javascript]').first()).toBeHidden();
+    await expect(frameworkTab(page.locator('.playground').first(), 'React')).toHaveCSS('font-weight', '500');
+  });
+
   test('disables a framework the playground has no code for, and skips it with the arrow keys', async ({ page }) => {
     const playground = await openChildStatePlayground(page);
 
