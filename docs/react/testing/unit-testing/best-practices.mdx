@@ -52,12 +52,11 @@ For more information on `user-event`, refer to the [user-event documentation](ht
 
 ## Waiting for Components {/* #waiting-for-components */}
 
-When you need to wait for an Ionic component to render before asserting against its DOM, use the `componentOnReady` helper exported from `@ionic/core`. Do not call `el.componentOnReady()` directly. `@ionic/react` uses Stencil's custom elements build, where that method does not exist on the element. The helper waits one animation frame instead, giving the component's inner contents a chance to render.
+When you need to wait for an Ionic component to render before asserting against its DOM, use the `componentOnReady` helper exported from `@ionic/react`. Do not call `el.componentOnReady()` directly. `@ionic/react` uses Stencil's custom elements build, where that method does not exist on the element. The helper waits one animation frame instead, giving the component's inner contents a chance to render.
 
 ```tsx
-import { IonApp } from '@ionic/react';
+import { IonApp, componentOnReady } from '@ionic/react';
 import { render } from '@testing-library/react';
-import { componentOnReady } from '@ionic/core';
 
 import Example from './Example';
 
