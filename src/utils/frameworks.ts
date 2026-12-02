@@ -28,7 +28,7 @@ const ANGULAR_STANDALONE: Framework = 'angular-standalone';
  * pages still use those tabs, so keeping the key keeps them in sync too. The
  * inline script in `docusaurus.config.js` reads it before the page paints.
  */
-const STORAGE_KEY = 'docusaurus.tab.framework';
+export const STORAGE_KEY = 'docusaurus.tab.framework';
 
 function isFramework(value: string): boolean {
   return FRAMEWORKS.some((framework) => framework.value === value);
