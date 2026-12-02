@@ -35,14 +35,12 @@
   align-items: center;
   padding: 6px 10px;
 
-  color: var(--toggle-button-color);
-  background-color: transparent;
+  @include toggle-button-unselected;
   border: none;
   border-radius: 100px;
 
   font-family: inherit;
   font-size: 12px;
-  font-weight: 400;
   line-height: normal;
 
   appearance: none;
@@ -74,6 +72,14 @@
       display: none;
     }
   }
+}
+
+/// The look of a toggle button that isn't selected. `toggle-button` includes it;
+/// include it on its own only to undo `toggle-button-selected`.
+@mixin toggle-button-unselected {
+  background-color: transparent;
+  color: var(--toggle-button-color);
+  font-weight: 400;
 }
 
 @mixin toggle-button-selected {

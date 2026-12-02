@@ -16,11 +16,8 @@
   }
 
   :global(html[data-saved-framework='#{$saved}']) .switcher[data-framework-pending]#{$offers} {
-    // The unselected look from the `toggle-button` mixin.
     [aria-selected='true'] {
-      background-color: transparent;
-      color: var(--toggle-button-color);
-      font-weight: 400;
+      @include mixins.toggle-button-unselected;
     }
 
     [data-framework='#{$shown}'] {
