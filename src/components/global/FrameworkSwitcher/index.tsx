@@ -10,10 +10,11 @@
 
 import React, { useRef, type KeyboardEvent } from 'react';
 import clsx from 'clsx';
+import useIsBrowser from '@docusaurus/useIsBrowser';
 
 import ToggleButton from '../ToggleButton';
 
-import styles from './styles.module.css';
+import styles from './styles.module.scss';
 
 export interface FrameworkOption {
   value: string;
@@ -30,6 +31,12 @@ interface Props {
   options: readonly FrameworkOption[];
   selected: string;
   onSelect: (value: string) => void;
+  /**
+   * Whether `selected` is the reader's saved framework once the page's scripts
+   * read it. The server can't read it, so until the scripts load, the stylesheet
+   * shows the saved framework instead.
+   */
+  followsSavedFramework?: boolean;
   className?: string;
 }
 
@@ -48,8 +55,9 @@ function keepInPlace(element: HTMLElement | null, update: () => void) {
   }
 }
 
-export default function FrameworkSwitcher({ options, selected, onSelect, className }: Props) {
+export default function FrameworkSwitcher({ options, selected, onSelect, followsSavedFramework, className }: Props) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const isBrowser = useIsBrowser();
 
   // One tab must be reachable with the Tab key, even if none is selected.
   const focusable = options.some((option) => option.value === selected)
@@ -84,7 +92,12 @@ export default function FrameworkSwitcher({ options, selected, onSelect, classNa
   };
 
   return (
-    <div role="tablist" aria-label="Framework" className={clsx(styles.switcher, className)}>
+    <div
+      role="tablist"
+      aria-label="Framework"
+      className={clsx(styles.switcher, className)}
+      data-framework-pending={followsSavedFramework && !isBrowser ? '' : undefined}
+    >
       {options.map((option, index) => (
         <ToggleButton
           key={option.value}
@@ -92,6 +105,7 @@ export default function FrameworkSwitcher({ options, selected, onSelect, classNa
             buttons.current[index] = button;
           }}
           role="tab"
+          data-framework={option.value}
           id={option.tabId}
           aria-controls={option.panelId}
           aria-selected={option.value === selected}

@@ -35,14 +35,12 @@
   align-items: center;
   padding: 6px 10px;
 
-  color: var(--toggle-button-color);
-  background-color: transparent;
+  @include toggle-button-unselected;
   border: none;
   border-radius: 100px;
 
   font-family: inherit;
   font-size: 12px;
-  font-weight: 400;
   line-height: normal;
 
   appearance: none;
@@ -76,6 +74,14 @@
   }
 }
 
+/// The look of a toggle button that isn't selected. `toggle-button` includes it;
+/// include it on its own only to undo `toggle-button-selected`.
+@mixin toggle-button-unselected {
+  background-color: transparent;
+  color: var(--toggle-button-color);
+  font-weight: 400;
+}
+
 @mixin toggle-button-selected {
   background-color: var(--toggle-button-selected-background);
   color: var(--toggle-button-selected-color);
@@ -87,4 +93,20 @@
 @mixin focus-ring {
   outline: 2px solid var(--ifm-link-color);
   outline-offset: -2px;
+}
+
+/// Runs its block for each framework a reader can save, with the framework a
+/// group shows for it, the way `useFrameworkChoice` picks: the same one, or
+/// Angular for a saved Angular (Standalone) where a group has no Standalone. The
+/// list matches `FRAMEWORKS` in `src/utils/frameworks.ts`.
+///
+/// The framework tabs and playgrounds use it to show the reader's saved
+/// framework before the page's scripts load, from the attribute the inline
+/// script in `docusaurus.config.js` sets on `<html>`.
+@mixin each-saved-framework {
+  @each $framework in angular, angular-standalone, javascript, react, vue {
+    @content($framework, $framework);
+  }
+
+  @content(angular-standalone, angular);
 }

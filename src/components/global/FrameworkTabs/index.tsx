@@ -21,12 +21,13 @@
 
 import React, { Children, isValidElement, useId, type ReactElement, type ReactNode } from 'react';
 import clsx from 'clsx';
+import useIsBrowser from '@docusaurus/useIsBrowser';
 import type { Props as TabItemProps } from '@theme/TabItem';
 import { FRAMEWORKS, useFrameworkChoice } from '@site/src/utils/frameworks';
 
 import FrameworkSwitcher from '../FrameworkSwitcher';
 
-import styles from './styles.module.css';
+import styles from './styles.module.scss';
 
 interface Props {
   children: ReactNode;
@@ -75,11 +76,16 @@ export default function FrameworkTabs({ children, defaultValue, className }: Pro
 
   const { selected, select } = useFrameworkChoice(values);
   const shown = selected ?? defaultValue ?? values[0];
+  const isBrowser = useIsBrowser();
 
   return (
-    <div className={clsx(styles.container, className)}>
+    /**
+     * The server can't read the reader's saved framework, so until the page's
+     * scripts load, `data-framework-pending` lets the stylesheet show it instead.
+     */
+    <div className={clsx(styles.container, className)} data-framework-pending={isBrowser ? undefined : ''}>
       <div className={styles.switcher}>
-        <FrameworkSwitcher options={tabs} selected={shown} onSelect={select} />
+        <FrameworkSwitcher options={tabs} selected={shown} onSelect={select} followsSavedFramework />
       </div>
       {tabs.map((tab) => (
         /**
@@ -89,6 +95,7 @@ export default function FrameworkTabs({ children, defaultValue, className }: Pro
         <div
           key={tab.value}
           role="tabpanel"
+          data-framework={tab.value}
           id={tab.panelId}
           aria-labelledby={tab.tabId}
           hidden={tab.value !== shown}
