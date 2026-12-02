@@ -17,7 +17,8 @@ window.addEventListener('DOMContentLoaded', () => {
     linkElement.rel = 'stylesheet';
     linkElement.href = 'https://cdn.jsdelivr.net/npm/@ionic/core@9/css/palettes/dark.class.css';
 
-    document.querySelector('link[href*="ionic.bundle.css"]').after(linkElement);
+    const bundle = document.querySelector('link[href*="ionic.bundle.css"]');
+    bundle ? bundle.after(linkElement) : document.head.append(linkElement);
   }
 
   /**
