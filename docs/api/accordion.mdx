@@ -9,6 +9,9 @@ import Parts from '@ionic-internal/component-api/v9/accordion/parts.mdx';
 import CustomProps from '@ionic-internal/component-api/v9/accordion/custom-props.mdx';
 import Slots from '@ionic-internal/component-api/v9/accordion/slots.mdx';
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 <head>
   <title>ion-accordion: Accordion Components: How to Build & Examples</title>
   <meta
@@ -174,6 +177,118 @@ By default, animations are enabled when expanding or collapsing an accordion ite
 import AccessibilityAnimations from '@site/static/usage/v9/accordion/accessibility/animations/index.mdx';
 
 <AccessibilityAnimations />
+
+### Heading Level {/* #heading-level */}
+
+:::note
+
+The `headingLevel` property is supported starting in Ionic v9.1.
+
+:::
+
+By default, accordion headers are not exposed to assistive technology as headings. Setting the `headingLevel` property on `ion-accordion-group` to a value from `1` to `6` gives each accordion header in the group a heading role with that level. When the header is an `ion-item`, the heading contains the button that expands or collapses the accordion, so screen reader users can jump between accordions using heading navigation. Do not place a heading element around or inside the `ion-item` in the `header` slot, as this places one heading inside another.
+
+Choose a level that fits the heading structure of the page. For example, if the accordions are inside a section titled with an `h2`, set `headingLevel` to `3`.
+
+All accordions in a group share the same heading level. A nested accordion group does not inherit the heading level of the group it is inside of, so set `headingLevel` on the nested group as well, usually to one level deeper than the outer group. To expose the header of a single accordion as a heading, place it inside an `ion-accordion-group` and set `headingLevel` on the group.
+
+<Tabs groupId="framework" defaultValue="angular" values={[{ value: 'angular', label: 'Angular' }, { value: 'javascript', label: 'Javascript' }, { value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}>
+
+<TabItem value="angular">
+
+```html
+<h2>Frequently Asked Questions</h2>
+<ion-accordion-group [headingLevel]="3">
+  <ion-accordion value="first">
+    <ion-item slot="header">
+      <ion-label>First Accordion</ion-label>
+    </ion-item>
+    <div class="ion-padding" slot="content">First Content</div>
+  </ion-accordion>
+  <ion-accordion value="second">
+    <ion-item slot="header">
+      <ion-label>Second Accordion</ion-label>
+    </ion-item>
+    <div class="ion-padding" slot="content">Second Content</div>
+  </ion-accordion>
+</ion-accordion-group>
+```
+
+</TabItem>
+
+<TabItem value="javascript">
+
+```html
+<h2>Frequently Asked Questions</h2>
+<ion-accordion-group heading-level="3">
+  <ion-accordion value="first">
+    <ion-item slot="header">
+      <ion-label>First Accordion</ion-label>
+    </ion-item>
+    <div class="ion-padding" slot="content">First Content</div>
+  </ion-accordion>
+  <ion-accordion value="second">
+    <ion-item slot="header">
+      <ion-label>Second Accordion</ion-label>
+    </ion-item>
+    <div class="ion-padding" slot="content">Second Content</div>
+  </ion-accordion>
+</ion-accordion-group>
+```
+
+</TabItem>
+
+<TabItem value="react">
+
+```tsx
+<>
+  <h2>Frequently Asked Questions</h2>
+  <IonAccordionGroup headingLevel={3}>
+    <IonAccordion value="first">
+      <IonItem slot="header">
+        <IonLabel>First Accordion</IonLabel>
+      </IonItem>
+      <div className="ion-padding" slot="content">
+        First Content
+      </div>
+    </IonAccordion>
+    <IonAccordion value="second">
+      <IonItem slot="header">
+        <IonLabel>Second Accordion</IonLabel>
+      </IonItem>
+      <div className="ion-padding" slot="content">
+        Second Content
+      </div>
+    </IonAccordion>
+  </IonAccordionGroup>
+</>
+```
+
+</TabItem>
+
+<TabItem value="vue">
+
+```html
+<h2>Frequently Asked Questions</h2>
+<ion-accordion-group :heading-level="3">
+  <ion-accordion value="first">
+    <ion-item slot="header">
+      <ion-label>First Accordion</ion-label>
+    </ion-item>
+    <div class="ion-padding" slot="content">First Content</div>
+  </ion-accordion>
+  <ion-accordion value="second">
+    <ion-item slot="header">
+      <ion-label>Second Accordion</ion-label>
+    </ion-item>
+    <div class="ion-padding" slot="content">Second Content</div>
+  </ion-accordion>
+</ion-accordion-group>
+```
+
+</TabItem>
+
+</Tabs>
 
 ### Keyboard Interactions {/* #keyboard-interactions */}
 
