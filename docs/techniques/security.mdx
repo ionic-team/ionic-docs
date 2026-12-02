@@ -221,25 +221,19 @@ Ionic Framework provides a function to help developers set the nonce value used 
 }>
 <TabItem value="angular">
 
-```ts
+```ts title="main.ts"
 import { setNonce } from '@ionic/angular/lazy';
 
 setNonce('randomNonceGoesHere');
 ```
-
-Call this in the `main.ts` file, before the application is bootstrapped.
-
 </TabItem>
 <TabItem value="angular-standalone">
 
-```ts
+```ts title="main.ts"
 import { setNonce } from '@ionic/angular';
 
 setNonce('randomNonceGoesHere');
 ```
-
-Call this in the `main.ts` file, before the application is bootstrapped.
-
 </TabItem>
 <TabItem value="javascript">
 
@@ -254,25 +248,19 @@ If your app imports components from `@ionic/core/components` instead of using th
 </TabItem>
 <TabItem value="react">
 
-```ts
+```ts title="main.tsx"
 import { setNonce } from '@ionic/react';
 
 setNonce('randomNonceGoesHere');
 ```
-
-Call this in the `main.tsx` file, before the app is rendered.
-
 </TabItem>
 <TabItem value="vue">
 
-```ts
+```ts title="main.ts"
 import { setNonce } from '@ionic/vue';
 
 setNonce('randomNonceGoesHere');
 ```
-
-Call this in the `main.ts` file, before the app is mounted.
-
 </TabItem>
 </Tabs>
 ````
