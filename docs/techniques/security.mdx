@@ -226,6 +226,9 @@ import { setNonce } from '@ionic/angular/lazy';
 
 setNonce('randomNonceGoesHere');
 ```
+
+Call this in the `main.ts` file, before the application is bootstrapped.
+
 </TabItem>
 <TabItem value="angular-standalone">
 
@@ -234,6 +237,9 @@ import { setNonce } from '@ionic/angular';
 
 setNonce('randomNonceGoesHere');
 ```
+
+Call this in the `main.ts` file, before the application is bootstrapped.
+
 </TabItem>
 <TabItem value="javascript">
 
@@ -253,6 +259,9 @@ import { setNonce } from '@ionic/react';
 
 setNonce('randomNonceGoesHere');
 ```
+
+Call this in the `main.tsx` file, before the app is rendered.
+
 </TabItem>
 <TabItem value="vue">
 
@@ -261,15 +270,12 @@ import { setNonce } from '@ionic/vue';
 
 setNonce('randomNonceGoesHere');
 ```
+
+Call this in the `main.ts` file, before the app is mounted.
+
 </TabItem>
 </Tabs>
 ````
-
-:::tip
-
-In Angular this can be called in the `main.ts` file, before the application is bootstrapped.
-
-:::
 
 For more information on how to use CSPs with Stencil web components, refer to the [Stencil documentation](https://stenciljs.com/docs/csp-nonce).
 
