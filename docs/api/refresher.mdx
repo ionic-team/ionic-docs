@@ -16,7 +16,7 @@ import Slots from '@ionic-internal/component-api/v9/refresher/slots.mdx';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
-リフレッシャーは、コンテンツコンポーネントにプルトゥリフレッシュ機能を提供します。pull-to-refreshパターンは、ユーザがより多くのデータを取得するために、データのリストをプルダウンすることを可能にします。
+Refresher は Content に pull-to-refresh 機能を追加します。ユーザーはデータのリストを下に引いて、追加のデータを取得できます。
 
 データは、リフレッシャーの出力イベント中に変更する必要があります。非同期処理が完了し、リフレッシュが終了したら、リフレッシュに対して `complete()` を呼び出す必要があります。
 
@@ -52,7 +52,7 @@ iOSとAndroidの両プラットフォームは、pull-to-refreshにネイティ�
 
 iOSとMaterial Designのネイティブリフレッシュ機能は、Ionicのデフォルトで有効になっています。ただし、iOSネイティブのリフレッシュ機能は、正しく動作するためにラバーバンドスクロールに依存しており、結果としてiOSデバイスとのみ互換性があります。ラバーバンドスクロールをサポートしていないデバイスでiOSモードで動作するアプリのために、フォールバックリフレッシャーを提供しています。
 
-ネイティブのリフレッシャーでは、マテリアルデザイン用の `circular` スピナーを使用しますが、iOS では `lines` スピナーを使用します。iOSでは、ティックマークはページが下に引っ張られるにつれて徐々に表示されます。
+ネイティブのリフレッシャーでは、Material Design 用の `circular` スピナーを使用しますが、iOS では `lines` スピナーを使用します。iOSでは、ティックマークはページが下に引っ張られるにつれて徐々に表示されます。
 
 [プルプロパティ](#pull-properties)、`closeDuration` および `snapbackDuration` などの特定のリフレッシャーのプロパティは、ネイティブリフレッシャーの多くがスクロールベースであるため、互換性がありません。サポートされていないプロパティの詳細については、[プロパティ](#properties)を参照してください。
 
@@ -62,7 +62,7 @@ iOSとMaterial Designのネイティブリフレッシュ機能は、Ionicのデ
 
 Refresher が機能するためには、スクロールコンテナが必要です。仮想スクロールを使用する場合は、`ion-content` のスクロールを無効にし、`.ion-content-scroll-host` クラスターゲットで、どの要素コンテナがスクロールコンテナを担当するかを指定する必要があります。
 
-Developers should apply the following CSS to the scrollable container. This CSS adds a "rubber band" scrolling effect on iOS which allows the native iOS refresher to work properly:
+スクロール可能なコンテナに次の CSS を適用します。iOS に「rubber band」スクロール効果が加わり、ネイティブの iOS refresher が正しく動作します。
 
 ```css
 .ion-content-scroll-host::before,
@@ -100,9 +100,9 @@ import Advanced from '@site/static/usage/v9/refresher/advanced/index.mdx';
 
 ### Using `ionPullStart` and `ionPullEnd` {/* #using-ionpullstart-and-ionpullend */}
 
-The `ionPullStart` event is emitted when the user begins a pull gesture. This event fires when the user starts to pull the refresher down.
+`ionPullStart`イベントは、ユーザーがプルジェスチャを開始したときに発行されます。このイベントは、ユーザーがリフレッシャーを下に引き下げ始めたときに発生します。
 
-The `ionPullEnd` event is emitted when the refresher returns to an inactive state, with a reason property of `'complete'` or `'cancel'` indicating whether the refresh operation completed successfully or was canceled.
+refresher が非アクティブな状態に戻ると `ionPullEnd` イベントが発行されます。reason プロパティの値は `'complete'` または `'cancel'` で、更新が正常に完了したか、キャンセルされたかを示します。
 
 import PullStartEndEvents from '@site/static/usage/v9/refresher/pull-start-end-events/index.mdx';
 
@@ -139,7 +139,7 @@ interface RefresherCustomEvent extends CustomEvent {
 
 ### RefresherPullEndCustomEvent {/* #refresherpullendcustomevent */}
 
-While not required, this interface can be used in place of the `CustomEvent` interface for stronger typing with the `ionPullEnd` event.
+このインターフェースの使用は任意です。`CustomEvent` インターフェースの代わりに使用すると、`ionPullEnd` イベントにより厳密な型を適用できます。
 
 ```typescript
 interface RefresherPullEndCustomEvent extends CustomEvent {
@@ -148,15 +148,15 @@ interface RefresherPullEndCustomEvent extends CustomEvent {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -164,7 +164,7 @@ interface RefresherPullEndCustomEvent extends CustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

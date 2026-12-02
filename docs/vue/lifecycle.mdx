@@ -1,15 +1,15 @@
 ---
-description: 'Use the Ionic Framework lifecycle events, such as ionViewWillEnter and ionViewDidLeave, in an Ionic Vue app with the Composition API.'
-sidebar_label: ライフサイクル
+sidebar_label: Lifecycle
+description: 'Ionic Vue アプリの Composition API で、ionViewWillEnter や ionViewDidLeave など Ionic の lifecycle event を使う方法を説明します。'
 ---
 
-# Vue のライフサイクル
+# Vue の lifecycle
 
-このガイドでは、Ionic Framework のライフサイクルイベントを Ionic Vue アプリケーションで使用する方法について説明します。
+このガイドでは、Ionic Framework の lifecycle event を Ionic Vue アプリケーションで使用する方法について説明します。
 
-## Ionic Framework のライフサイクルメソッド {/* #ionic-framework-lifecycle-methods */}
+## Ionic Framework の lifecycle method {/* #ionic-framework-lifecycle-methods */}
 
-Ionic Framework はアプリで使えるいくつかのライフサイクルメソッドを提供します:
+Ionic Framework はアプリで使えるいくつかの lifecycle method を提供します:
 
 | イベント名         | 説明                                                                     |
 | ------------------ | ------------------------------------------------------------------------ |
@@ -18,9 +18,9 @@ Ionic Framework はアプリで使えるいくつかのライフサイクルメ�
 | `ionViewWillLeave` | コンポーネントを離脱するアニメーションが **はじまる時に** 発火します。   |
 | `ionViewDidLeave`  | コンポーネントを離脱するアニメーションが **終了した時に** 発火します。   |
 
-これらのライフサイクルは、ルーターによって直接マッピングされたコンポーネントに対してのみ呼び出されます。つまり、`/pageOne`が`PageOneComponent`にマッピングされた場合、Ionic ライフサイクルは`PageOneComponent`で呼び出されますが、`PageOneComponent`がレンダリングする子コンポーネントでは呼び出されません。
+これらの lifecycle は、ルーターによって直接マッピングされたコンポーネントに対してのみ呼び出されます。つまり、`/pageOne`が`PageOneComponent`にマッピングされた場合、Ionic lifecycle は`PageOneComponent`で呼び出されますが、`PageOneComponent`がレンダリングする子コンポーネントでは呼び出されません。
 
-ライフサイクルは、Vue のライフサイクルメソッドと同じように、Vue コンポーネントのルートで関数として定義されます：
+lifecycle は、Vue の lifecycle method と同じように、Vue コンポーネントのルートで関数として定義されます：
 
 ```vue
 <script setup lang="ts">
@@ -46,7 +46,7 @@ const ionViewWillLeave = () => {
 
 ### Composition API Hooks {/* #composition-api-hooks */}
 
-These lifecycles can also be expressed using Vue 3's Composition API:
+これらの lifecycle は、Vue 3 の Composition API を使って表現することもできます。
 
 ```vue
 <script setup lang="ts">
@@ -72,13 +72,13 @@ onIonViewWillLeave(() => {
 
 :::note
 
-Pages in your app need to be using the `IonPage` component in order for lifecycle methods and hooks to fire properly.
+アプリ内のページでは、`IonPage`コンポーネントを使用している必要があります。そうでなければ、lifecycle method や hook が正しく動作しないでしょう。
 
 :::
 
 ## Ionic Framework がページのライフを処理する仕組み {/* #how-ionic-framework-handles-the-life-of-a-page */}
 
-Ionic Framework には `<ion-router-outlet>` と呼ばれるルータアウトレットがあります。このアウトレットは、Vue Router の `<router-view>` を拡張し、モバイルデバイスのエクスペリエンスを向上させるためのいくつかの追加機能を提供します。
+Ionic Framework には `<ion-router-outlet>` と呼ばれる router outlet があります。この outlet は、Vue Router の `<router-view>` を拡張し、モバイルデバイスのエクスペリエンスを向上させるためのいくつかの追加機能を提供します。
 
 アプリが `<ion-router-outlet>` でラップされている場合、Ionic Framework はナビゲーションを少し異なる扱いにします。新しいページに移動すると、Ionic Framework は古いページを既存の DOM に保持しますが、ビューからは非表示にして新しいページに移動します。これを行う理由は 2 つあります:
 
@@ -87,13 +87,13 @@ Ionic Framework には `<ion-router-outlet>` と呼ばれるルータアウト�
 
 ページが DOM から削除されるのは、UI の戻るボタンやブラウザーの戻るボタンを押すなど、ページが "popped" された場合のみです。
 
-この特別な処理のため、 `<keep-alive>`, `<transition>`,`<router-view>` などの特定の Vue ルータコンポーネントは、Ionic Vue アプリケーションでは使用しないでください。また、各ページのスクロール位置は自動的に保存されるため、ここでは Vue Router のスクロール動作 API は必要ありません。
+この特別な処理のため、 `<keep-alive>`, `<transition>`,`<router-view>` などの特定の Vue Router コンポーネントは、Ionic Vue アプリケーションでは使用しないでください。また、各ページのスクロール位置は自動的に保存されるため、ここでは Vue Router のスクロール動作 API は必要ありません。
 
-Vue のすべてのライフサイクルメソッド(`mounted` や `beforeUnmount`など)も使用可能です。ただし、Ionic Vue はページのライフタイムを管理するため、特定のイベントは予期したときに起動しない場合があります。たとえば、mounted はページが最初に表示されたときに起動しますが、ページから離れると、Ionic Framework によってページが DOM 内に保持され、その後ページにアクセスしても再度 `mounted` が呼び出されることはありません。このシナリオは、Ionic Framework のライフサイクル・メソッドが存在する主な理由であり、ネイティブ・フレームワークのイベントが起動しない可能性がある場合でも、ビューの開始時と終了時にロジックを呼び出す方法を提供します。
+Vue の lifecycle method（`mounted`、`beforeUnmount` など）もすべて使えます。ただし、Ionic Vue がページの寿命を管理するため、イベントが期待したタイミングで発火しない場合があります。たとえば、初めてページを表示すると `mounted` が呼ばれますが、別のページに移動しても Ionic Framework が元のページを DOM に保持することがあり、戻ったときに `mounted` が再び呼ばれるとは限りません。Ionic Framework の lifecycle method を使えば、フレームワーク側のイベントが発火しない場合も、ビューの表示時と退出時に処理を実行できます。
 
-## 各ライフサイクルメソッドのガイダンス {/* #guidance-for-each-lifecycle-method */}
+## 各 lifecycle method のガイダンス {/* #guidance-for-each-lifecycle-method */}
 
-以下は、ライフサイクルイベントごとのユースケースに関するヒントです。
+以下は、 lifecycle event ごとのユースケースに関するヒントです。
 
 - `ionViewWillEnter` - `ionViewWillEnter` はビューにナビゲートされるたびに呼び出されるため（初期化されているかどうかに関わらず）、サービスからデータをロードする方法として適しています。
 - `ionViewDidEnter` - データをロードする際に `ionViewWillEnter` を使ってパフォーマンスの問題が発生する場合は、代わりに `ionViewDidEnter` でデータ呼び出しを行うことができます。ただし、このイベントはページがユーザーに表示されるまで発火しないため、ロード中のインジケーターや [ion-skeleton-text](../api/skeleton-text.mdx) のようなスケルトンスクリーンを使用して、コンテンツが遷移完了後に不自然にフラッシュしないようにすることをおすすめします。

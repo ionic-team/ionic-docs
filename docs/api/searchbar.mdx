@@ -62,7 +62,7 @@ import Toolbar from '@site/static/usage/v9/toolbar/searchbars/index.mdx';
 
 ## Debounce {/* #debounce */}
 
-検索バーにDebounceを設定して、`ionInput`イベントのトリガーを遅延させることができます。これは、入力に文字が入力されるたびにデータを要求するのではなく、要求を出すのを待つために使うことができるので、データを問い合わせるときに便利です。
+検索バーに debounce を設定して、`ionInput` イベントのトリガーを遅延させることができます。これは、入力に文字が入力されるたびにデータを要求するのではなく、要求を出すのを待つために使うことができるので、データを問い合わせるときに便利です。
 
 import Debounce from '@site/static/usage/v9/searchbar/debounce/index.mdx';
 
@@ -76,9 +76,9 @@ import Colors from '@site/static/usage/v9/searchbar/theming/colors/index.mdx';
 
 <Colors />
 
-### CSSカスタムプロパティ {/* #css-custom-properties */}
+### CSS Custom Properties {/* #css-custom-properties */}
 
-検索バーは、スコープをつけてカプセル化されています。これは、実行時に各スタイルに追加のクラスを付加することで、CSSを自動的にスコープ化することを意味します。CSSでscopedセレクタを上書きするには、[higher specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) セレクタが必要です。そのため、クラスを追加してカスタマイズすることをお勧めします。
+Searchbar は scoped encapsulation を使い、実行時に各スタイルにクラスを追加して CSS の適用範囲を限定します。scoped selector を上書きするには、[詳細度の高い](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) selector が必要です。`ion-searchbar` を直接指定してもスタイルは変更できないため、クラスを追加してカスタマイズすることをおすすめします。
 
 import CSSProps from '@site/static/usage/v9/searchbar/theming/css-properties/index.mdx';
 
@@ -92,7 +92,7 @@ import CSSProps from '@site/static/usage/v9/searchbar/theming/css-properties/ind
 
 ### iOS {/* #ios */}
 
-デフォルトでは、Inputをタップするとキーボードが表示され、グレーのSubmitボタンに「return」のテキストが表示されます。オプションで `inputmode` プロパティを `"search"` に設定すると、テキストが "return" から "go" に変わり、ボタンの色もグレーから青に変わります。また、`ion-searchbar` を `form` 要素でラップして、 `action` プロパティを設定することもできます。これにより、キーボードが表示され、"search "という青いSubmitボタンが表示されるようになります。
+デフォルトでは、入力欄をタップするとキーボードが表示され、グレーの送信ボタンに「return」のテキストが表示されます。オプションで `inputmode` プロパティを `"search"` に設定すると、テキストが "return" から "go" に変わり、ボタンの色もグレーから青に変わります。また、`ion-searchbar` を `form` 要素でラップして、 `action` プロパティを設定することもできます。これにより、キーボードが表示され、"search"という青い送信ボタンが表示されるようになります。
 
 ## Interfaces {/* #interfaces */}
 
@@ -115,15 +115,15 @@ interface SearchbarCustomEvent extends CustomEvent {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -131,7 +131,7 @@ interface SearchbarCustomEvent extends CustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties-1 */}
+## CSS Custom Properties {/* #css-custom-properties-1 */}
 
 <CustomProps />
 

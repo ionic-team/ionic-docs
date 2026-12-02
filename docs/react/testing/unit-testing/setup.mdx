@@ -1,22 +1,22 @@
 ---
 sidebar_label: Setup
 title: Ionic React Unit Testing Setup
-description: Learn how to set up unit tests for an Ionic React application.
+description: Ionic React アプリケーションで、ユニットテストをどのように設定するかを学びましょう。
 ---
 
 # Unit Testing Setup
 
-Ionic requires a few additional steps to set up unit tests. If you are using an Ionic starter project, Vitest, React Testing Library, and jest-dom are already installed and `src/setupTests.ts` is already configured; you only need to initialize Ionic React as described below.
+Ionic のユニットテストには、いくつか追加の設定が必要です。Ionic スタータープロジェクトには Vitest、React Testing Library、jest-dom がインストールされ、`src/setupTests.ts` も設定済みです。次の手順で Ionic React を初期化してください。
 
 ### Install Vitest {/* #install-vitest */}
 
-[Vitest](https://vitest.dev) runs the tests. It uses [jsdom](https://github.com/jsdom/jsdom) to provide a browser-like environment for the components.
+テストは [Vitest](https://vitest.dev) で実行します。[jsdom](https://github.com/jsdom/jsdom) がコンポーネント用のブラウザーに似た環境を提供します。
 
 ```bash
 npm install --save-dev vitest jsdom
 ```
 
-Then configure Vitest in `vite.config.ts` to use jsdom and load `src/setupTests.ts` before the tests run:
+次に `vite.config.ts` で、Vitest が jsdom を使い、テストの前に `src/setupTests.ts` を読み込むように設定します。
 
 ```ts title="vite.config.ts"
 import react from '@vitejs/plugin-react';
@@ -32,15 +32,15 @@ export default defineConfig({
 });
 ```
 
-### Install React Testing Library {/* #install-react-testing-library */}
+### React Testing Library をインストールする {/* #install-react-testing-library */}
 
-React Testing Library is a set of utilities that make it easier to test React components. It's used to interact with components and test their behavior.
+React Testing Library は、React コンポーネントをテストするのを容易にするためのツール群です。これを使って、コンポーネントとやり取りを行ったり、その動作をテストしたりすることができます。
 
 ```bash
 npm install --save-dev @testing-library/react @testing-library/dom @testing-library/jest-dom
 ```
 
-To simulate user interactions with [`user-event`](./best-practices.mdx#use-user-event-for-user-interactions), install it as well. It is not included in Ionic starter projects:
+[`user-event`](./best-practices.mdx#use-user-event-for-user-interactions) を使ってユーザー操作を再現する場合は、このパッケージもインストールしてください。Ionic スタータープロジェクトには含まれていません。
 
 ```bash
 npm install --save-dev @testing-library/user-event
@@ -48,9 +48,9 @@ npm install --save-dev @testing-library/user-event
 
 ### Initialize Ionic React {/* #initialize-ionic-react */}
 
-Ionic React requires the `setupIonicReact` function to be called before any tests are run. Failing to do so will result in mode-based classes and platform behaviors not being applied to your components.
+Ionic React では、テストを実行する前に、`setupIonicReact`関数を呼び出す必要があります。この手順を怠ると、モードベースのクラスやプラットフォーム特有の動作がコンポーネントに適用されないことになります。
 
-In `src/setupTests.ts`, add the following code:
+`src/setupTests.ts` に次のコードを追加します。
 
 ```diff
 // Adds jest-dom's DOM matchers (toBeInTheDocument, toHaveTextContent, ...) to Vitest's expect.

@@ -1,6 +1,6 @@
 ---
 title: 'ion-router-outlet'
-description: 'ion-router-outlet works like the Angular router outlet and Vue router view, adding stacked navigation and animated page transitions.'
+description: 'ion-router-outlet は Angular の Router Outlet や Vue の Router View と同様に動作し、ナビゲーションスタックとアニメーション付きのページ遷移を提供します。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/router-outlet/props.mdx';
@@ -18,11 +18,11 @@ router outletはAngularの組み込みrouter outletコンポーネントやVue�
 
 router outlet はナビゲーション用のメソッドを備えていますが、フレームワークのルーターにあるナビゲーションメソッドを使用することをお勧めします。
 
-## ライフサイクルHook {/* #life-cycle-hooks */}
+## Life Cycle Hooks {/* #life-cycle-hooks */}
 
 Router OutletでRoutesがレンダリングされた時、アニメーションに関連付けられた特定のIonicイベントにアクセスできます。
 
-| Event Name         | Description                                                        |
+| Event Name         | Trigger                                                            |
 | ------------------ | ------------------------------------------------------------------ |
 | `ionViewWillEnter` | コンポーネントが表示されるアニメーションがはじまる時に発火します。 |
 | `ionViewDidEnter`  | コンポーネントが表示されるアニメーションが終了した時に発火します。 |
@@ -31,17 +31,17 @@ Router OutletでRoutesがレンダリングされた時、アニメーション�
 
 これらのイベントはIonicのアニメーションシステムと連携し、コンポーネントがアニメーションを完成させたときにアプリの挙動を調整するのに使用できる。これらのイベントはフレームワーク独自のイベントシステムに代わるものではなく、追加されたものです。
 
-Router Guardsを扱うために、以前の`ionViewCanEnter` と `ionViewCanLeave`は、フレームワーク特有の同等のものに置き換えられました。Angularには[Router Guards](https://angular.jp/guide/router#milestone-5-route-guards)があります。
+Router Guardsを扱うために、以前の`ionViewCanEnter` と `ionViewCanLeave`は、フレームワーク特有の同等のものに置き換えられました。Angularには[Router Guards](https://angular.io/guide/router#milestone-5-route-guards)があります。
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -49,7 +49,7 @@ Router Guardsを扱うために、以前の`ionViewCanEnter` と `ionViewCanLeav
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

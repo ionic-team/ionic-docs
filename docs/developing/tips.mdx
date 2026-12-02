@@ -1,5 +1,5 @@
 ---
-title: 開発者向けのヒント
+title: '開発者向けのヒント'
 description: 'エラーが発生する場合は、管理者権限なしで動作するようnpmを設定する必要があります。権限問題の解決方法について、Ionicアプリ開発のヒントを参照してください。'
 ---
 
@@ -60,7 +60,7 @@ description: 'エラーが発生する場合は、管理者権限なしで動作
 
 ### Option 2 {/* #option-2 */}
 
-<small>_Windowsでは利用できません_</small>
+<small>_Windows は対象外です_</small>
 
 npm のディレクトリの所有者を現在のユーザに変更します:
 
@@ -80,7 +80,7 @@ $ sudo chown -R $(whoami) ~/.npm ~/.npmrc
 npm install <package-name>@<version|latest> --save
 ```
 
-例えば、`@ionic/angular` パッケージを `最新` リリースのものに更新するには、以下を実行してください:
+例えば、`@ionic/angular` パッケージを `latest` タグのリリースに更新するには、以下を実行してください:
 
 ```shell
 npm install @ionic/angular@latest --save
@@ -92,12 +92,12 @@ npm は最初に `package-lock.json` からパッケージのバージョンを�
 
 選択できるコードエディターはたくさんあります。ここに私たちのお気に入りのいくつかがあります：
 
-- [Visual Studio Code](https://code.visualstudio.com): a popular and free text editor made by Microsoft
-- [WebStorm](https://www.jetbrains.com/webstorm/): a powerful non-free editor by JetBrains
+- [Visual Studio Code](https://code.visualstudio.com)：Microsoft が開発した、人気のある無料のテキストエディターです。
+- [WebStorm](https://www.jetbrains.com/webstorm/)：JetBrains が開発した、非常に優れた編集ソフトウェアです。無料ではありません。
 
 ## デバッガの利用 {/* #using-a-debugger */}
 
-`デバッガ` というキーワードはアプリケーションをデバッグするために利用されます。ほとんどのブラウザが`デバッガ`ステートメントに直面する時、 実行中の JavaScript の処理は停止され、ブラウザはデバッガをロードします。これはアプリケーションに"ブレークポイント"をセットするために使用されます。
+JavaScript の `debugger` キーワードを使ってアプリをデバッグできます。ほとんどのブラウザでは、`debugger` 文に到達すると JavaScript の実行が止まり、デバッガが開きます。これを使ってアプリに breakpoint を設定できます。
 
 例えば、ある関数が正しい値を返さない時は、デバッガを使用してコードをステップ実行し、変数を調べることができます。
 
@@ -112,7 +112,7 @@ function myBrokenFunction() {
 
 ## モードの変更 {/* #changing-mode */}
 
-デフォルトでは、アプリケーションがブラウザで表示されると、Ionic は MD モードを適用します。しかし、Ionic コンポーネントはそれぞれのプラットフォームに応じて接続されるため、そのアプリケーションが iOS でどのように見えているか確認できると便利です。そのために、アプリケーションが起動している URL に `?ionic:mode=ios` を追加します。例えば、アプリが `8100` ポートで起動している場合は、URL はこうなります: `http://localhost:8100/?ionic:mode=ios`
+デフォルトでは、アプリケーションがブラウザで表示されると、Ionic は `md` モードを適用します。しかし、Ionic コンポーネントはそれぞれのプラットフォームに応じて接続されるため、そのアプリケーションが iOS でどのように見えているか確認できると便利です。そのために、アプリケーションが起動している URL に `?ionic:mode=ios` を追加します。例えば、アプリが `8100` ポートで起動している場合は、URL はこうなります: `http://localhost:8100/?ionic:mode=ios`
 
 :::note
 
@@ -120,7 +120,7 @@ function myBrokenFunction() {
 
 :::
 
-![Chrome DevTools showing the device mode with iPhone X selected.](/img/faq/tips/change-device-platform.png 'Chrome DevTools Device Mode')
+![Chrome DevTools で、iPhone X が選択されている状態で、デバイスモードが表示されています。](/img/faq/tips/change-device-platform.png 'Chrome DevTools Device Mode')
 
 デバイスのドロップダウンからデバイスを選択すると viewport の大きさと同様に、ユーザーエージェントも変更されます。
 
@@ -128,7 +128,7 @@ function myBrokenFunction() {
 
 iOS シミュレータは実際のデバイスに届く前にアプリケーションのテストとデバッグを可能にします。
 
-シミュレータを利用可能にする前に、[Xcode](https://developer.apple.com/xcode/download/)、アップルの IDE をインストールする必要があります。
+シミュレータを利用可能にする前に、[Xcode](https://developer.apple.com/xcode/download/)、Apple の IDE をインストールする必要があります。
 
 [Ionic CLI](../cli.mdx) を用いて、シミュレータ上の現在のディレクトリでアプリケーションを実行可能にします:
 
@@ -136,7 +136,7 @@ iOS シミュレータは実際のデバイスに届く前にアプリケーシ�
 ionic cordova emulate ios -lc
 ```
 
-`-lc` フラグを渡すことでライブリロードを有効にし、かつログコンソールををターミナルに出力することができます。
+`-lc` フラグを渡すと Live Reload が有効になり、コンソールの出力がターミナルに表示されます。
 
 また Xcode を利用することでエミュレータを起動し、アプリケーションをデバッグすることもできます。
 

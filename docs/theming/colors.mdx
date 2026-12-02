@@ -1,5 +1,5 @@
 ---
-title: 配色
+title: '配色'
 description: 'Ionicには、多くのコンポーネントの色を変更するために使用できる9つのデフォルトカラーがあります。Ionic CSS colorプロパティを活用してアプリをスタイル設定する方法を学びます。'
 ---
 
@@ -30,13 +30,13 @@ Ionic には、多くのコンポーネントの配色を変更するために�
 
 ## 配色のレイヤードスタイル {/* #layered-colors */}
 
-各色は以下のプロパティで構成されています：`base`、`contrast`、`shade`、および`tint`。`base`および`contrast`の色には、同じ色を[rgb 形式](https://developer.mozilla.org/en-US/docs/Glossary/RGB)で表した`rgb`プロパティも必要です。`rgb`プロパティが必要な理由については、[アルファ問題](advanced.mdx#the-alpha-problem)を参照してください。以下のドロップダウンから、Ionic が提供するデフォルトカラーとそのバリエーションを確認できます。
+各色は以下のプロパティで構成されています：`base`、`contrast`、`shade`、および`tint`。`base`および`contrast`の色には、同じ色を[rgb 形式](https://developer.mozilla.org/en-US/docs/Glossary/RGB)で表した`rgb`プロパティも必要です。`rgb`プロパティが必要な理由については、[アルファ問題](./advanced.mdx#the-alpha-problem)を参照してください。以下のドロップダウンから、Ionic が提供するデフォルトカラーとそのバリエーションを確認できます。
 
 <LayeredColorsSelect />
 
 ## 色の変更 {/* #modifying-colors */}
 
-配色を変更するときは、その色についてリストされているすべてのバリエーションを変更する必要があります。例えば、`secondary color` を <code-color mode="md" value="#006600"></code-color> に変更する時、以下の CSS プロパティが必要です。
+配色を変更するときは、その色についてリストされているすべてのバリエーションを変更する必要があります。例えば、`secondary color` を <CodeColor color="#006600">#006600</CodeColor> に変更する時、以下の CSS プロパティが必要です。
 
 ```css
 :root {
@@ -52,10 +52,12 @@ Ionic には、多くのコンポーネントの配色を変更するために�
 `secondary` をボタンに適用した時、利用されるのはベースカラー <CodeColor color="#006600">#006600</CodeColor> だけではありません。`contrast color` <CodeColor color="#ffffff">#ffffff</CodeColor> はテキストに適用され、それに加えて `shade` <CodeColor color="#005a00">#005a00</CodeColor> と `tint` <CodeColor color="#1a751a">#1a751a</CodeColor> はボタンのステータスが変更された時に利用されます。
 
 :::note
-ベースカラーからバリエーションカラーを取得する方法がわからない？その場合、 [Color Generator](color-generator.mdx) をお試しください。これはすべてのバリエーションを計算し、アプリにコピー&ペーストできるコードを提供します！
+
+ベースカラーからバリエーションカラーを取得する方法がわからない？その場合、 [Color Generator](./color-generator.mdx) をお試しください。これはすべてのバリエーションを計算し、アプリにコピー&ペーストできるコードを提供します！
+
 :::
 
-CSS 変数の詳細については、[CSS 変数ドキュメント](css-variables.mdx)を参照してください。
+CSS 変数の詳細については、[CSS 変数ドキュメント](./css-variables.mdx)を参照してください。
 
 ## 配色の追加 {/* #adding-colors */}
 
@@ -87,7 +89,7 @@ CSS 変数の詳細については、[CSS 変数ドキュメント](css-variable
 }
 ```
 
-クラスを追加すると、color プロパティーをサポートする任意の Ionic コンポーネントでカラーを使用できるようになります。Ionic ボタンに`favorite`の色を使用する例を以下に示します。
+クラスを追加すると、`color` プロパティをサポートする任意の Ionic コンポーネントでカラーを使用できるようになります。Ionic ボタンに`favorite`の色を使用する例を以下に示します。
 
 ```html
 <ion-button color="favorite">Favorite</ion-button>
@@ -102,7 +104,7 @@ div {
 }
 ```
 
-CSS 変数の設定と使用の詳細については、[CSS 変数ドキュメント](css-variables.mdx)を参照してください。
+CSS 変数の設定と使用の詳細については、[CSS 変数ドキュメント](./css-variables.mdx)を参照してください。
 
 ## 新しい色の作成 {/* #new-color-creator */}
 

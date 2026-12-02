@@ -1,5 +1,5 @@
 ---
-title: ユーティリティ関数
+title: 'ユーティリティ関数'
 description: 'プログラムによるナビゲーション用の useIonRouter、ハードウェアの戻るボタンを処理する useBackButton、オンスクリーンキーボードの状態を扱う useKeyboard など、Ionic Vue のユーティリティ関数について説明します。'
 sidebar_label: ユーティリティ関数
 ---
@@ -8,7 +8,7 @@ sidebar_label: ユーティリティ関数
   <title>Ionic Vue Utility Functions</title>
 </head>
 
-Ionic Vue ships with several utility functions that you can use in your application to make certain tasks easier such as managing the on-screen keyboard and the hardware back button.
+Ionic Vue は、ソフトウェアキーボードやハードウェアの戻るボタンの操作などを扱いやすくするユーティリティ関数を提供しています。
 
 ## Router {/* #router */}
 
@@ -18,7 +18,7 @@ Ionic Vue ships with several utility functions that you can use in your applicat
 
 ▸ **useIonRouter**(): [`UseIonRouterResult`](#useionrouterresult)
 
-Returns the Ionic router instance, containing API methods for navigating, customizing page transitions and routing context for native features. This function can be used in combination with the [`useRouter`](https://router.vuejs.org/api/index.html#userouter) from Vue.
+Ionic のルーターインスタンスを返します。ナビゲーションやページ遷移のカスタマイズに使う API メソッドと、ネイティブ機能向けのルーティングコンテキストが含まれています。Vue の [`useRouter`](https://router.vuejs.org/api/index.html#userouter) と組み合わせて使えます。
 
 ##### Customizing Page Transitions {/* #customizing-page-transitions */}
 
@@ -37,7 +37,7 @@ const back = () => {
 
 ##### Back Navigation {/* #back-navigation */}
 
-You may want to know if you are at the root page of the application when a user presses the hardware back button on Android.
+Android において、ユーザーがハードウェアの「戻る」ボタンを押したとき、自分がアプリケーションのルートページにいるかどうかを知っておくと良いでしょう。
 
 ```tsx
 import { useIonRouter } from '@ionic/vue';
@@ -48,7 +48,7 @@ if (ionRouter.canGoBack()) {
 }
 ```
 
-For additional APIs with Vue routing, please refer to the [Vue Router documentation](https://router.vuejs.org/api/index.html).
+Vue ルーティングに関するその他の API については、[Vue Router のドキュメント](https://router.vuejs.org/api/index.html)を参照してください。
 
 ### Interfaces {/* #interfaces */}
 
@@ -75,15 +75,15 @@ interface UseIonRouterResult {
 useIonRouter(): UseIonRouterResult;
 ```
 
-- The `push` method is the equivalent of calling `ionRouter.navigate(location, 'forward', 'push', animation)`.
+- `push` メソッドは `ionRouter.navigate(location, 'forward', 'push', animation)` の呼び出しに相当します。
 
-- The `replace` method is the equivalent of calling `ionRouter.navigate(location, 'none', 'replace', animation)`. It swaps the current page for the new one and keeps the pages beneath it, so the back button still returns to the previous page. No transition plays unless an `animation` is passed. To clear the navigation stack instead, call `ionRouter.navigate(location, 'root', 'replace', animation)`.
+- `replace` は `ionRouter.navigate(location, 'none', 'replace', animation)` の呼び出しに相当します。現在のページを新しいページに置き換え、スタック内の下のページは残すため、戻るボタンで前のページに戻れます。`animation` を渡さない限りトランジションは再生されません。ナビゲーションスタックを空にする場合は `ionRouter.navigate(location, 'root', 'replace', animation)` を呼び出してください。
 
 詳細な使用例については、[Vue ナビゲーション ドキュメント](./navigation.mdx#navigating-using-useionrouter)を参照してください。
 
 ## Hardware Back Button {/* #hardware-back-button */}
 
-The `useBackButton` function can be used to register a callback function to fire whenever the hardware back button on Android is pressed. Additionally it accepts a priority parameter, allowing developers to customize which handler fires first if multiple handlers are registered.
+`useBackButton` 関数でコールバックを登録すると、Android のハードウェアの戻るボタンが押されるたびに実行されます。優先度を指定できるので、複数のハンドラーがある場合にどれを先に実行するか調整できます。
 
 ```js
 import { useBackButton } from '@ionic/vue';
@@ -110,13 +110,13 @@ useBackButton(priority: number, handler: Handler): UseBackButtonResult;
 
 :::note
 
-`useBackButton` コールバックは、アプリが Capacitor または Cordova で実行されているときにのみ発火します。詳細については、[Capacitor および Cordova におけるハードウェアバックボタン](../developing/hardware-back-button.mdx#support)を参照してください。
+`useBackButton` コールバックは、アプリが Capacitor または Cordova で動作している場合にだけ発火します。詳細は [Hardware Back Button Support](../developing/hardware-back-button.mdx#support) を参照してください。
 
 :::
 
 ## Keyboard {/* #keyboard */}
 
-The `useKeyboard` function returns an object that contains the state of the on-screen keyboard. This object provides information such as whether or not the on-screen keyboard is presented and what the height of the keyboard is in pixels. This information is provided in a Vue `ref` so it will be reactive in your application.
+`useKeyboard`関数は、画面上に表示されているキーボードの状態を含むオブジェクトを返します。このオブジェクトには、画面上にキーボードが表示されているかどうか、また、キーボードの高さが何ピクセルかといった情報が含まれています。この情報は Vue の`ref`を使って表現されているため、アプリケーション内で反応性を持つことができます。
 
 ```js
 import { watch } from 'vue';
@@ -145,7 +145,7 @@ useKeyboard(): UseKeyboardResult;
 
 ## Ionic Lifecycles {/* #ionic-lifecycles */}
 
-Ionic Vue provides several lifecycle hooks for the `setup()` function to tap into the Ionic Framework page lifecycle.
+Ionic Vue では、`setup()`関数に対して、Ionic Framework のページの lifecycle を操作できるいくつかの lifecycle hook が提供されています。
 
 ```vue
 <script setup lang="ts">
@@ -171,8 +171,8 @@ onIonViewWillLeave(() => {
 
 :::note
 
-Pages in your app need to be using the `IonPage` component in order for lifecycle methods and hooks to fire properly.
+アプリ内のページでは、`IonPage`コンポーネントを使用している必要があります。そうでなければ、lifecycle method や hook が正しく動作しないでしょう。
 
 :::
 
-詳細情報や使用例については、[Vue ライフサイクルのドキュメント](./lifecycle.mdx)を参照してください。
+詳細情報や使用例については、[Vue lifecycle のドキュメント](./lifecycle.mdx)を参照してください。

@@ -1,24 +1,24 @@
 ---
-description: "Use Live Reload with the Ionic CLI to reload the browser or Web View when your app's code changes, including on hardware devices."
+description: 'Ionic CLI の Live Reload を使うと、コードの変更時にブラウザーや Web View を再読み込みできます。実機でも利用できます。'
 ---
 
 # Live Reload
 
-Using the Live Reload option will reload the browser or [Web View](../core-concepts/webview.mdx) when you change your app's code in your development environment. This is particularly useful for developing using hardware devices.
+「Live Reload」オプションを使用すると、開発環境でアプリのコードを変更した際に、ブラウザや[Web View](../core-concepts/webview.mdx)が再読み込みされます。これは、ハードウェアデバイスを使って開発する際に特に便利です。
 
 ## Terms {/* #terms */}
 
-Live Reload is a conflated term. With `ionic serve`, Live Reload just refers to reloading the browser when changes are made. Live Reload can also be used with Capacitor and Cordova to provide the same experience on virtual and hardware devices, which eliminates the need for re-deploying a native binary.
+Live Reload というのは、複合的な用語です。`ionic serve`を使う場合、Live Reload とは、変更があったときにブラウザを再読み込みすることを指します。また、Live Reload は、Capacitor や Cordova を使っても利用でき、仮想デバイスやハードウェアデバイス上でも同じ機能を提供できます。これにより、ネイティブなバイナリを再デプロイする必要がなくなります。
 
 ## Usage {/* #usage */}
 
-Since Live Reload requires the Web View to load your app from a URL hosted by your computer instead of just reading files on the device, setting up live-reload for hardware devices can be tricky.
+Live Reload では、デバイス上のファイルを直接読み込む代わりに、コンピューターがホストする URL から Web View がアプリを読み込みます。そのため、実機での設定には注意が必要です。
 
-As with regular device deploys, you will need a cable to connect your device to your computer. The difference is the Ionic CLI configures the Web View to load your app from the dev server on your computer.
+通常のデバイスデプロイと同様に、デバイスをコンピュータに接続するためのケーブルが必要です。ただし、Ionic CLI を使用すると、Web View がコンピュータ上の開発サーバーからアプリを読み込むように設定されます。
 
 ### Capacitor {/* #capacitor */}
 
-To use Live Reload with Capacitor, make sure you're either using a virtual device or a hardware device connected to the same Wi-Fi network as your computer. Then, you'll need to specify that you want to use an external IP address for the dev server using the `--external` flag.
+Live Reload を Capacitor で使用するには、仮想デバイスを使用しているか、コンピュータと同じ Wi-Fi ネットワークに接続されているハードウェアデバイスを使用していることを確認してください。その後、`--external`フラグを使って、デベロッパーサーバーに外部 IP アドレスを使用することを指定する必要があります。
 
 ```shell
 $ ionic capacitor run ios -l --external
@@ -27,7 +27,7 @@ $ ionic capacitor run android -l --external
 
 :::note
 
-Remember, with the `--external` option, others on your Wi-Fi network will be able to access your app.
+覚えておいてください。 `--external`オプションを使用すると、Wi-Fi ネットワーク上の他のユーザーも、あなたのアプリにアクセスできるようになります。
 
 :::
 
@@ -35,9 +35,9 @@ Remember, with the `--external` option, others on your Wi-Fi network will be abl
 
 #### Android {/* #android */}
 
-For Android devices, the Ionic CLI will automatically forward the dev server port. This means you can use a `localhost` address and it will refer to your computer when loaded in the Web View, not the device.
+Android デバイスの場合、Ionic CLI が自動的に開発用サーバーのポートを転送します。つまり、`localhost`アドレスを使用しても、Web View で表示されるのはコンピューターの内容であり、デバイスの内容ではありません。
 
-The following all-in-one command will start a live-reload server on `localhost` and deploy the app to an Android device using Cordova:
+以下のコマンドを実行することで、`localhost`上で Live Reload サーバーを起動し、Cordova を使ってアプリを Android デバイスにデプロイできます。
 
 ```shell
 ionic cordova run android -l
@@ -45,11 +45,11 @@ ionic cordova run android -l
 
 #### iOS {/* #ios */}
 
-For iOS devices, port forwarding is not yet an option. This means you'll need to connect your device to the same Wi-Fi network as your computer and use an external address for the dev server.
+iOS デバイスの場合、ポートフォワード機能はまだ利用できません。つまり、デバイスをコンピュータと同じ Wi-Fi ネットワークに接続し、デベロッパサーバーのための外部アドレスを使用する必要があります。
 
-In some cases, the Ionic CLI won't know the address with which to configure the Web View, so you may be prompted to select one. Be sure to select the address of your computer on your Wi-Fi network.
+場合によっては、Ionic CLI が Web View を設定するためのアドレスを認識できないことがあります。その場合、アドレスの選択を求められます。必ず、Wi-Fi ネットワーク上にある自分のコンピュータのアドレスを選択してください。
 
-The following all-in-one command will start a live-reload server on **all addresses** and deploy the app to an iOS device using Cordova:
+以下のコマンドを実行することで、**すべてのアドレス**で Live Reload サーバーを起動し、Cordova を使ってアプリを iOS デバイスにデプロイすることができます。
 
 ```shell
 ionic cordova run ios -l --external
@@ -57,7 +57,7 @@ ionic cordova run ios -l --external
 
 :::note
 
-Remember, with the `--external` option, others on your Wi-Fi network will be able to access your app.
+覚えておいてください。 `--external`オプションを使用すると、Wi-Fi ネットワーク上の他のユーザーも、あなたのアプリにアクセスできるようになります。
 
 :::
 
@@ -66,13 +66,13 @@ Remember, with the `--external` option, others on your Wi-Fi network will be abl
 - Cordova では、`--device`、`--emulator`、および`--target`オプションを使用してターゲットデバイスを絞り込みます。`--list`オプションを使用すると、すべてのターゲットを一覧表示できます。使用方法は[コマンドドキュメント](./commands/cordova-run.mdx)を参照してください。
 - `ionic serve`および`ionic cordova run`または`ionic capacitor run`の`--livereload-url`オプションを使用することで、開発サーバープロセスとデプロイプロセスを分離できます。
 - Android の場合、[adb](https://developer.android.com/studio/command-line/adb)を設定して、adb サーバー実行中に常にポートを転送することが可能です（`adb reverse`を参照）。ポート転送が設定されると、外部アドレスは不要になります。また、後続のデプロイに USB ケーブルを使用しなくても、TCP 経由で adb ブリッジを設定することもできます。
-- Angular を使用した開発コンテナでは、ライブリロードが動作しない場合があります。これを修正するには、`angular.json`内で`projects.app.architect.serve.configurations.development.poll`を`1`に設定してください。
+- Angular を使用した開発コンテナでは、Live Reload が動作しない場合があります。これを修正するには、`angular.json`内で`projects.app.architect.serve.configurations.development.poll`を`1`に設定してください。
 
 ### Using SSL {/* #using-ssl */}
 
-Live reload will use HTTP by default which will cause web APIs that require a secure context (like [web crypto](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API)) to fail. To establish a secure context you can use the `--ssl` argument to use HTTPS.
+Live Reload は、デフォルトで HTTP を使用します。そのため、安全なコンテキストが必要な Web API（例えば[web crypto](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API)など）では、正常に動作しません。安全なコンテキストを確立するには、`--ssl`オプションを使用して HTTPS を利用することができます。
 
-For example, with an Angular application you can run the following to pass a certificate and private key and serve your app with HTTPS:
+たとえば Angular アプリでは、次のコマンドで証明書と秘密鍵を渡し、HTTPS でアプリを配信できます。
 
 ```shell
 ionic capacitor run android --livereload --external --ssl -- --ssl-cert='server.crt' --ssl-key='server.key'

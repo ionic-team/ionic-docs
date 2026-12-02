@@ -1,5 +1,5 @@
 ---
-title: iOS App Storeへの開発
+title: 'iOS App Storeへの開発'
 description: 'IonicアプリをApple iOS App Storeに公開するための要件を確認します。リリースビルドの生成方法とその他のデプロイメントに必要な手順を学びます。'
 sidebar_label: iOS App Store
 ---
@@ -82,7 +82,7 @@ ionic cordova build ios --prod
 
 :::tip
 
-`release`フラグを使えば、リリースビルドを自動的に生成させることもできます。
+`--release` フラグを使えば、リリースビルドを自動的に生成させることもできます。
 
 :::
 
@@ -99,21 +99,19 @@ iOS 用の証明書の生成は少し複雑なので、証明書とは何か、�
 
 ディストリビューション証明書は、アプリをストアに配布するためのものです。アプリがディストリビューション証明書で署名されると、どのデバイスにもインストールできるようになります。
 
-## XCode でのアプリへの署名 {/* #signing-the-app-in-xcode */}
+## Xcode でのアプリへの署名 {/* #signing-the-app-in-xcode */}
 
 正しい証明書を生成した後、Xcode に自動的に証明書を管理させるか、手動で管理するかのオプションがあります。Xcode が自動的に証明書を管理するようにすることをお勧めします。これは、選択されたビルドタイプに基づいて、正しい Development と Distribution の証明書が使用されることを確認するためです。
 
 このオプションを選択した状態で、`Product > Archive`メニューから`Archive`を選択します。これにより、アプリストアで配布するためのアプリのバージョンが構築されます。アーカイブが作成された後、Xcode Organizer が開かれます。
 
-Xcode Organizer は、現在のアプリのビルドを含むリストを表示します。最後のビルドを選び、'Upload to App Store'をクリックします。
-チームを選択する場所があり、アプリの詳細情報と'Upload'ボタンをクリックします。
+Xcode Organizer に、現在のアプリのビルドが一覧表示されます。最新のビルドを選び、「Upload to App Store」をクリックします。チームを選択したら、続いて表示されるアプリの詳細を確認し、「Upload」をクリックします。
 
-アップロードに成功すると、アプリは[iTunes Connect](https://itunesconnect.apple.com)の「アクティビティ」に表示されるか、[App Store Connect](https://appstoreconnect.apple.com/)の「Apps」に表示されます。ここから、アプリを TestFlight に公開したり、Apple に送信して App Store の承認を得ることができます。
+アップロードが成功すると、[iTunes Connect](https://itunesconnect.apple.com) の「Activities」または [App Store Connect](https://appstoreconnect.apple.com/) の「Apps」にアプリが表示されます。そこから TestFlight に公開するか、App Store での公開に向けて Apple の審査に提出できます。
 
 ## アプリのアップデート {/* #updating-an-app */}
 
-アプリが成長するにつれ、新機能や修正を加えて更新する必要があります。
-アプリのアップデートは、Apple に新バージョンを提出するか、Appflow のような[live update 機能](https://ionic.io/docs/appflow/deploy/intro)を使用することで可能です。
+アプリが成長するにつれ、新機能や修正を加えて更新する必要があります。 アプリのアップデートは、Apple に新バージョンを提出するか、Appflow のような[live update 機能](https://ionic.io/docs/appflow/deploy/intro)を使用することで可能です。
 
 **Live Updates**を使うと, アプリの変更は、App Storeの承認を待つことなく、Appflowのダッシュボードから直接ユーザーにリアルタイムでプッシュすることができます。
 

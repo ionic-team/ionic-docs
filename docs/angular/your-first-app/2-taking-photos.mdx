@@ -1,6 +1,6 @@
 ---
 title: Taking Photos with the Camera
-description: "Add the ability to take photos with your device's camera using the Ionic Capacitor Camera API for mobile iOS, Android, and the web. Learn how here."
+description: 'iOS、Android、Web で Capacitor Camera API を使い、端末のカメラで写真を撮影する機能を追加します。'
 sidebar_label: カメラ撮影
 ---
 
@@ -8,17 +8,17 @@ sidebar_label: カメラ撮影
   <title>Take Photos with Camera API for iOS, Android & Web with Angular | Ionic Capacitor Camera</title>
 </head>
 
-Now for the fun part - adding the ability to take photos with the device’s camera using the Capacitor [Camera API](../../native/camera.mdx). We’ll begin with building it for the web, then make some small tweaks to make it work on mobile (iOS and Android).
+ここからは、Capacitor の [Camera API](../../native/camera.mdx) を使ってデバイスのカメラで写真を撮る機能を追加します。まず Web 向けに実装し、その後少し調整してモバイル（iOS と Android）にも対応させます。
 
 ## Photo Service {/* #photo-service */}
 
-All Capacitor logic (Camera usage and other native features) will be encapsulated in a service class. Create `PhotoService` using the `ionic generate` command:
+カメラの利用を含む Capacitor のネイティブ機能の処理は、サービスクラスにまとめます。`ionic generate` コマンドで `PhotoService` を作成します。
 
 ```shell
 ionic g service services/photo.service
 ```
 
-Open the new `services/photo.service.ts` file, and let’s add the logic that will power the camera functionality. First, import Capacitor dependencies and get references to the `Camera`, `Filesystem`, and `Storage` plugins:
+新しい`services/photo.service.ts`ファイルを開き、カメラ機能を実行するためのロジックを追加しましょう。まず、Capacitor の依存関係をインポートし、`Camera`、`Filesystem`、`Storage`プラグインへの参照を取得します。
 
 ```ts
 import { Injectable } from '@angular/core';
@@ -31,7 +31,7 @@ import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 export class PhotoService {}
 ```
 
-Next, define a new class method, `addNewToGallery()`, that will contain the core logic to take a device photo and save it to the filesystem. Let’s start by opening the device camera.
+次に、`addNewToGallery()`という新しいクラスメソッドを定義しましょう。このメソッドには、デバイスのカメラを開いて、その画像をファイルシステムに保存するための処理が含まれています。まずは、デバイスのカメラを開く処理から始めましょう。
 
 ```ts
 import { Injectable } from '@angular/core';
@@ -53,9 +53,9 @@ export class PhotoService {
 }
 ```
 
-Notice the magic here: there's no platform-specific code (web, iOS, or Android)! The Capacitor Camera plugin abstracts that away for us, leaving just one method call - `Camera.getPhoto()` - that will open up the device's camera and allow us to take photos.
+Web、iOS、Android に固有のコードはありません。Capacitor の Camera プラグインがプラットフォーム間の違いを吸収するため、`Camera.getPhoto()` を呼び出すだけでデバイスのカメラを開いて写真を撮れます。
 
-Next, in `tab2.page.ts`, import the `PhotoService` class and add a method to call its `addNewToGallery` method.
+次に、`tab2.page.ts`ファイルでは、`PhotoService`クラスをインポートし、そのクラス内の`addNewToGallery`メソッドを呼び出すメソッドを追加してください。
 
 ```ts
 import { Component, inject } from '@angular/core';
@@ -104,11 +104,11 @@ export class Tab2Page {
 
 :::note
 
-In a standalone app there is no global icon registry, so each icon you reference by name (like `camera`) must be registered with `addIcons`. Import the specific Ionic components a page uses from `@ionic/angular` and list them in the component's `imports` array.
+standalone アプリでは、グローバルアイコン登録機能がありません。そのため、`camera`のような名前で参照される各アイコンは、`addIcons`を使って登録する必要があります。ページで使用される特定の Ionic コンポーネントを`@ionic/angular`からインポートし、そのコンポーネントの`imports`配列に記載してください。
 
 :::
 
-Then, open `tab2.page.html` and call the `addPhotoToGallery()` method when the FAB is tapped/clicked:
+次に、`tab2.page.html`を開き、FAB をタップ/クリックしたときに`addPhotoToGallery()`メソッドを呼び出します。
 
 ```html
 <ion-header [translucent]="true">
@@ -133,17 +133,17 @@ Then, open `tab2.page.html` and call the `addPhotoToGallery()` method when the F
 </ion-content>
 ```
 
-If it's not running already, restart the development server in your browser by running `ionic serve`. On the Photo Gallery tab, click the Camera button. If your computer has a webcam of any sort, a modal window appears. Take a selfie!
+開発サーバーが起動していなければ、`ionic serve` を実行してブラウザーでアプリを開きます。Photo Gallery タブで Camera ボタンをクリックします。コンピューターに Web カメラがあればモーダルが開くので、自分の写真を撮ってみましょう。
 
-![A photo gallery app displaying a webcam selfie.](/img/guides/first-app-cap-ng/camera-web.png 'Webcam Selfie in Photo Gallery')
+![ウェブカメラで撮影した自分の写真を表示する写真ギャラリーアプリです。](/img/guides/first-app-cap-ng/camera-web.png 'Webcam Selfie in Photo Gallery')
 
-_(Your selfie is probably much better than mine)_
+_（みなさんの自撮り写真は、きっと私のものよりうまく撮れているでしょう。）_
 
-After taking a photo, it disappears right away. We need to display it within our app and save it for future access.
+写真を撮った後、その写真はすぐに消えてしまいます。ですから、アプリ内でその写真を表示し、後でアクセスできるように保存する必要があります。
 
 ## Displaying Photos {/* #displaying-photos */}
 
-To define the data structure for our photo metadata, create a new interface named `UserPhoto`. Add this interface at the very bottom of the `photo.service.ts` file, immediately after the `PhotoService` class definition:
+写真のメタデータを扱うためのデータ構造を定義するには、`UserPhoto`という名前の新しいインターフェースを作成します。このインターフェースを、`photo.service.ts`ファイルの最下部に、`PhotoService`クラスの定義の直後に追加してください。
 
 ```ts
 export class PhotoService {
@@ -157,7 +157,7 @@ export interface UserPhoto {
 }
 ```
 
-Above the `addNewToGallery()` method, define a [signal](https://angular.dev/guide/signals) that holds an array of `UserPhoto`, which will contain a reference to each photo captured with the Camera. A signal is used so that the gallery view updates automatically when photos change - important in a zoneless app, where mutating a plain array would not trigger a re-render.
+`addNewToGallery()` メソッドの前に、`UserPhoto` の配列を保持する [signal](https://angular.dev/guide/signals) を定義します。配列の各要素は Camera で撮影した写真への参照を持ちます。signal を使うと写真が変わったときにギャラリーが自動で更新されます。通常の配列を書き換えても再描画されない zoneless アプリでは、特に重要です。
 
 ```ts
 export class PhotoService {
@@ -170,7 +170,7 @@ export class PhotoService {
 }
 ```
 
-Over in the `addNewToGallery` method, add the newly captured photo to the beginning of the `photos` signal. Reading and updating a signal is done by calling it: `this.photos()` returns the current value, and `this.photos.update()` sets a new one.
+`addNewToGallery` メソッドで、新しく撮影した写真を `photos` signal の先頭に追加します。signal は呼び出して読み取り、更新します。`this.photos()` は現在の値を返し、`this.photos.update()` は新しい値を設定します。
 
 ```ts
 // CHANGE: Update `addNewToGallery()` method
@@ -193,7 +193,7 @@ public async addNewToGallery(): Promise<void> {
 }
 ```
 
-`photo.service.ts` should now look like this:
+ここまでで `photo.service.ts` は次のようになります。
 
 ```ts
 import { Injectable, signal } from '@angular/core';
@@ -229,7 +229,7 @@ export interface UserPhoto {
 }
 ```
 
-Next, switch to `tab2.page.html` to display the images. We'll add a [Grid component](../../api/grid.mdx) so the photos display neatly as they're added to the gallery. Inside the grid, loop through each photo in the `PhotoService`'s `photos` signal with the built-in [`@for`](https://angular.dev/guide/templates/control-flow#for-block-repeaters) block - calling `photoService.photos()` reads the signal's current value. For each item, add an `<img>` element and set its `src` property to the photo's path.
+次に、`tab2.page.html` で画像を表示します。ギャラリーに追加した写真が整列するように [Grid コンポーネント](../../api/grid.mdx) を追加します。グリッド内では、組み込みの [`@for`](https://angular.dev/guide/templates/control-flow#for-block-repeaters) ブロックで `PhotoService` の `photos` signal にある写真を順に処理します。`photoService.photos()` を呼び出すと signal の現在値を取得できます。各項目に `<img>` 要素を追加し、`src` プロパティに写真のパスを設定します。
 
 ```html
 <ion-header [translucent]="true">
@@ -265,6 +265,6 @@ Next, switch to `tab2.page.html` to display the images. We'll add a [Grid compon
 </ion-content>
 ```
 
-Within the web browser, click the camera button and take another photo. This time, the photo is displayed in the Photo Gallery!
+ウェブブラウザ内で、カメラのボタンをクリックして、もう一枚写真を撮ってみましょう。今度は、その写真が「Photo Gallery」に表示されます！
 
-Up next, we’ll add support for saving the photos to the filesystem, so they can be retrieved and displayed in our app at a later time.
+次に、写真をファイルシステムに保存する機能を追加します。そうすることで、後でアプリ内でその写真を閲覧したり、表示したりすることができます。

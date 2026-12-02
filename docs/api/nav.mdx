@@ -1,6 +1,6 @@
 ---
 title: 'ion-nav'
-description: 'ion-navは、任意のコンポーネントをロードしたり、新しいコンポーネントをスタックにPushするために単独で利用できます。ナビビューをロードしたり、他をプッシュしても、ルータ全体に影響を与えることはありません。'
+description: 'ion-nav は任意のコンポーネントを読み込み、新しいコンポーネントをスタックに push できます。Nav のビューを読み込んだり別のビューを push したりしても、アプリ全体のルーターには影響しません。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/nav/props.mdx';
@@ -18,17 +18,17 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Navは、任意のコンポーネントをロードし、スタックに新しいコンポーネントを追加するためのスタンドアロンコンポーネントです。
+Navは、任意のコンポーネントをロードし、スタックに新しいコンポーネントを追加するための standalone コンポーネントです。
 
 Router Outletとは異なり、Navは特定のルーターに縛られることはありません。つまり、Navコンポーネントをロードし、他のコンポーネントをスタックにプッシュしても、アプリ全体のルーターには影響しない。例えば、新しいコンポーネントを`ion-nav`にプッシュして、URLが更新されることを期待するべきではありません。これは、アプリのURLに関連付けずに、独自のサブナビゲーションが必要なモーダルがあるような使用例に適しています。
 
 :::note
 
-`ion-nav`はルーティングには使用されません。代わりに、[Angular](../angular/navigation.mdx)、[React](../react/navigation.mdx)、および[Vue](../vue/navigation.mdx)のルーティングガイド、または[`ion-router`](./router.mdx)のバニラJavaScriptプロジェクト用ガイドを参照してください。
+`ion-nav` はルーティング向けではありません。[Angular](../angular/navigation.mdx)、[React](../react/navigation.mdx)、[Vue](../vue/navigation.mdx) のルーティングガイドを参照してください。素の JavaScript を使うプロジェクトでは [`ion-router`](./router.mdx) を参照してください。
 
-{/* cspell:disable-next-line */}
+:::
 
-## NavLinkを利用する {/* #using-navlink */}
+## Using NavLink {/* #using-navlink */}
 
 NavLinkは、Navと対話する際の簡素化されたAPIです。開発者はコンポーネントをカスタマイズしたり、コンポーネントのプロパティを渡したり、ルートアニメーションの方向を変更したり、ナビゲート時のカスタムアニメーションを定義したりすることができます。
 
@@ -38,7 +38,7 @@ import NavLinkExample from '@site/static/usage/v9/nav/nav-link/index.mdx';
 
 ## Navigation within a Modal {/* #navigation-within-a-modal */}
 
-Modal can use Nav to offer a linear navigation that is independent of the URL.
+Modal では、URL とは無関係な、線形なナビゲーションを提供するために Nav を利用することができます。
 
 :::note
 
@@ -62,15 +62,15 @@ interface NavCustomEvent extends CustomEvent {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -78,7 +78,7 @@ interface NavCustomEvent extends CustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

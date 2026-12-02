@@ -1,13 +1,13 @@
 ---
-title: 用語集
-description: "Ionic is the platform for web developers. View our API Glossary for app-building terminology and keyword definitions to better understand Ionic's capabilities."
+title: '用語集'
+description: 'Ionic は Web 開発者向けのプラットフォームです。API 用語集では、Ionic によるアプリ開発で使われる用語やキーワードの意味を説明します。'
 ---
 
 <head>
   <title>API Glossary: Terminology and Definitions | Ionic Framework</title>
 </head>
 
-## アクセシビリティ {/* #a11y */}
+## Accessibility {/* #a11y */}
 
 [アクセシビリティ](https://developer.mozilla.org/en-US/docs/Web/Accessibility)（a11y）とは、能力に制限のある人であっても、できるだけ多くの人がコンテンツを利用できるようにする実践のことです。これには障害を持つ人、モバイルデバイスを使用する人、ネットワーク接続が遅い人が含まれます。コンテンツは、可能な限り技術が許す範囲でアクセス可能に開発されるべきです。
 
@@ -21,26 +21,25 @@ description: "Ionic is the platform for web developers. View our API Glossary fo
 
 ## Autoprefixer {/* #autoprefixer */}
 
-[Autoprefixer](https://github.com/postcss/autoprefixer)は、手書きのSass/CSSコードにベンダー固有のプレフィックスを追加するツールです。これにより、あなたが書いた標準化されたCSSルールがすべての対応ブラウザで適用されることが保証されます。たとえば、さまざまなブラウザで使用されるすべてのフレックスボックスの構文を覚える代わりに、Autoprefixerを使えば単に<code>display: flex;</code>と書くだけで、自動的に正しいCSSが挿入されます。
+[Autoprefixer](https://github.com/postcss/autoprefixer)は、手書きのSass/CSSコードにベンダー固有のプレフィックスを追加するツールです。これにより、あなたが書いた標準化されたCSSルールがすべての対応ブラウザで適用されることが保証されます。たとえば、さまざまなブラウザで使用されるすべての flexbox の構文を覚える代わりに、Autoprefixerを使えば単に<code>display: flex;</code>と書くだけで、自動的に正しいCSSが挿入されます。
 
 ## Babel {/* #babel */}
 
-[Babel](https://babeljs.io) is a [transpiler](#transpiler) that converts modern JavaScript into a backwards-compatible version, so that syntax such as [ES2015/ES6](#es2015-es6) runs in browsers that only support [ES5](#es5). It is commonly paired with a build tool so the conversion happens automatically as part of [bundling](#bundling).
+[Babel](https://babeljs.io) は、新しい JavaScript を後方互換性のあるコードに変換する[transpiler](#transpiler) です。[ES5](#es5) のみをサポートするブラウザーでも [ES2015/ES6](#es2015-es6) などの構文を使えるようになります。一般にビルドツールと組み合わせ、[バンドル](#bundling) の際に自動で変換します。
 
-## バンドリング {/* #bundling */}
+## Bundling {/* #bundling */}
 
 バンドリングとは、アプリの依存関係（あなたが書いたコードやインストールしたnpmモジュール）を一つのファイルにコンパイル/トランスパイルするプロセスです。
 
 ## Capacitor {/* #capacitor */}
 
-[Capacitor](https://capacitorjs.com/)は、WebベースのアプリをiOS、Android、Electron、Web上でネイティブに実行できるオープンソースのクロスプラットフォームアプリランタイムです。これらのアプリを「ネイティブプログレッシブWebアプリ」と呼ぶと便利で、従来のハイブリッドアプリの考え方を超えた次の進化を表しています。CapacitorはIonic社によって作成され、現在も開発およびサポートが行われています。
+[Capacitor](https://capacitorjs.com/)は、WebベースのアプリをiOS、Android、Electron、Web上でネイティブに実行できるオープンソースのクロスプラットフォームアプリランタイムです。これらのアプリを「Native Progressive Web Apps」と呼ぶと便利で、従来のハイブリッドアプリの考え方を超えた次の進化を表しています。CapacitorはIonic社によって作成され、現在も開発およびサポートが行われています。
 
 {/* cspell:disable */}
 
 ## CLI {/* #cli */}
 
-CLI、または**C**ommand-**L**ine **I**nterfaceは、
-プログラムと対話するためのテキストベースのインターフェースです。Macユーザーに一般的なコマンドラインアプリはTerminalアプリであり、WindowsユーザーはしばしばCommand Promptを使用します。Ionicコミュニティでは、この用語は[IonicのCLI](../cli.mdx)を指すことがよくあります。IonicのCLIは、アプリの本番ビルドの作成、開発サーバーの実行、[Ionic商用サービス](https://ionic.io/appflow)へのアクセスなど、さまざまなことに使用できます。
+CLI、または**C**ommand-**L**ine **I**nterfaceは、 プログラムと対話するためのテキストベースのインターフェースです。Macユーザーに一般的なコマンドラインアプリはTerminalアプリであり、WindowsユーザーはしばしばCommand Promptを使用します。Ionicコミュニティでは、この用語は[IonicのCLI](../cli.mdx)を指すことがよくあります。IonicのCLIは、アプリの本番ビルドの作成、開発サーバーの実行、[Ionic商用サービス](https://ionic.io/appflow)へのアクセスなど、さまざまなことに使用できます。
 
 {/* cspell:enable */}
 
@@ -54,22 +53,15 @@ CLI、または**C**ommand-**L**ine **I**nterfaceは、
 
 ## CORS {/* #cors */}
 
-[CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)
-（クロスオリジンリソース共有）は、サーバーがクライアントのウェブ資産へのアクセスを制御するための仕組みです。詳細は[CORSよくある質問](../troubleshooting/cors.mdx)をご覧ください。
+[CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) （Cross-Origin Resource Sharing）は、サーバーがクライアントのウェブ資産へのアクセスを制御するための仕組みです。詳細は[CORSよくある質問](../troubleshooting/cors.mdx)をご覧ください。
 
-## CSS変数 {/* #css-variables */}
+## CSS Variables {/* #css-variables */}
 
-あなたはSassの変数に馴染みがあるかもしれません。
-[CSS変数](https://developers.google.com/web/updates/2016/02/css-variables-why-should-you-care)は同じ機能を提供しますが、ブラウザに組み込まれています。CSS変数はすべての最新ブラウザで利用可能です。
+あなたはSassの変数に馴染みがあるかもしれません。 [CSS変数](https://developers.google.com/web/updates/2016/02/css-variables-why-should-you-care)は同じ機能を提供しますが、ブラウザに組み込まれています。CSS変数はすべての最新ブラウザで利用可能です。
 
-## デコレーター {/* #decorators */}
+## decorator {/* #decorators */}
 
-デコレーターは、関数を返す式です。既存の関数を取り、その挙動を拡張することができます。TypeScriptでは、*クラス*や*パラメーター*もデコレーションできます。
-
-**クラス**
-をデコレーションすると、そのコンストラクターの挙動をラップして拡張します。言い換えれば、デコレーターはコンストラクターが呼ばれた際に機能を追加し、元のコンストラクターを返します。
-**パラメーター**
-をデコレーションすると、そのパラメーターに渡される引数をラップします。デコレーターは、メソッドに引数が渡された際に機能を追加し、元の引数を返します。
+decorator は、関数を返す式です。既存の関数を取り、その挙動を拡張することができます。TypeScriptでは、*クラス*や*パラメーター*もデコレーションできます。 **クラス**をデコレーションすると、その constructor の挙動をラップして拡張します。言い換えれば、decorator は constructor が呼ばれた際に機能を追加し、元の constructor を返します。 **パラメーター**をデコレーションすると、そのパラメーターに渡される引数をラップします。decorator は、メソッドに引数が渡された際に機能を追加し、元の引数を返します。
 
 ## ES5 {/* #es5 */}
 
@@ -77,36 +69,31 @@ ES5はEcmaScriptの第5版を指します。簡単に言えば、ES5は今日の
 
 ## ES2015/ES6 {/* #es2015-es6 */}
 
-このバージョンのJavaScriptでは、クラス、モジュール、イテレーター、プロミスなど、幅広い新機能が導入されました。エバーグリーンブラウザ（Chrome、Safari、Firefox、Edge）はES6を完全にサポートしていますが、古いブラウザでES6の機能を使用するには、[Babel](#babel)や[TypeScript](#typescript)などのツールでES6のコードをES5に[トランスパイル](#transpiler)する必要があります。
+このバージョンの JavaScript では、クラス、モジュール、iterator、Promise などの新機能が導入されました。自動更新されるブラウザ（Chrome、Safari、Firefox、Edge）は ES6 を完全にサポートしています。古いブラウザで ES6 の機能を使うには、[Babel](#babel) や [TypeScript](#typescript) などのツールで ES6 のコードを ES5 に[トランスパイル](#transpiler)する必要があります。
 
 ## ES2016/ES7 {/* #es2016-es7 */}
 
-このバージョンの JavaScript では、<code>Array.includes</code> や指数演算子など、多数の新機能が言語に追加されました。このバージョンの JavaScript は、すべてのエバーグリーンブラウザ（Chrome、Safari、Firefox、Edge）で完全にサポートされています。
+このバージョンの JavaScript では、<code>Array.includes</code> やべき乗演算子などの機能が追加されました。自動更新されるブラウザ（Chrome、Safari、Firefox、Edge）はすべて、このバージョンに完全に対応しています。
 
 ## ES2017/ES8 {/* #es2017-es8 */}
 
-このバージョンのJavaScriptは最新の標準です。現在、新しい公式標準になる前の最終段階にあります。この仕様には、Async/Await（すでにすべての最新ブラウザで使用可能）と共有メモリ/アトミクスが含まれています。
+このバージョンは JavaScript の最新仕様で、正式な標準になる前の最終段階にあります。仕様には、すべての自動更新ブラウザで対応済みの Async/Await と、共有メモリやアトミック操作が含まれます。
 
 ## Genymotion {/* #genymotion */}
 
-Genymotionはサードパーティ製のAndroidエミュレーターです。非常に高速で、Android上でアプリを素早くテストするのに役立ちます。
-Genymotionに関する詳細情報は、[リソースセクション](../developing/tips.mdx#using-the-genymotion-android-emulator)をご覧ください。
+Genymotionはサードパーティ製のAndroidエミュレーターです。非常に高速で、Android上でアプリを素早くテストするのに役立ちます。 Genymotionに関する詳細情報は、[リソースセクション](../developing/tips.mdx#using-the-genymotion-android-emulator)をご覧ください。
 
 ## Git {/* #git */}
 
-[Git](https://git-scm.com/)はコードを管理するための分散型バージョン管理システムです。
-これにより、開発チームは同じプロジェクトにコードを追加しても、コードの競合を引き起こすことなく作業できます。
+[Git](https://git-scm.com/)はコードを管理するための分散型バージョン管理システムです。 これにより、開発チームは同じプロジェクトにコードを追加しても、コードの競合を引き起こすことなく作業できます。
 
 ## Gulp {/* #gulp */}
 
-[Gulp](http://gulpjs.com/)は、アプリをビルドするためのタスクを実行するツールです。
-一般的なビルドタスクには、[ES6](#es2015-es6)を[ES5](#es5)に変換すること、[Sass](#sass)をCSSに変換すること、コードの最小化、ファイルの結合などがあります。
+[Gulp](http://gulpjs.com/)は、アプリをビルドするためのタスクを実行するツールです。 一般的なビルドタスクには、[ES6](#es2015-es6)を[ES5](#es5)に変換すること、[Sass](#sass)をCSSに変換すること、コードの最小化、ファイルの結合などがあります。
 
 ## ES Modules {/* #es-modules */}
 
-[ES Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)は、JavaScriptにネイティブでモジュールの概念をもたらします。
-モジュールを使用すると、クラスや変数はもはやグローバルスコープではなく、プロジェクト内で使用するには明示的にインポートする必要があります。
-これにより、コードの出どころを理解しやすくなり、機能のモジュール化および分離が向上します。
+[ES Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)は、JavaScriptにネイティブでモジュールの概念をもたらします。 モジュールを使用すると、クラスや変数はもはやグローバルスコープではなく、プロジェクト内で使用するには明示的にインポートする必要があります。 これにより、コードの出どころを理解しやすくなり、機能のモジュール化および分離が向上します。
 
 ## Ionicons {/* #ionicons */}
 
@@ -116,20 +103,17 @@ Genymotionに関する詳細情報は、[リソースセクション](../develop
 
 [Karma](https://karma-runner.github.io/latest/index.html) は、アプリのテストを実際のブラウザ内で実行するテストランナーです。任意のテストフレームワークで書かれたテストケースを実際のブラウザで実行します。Karma はもともと Angular 1 用に書かれました。
 
-## モジュール {/* #module */}
+## Module {/* #module */}
 
 JavaScript のモジュールは、小さく独立して再利用可能なコードの断片で、互いに隔離されており、グローバルスコープからも独立しています。
 
-## モノレポ {/* #monorepo */}
+## Monorepo {/* #monorepo */}
 
-**モノレポ** は、複数のプロジェクトを含む単一の git
-リポジトリです。利点には、組織の簡素化、ツールや依存関係の共有、チームメンバーとの協力の向上などがあります。
+**monorepo** は、複数のプロジェクトを含む単一の git リポジトリです。利点には、組織の簡素化、ツールや依存関係の共有、チームメンバーとの協力の向上などがあります。
 
-## ライブリロード {/* #livereload */}
+## Live Reload {/* #livereload */}
 
-**ライブリロード**（または **live-reload**）は、アプリの変更を検出すると自動的にブラウザや
-[Webビュー](../core-concepts/webview.mdx)をリロードするツールです。場合によっては、ウィンドウ全体をリロードせずに
-アプリの一部を置き換えることもできます。詳細は[ライブリロードのドキュメント](../cli/livereload.mdx)を参照してください。
+**Live Reload**（または **live-reload**）は、アプリの変更を検出すると自動的にブラウザや [Web View](../core-concepts/webview.mdx)をリロードするツールです。場合によっては、ウィンドウ全体をリロードせずに アプリの一部を置き換えることもできます。詳細は[Live Reload のドキュメント](../cli/livereload.mdx)を参照してください。
 
 ## Node {/* #node */}
 
@@ -137,70 +121,59 @@ JavaScript のモジュールは、小さく独立して再利用可能なコー
 
 ## npm {/* #npm */}
 
-[npm](https://www.npmjs.com/)は[node](#node)のパッケージマネージャーです。
-これにより、開発者はノードモジュールをインストール、共有、パッケージ化することができます。Ionicはnpmでインストールでき、その依存関係のいくつかも一緒にインストール可能です。
+[npm](https://www.npmjs.com/)は[node](#node)のパッケージマネージャーです。 これにより、開発者はノードモジュールをインストール、共有、パッケージ化することができます。Ionicはnpmでインストールでき、その依存関係のいくつかも一緒にインストール可能です。
 
-## オブザーバブル {/* #observable */}
+## Observable {/* #observable */}
 
-オブザーバブルはイベント（または通知）を発行するオブジェクトです。オブザーバーはこれらのイベントを受け取るオブジェクトで、イベントを受信したときに何かを行います。一緒に使用すると、非同期プログラミングに利用できるパターンが作られます。
+Observable はイベント（または通知）を発行するオブジェクトです。observer はこれらのイベントを受け取るオブジェクトで、イベントを受信したときに何かを行います。一緒に使用すると、非同期プログラミングに利用できるパターンが作られます。
 
-## パッケージID {/* #package-id */}
+## Package ID {/* #package-id */}
 
-Appleでは**バンドルID**、Androidでは**アプリケーションID**と呼ばれる**パッケージID**は、App Store/Play Storeに公開されるアプリの識別に使用されます。これは[リバースDNS表記](https://en.wikipedia.org/wiki/Reverse_domain_name_notation)でフォーマットされた文字列です。
+App Store や Play Store で公開するアプリを識別するのが **Package ID** です。Apple では **Bundle ID**、Android では **Application ID** と呼びます。[逆 DNS 記法](https://en.wikipedia.org/wiki/Reverse_domain_name_notation)で表した文字列です。
 
-## ポリフィル {/* #polyfill */}
+## Polyfill {/* #polyfill */}
 
-[ポリフィル](https://remysharp.com/2010/10/08/what-is-a-polyfill)は、ブラウザに機能を追加し、ブラウザ間の違いを統一するコードのことです。これは[シム](#shim)に似ていますが、シムは独自のAPIを持つのに対し、ポリフィルはブラウザが提供する期待されるAPIを使用できるようにします。
+[polyfill](https://remysharp.com/2010/10/08/what-is-a-polyfill)は、ブラウザに機能を追加し、ブラウザ間の違いを統一するコードのことです。これは[shim](#shim)に似ていますが、shim は独自のAPIを持つのに対し、polyfill はブラウザが提供する期待されるAPIを使用できるようにします。
 
-## プロトラクター {/* #protractor */}
+## Protractor {/* #protractor */}
 
-[プロトラクター](https://angular.github.io/protractor/#/)はAngularチームによって書かれたテストフレームワークです。プロトラクターはKarmaなどのテストランナーと組み合わせて、エンドツーエンドテストに使用できます。テストランナーを使うことで、コードの品質を迅速かつプログラム的に検証できます。
+[Protractor](https://angular.github.io/protractor/#/)はAngularチームによって書かれたテストフレームワークです。Protractor はKarmaなどのテストランナーと組み合わせて、エンドツーエンドテストに使用できます。テストランナーを使うことで、コードの品質を迅速かつプログラム的に検証できます。
 
 ## Sass {/* #sass */}
 
-SassはCSSにコンパイルされ、Ionicで使用されるスタイルシート言語です。SassはCSSのようなものですが、次のような追加機能があります：[変数](http://sass-lang.com/documentation/file.SASS_REFERENCE.html#variables_)、
-[ミックスイン](http://sass-lang.com/documentation/file.SASS_REFERENCE.html#mixins)、および
-[ループ](http://sass-lang.com/documentation/file.SASS_REFERENCE.html#_10)。
+SassはCSSにコンパイルされ、Ionicで使用されるスタイルシート言語です。SassはCSSのようなものですが、次のような追加機能があります：[変数](http://sass-lang.com/documentation/file.SASS_REFERENCE.html#variables_)、 [ミックスイン](http://sass-lang.com/documentation/file.SASS_REFERENCE.html#mixins)、および [ループ](http://sass-lang.com/documentation/file.SASS_REFERENCE.html#_10)。
 
-## Scoped Encapsulation（スコープ付きカプセル化） {/* #scoped */}
+## Scoped Encapsulation {/* #scoped */}
 
-スコープ付きカプセル化を使用するコンポーネントは、実行時に各スタイルにデータ属性を付加することで自動的にCSSのスコープを設定します。CSSでスコープ付きセレクタを上書きするには[より高い特異性](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)のセレクタが必要です。スコープ付きコンポーネントは[CSSカスタムプロパティ](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables)を使ってスタイリングすることもできます。
+scoped encapsulation を使用するコンポーネントは、実行時に各スタイルにデータ属性を追加し、CSS の適用範囲を自動的に限定します。このセレクターを CSS で上書きするには、[詳細度がより高い](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)セレクターを使います。[CSS Custom Properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables) でもスタイルを指定できます。
 
-## シャドウDOM {/* #shadow */}
+## Shadow DOM {/* #shadow */}
 
-[シャドウDOM](https://developers.google.com/web/fundamentals/web-components/shadowdom)
-は、コンポーネントのDOMおよびスタイルのカプセル化のためのネイティブブラウザソリューションです。コンポーネントを周囲の環境から遮蔽します。シャドウDOMコンポーネントの内部要素を外部からスタイルするには、
-[CSSカスタムプロパティ](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables)
-または [CSSシャドウパーツ](https://developer.mozilla.org/en-US/docs/Web/CSS/::part) を使用する必要があります。
+[Shadow DOM](https://developers.google.com/web/fundamentals/web-components/shadowdom) は、コンポーネントのDOMおよびスタイルのカプセル化のためのネイティブブラウザソリューションです。コンポーネントを周囲の環境から遮蔽します。Shadow DOM コンポーネントの内部要素を外部からスタイルするには、 [CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables) または [CSS Shadow Parts](https://developer.mozilla.org/en-US/docs/Web/CSS/::part) を使用する必要があります。
 
-## シム {/* #shim */}
+## Shim {/* #shim */}
 
-シムは、ブラウザ間のAPIを標準化するコードのことです。シムは、エンドユーザーからブラウザ固有の実装を隠す独自のAPIを持つことができます。
+shim は、ブラウザ間のAPIを標準化するコードのことです。shim は、エンドユーザーからブラウザ固有の実装を隠す独自のAPIを持つことができます。
 
-## トランスパイラ {/* #transpiler */}
+## Transpiler {/* #transpiler */}
 
-トランスパイルとは、コードを実行前にある言語から別の言語に変換するプロセスのことです。通常、トランスパイラは高水準言語から別の高水準言語に変換します。Ionic Frameworkで最も一般的な*トランスパイル*の種類は、[ES2015/ES6](#es2015-es6)（[TypeScript](#typescript)）を [ES5](#es5)（従来のJavaScript）に変換することです。
+トランスパイルとは、コードを実行前にある言語から別の言語に変換するプロセスのことです。通常、transpiler は高水準言語から別の高水準言語に変換します。Ionic Frameworkで最も一般的な*トランスパイル*の種類は、[ES2015/ES6](#es2015-es6)（[TypeScript](#typescript)）を [ES5](#es5)（従来のJavaScript）に変換することです。
 
 ## TypeScript {/* #typescript */}
 
-[TypeScript](http://www.typescriptlang.org) は JavaScript のスーパーセットであり、これは JavaScript に加えて次のような多くの追加機能を提供することを意味します：
-[型宣言](http://www.typescriptlang.org/Handbook#basic-types)
-および [インターフェース](http://www.typescriptlang.org/Handbook#interfaces)。
-Ionic は TypeScript で構築されていますが、Ionic アプリを作成する際に TypeScript を使用するかどうかは完全に任意です。
+[TypeScript](http://www.typescriptlang.org) は JavaScript のスーパーセットであり、これは JavaScript に加えて次のような多くの追加機能を提供することを意味します： [型宣言](http://www.typescriptlang.org/Handbook#basic-types) および [インターフェース](http://www.typescriptlang.org/Handbook#interfaces)。 Ionic は TypeScript で構築されていますが、Ionic アプリを作成する際に TypeScript を使用するかどうかは完全に任意です。
 
-## ユニットテスト {/* #unit-tests */}
+## Unit Tests {/* #unit-tests */}
 
-ユニットテストおよびユニットテストは、小さなコードの部分が期待通りに動作するかどうかを確認する方法です。ユニットテスト
-フレームワークには Jasmine、Mocha、QUnit、その他多くがあります。
+ユニットテストでは、コードを小さな単位で検証し、それぞれが期待どおりに動作するかを確認します。ユニットテスト用のフレームワークには Jasmine、Mocha、QUnit などがあります。
 
 ## Webpack {/* #webpack */}
 
-[Webpack](https://webpack.github.io/) は JavaScript モジュールおよびその他のアセットをまとめます。
-必要な時にのみ読み込まれる単一または複数の「チャンク」を作成するために使用できます。Webpack は、多数のファイルや依存関係をまとめて 1 つのファイルまたはその他の種類にバンドルするために使用できます。
+[Webpack](https://webpack.github.io/) は JavaScript モジュールおよびその他のアセットをまとめます。 必要な時にのみ読み込まれる単一または複数の「チャンク」を作成するために使用できます。Webpack は、多数のファイルや依存関係をまとめて 1 つのファイルまたはその他の種類にバンドルするために使用できます。
 
-## ウェブ標準 {/* #web-standards */}
+## Web Standards {/* #web-standards */}
 
-[ワールド・ワイド・ウェブ・コンソーシアム](https://www.w3.org/)（W3C）は、ウェブの標準化団体です。業界のリーダーと一般の人々が一緒に協力し、[ウェブ標準](https://www.w3.org/standards/)を開発します。ウェブ標準とは、ウェブプラットフォームを定義する一連のプロトコル、仕様、および技術のことです。
+[World Wide Web Consortium](https://www.w3.org/)（W3C）は、ウェブの標準化団体です。業界のリーダーと一般の人々が一緒に協力し、[ウェブ標準](https://www.w3.org/standards/)を開発します。ウェブ標準とは、ウェブプラットフォームを定義する一連のプロトコル、仕様、および技術のことです。
 
 ## Xcode {/* #xcode */}
 

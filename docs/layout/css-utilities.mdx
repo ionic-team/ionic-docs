@@ -1,5 +1,5 @@
 ---
-title: CSSユーティリティ
+title: 'CSSユーティリティ'
 description: 'Ionic CSSユーティリティクラスは、テキストの修正/整列、要素の配置、またはパディングとマージンの調整のために任意の要素で使用できます。詳細を読んで学びましょう。'
 ---
 
@@ -7,11 +7,11 @@ description: 'Ionic CSSユーティリティクラスは、テキストの修正
   <title>CSSユーティリティ: テキストや要素の配置・変更に使うクラス</title>
 </head>
 
-Ionic Framework は、テキストの順番を入れ替えたり、要素の配置や padding や margin を修正する一連のユーティリティ属性を提供します。これは要素で使うことができます。
+Ionic Framework の CSS ユーティリティクラスは、どの要素にも使えます。テキストや要素の配置を変更したり、padding や margin を調整したりできます。
 
 :::important
 
-利用可能な Ionic Framework スターターを使用してアプリを開始しなかった場合、これらのスタイルを機能させるには、[グローバルスタイルシートのオプションセクション](global-stylesheets.mdx#optional)にリストされているスタイルシートを含める必要があります。
+利用可能な Ionic Framework スターターを使用してアプリを開始しなかった場合、これらのスタイルを機能させるには、[グローバルスタイルシートのオプションセクション](./global-stylesheets.mdx#optional)にリストされているスタイルシートを含める必要があります。
 
 :::
 
@@ -110,7 +110,7 @@ Ionic Framework は、テキストの順番を入れ替えたり、要素の配�
 
 ### Responsive Text Classes {/* #responsive-text-classes */}
 
-上に挙げたすべてのテキストクラスには、スクリーンサイズに応じてテキストを変更するための追加のクラスがあります。各クラスで `text-` の代わりに `text-{breakpoint}-` を使用すると、特定のスクリーンサイズでのみそのクラスを使用できます。ここで `{breakpoint}` は [Ionic Breakpoints](#ionic-breakpoints) にリストされているブレークポイント名のうちの 1 つです。
+上に挙げたすべてのテキストクラスには、スクリーンサイズに応じてテキストを変更するための追加のクラスがあります。各クラスで `text-` の代わりに `text-{breakpoint}-` を使用すると、特定のスクリーンサイズでのみそのクラスを使用できます。ここで `{breakpoint}` は [Ionic Breakpoints](#ionic-breakpoints) にリストされている breakpoint 名のうちの 1 つです。
 
 以下の表は、 `{modifier}` のデフォルトの挙動です。 `left`, `right`, `start`, `end`, `center`, `justify`, `wrap`, `nowrap`, `uppercase`, `lowercase`, `capitalize` は上記の通りです。
 
@@ -173,7 +173,7 @@ Ionic Framework は、テキストの順番を入れ替えたり、要素の配�
 
 ### レスポンシブな Float クラス {/* #responsive-float-classes */}
 
-上記のすべての float クラスには、画面サイズに基づいて `float` を変更するための追加クラスがあります。特定の画面サイズでのみクラスを使用する場合は、各クラスで `float-` の代わりに`float-{breakpoint}-` を使用します。 `{breakpoint}` は、[Ionic Breakpoints](#ionic-breakpoints)にリストされているブレークポイント名の 1 つです。
+上記のすべての float クラスには、画面サイズに基づいて float を変更するための追加クラスがあります。特定の画面サイズでのみクラスを使用する場合は、各クラスで `float-` の代わりに`float-{breakpoint}-` を使用します。 `{breakpoint}` は、[Ionic Breakpoints](#ionic-breakpoints)にリストされている breakpoint 名の 1 つです。
 
 次の表に、デフォルトの動作を示します。 `{modifier}` は、前述のように `left`, `right`, `start`, `end` のいずれかです。
 
@@ -209,7 +209,7 @@ Ionic は`display`用に以下のユーティリティクラスを提供しま�
 
 ### レスポンシブ Display クラス {/* #responsive-display-classes */}
 
-上記のすべての display クラスには、画面サイズに基づいて display を変更する追加のクラスがあります。各クラスで`display-`の代わりに`display-{breakpoint}-`を使用して、特定の画面サイズでのみクラスを使用します。`{breakpoint}`は[Ionic Breakpoints](#ionic-breakpoints)にリストされているブレークポイント名の 1 つです。
+上記のすべての display クラスには、画面サイズに基づいて display を変更する追加のクラスがあります。各クラスで`display-`の代わりに`display-{breakpoint}-`を使用して、特定の画面サイズでのみクラスを使用します。`{breakpoint}`は[Ionic Breakpoints](#ionic-breakpoints)にリストされている breakpoint 名の 1 つです。
 
 以下の表は、デフォルトの動作を示しています。`{modifier}`は、上記で説明されているように、`none`、`inline`、`inline-block`、`block`、`flex`、`inline-flex`、`grid`、`inline-grid`、`table`、`table-cell`、`table-row`のいずれかです。
 
@@ -223,7 +223,7 @@ Ionic は`display`用に以下のユーティリティクラスを提供しま�
 
 ### 非推奨クラス {/* #deprecated-classes */}
 
-:::warning[廃止予定通知]
+:::warning[非推奨のお知らせ]
 
 以下のクラスは非推奨であり、次のメジャーリリースで削除されます。代わりに推奨される`.ion-display-*`クラスを使用してください。
 
@@ -339,9 +339,9 @@ Margin エリアは、隣り合う要素とのスペースを広げるために�
 | `.ion-margin-horizontal` | `margin: 0 16px`      | 左右にマージンを適用します。         |
 | `.ion-no-margin`         | `margin: 0`           | すべての側にマージンを適用しません。 |
 
-## Flex コンテナプロパティ {/* #flex-container-properties */}
+## flex container プロパティ {/* #flex-container-properties */}
 
-フレックスボックスのプロパティは、すべてのフレックスアイテムのレイアウトを制御する**コンテナプロパティ**と、個々のフレックスアイテムを制御する**アイテムプロパティ**の 2 つのカテゴリに分かれています。アイテムレベルの整列については、[フレックスアイテムプロパティ](#flex-item-properties)を参照してください。
+flexbox のプロパティは、すべての flex item のレイアウトを制御する**コンテナプロパティ**と、個々の flex item を制御する**アイテムプロパティ**の 2 つのカテゴリに分かれています。アイテムレベルの整列については、[flex item プロパティ](#flex-item-properties)を参照してください。
 
 <img src={require('@site/static/img/layout/diagram-flex-attributes.png').default} />
 
@@ -365,7 +365,7 @@ Ionic は`align-items`用に以下のユーティリティクラスを提供し�
 
 [align-content](https://developer.mozilla.org/en-US/docs/Web/CSS/align-content) CSS プロパティは、flexbox の交差軸、またはグリッドまたはブロックレベル要素のブロック軸に沿って、コンテンツアイテム間および周囲のスペースの分布を設定します。
 
-このプロパティは、単一行の flex コンテナ（つまり、`flex-wrap: nowrap`を持つもの）には影響しません。
+このプロパティは、単一行の flex container（つまり、`flex-wrap: nowrap`を持つもの）には影響しません。
 
 <img src={require('@site/static/img/layout/align-content.png').default} />
 
@@ -382,7 +382,7 @@ Ionic は`align-content`用に以下のユーティリティクラスを提供�
 
 ### Justify Content {/* #justify-content */}
 
-[justify-content](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content) CSS プロパティは、ブラウザが flex コンテナの主軸、およびグリッドとマルチカラムコンテナのインライン軸に沿って、コンテンツアイテム間および周囲のスペースをどのように分配するかを定義します。
+[justify-content](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content) CSS プロパティは、ブラウザが flex container の主軸、およびグリッドとマルチカラムコンテナのインライン軸に沿って、コンテンツアイテム間および周囲のスペースをどのように分配するかを定義します。
 
 <img src={require('@site/static/img/layout/justify-content.png').default} />
 
@@ -399,7 +399,7 @@ Ionic は`justify-content`用に以下のユーティリティクラスを提供
 
 ### Flex Direction {/* #flex-direction */}
 
-[flex-direction](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-direction) CSS プロパティは、flex アイテムが flex コンテナ内にどのように配置されるかを設定し、主軸と方向（通常または逆）を定義します。
+[flex-direction](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-direction) CSS プロパティは、flex item が flex container 内にどのように配置されるかを設定し、主軸と方向（通常または逆）を定義します。
 
 <img src={require('@site/static/img/layout/flex-direction.png').default} />
 
@@ -414,7 +414,7 @@ Ionic は`flex-direction`用に以下のユーティリティクラスを提供�
 
 ### Flex Wrap {/* #flex-wrap */}
 
-[flex-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap) CSS プロパティは、flex アイテムが 1 行に強制されるか、複数行に折り返すことができるかを設定します。折り返しが許可されている場合、行が積み重ねられる方向を設定します。
+[flex-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap) CSS プロパティは、flex item が 1 行に強制されるか、複数行に折り返すことができるかを設定します。折り返しが許可されている場合、行が積み重ねられる方向を設定します。
 
 <img src={require('@site/static/img/layout/flex-wrap.png').default} />
 
@@ -426,9 +426,9 @@ Ionic は`flex-wrap`用に以下のユーティリティクラスを提供しま
 | `.ion-flex-wrap`         | `flex-wrap: wrap`         | アイテムは複数行に折り返され、上から下へ配置されます。 |
 | `.ion-flex-wrap-reverse` | `flex-wrap: wrap-reverse` | アイテムは複数行に折り返され、下から上へ配置されます。 |
 
-### レスポンシブ Flex コンテナクラス {/* #responsive-flex-container-classes */}
+### レスポンシブ flex container クラス {/* #responsive-flex-container-classes */}
 
-上記のすべての flex コンテナクラスには、画面サイズに基づいてプロパティを変更する追加のクラスがあります。基本クラス名の代わりに、`{property}-{breakpoint}-{modifier}`を使用して、特定の画面サイズでのみクラスを使用します。`{breakpoint}`は[Ionic Breakpoints](#ionic-breakpoints)にリストされているブレークポイント名の 1 つです。
+上記のすべての flex container クラスには、画面サイズに基づいてプロパティを変更する追加のクラスがあります。基本クラス名の代わりに、`{property}-{breakpoint}-{modifier}`を使用して、特定の画面サイズでのみクラスを使用します。`{breakpoint}`は[Ionic Breakpoints](#ionic-breakpoints)にリストされている breakpoint 名の 1 つです。
 
 以下の表は、デフォルトの動作を示しています。`{property}`は次のいずれかです：`justify-content`、`align-content`、`align-items`、`flex`、または`flex-wrap`。`{modifier}`は上記で説明されている対応する値です。
 
@@ -454,13 +454,13 @@ Ionic は`flex-wrap`用に以下のユーティリティクラスを提供しま
 | `.ion-wrap` | アイテムは複数行に折り返され、上から下へ配置されます。<br />**非推奨** — 代わりに`.ion-flex-wrap`を使用してください。 |
 | `.ion-wrap-reverse` | アイテムは複数行に折り返され、下から上へ配置されます。<br />**非推奨** — 代わりに`.ion-flex-wrap-reverse`を使用してください。 |
 
-## Flex アイテムプロパティ {/* #flex-item-properties */}
+## flex item プロパティ {/* #flex-item-properties */}
 
-Flex アイテムプロパティは、個々の flex アイテムが flex コンテナ内でどのように動作するかを制御します。コンテナレベルの配置については、[Flex Container Properties](#flex-container-properties)も参照してください。
+flex item プロパティは、個々の flex item が flex container 内でどのように動作するかを制御します。コンテナレベルの配置については、[Flex Container Properties](#flex-container-properties)も参照してください。
 
 ### Align Self {/* #align-self */}
 
-[align-self](https://developer.mozilla.org/en-US/docs/Web/CSS/align-self) CSS プロパティは、グリッドまたは flex アイテムの align-items 値をオーバーライドします。グリッドでは、グリッド領域内でアイテムを配置します。flexbox では、交差軸上でアイテムを配置します。
+[align-self](https://developer.mozilla.org/en-US/docs/Web/CSS/align-self) CSS プロパティは、グリッドまたは flex item の align-items 値をオーバーライドします。グリッドでは、グリッド領域内でアイテムを配置します。flexbox では、交差軸上でアイテムを配置します。
 
 このプロパティは、ブロックレベルのボックスやテーブルセルには適用されません。flexbox アイテムの交差軸マージンが`auto`の場合、`align-self`は無視されます。
 
@@ -479,7 +479,7 @@ Ionic は`align-self`用に以下のユーティリティクラスを提供し�
 
 ### Flex {/* #flex */}
 
-[flex](https://developer.mozilla.org/en-US/docs/Web/CSS/flex) CSS プロパティは、`flex-grow`、`flex-shrink`、`flex-basis`の短縮プロパティです。flex アイテムが flex コンテナ内で利用可能なスペースに合わせてどのように拡大または縮小するかを設定します。
+[flex](https://developer.mozilla.org/en-US/docs/Web/CSS/flex) CSS プロパティは、`flex-grow`、`flex-shrink`、`flex-basis`の短縮プロパティです。flex item が flex container 内で利用可能なスペースに合わせてどのように拡大または縮小するかを設定します。
 
 <img src={require('@site/static/img/layout/flex.png').default} />
 
@@ -487,14 +487,14 @@ Ionic は`flex`用に以下のユーティリティクラスを提供します�
 
 | Class               | Style Rule      | 説明                                                           |
 | ------------------- | --------------- | -------------------------------------------------------------- |
-| `.ion-flex-1`       | `flex: 1`       | アイテムは他の flex アイテムと等しく拡大および縮小します。     |
+| `.ion-flex-1`       | `flex: 1`       | アイテムは他の flex item と等しく拡大および縮小します。        |
 | `.ion-flex-auto`    | `flex: auto`    | アイテムはそのコンテンツサイズに基づいて拡大および縮小します。 |
 | `.ion-flex-initial` | `flex: initial` | アイテムは最小コンテンツサイズまで縮小しますが、拡大しません。 |
 | `.ion-flex-none`    | `flex: none`    | アイテムは拡大も縮小もしません。                               |
 
 ### Flex Grow {/* #flex-grow */}
 
-[flex-grow](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-grow) CSS プロパティは、flex 拡大係数を設定します。これは、flex コンテナの正の自由スペース（存在する場合）のうち、flex アイテムの主サイズに割り当てるべき量を指定します。
+[flex-grow](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-grow) CSS プロパティは、flex 拡大係数を設定します。これは、flex container の正の自由スペース（存在する場合）のうち、flex item の主サイズに割り当てるべき量を指定します。
 
 <img src={require('@site/static/img/layout/flex-grow.png').default} />
 
@@ -507,7 +507,7 @@ Ionic は`flex-grow`用に以下のユーティリティクラスを提供しま
 
 ### Flex Shrink {/* #flex-shrink */}
 
-[flex-shrink](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-shrink) CSS プロパティは、flex アイテムの flex 縮小係数を設定します。すべての flex アイテムのサイズが flex コンテナより大きい場合、flex アイテムは`flex-shrink`値に従って縮小して収まります。各 flex 行の負の自由スペースは、`flex-shrink`値が`0`より大きい行の flex アイテム間で分配されます。
+[flex-shrink](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-shrink) CSS プロパティは、flex item の flex 縮小係数を設定します。すべての flex item のサイズが flex container より大きい場合、flex item は`flex-shrink`値に従って縮小して収まります。各 flex 行の負の自由スペースは、`flex-shrink`値が`0`より大きい行の flex item 間で分配されます。
 
 <img src={require('@site/static/img/layout/flex-shrink.png').default} />
 
@@ -528,7 +528,7 @@ Ionic は`order`用に以下のユーティリティクラスを提供します�
 
 | Class              | Style Rule  | 説明                                               |
 | ------------------ | ----------- | -------------------------------------------------- |
-| `.ion-order-first` | `order: -1` | アイテムは flex コンテナの最初に表示されます。     |
+| `.ion-order-first` | `order: -1` | アイテムは flex container の最初に表示されます。   |
 | `.ion-order-0`     | `order: 0`  | アイテムは自然な順序で表示されます。               |
 | `.ion-order-1`     | `order: 1`  | アイテムは order 0 のアイテムの後に表示されます。  |
 | `.ion-order-2`     | `order: 2`  | アイテムは order 1 のアイテムの後に表示されます。  |
@@ -542,11 +542,11 @@ Ionic は`order`用に以下のユーティリティクラスを提供します�
 | `.ion-order-10`    | `order: 10` | アイテムは order 9 のアイテムの後に表示されます。  |
 | `.ion-order-11`    | `order: 11` | アイテムは order 10 のアイテムの後に表示されます。 |
 | `.ion-order-12`    | `order: 12` | アイテムは order 11 のアイテムの後に表示されます。 |
-| `.ion-order-last`  | `order: 13` | アイテムは flex コンテナの最後に表示されます。     |
+| `.ion-order-last`  | `order: 13` | アイテムは flex container の最後に表示されます。   |
 
-### レスポンシブ Flex アイテムクラス {/* #responsive-flex-item-classes */}
+### レスポンシブ flex item クラス {/* #responsive-flex-item-classes */}
 
-上記のすべての flex アイテムクラスには、画面サイズに基づいてプロパティを変更する追加のクラスがあります。基本クラス名の代わりに、`{property}-{breakpoint}-{modifier}`を使用して、特定の画面サイズでのみクラスを使用します。`{breakpoint}`は[Ionic Breakpoints](#ionic-breakpoints)にリストされているブレークポイント名の 1 つです。
+上記のすべての flex item クラスには、画面サイズに基づいてプロパティを変更する追加のクラスがあります。基本クラス名の代わりに、`{property}-{breakpoint}-{modifier}`を使用して、特定の画面サイズでのみクラスを使用します。`{breakpoint}`は[Ionic Breakpoints](#ionic-breakpoints)にリストされている breakpoint 名の 1 つです。
 
 以下の表は、デフォルトの動作を示しています。`{property}`は次のいずれかです：`align-self`、`flex`、`flex-grow`、`flex-shrink`、または`order`。`{modifier}`は上記で説明されている対応する値です。
 
@@ -580,9 +580,9 @@ Ionic は`order`用に以下のユーティリティクラスを提供します�
 | ---------------- | ---------------------------- |
 | `.ion-no-border` | 要素にボーダーがありません。 |
 
-## Ionic のブレイクポイント {/* #ionic-breakpoints */}
+## Ionic の breakpoint {/* #ionic-breakpoints */}
 
-Ionic は、画面サイズに基づいてアプリケーションのスタイルを変えるために、メディアクエリでブレークポイントを使用します。次のブレークポイント名は、上記のユーティリティークラスで使用され、幅が一致したときにクラスが適用されます。
+Ionic は、画面サイズに基づいてアプリケーションのスタイルを変えるために、media query で breakpoint を使用します。次の breakpoint 名は、上記のユーティリティークラスで使用され、幅が一致したときにクラスが適用されます。
 
 | Breakpoint Name | Width    |
 | --------------- | -------- |

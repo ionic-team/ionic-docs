@@ -1,20 +1,20 @@
-# Theme folder
+# テーマフォルダー
 
-This folder is used to override the base docusaurus theme. It houses [swizzled components](https://docusaurus.io/docs/swizzling). Components should NOT be swizzled unless absolutely necessary to allow for changes in future versions. If it is possible to shallow swizzle a component using the `@theme-original` alias, then that should be heavily considered.
+このフォルダーでは、Docusaurus のベーステーマを上書きします。ここには [swizzle したコンポーネント](https://docusaurus.io/docs/swizzling)を置きます。将来のバージョンでの変更を取り込めるよう、swizzle はどうしても必要な場合に限ってください。`@theme-original` エイリアスを使って変更範囲を限定できる場合は、その方法を優先して検討してください。
 
-Wrapped components import from `@theme-original` and are our own code, so they follow the repo's Prettier config. Ejected components are full copies of upstream, so each one is listed in `.prettierignore` by path to keep upstream's formatting so the copy can still be compared against `@docusaurus/theme-classic`. Add that entry as part of ejecting a component. Nothing in CI checks for it, so a missing entry means Prettier reformats the copy and the difference from upstream is lost without anyone noticing.
+wrap したコンポーネントは `@theme-original` から元のコンポーネントをインポートします。wrap するコードはこのリポジトリで管理するため、リポジトリの Prettier 設定に従います。eject したコンポーネントは upstream の完全なコピーです。`@docusaurus/theme-classic` と比較できるよう、eject するときに各ファイルのパスを `.prettierignore` に追加して upstream の書式を保ちます。CI は登録漏れを検出しないため、追加を忘れると Prettier がコピーを整形し、意図した変更と書式の差を見分けられなくなります。
 
-All code updates should be marked with comments to allow more seamless version updating.
+バージョン更新時に変更を追えるよう、コードを変更した箇所にはコメントを付けてください。
 
-- Original theme: [`@docusaurus/theme-classic`](https://docusaurus.io/docs/api/themes/@docusaurus/theme-classic)
-- [Original theme source](https://github.com/facebook/docusaurus/tree/v3.10.2/packages/docusaurus-theme-classic/src/theme)
+- オリジナルテーマ: [`@docusaurus/theme-classic`](https://docusaurus.io/docs/api/themes/@docusaurus/theme-classic)
+- [オリジナルテーマのソース](https://github.com/facebook/docusaurus/tree/v3.10.2/packages/docusaurus-theme-classic/src/theme)
 
-## Styles
+## スタイル
 
-Where a component's styles live depends on who renders the markup:
+コンポーネントのスタイルを置く場所は、マークアップをレンダリングする側によって決まります。
 
-- **Ejected:** the markup is ours, so its styles live next to it. Keep a copy of upstream's `styles.module.css`, the same file `docusaurus swizzle --eject` creates, and add our rules between `/* CUSTOM CODE */` and `/* CUSTOM CODE END */`, leaving upstream's rules as they are.
-- **Wrapped:** the wrapper's own markup is styled in its own `styles.module.css`. Rules for the upstream markup it renders can go there too, scoped under the wrapper's class with `:global()`, when they only apply inside the wrapper. Overrides that apply wherever upstream renders that markup go in [src/css/theme](/src/css/theme).
-- **Not swizzled:** overrides go in [src/css/theme](/src/css/theme).
+- **eject した場合:** マークアップをこのリポジトリで管理するため、スタイルも同じ場所に置きます。`docusaurus swizzle --eject` が作成する上流の `styles.module.css` をコピーし、上流のルールを保ったまま、独自のルールを `/* CUSTOM CODE */` と `/* CUSTOM CODE END */` の間に追加します。
+- **wrap した場合:** ラッパー自身のマークアップには、その `styles.module.css` でスタイルを指定します。ラッパー内だけで上流のマークアップに適用するルールも、`:global()` を使ってラッパーのクラス内に限定すれば、同じファイルに置けます。上流がそのマークアップをレンダリングするすべての場所に適用するルールは [src/css/theme](/src/css/theme) に置きます。
+- **swizzle していない場合:** 上書きするルールは [src/css/theme](/src/css/theme) に置きます。
 
-When a component that already has a file in `src/css/theme` gets swizzled, wrapping it leaves that file in place. Ejecting it moves the file's rules into the ejected copy's `styles.module.css` and removes the file along with its `@use` in `custom.scss`.
+すでに `src/css/theme` にファイルがあるコンポーネントを wrap する場合、そのファイルは元の場所に残します。eject する場合は、ルールをコピー先の `styles.module.css` に移し、元のファイルと `custom.scss` の対応する `@use` を削除します。

@@ -50,44 +50,44 @@ Then generate `script/data/translated-api.json` and `script/data/translated-cli.
 ##### scripts/build-data/api-reference.ts
 
 ```diff
--import { components } from '@ionic/docs/core.json';
-+import { components } from '../data/translated-api.json';
+- import { components } from '@ionic/docs/core.json';
++ import { components } from '../data/translated-api.json';
 ```
 
 ##### scripts/build-menus/index.ts
 
 ```diff
--import { commands } from '../data/cli.json';
-+import { commands } from '../data/translated-cli.json';
--import plugins from '../data/native.json';
-+import plugins from '../data/translated-native.json';
+- import { commands } from '../data/cli.json';
++ import { commands } from '../data/translated-cli.json';
+- import plugins from '../data/native.json';
++ import plugins from '../data/translated-native.json';
 ```
 
 ##### scripts/build-pages/page-types/api.ts
 
 ```diff
--import { components } from '@ionic/docs/core.json';
-+import { components } from '../../data/translated-api.json';
+- import { components } from '@ionic/docs/core.json';
++ import { components } from '../../data/translated-api.json';
 ```
 
 ##### scripts/build-pages/page-types/cli.ts
 
 ```diff
--import { commands } from '../../data/cli.json';
-+import { commands } from '../../data/translated-cli.json';
+- import { commands } from '../../data/cli.json';
++ import { commands } from '../../data/translated-cli.json';
 ```
 
 ##### scripts/build-pages/page-types/native.ts
 
 ```diff
--import plugins from '../../data/native.json';
-+import plugins from '../../data/translated-native.json';
+- import plugins from '../../data/native.json';
++ import plugins from '../../data/translated-native.json';
 ```
 
 ##### .gitignore
 
 ```diff
-+scripts/data/translated-*
++ scripts/data/translated-*
 ```
 
 ### Get diff from original
@@ -105,19 +105,19 @@ $ ts-node -P scripts/tsconfig.json scripts/build-translate diff
 ### diff package.json
 
 ```diff
-"scripts": {
-  "start": "stencil build --dev --serve --watch --es5",
-  "prestart": "npm run -s build-all",
-  "build": "stencil build --prerender --dev --es5",
-- "prebuild": "npm run -s build-all",
-+ "prebuild": "npm run translate && npm run -s build-all",
-  "lint": "tslint --config tslint.json --project tsconfig.json",
-  "build-all": "ts-node -P scripts/tsconfig.json scripts/build-all",
-  "build-data": "ts-node -P scripts/tsconfig.json scripts/build-data",
-  "build-pages": "ts-node -P scripts/tsconfig.json scripts/build-pages",
-  "build-menus": "ts-node -P scripts/tsconfig.json scripts/build-menus",
-  "watch-pages": "ts-node -P scripts/tsconfig.json scripts/watch-pages",
-+ "translate": "ts-node -P scripts/tsconfig.json scripts/build-translate apply",
-+ "translate:create": "ts-node -P scripts/tsconfig.json scripts/build-translate create && ts-node -P scripts/tsconfig.json scripts/build-translate diff"
-},
+  "scripts": {
+    "start": "stencil build --dev --serve --watch --es5",
+    "prestart": "npm run -s build-all",
+    "build": "stencil build --prerender --dev --es5",
+-   "prebuild": "npm run -s build-all",
++   "prebuild": "npm run translate && npm run -s build-all",
+    "lint": "tslint --config tslint.json --project tsconfig.json",
+    "build-all": "ts-node -P scripts/tsconfig.json scripts/build-all",
+    "build-data": "ts-node -P scripts/tsconfig.json scripts/build-data",
+    "build-pages": "ts-node -P scripts/tsconfig.json scripts/build-pages",
+    "build-menus": "ts-node -P scripts/tsconfig.json scripts/build-menus",
+    "watch-pages": "ts-node -P scripts/tsconfig.json scripts/watch-pages",
++   "translate": "ts-node -P scripts/tsconfig.json scripts/build-translate apply",
++   "translate:create": "ts-node -P scripts/tsconfig.json scripts/build-translate create && ts-node -P scripts/tsconfig.json scripts/build-translate diff"
+  },
 ```

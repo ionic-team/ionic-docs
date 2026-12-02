@@ -1,10 +1,10 @@
 ---
 title: Migrating From ion-slides to Swiper.js
-description: 'Our Slides guide teaches how to get Swiper for Vue set up in Ionic apps. It has any info needed to move from ion-slides to the official Swiper Vue integration.'
+description: 'Ionic Vue アプリへの Swiper の導入と、ion-slides から公式の Swiper Vue 統合への移行方法を説明します。'
 ---
 
 <head>
-  <title>Vue Slides Guide: How to Get Swiper for Vue on Ionic Apps</title>
+  <title>Vue Slides ガイド：Ionic アプリで Swiper を使う方法</title>
 </head>
 
 :::warning[`ion-slides` を探していますか？]
@@ -13,31 +13,31 @@ description: 'Our Slides guide teaches how to get Swiper for Vue set up in Ionic
 
 :::
 
-We recommend [Swiper.js](http://swiperjs.com/) if you need a modern touch slider component. This guide will go over how to get Swiper for Vue set up in your Ionic Framework application. It will also go over any migration information you may need to move from `ion-slides` to the official Swiper Vue integration.
+モダンなタッチスライダーコンポーネントが必要な場合は、[Swiper.js](http://swiperjs.com/)をおすすめします。このガイドでは、Ionic Framework アプリケーションに Swiper を導入する方法について説明します。また、`ion-slides`から公式の Swiper Vue インテグレーションへの移行に必要な情報も説明します。
 
 :::note
 
-Swiper's Vue component is set to be removed in a future release of Swiper, with [Swiper Element](https://swiperjs.com/element) as the replacement. However, this guide shows how to migrate to the Vue component because it provides the most stable experience at the time of writing.
+Swiper の Vue コンポーネントは、将来のバージョンで廃止される予定です。その代わりに[Swiper Element](https://swiperjs.com/element)が使われることになります。しかし、このガイドでは、Vue コンポーネントへの移行方法を説明しています。なぜなら、執筆時点では、Vue コンポーネントの方がより安定した動作を提供しているからです。
 
-Using Swiper's Vue component is **not** required to use Swiper.js with Ionic Framework.
+Ionic Framework で Swiper.js を使用する際、Swiper の Vue コンポーネントは**必須ではありません**。
 
 :::
 
 ## Getting Started {/* #getting-started */}
 
-First, update to the latest version of Ionic:
+まず、Ionic の最新バージョンにアップデートしてください。
 
 ```shell
 npm install @ionic/vue@latest @ionic/vue-router@latest
 ```
 
-We recommend upgrading to Vue CLI 5 for better compatibility with Swiper:
+Swiper とのより良い互換性を得るために、Vue CLI 5 へのアップグレードをお勧めします。
 
 ```shell
 vue upgrade --next
 ```
 
-Once that is done, install the Swiper dependency in your project:
+それが完了したら、プロジェクト内で Swiper の依存関係をインストールしてください。
 
 ```shell
 npm install swiper@latest
@@ -45,9 +45,9 @@ npm install swiper@latest
 
 ## Swiping with Style {/* #swiping-with-style */}
 
-Next, we need to import the base Swiper styles. We are also going to import the styles that Ionic provides which will let us customize the Swiper styles using the same CSS Variables that we used with `ion-slides`.
+次に、基本的な Swiper のスタイルをインポートする必要があります。また、Ionic が提供するスタイルもインポートします。これにより、`ion-slides`で使用した同じ CSS 変数を使って、Swiper のスタイルをカスタマイズすることができます。
 
-We recommend importing the styles in the component in which Swiper is being used. This ensures that the styles are only loaded when needed:
+Swiper が使用されているコンポーネント内で、スタイルをインポートすることをお勧めします。これにより、スタイルは必要な時にのみ読み込まれるようになります。
 
 ```vue
 <script setup lang="ts">
@@ -58,13 +58,13 @@ import '@ionic/vue/css/ionic-swiper.css';
 
 :::note
 
-Importing `@ionic/vue/css/ionic-swiper.css` is **not** required to use Swiper.js with Ionic. This files is used for backward-compatibility with the `ion-slides` component and can be safely omitted if you prefer not to use the CSS Variables provided in the stylesheet.
+Ionic で Swiper.js を使うために `@ionic/vue/css/ionic-swiper.css` のインポートは**必須ではありません**。このファイルは `ion-slides` コンポーネントとの後方互換性のために用意されています。スタイルシート内の CSS 変数を使わない場合は省略できます。
 
 :::
 
 ### Updating Selectors {/* #updating-selectors */}
 
-Previously, we were able to target `ion-slides` and `ion-slide` to apply any custom styling. The contents of those style blocks remain the same, but we need to update the selectors. Below is a list of selector changes when going from `ion-slides` to Swiper Vue:
+以前は、`ion-slides`や`ion-slide`をターゲットにして、任意のカスタムスタイルを適用することができました。これらのスタイルブロックの内容は変わりませんが、selector を更新する必要があります。以下は、`ion-slides`から Swiper Vue に移行する際の selector の変更点です。
 
 | ion-slides Selector | Swiper Selector |
 | ------------------- | --------------- |
@@ -73,16 +73,16 @@ Previously, we were able to target `ion-slides` and `ion-slide` to apply any cus
 
 ### Pre-processors (optional) {/* #pre-processors-optional */}
 
-For developers using SCSS or Less styles, Swiper also provides imports for those files.
+SCSS や Less スタイルシートを使用している開発者にとって、Swiper では、これらのファイルを利用できるようにするための機能も提供されています。
 
-For Less styles, replace `css` with `less` in the Swiper import path:
+「Less」スタイルについては、Swiper のインポートパスにおいて、`css`を`less`に置き換えてください。
 
 ```js
 import 'swiper/less';
 import '@ionic/vue/css/ionic-swiper.css';
 ```
 
-For SCSS styles replace `css` with `scss` in the Swiper import path:
+SCSS スタイルの場合、Swiper のインポートパスにおいて、`css`を`scss`に置き換えてください。
 
 ```js
 import 'swiper/scss';
@@ -91,9 +91,9 @@ import '@ionic/vue/css/ionic-swiper.css';
 
 ## Using Components {/* #using-components */}
 
-Swiper exports two components: `Swiper` and `SwiperSlide`. The `Swiper` component is the equivalent of `IonSlides`, and `SwiperSlide` is the equivalent of `IonSlide`.
+Swiper は、2 つのコンポーネントを提供しています。それは、`Swiper`と`SwiperSlide`です。`Swiper`コンポーネントは、`IonSlides`に相当し、`SwiperSlide`は`IonSlide`に相当します。
 
-These components are imported from `swiper/vue` and provided to your Vue component:
+これらのコンポーネントは、`swiper/vue`からインポートされて、あなたの Vue コンポーネントに提供されます。
 
 ```vue
 <template>
@@ -119,11 +119,11 @@ import '@ionic/vue/css/ionic-swiper.css';
 
 ## Using Modules {/* #using-modules */}
 
-By default, Swiper for Vue does not import any additional modules. To use modules such as Navigation or Pagination, you need to import them first.
+デフォルトでは、Swiper for Vue は、どのような追加モジュールもインポートしません。Navigation や Pagination などのモジュールを使用する場合は、それらを先にインポートする必要があります。
 
-`ion-slides` automatically included the Pagination, Scrollbar, Autoplay, Keyboard, and Zoom modules. This part of the guide will show you how to install these modules.
+`ion-slides` には Pagination、Scrollbar、Autoplay、Keyboard、Zoom モジュールが自動で含まれていました。ここではこれらのモジュールのインストール方法を説明します。
 
-To begin, we need to import the modules and their corresponding CSS files from the `swiper` package:
+まず、`swiper`パッケージから、各モジュールおよびそれに対応する CSS ファイルをインポートする必要があります。
 
 ```vue
 <template>
@@ -152,7 +152,7 @@ import '@ionic/vue/css/ionic-swiper.css';
 </script>
 ```
 
-From here, we need to provide these modules to Swiper by using the `modules` property on the `swiper` component:
+ここからは、`swiper`コンポーネントの`modules`プロパティを使って、これらのモジュールを Swiper に提供する必要があります。
 
 ```vue
 <template>
@@ -183,7 +183,7 @@ const modules = [Autoplay, Keyboard, Pagination, Scrollbar, Zoom];
 </script>
 ```
 
-Finally, we can turn these features on by using the appropriate properties:
+最後に、適切なプロパティを使うことで、これらの機能を有効にすることができます。
 
 ```vue
 <template>
@@ -222,11 +222,11 @@ const modules = [Autoplay, Keyboard, Pagination, Scrollbar, Zoom];
 
 ## The IonicSlides Module {/* #the-ionicslides-module */}
 
-With `ion-slides`, Ionic automatically customized dozens of Swiper properties. This resulted in an experience that felt smooth when swiping on mobile devices. We recommend using the `IonicSlides` module to ensure that these properties are also set when using Swiper directly. However, using this module is **not** required to use Swiper.js in Ionic.
+`ion-slides` では、Ionic が Swiper の多数のプロパティを自動的に調整し、モバイルデバイスで滑らかにスワイプできるようにしていました。Swiper を直接使用する場合もこれらのプロパティを設定するには、`IonicSlides` モジュールを推奨します。ただし、Ionic で Swiper.js を使うためにこのモジュールは**必須ではありません**。
 
-It is recommended to review the [properties](https://github.com/ionic-team/ionic-framework/blob/main/core/src/components/slides/IonicSlides.ts) set by `IonicSlides` and determine which ones you would like to customize.
+`IonicSlides`によって設定される[プロパティ](https://github.com/ionic-team/ionic-framework/blob/main/core/src/components/slides/IonicSlides.ts)を確認し、どのプロパティをカスタマイズしたいかを決めておくことが推奨されます。
 
-We can install the `IonicSlides` module by importing it from `@ionic/vue` and passing it in as the last item in the `modules` array:
+`IonicSlides`モジュールをインストールするには、`@ionic/vue`からそのモジュールをインポートし、`modules`配列の最後の要素として指定します。
 
 ```vue
 <template>
@@ -259,15 +259,15 @@ const modules = [Autoplay, Keyboard, Pagination, Scrollbar, Zoom, IonicSlides];
 
 :::note
 
-The `IonicSlides` module must be the last module in the array. This will let it automatically customize the settings of modules such as Pagination, Scrollbar, Zoom, and more.
+`IonicSlides`モジュールは、配列の最後に置かれる必要があります。これにより、Pagination、Scrollbar、Zoom など、他のモジュールの設定を自動的にカスタマイズすることができます。
 
 :::
 
 ## Properties {/* #properties */}
 
-Swiper options are provided as props directly on the `<swiper>` component rather than via the `options` object in `ion-slides`.
+Swiper のオプションは `ion-slides` の `options` オブジェクトを介さず、`<swiper>` コンポーネントに props として直接渡します。
 
-Let's say in an app with `ion-slides` we had the `slidesPerView` and `loop` options set:
+例えば、`ion-slides`を使用しているアプリにおいて、`slidesPerView`や`loop`のオプションが設定されているとします。
 
 ```vue
 <template>
@@ -279,7 +279,7 @@ Let's say in an app with `ion-slides` we had the `slidesPerView` and `loop` opti
 </template>
 ```
 
-To migrate, we would move these options out of the `options` object and onto the `<swiper>` component directly as properties:
+移行するためには、これらのオプションを`options`オブジェクトから直接`<swiper>`コンポーネントのプロパティに移す必要があります。
 
 ```vue
 <template>
@@ -291,26 +291,26 @@ To migrate, we would move these options out of the `options` object and onto the
 </template>
 ```
 
-Below is a full list of property changes when going from `ion-slides` to Swiper Vue:
+以下は、`ion-slides`から Swiper Vue へ変更する際に行われる、プロパティの変更点の全リストです。
 
 | Name | Notes |
 | --- | --- |
-| options | Set each option as a property directly on the `<swiper>` component. |
-| mode | For different styles based upon the mode, you can target the slides with `.ios .swiper` or `.md .swiper` in your CSS. |
-| pager | Use the `pagination` property instead. Requires installation of the Pagination module. |
-| scrollbar | You can continue to use the `scrollbar` property, just be sure to install the Scrollbar module first. |
+| options | 各オプションを、`<swiper>`コンポーネント上のプロパティとして直接設定してください。 |
+| mode | モードに応じて、異なるスタイルを適用するために、CSS で`.ios .swiper`や`.md .swiper`を使ってスライドを指定することができます。 |
+| pager | 代わりに、`pagination`プロパティを使用してください。この場合、Pagination モジュールをインストールする必要があります。 |
+| scrollbar | `scrollbar`プロパティを引き続き使用することは可能ですが、必ず先に Scrollbar モジュールをインストールしてください。 |
 
 :::note
 
-Swiper Vue で使用可能なすべてのプロパティは [Swiper Vue プロパティのドキュメント](https://swiperjs.com/vue#swiper-props) に記載されています。
+Swiper Vue で使用できるプロパティは、[Swiper Vue の props ドキュメント](https://swiperjs.com/vue#swiper-props)で確認できます。
 
 :::
 
 ## Events {/* #events */}
 
-Since the `Swiper` component is not provided by Ionic Framework, event names will not have an `ionSlide` prefix to them.
+`Swiper`コンポーネントは Ionic Framework によって提供されていないため、イベントの名前には`ionSlide`というプレフィックスは付きません。
 
-Let's say in an app with `ion-slides` we used the `ionSlideDidChange` event:
+例えば、`ion-slides`を使っているアプリで、`ionSlideDidChange`イベントを使用したとします。
 
 ```vue
 <template>
@@ -322,7 +322,7 @@ Let's say in an app with `ion-slides` we used the `ionSlideDidChange` event:
 </template>
 ```
 
-To migrate, we would change the name of the event to `slideChange`:
+移行するためには、そのイベントの名前を`slideChange`に変更する必要があります。
 
 ```vue
 <template>
@@ -334,7 +334,7 @@ To migrate, we would change the name of the event to `slideChange`:
 </template>
 ```
 
-Below is a full list of event name changes when going from `ion-slides` to Swiper Vue:
+以下は、`ion-slides`から Swiper Vue へ変更する際に発生するイベント名の変更点の一覧です。
 
 | ion-slides Event          | Swiper Event                 |
 | ------------------------- | ---------------------------- |
@@ -363,9 +363,9 @@ Swiper Vue で使用可能なすべてのイベントは [Swiper Vue イベン�
 
 ## Methods {/* #methods */}
 
-Most methods have been removed in favor of accessing the `<swiper>` props directly. Additionally, you no longer need to access `$el` first when calling methods.
+ほとんどのメソッドは削除され、`<swiper>` の props に直接アクセスするようになりました。また、メソッドの呼び出し時に、先に `$el` にアクセスする必要はなくなりました。
 
-Accessing these properties can be tricky as you want to access the properties on the Swiper instance itself, not your Vue component. To do this, we recommend getting a reference to the Swiper instance via the `@swiper` event handler:
+これらのプロパティにアクセスするのは少し複雑です。なぜなら、Vue コンポーネントではなく、Swiper インスタンス自体のプロパティにアクセスしたいからです。そのためには、`@swiper`イベントハンドラーを通じて Swiper インスタンスへの参照を取得することをお勧めします。
 
 ```vue
 <template>
@@ -382,27 +382,27 @@ const setSwiperInstance = (swiper: any) => {
 </script>
 ```
 
-From here, if you wanted to access a property on the Swiper instance you would access `slides.value`. For example, if you wanted to check the `isBeginning` property, you could do: `slides.value.isBeginning`. Make sure `slides.value` is defined first though!
+ここから、Swiper インスタンス上のプロパティにアクセスしたい場合は、`slides.value`を使います。例えば、`isBeginning`というプロパティをチェックしたい場合は、`slides.value.isBeginning`とします。ただし、`slides.value`がまず定義されていることを確認してください。
 
-Below is a full list of method changes when going from `ion-slides` to Swiper Vue:
+以下は、`ion-slides`から Swiper Vue へ変更する際に行われるメソッドの変更点の全リストです。
 
-| ion-slides Method    | Notes                                                                                |
-| -------------------- | ------------------------------------------------------------------------------------ |
-| `getActiveIndex()`   | Use the `activeIndex` property instead.                                              |
-| `getPreviousIndex()` | Use the `previousIndex` property instead.                                            |
-| `getSwiper()`        | Get a reference to the Swiper instance using `@swiper`. See example above.           |
-| `isBeginning()`      | Use the `isBeginning` property instead.                                              |
-| `isEnd()`            | Use the `isEnd` property instead.                                                    |
-| `length()`           | Use the `slides` property instead. (i.e swiperRef.slides.length)                     |
-| `lockSwipeToNext()`  | Use the `allowSlideNext` property instead.                                           |
-| `lockSwipeToPrev()`  | Use the `allowSlidePrev` property instead.                                           |
-| `lockSwipes()`       | Use the `allowSlideNext`, `allowSlidePrev`, and `allowTouchMove` properties instead. |
-| `startAutoplay()`    | Use the `autoplay` property instead.                                                 |
-| `stopAutoplay()`     | Use the `autoplay` property instead.                                                 |
+| ion-slides Method | Notes |
+| --- | --- |
+| `getActiveIndex()` | 代わりに、`activeIndex`プロパティを使用してください。 |
+| `getPreviousIndex()` | 代わりに、`previousIndex`プロパティを使用してください。 |
+| `getSwiper()` | `@swiper`を使って、Swiper インスタンスへの参照を取得できます。上記の例を参照してください。 |
+| `isBeginning()` | 代わりに、`isBeginning`プロパティを使用してください。 |
+| `isEnd()` | 代わりに、`isEnd`プロパティを使用してください。 |
+| `length()` | 代わりに、`slides`プロパティを使用してください。（つまり、swiperRef.slides.length） |
+| `lockSwipeToNext()` | 代わりに、`allowSlideNext`プロパティを使用してください。 |
+| `lockSwipeToPrev()` | 代わりに、`allowSlidePrev`プロパティを使用してください。 |
+| `lockSwipes()` | 代わりに、`allowSlideNext`、`allowSlidePrev`、`allowTouchMove`というプロパティを使用してください。 |
+| `startAutoplay()` | 代わりに、`autoplay`プロパティを使用してください。 |
+| `stopAutoplay()` | 代わりに、`autoplay`プロパティを使用してください。 |
 
 ## Effects {/* #effects */}
 
-If you are using effects such as Cube or Fade, you can install them just like we did with the other modules. In this example, we will use the fade effect. To start, we will import `EffectFade` from `swiper` and provide it in the `modules` array:
+Cube や Fade といったエフェクトを使用する場合は、他のモジュールと同様に、それらをインストールすることができます。この例では、Fade エフェクトを使用します。まず、`EffectFade`を`swiper`からインポートし、`modules`配列に登録します。
 
 ```vue
 <template>
@@ -428,7 +428,7 @@ const modules = [EffectFade, IonicSlides];
 </script>
 ```
 
-Next, we need to import the stylesheet associated with the effect:
+次に、そのエフェクトに関連するスタイルシートをインポートする必要があります。
 
 ```vue
 <template>
@@ -455,7 +455,7 @@ const modules = [EffectFade, IonicSlides];
 </script>
 ```
 
-After that, we can activate it by setting the `effect` property on `swiper` to `"fade"`:
+その後、`swiper`の`effect`プロパティを `"fade"`に設定することで、その機能を有効にできます。
 
 ```vue
 <template>
@@ -490,22 +490,22 @@ Swiper のエフェクトに関する詳細は [Swiper Vue エフェクトのド
 
 ## Wrap Up {/* #wrap-up */}
 
-Now that you have Swiper installed, there is a whole set of new Swiper features for you to enjoy. We recommend starting with the [Swiper Vue Introduction](https://swiperjs.com/vue) and then referencing [the Swiper API docs](https://swiperjs.com/swiper-api).
+Swiper がインストールされたら、新しい機能がたくさん利用できます。まずは[Swiper Vue の紹介](https://swiperjs.com/vue)を読んでみて、その後で[Swiper API のドキュメント](https://swiperjs.com/swiper-api)も確認してみてください。
 
 ## FAQ {/* #faq */}
 
-### Where can I find an example of this migration? {/* #where-can-i-find-an-example-of-this-migration */}
+### この移行の実装例はどこで確認できますか？ {/* #where-can-i-find-an-example-of-this-migration */}
 
-You can find a sample app with `ion-slides` and the equivalent Swiper usage at https://github.com/ionic-team/slides-migration-samples.
+`ion-slides` を使ったサンプルアプリと、同じ動作を Swiper で実装した例はこちらで確認できます: https://github.com/ionic-team/slides-migration-samples.
 
-### Where can I get help with this migration? {/* #where-can-i-get-help-with-this-migration */}
+### この移行に関して、どこで助けを得ることができますか？ {/* #where-can-i-get-help-with-this-migration */}
 
-If you are running into issues with the migration, please create a post on the [Ionic Forum](https://forum.ionicframework.com/).
+もし、移行に何か問題が発生している場合は、[Ionic Forum](https://forum.ionicframework.com/)に投稿してください。
 
-### Where do I file bug reports? {/* #where-do-i-file-bug-reports */}
+### バグ報告はどこに提出すればよいですか？ {/* #where-do-i-file-bug-reports */}
 
 問題を報告する前に、コミュニティによって問題が解決できるかを確認するために、[Swiper Discussion Board](https://github.com/nolimits4web/swiper/discussions)または[Ionic Forum](https://forum.ionicframework.com)に投稿を作成することを検討してください。
 
-Swiper ライブラリで問題が発生している場合、新しいバグは[Swiper のイシュートラッカー](https://github.com/nolimits4web/swiper/issues)に報告する必要があります。
+Swiper ライブラリで問題が発生している場合、新しいバグは[Swiper の Issue tracker](https://github.com/nolimits4web/swiper/issues)に報告する必要があります。
 
-`IonicSlides`モジュールで問題が発生している場合、新しいバグは[Ionic Framework のイシュートラッカー](https://github.com/ionic-team/ionic-framework/issues)に報告する必要があります。
+`IonicSlides`モジュールで問題が発生している場合、新しいバグは[Ionic Framework の Issue tracker](https://github.com/ionic-team/ionic-framework/issues)に報告する必要があります。

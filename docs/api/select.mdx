@@ -1,6 +1,6 @@
 ---
 title: 'ion-select'
-description: 'ion-selectは、選択された値（複数可）、またはプレースホルダー、ドロップダウンのアイコンによって表現されます。 selectをタップすると、選択しやすいリストを表示するダイアログボックスが表示されます。'
+description: 'ion-selectは、選択された値（複数可）、またはプレースホルダー、ドロップダウンのアイコンによって表現されます。 selectをタップすると、選択しやすいリストを表示するダイアログボックスが表示されます。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/select/props.mdx';
@@ -31,12 +31,12 @@ selectは、子要素 `<ion-select-option>` とともに使用する必要があ
 セレクトには、コンポーネントにラベルを指定するためのいくつかのオプションがあります：
 
 - `label`プロパティ：プレーンテキストのラベルに使用します。
-- `label`スロット：カスタム HTML ラベルに使用する。
+- `label` slot：カスタム HTML ラベルに使用する。
 - `aria-label`：スクリーンリーダー用のラベルとして使用されるが、ラベルは表示されない。
 
 ### Label Placement {/* #label-placement */}
 
-ラベルはデフォルトではコンテンツの幅を占めます。開発者は `labelPlacement` プロパティを使用して、コントロールに対するラベルの配置を制御することができます。ここでは `label` プロパティを使用しているが、`labelPlacement` は `label` スロットと一緒に使用することもできます。
+ラベルはデフォルトではコンテンツの幅を占めます。開発者は `labelPlacement` プロパティを使用して、コントロールに対するラベルの配置を制御することができます。ここでは `label` プロパティを使用しているが、`labelPlacement` は `label` slot と一緒に使用することもできます。
 
 import LabelPlacement from '@site/static/usage/v9/select/label-placement/index.mdx';
 
@@ -44,7 +44,7 @@ import LabelPlacement from '@site/static/usage/v9/select/label-placement/index.m
 
 ### Label Slot {/* #label-slot */}
 
-プレーンテキストのラベルは `label` プロパティで渡すべきですが、カスタムHTMLが必要な場合は、代わりに `label` スロットで渡すことができます。
+プレーンテキストのラベルは `label` プロパティで渡すべきですが、カスタムHTMLが必要な場合は、代わりに `label` slot で渡すことができます。
 
 import LabelSlot from '@site/static/usage/v9/select/label-slot/index.mdx';
 
@@ -52,7 +52,7 @@ import LabelSlot from '@site/static/usage/v9/select/label-slot/index.mdx';
 
 ### No Visible Label {/* #no-visible-label */}
 
-表示するラベルが必要ない場合でも、開発者は`aria-label`を指定する必要があります
+ラベルを画面に表示する必要がない場合も、スクリーンリーダーで Select を識別できるように `aria-label` を指定してください。
 
 import NoVisibleLabel from '@site/static/usage/v9/select/no-visible-label/index.mdx';
 
@@ -84,9 +84,9 @@ import MultipleSelectionExample from '@site/static/usage/v9/select/basic/multipl
 
 <MultipleSelectionExample />
 
-## インターフェイス {/* #interfaces */}
+## Interfaces {/* #interfaces */}
 
-デフォルトでは、selectは [ion-alert](alert.mdx) を使用してアラートのオプションのオーバーレイを開きます。インターフェイスは、`interface` プロパティに `action-sheet`、`popover`、`modal` を渡すことで、[ion-action-sheet](action-sheet.mdx)、[ion-popover](popover.mdx)、[ion-modal](modal.mdx) を使用するように変更することができます。それぞれのインターフェースの制限事項については、他のセクションを参照してください。
+デフォルトでは、selectは [ion-alert](./alert.mdx) を使用してアラートのオプションのオーバーレイを開きます。インターフェイスは、`interface` プロパティに `action-sheet`、`popover`、`modal` を渡すことで、[ion-action-sheet](./action-sheet.mdx)、[ion-popover](./popover.mdx)、[ion-modal](./modal.mdx) を使用するように変更することができます。それぞれのインターフェースの制限事項については、他のセクションを参照してください。
 
 ### Alert {/* #alert */}
 
@@ -122,9 +122,9 @@ import RespondingToInteractionExample from '@site/static/usage/v9/select/basic/r
 
 ## オブジェクト値の参照 {/* #object-value-references */}
 
-Selectの値にオブジェクトを使用する場合、Selectの値のidentityはそのままで、サーバやデータベースから取得したオブジェクトのidentityが変わってしまうことがあります。例えば、希望するオブジェクト値を持つ既存のレコードがSelectに読み込まれたが、新しく取得されたselectオプションのIDが異なる場合、このようなことが起こりえます。その結果、Selectは、元のSelectがそのまま残っているにもかかわらず、全く値がないように見えることになります。
+Select の値にオブジェクトを使う場合、選択済みの値が同じオブジェクトを参照していても、サーバーやデータベースから取得した選択肢は別のオブジェクトを参照することがあります。たとえば、選択済みのオブジェクトを含む既存のレコードを Select に読み込んだ後、選択肢を取得し直すと、同じ内容でも参照が異なることがあります。その結果、元の選択値が残っているのに、何も選択されていないように見えます。
 
-デフォルトでは、Select はオプションが選択されているかどうかを決定するために厳密な等式 (`===`) を使用します。これは、プロパティ名または関数を `compareWith` プロパティに指定することでオーバーライドできます。
+デフォルトでは、Select は厳密等価演算子（`===`）で選択中のオプションを判定します。`compareWith` プロパティにプロパティ名または関数を指定すると、比較方法を変更できます。
 
 ### Using compareWith {/* #using-comparewith */}
 
@@ -168,8 +168,7 @@ import FillExample from '@site/static/usage/v9/select/fill/index.mdx';
 
 `action-sheet` と `popover` インターフェースには `OK` ボタンがありません。オプションのいずれかをクリックすると自動的にオーバーレイが閉じ、その値が選択されます。 `popover` インターフェースには `Cancel` ボタンがなく、背景をクリックするとオーバーレイが閉じます。
 
-`modal`インターフェースには、ヘッダーに単一の`Close`ボタンがあります。このボタンは、モーダルを閉じることのみを担当します。
-このボタンをクリックした後、または代替方法でモーダルが閉じられた場合でも、行われた選択は保持されます。
+`modal`インターフェースには、ヘッダーに単一の`Close`ボタンがあります。このボタンは、モーダルを閉じることのみを担当します。 このボタンをクリックした後、または代替方法でモーダルが閉じられた場合でも、行われた選択は保持されます。
 
 import ButtonTextExample from '@site/static/usage/v9/select/customization/button-text/index.mdx';
 
@@ -179,7 +178,7 @@ import ButtonTextExample from '@site/static/usage/v9/select/customization/button
 
 selectはalert、action sheet、popover、modalの各インターフェイスを使用するので、`interfaceOptions`プロパティを通してこれらのコンポーネントにオプションを渡すことができます。これを使用して、カスタムヘッダー、サブヘッダー、CSS クラスなどを渡すことができます。
 
-各インターフェースが受け入れるプロパティについては、[ion-alertドキュメント](alert.mdx)、[ion-action-sheetドキュメント](action-sheet.mdx)、[ion-popoverドキュメント](popover.mdx)、および[ion-modalドキュメント](modal.mdx)を参照してください。
+各インターフェースが受け入れるプロパティについては、[ion-alertドキュメント](./alert.mdx)、[ion-action-sheetドキュメント](./action-sheet.mdx)、[ion-popoverドキュメント](./popover.mdx)、および[ion-modalドキュメント](./modal.mdx)を参照してください。
 
 注意: `alert` インターフェイスでは、`interfaceOptions` は `inputs` や `buttons` を上書きしません。
 
@@ -189,13 +188,13 @@ import InterfaceOptionsExample from '@site/static/usage/v9/select/customization/
 
 ## Start and End Slots {/* #start-and-end-slots */}
 
-`start`と`end`スロットは、セレクトの両側にアイコン、ボタン、またはプレフィックス/サフィックステキストを配置するために使用できます。スロットコンテンツがクリックされた場合、セレクトは開きません。
+`start`と`end` slot は、セレクトの両側にアイコン、ボタン、またはプレフィックス/サフィックステキストを配置するために使用できます。slot コンテンツがクリックされた場合、セレクトは開きません。
 
 :::note
 
-ほとんどの場合、これらのスロットに配置された[Icon](./icon.mdx)コンポーネントは`aria-hidden="true"`を持つべきです。詳細については、[Iconアクセシビリティドキュメント](./icon.mdx#accessibility)を参照してください。
+ほとんどの場合、これらの slot に配置された[Icon](./icon.mdx)コンポーネントは`aria-hidden="true"`を持つべきです。詳細については、[Iconアクセシビリティドキュメント](./icon.mdx#accessibility)を参照してください。
 
-スロットコンテンツが操作対象である場合、[Button](./button.mdx)などのインタラクティブ要素でラップする必要があります。これにより、コンテンツにタブで移動できるようになります。
+slot コンテンツが操作対象である場合、[Button](./button.mdx)などのインタラクティブ要素でラップする必要があります。これにより、コンテンツにタブで移動できるようになります。
 
 :::
 
@@ -207,7 +206,7 @@ import StartEndSlots from '@site/static/usage/v9/select/start-end-slots/index.md
 
 :::important
 
-select option のリッチコンテンツはデフォルトで無効です。[グローバル Ionic config](../developing/config.mdx#global-config) で [`innerHTMLTemplatesEnabled`](../developing/config.mdx#ionicconfig) を `true` に設定してください。無効な場合、option 内のマークアップはプレーンテキストとして扱われます。カスタム HTML を有効にする際のサニタイズについては、[セキュリティ](../techniques/security.mdx)を参照してください。
+Select の選択肢では、デフォルトでリッチコンテンツが無効です。有効にするには、[`innerHTMLTemplatesEnabled`](../developing/config.mdx#ionicconfig) を `true` に設定します。この設定は[グローバルな Ionic 設定](../developing/config.mdx#global-config)で行います。無効な場合、選択肢内のマークアップはプレーンテキストとして扱われます。カスタム HTML を有効にする際のサニタイズについては、[セキュリティ](../techniques/security.mdx)を参照してください。
 
 :::
 
@@ -227,9 +226,9 @@ Selectコンポーネントには2つのユニットがあり、それぞれ別�
 
 ### Select要素のスタイリング {/* #styling-select-element */}
 
-前述の通り、`ion-select`要素は値、プレースホルダ、ビューに表示されるアイコンのみで構成されています。これをカスタマイズするには、CSSと[CSSカスタムプロパティ](#css-custom-properties)を組み合わせてスタイルを設定します。
+前述の通り、`ion-select`要素は値、プレースホルダ、ビューに表示されるアイコンのみで構成されています。これをカスタマイズするには、CSSと[CSS custom properties](#css-custom-properties)を組み合わせてスタイルを設定します。
 
-また、必要な[ブラウザサポート](https://caniuse.com/#feat=mdn-css_selectors_part)によっては、CSSのシャドウパーツを使用してセレクトのスタイルを設定することもできます。 `part` を使用することで、要素上の任意の CSS プロパティを対象とすることができることに注意してください。
+また、必要な[ブラウザサポート](https://caniuse.com/#feat=mdn-css_selectors_part)によっては、CSSの Shadow Parts を使用してセレクトのスタイルを設定することもできます。 `::part` を使用することで、要素上の任意の CSS プロパティを対象とすることができることに注意してください。
 
 import StylingSelectExample from '@site/static/usage/v9/select/customization/styling-select/index.mdx';
 
@@ -237,15 +236,14 @@ import StylingSelectExample from '@site/static/usage/v9/select/customization/sty
 
 ### セレクトインターフェースのスタイリング {/* #styling-select-interface */}
 
-インターフェイス・ダイアログのカスタマイズは、そのインターフェイスのドキュメントのスタイリングセクション（CSS Shadow Parts、CSS カスタムプロパティ、スロット）に
-従って行ってください。
+インターフェイス・ダイアログのカスタマイズは、そのインターフェイスのドキュメントのスタイリングセクション（CSS Shadow Parts、CSS custom properties、slot）に 従って行ってください。
 
-- [Alert](alert.mdx#css-shadow-parts)
-- [Action Sheet](action-sheet.mdx#css-shadow-parts)
-- [Popover](popover.mdx#css-shadow-parts)
-- [Modal](modal.mdx#css-shadow-parts)
+- [Alert](./alert.mdx#css-shadow-parts)
+- [Action Sheet](./action-sheet.mdx#css-shadow-parts)
+- [Popover](./popover.mdx#css-shadow-parts)
+- [Modal](./modal.mdx#css-shadow-parts)
 
-ただし、Select Optionはスタイリングを容易にするためにクラスを設定し、オーバーレイオプションにクラスを渡すことができます。オプションのカスタマイズ例については、[Select Optionsドキュメント](select-option.mdx)を参照してください。
+ただし、Select Optionはスタイリングを容易にするためにクラスを設定し、オーバーレイオプションにクラスを渡すことができます。オプションのカスタマイズ例については、[Select Optionsドキュメント](./select-option.mdx)を参照してください。
 
 ### カスタム切り替えアイコン {/* #custom-toggle-icons */}
 
@@ -259,7 +257,7 @@ import CustomToggleIconsExample from '@site/static/usage/v9/select/customization
 
 デフォルトでは、セレクトを開いているとき、トグルアイコンは `md` モードでは自動的に回転し、`ios` モードでは静止します。この動作はCSSを使ってカスタマイズすることができます。
 
-以下の例では[custom `toggleIcon`](#custom-toggle-icons)を使って、`ios`モードでのトグルアイコンの反転動作をより分かりやすく説明しています。
+デフォルトのアイコンは上下対称なので、以下の例では [カスタムの `toggleIcon`](#custom-toggle-icons)を使って、`ios`モードでのトグルアイコンの反転動作をより分かりやすく説明しています。
 
 import IconFlipBehaviorExample from '@site/static/usage/v9/select/customization/icon-flip-behavior/index.mdx';
 
@@ -275,7 +273,7 @@ import TypeaheadExample from '@site/static/usage/v9/select/typeahead/index.mdx';
 
 ## Helper & Error Text {/* #helper--error-text */}
 
-ヘルパーテキストとエラーテキストは、`helperText`と`errorText`プロパティを使用してセレクト内で使用できます。エラーテキストは、`ion-invalid`と`ion-touched`クラスが`ion-select`に追加されていない限り表示されません。これにより、ユーザーがデータを入力する前にエラーが表示されることはありません。
+Select には `helperText` と `errorText` プロパティで補足説明とエラーテキストを設定できます。エラーテキストは `ion-invalid` と `ion-touched` の両方のクラスを `ion-select` に追加したときだけ表示されます。これにより、ユーザーが入力する機会を得る前にエラーが表示されるのを防ぎます。
 
 Angularでは、これはフォームバリデーションによって自動的に行われます。JavaScript、React、Vueでは、独自のバリデーションに基づいてクラスを手動で追加する必要があります。
 
@@ -283,7 +281,7 @@ import HelperError from '@site/static/usage/v9/select/helper-error/index.mdx';
 
 <HelperError />
 
-## インターフェイス {/* #interfaces-1 */}
+## Interfaces {/* #interfaces-1 */}
 
 ### SelectChangeEventDetail {/* #selectchangeeventdetail */}
 
@@ -316,50 +314,50 @@ Ionic のキーボード操作は、すべてのプラットフォームで一�
 - 選択要素にフォーカスがある。
 - 選択要素が無効化されていない。
 
-| キー | 説明 |
+| Key | Description |
 | --- | --- |
-| <kbd>Enter</kbd> | オーバーレイを開き、最初に選択されているオプションにフォーカスします。選択がない場合は最初の項目に移動します。 |
-| <kbd>Space</kbd> | オーバーレイを開き、最初に選択されているオプションにフォーカスします。選択がない場合は最初の項目に移動します。 |
+| <kbd>Enter</kbd> | オーバーレイを開き、選択済みの最初の項目にフォーカスします。未選択の場合は先頭の項目にフォーカスします。 |
+| <kbd>Space</kbd> | オーバーレイを開き、選択済みの最初の項目にフォーカスします。未選択の場合は先頭の項目にフォーカスします。 |
 
-#### 単一選択 {/* #single-selection-1 */}
+#### Single Selection {/* #single-selection-1 */}
 
 単一選択のキーボード操作は、[ARIA のラジオボタン実装パターン](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)に従います。
 
 これらのキーボード操作は、オーバーレイが表示され、フォーカスされている場合に`ion-action-sheet`、`ion-alert`、`ion-popover`、および`ion-modal`要素に適用されます。
 
-| キー | 説明 |
+| Key | Description |
 | --- | --- |
-| <kbd>ArrowDown</kbd> | リスト内の次のオプションにフォーカスして選択します。次のオプションがない場合は、先頭に戻ります。 |
-| <kbd>ArrowLeft</kbd> | リスト内の前のオプションにフォーカスして選択します。前のオプションがない場合は、末尾に移動します。 |
-| <kbd>ArrowRight</kbd> | リスト内の次のオプションにフォーカスして選択します。次のオプションがない場合は、先頭に戻ります。 |
-| <kbd>ArrowUp</kbd> | リスト内の前のオプションにフォーカスして選択します。前のオプションがない場合は、末尾に移動します。 |
-| <kbd>Enter</kbd> | オプションにフォーカスがある場合は、そのオプションを選択します。「OK」ボタンが**ない**オーバーレイでは、値をすぐに確定し、オーバーレイを閉じて `ion-select` 要素へフォーカスを戻します。<br /><br/>「OK」ボタンにフォーカスがある場合は、選択内容を保存してオーバーレイを閉じ、`ion-select` 要素へフォーカスを戻します。 |
-| <kbd>Escape</kbd> | 選択内容を変更せずにオーバーレイを閉じ、`ion-select` 要素へフォーカスを戻します。 |
-| <kbd>Space</kbd> | フォーカス中のラジオボタンが未選択なら、現在の選択を解除してそのボタンを選択します。すでに選択されている場合は何もしません。「OK」ボタンがないオーバーレイでは、値をすぐに確定してオーバーレイを閉じます。 |
-| <kbd>Tab</kbd> | オーバーレイ上の次のフォーカス可能な要素（キャンセルボタン、「OK」ボタン、選択中または最初のオプション）へ移動します。次の要素がオプションなら選択中のオプションに、そうでなければ最初のオプションにフォーカスします。 |
+| <kbd>ArrowDown</kbd> | 次の項目にフォーカスを移して選択します。末尾にいる場合は先頭に戻ります。 |
+| <kbd>ArrowLeft</kbd> | 前の項目にフォーカスを移して選択します。先頭にいる場合は末尾に移ります。 |
+| <kbd>ArrowRight</kbd> | 次の項目にフォーカスを移して選択します。末尾にいる場合は先頭に戻ります。 |
+| <kbd>ArrowUp</kbd> | 前の項目にフォーカスを移して選択します。先頭にいる場合は末尾に移ります。 |
+| <kbd>Enter</kbd> | 項目にフォーカスがある場合はその項目を選択します。「OK」ボタンが**ない**場合はすぐに値を確定し、オーバーレイを閉じて `ion-select` にフォーカスを戻します。<br /><br/>「OK」ボタンにフォーカスがある場合は選択内容を保存し、オーバーレイを閉じて `ion-select` にフォーカスを戻します。 |
+| <kbd>Escape</kbd> | 確定済みの選択内容を変えずにオーバーレイを閉じ、`ion-select` にフォーカスを戻します。 |
+| <kbd>Space</kbd> | フォーカス中のラジオボタンが未選択なら、それまでの選択を解除し、フォーカス中のボタンを選択します。選択済みなら何もしません。「OK」ボタンがない場合はすぐに値を確定し、オーバーレイを閉じます。 |
+| <kbd>Tab</kbd> | オーバーレイ内で次にフォーカス可能な要素（キャンセルボタン、「OK」ボタン、選択済みまたは先頭の項目）に移動します。移動先が選択肢なら選択済みの項目に、未選択なら先頭の項目にフォーカスします。 |
 
-#### 複数選択 {/* #multiple-selection-1 */}
+#### Multiple Selection {/* #multiple-selection-1 */}
 
 複数選択のキーボード操作は、[ARIA のチェックボックス実装パターン](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/)に従います。
 
 これらのキーボード操作は、オーバーレイが表示され、複数選択が有効になっている場合に`ion-alert`、`ion-popover`、および`ion-modal`要素に適用されます。
 
-| キー | 説明 |
+| Key | Description |
 | --- | --- |
-| <kbd>Enter</kbd> | 「OK」ボタンにフォーカスがある場合は、選択内容を保存してオーバーレイを閉じ、`ion-select` 要素へフォーカスを戻します。 |
-| <kbd>Escape</kbd> | 選択内容を変更せずにオーバーレイを閉じ、`ion-select` 要素へフォーカスを戻します。 |
-| <kbd>Space</kbd> | 現在フォーカスしているオプションを選択または選択解除します。他の選択済みオプションは解除しません。「OK」ボタンがないオーバーレイでは、値をすぐに確定します。 |
-| <kbd>Tab</kbd> | オーバーレイ上の次のフォーカス可能な要素（キャンセルボタン、「OK」ボタン、いずれかのオプション）へ移動します。次の要素がオプションリストの場合は、各オプションを順に移動します。 |
+| <kbd>Enter</kbd> | 「OK」ボタンにフォーカスがある場合は選択内容を保存し、オーバーレイを閉じて `ion-select` にフォーカスを戻します。 |
+| <kbd>Escape</kbd> | 確定済みの選択内容を変えずにオーバーレイを閉じ、`ion-select` にフォーカスを戻します。 |
+| <kbd>Space</kbd> | フォーカス中の項目の選択を切り替えます。他の項目の選択は保持されます。「OK」ボタンがない場合はすぐに値を確定します。 |
+| <kbd>Tab</kbd> | オーバーレイ内で次にフォーカス可能な要素（キャンセルボタン、「OK」ボタン、各選択肢）に移動します。移動先が選択肢のリストなら、各項目を順番に移動します。 |
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -367,7 +365,7 @@ Ionic のキーボード操作は、すべてのプラットフォームで一�
 
 <Parts />
 
-## CSS カスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

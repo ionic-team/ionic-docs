@@ -1,7 +1,7 @@
 ---
 title: Rapid App Development with Live Reload
-description: 'Use the Ionic CLI’s Live Reload functionality to boost your productivity when building Ionic apps. Learn how you can utilize rapid app development.'
-sidebar_label: ライブリロード
+description: 'Ionic CLI の Live Reload を使い、変更をすぐに確認しながら Ionic アプリを開発する方法を説明します。'
+sidebar_label: Live Reload
 ---
 
 <head>
@@ -10,15 +10,15 @@ sidebar_label: ライブリロード
 
 これまでのところ、どこでも動作するクロスプラットフォームアプリを開発するのがどれだけ簡単かを学びました。開発の経験はかなり迅速ですが、さらに速く進める方法があると言ったらどうでしょうか？
 
-We can use the Ionic CLI’s [Live Reload functionality](../../cli/livereload.mdx) to boost our productivity when building Ionic apps. When active, Live Reload will reload the browser and/or WebView when changes in the app are detected.
+Ionic CLI の [Live Reload](../../cli/livereload.mdx) を使うと、Ionic アプリの開発を効率化できます。有効にすると、アプリの変更を検出してブラウザーや WebView が自動で再読み込みされます。
 
 ## Live Reload {/* #live-reload */}
 
-Remember `ionic serve`? That was Live Reload working in the browser, allowing us to iterate quickly.
+「`ionic serve`」を覚えていますか？それは、ブラウザ上で動作する Live Reload のことです。これにより、迅速にアプリの改善が行えます。
 
-We can also use it when developing on iOS and Android devices. This is particularly useful when writing code that interacts with native plugins - we must run it on a device to verify that it works. Therefore, being able to quickly write, build, test, and deploy code is crucial to keeping up our development speed.
+Live Reload は iOS や Android の実機での開発にも使えます。ネイティブプラグインを呼び出すコードは実機で動作を確認する必要があるため、実装、ビルド、テスト、デプロイをすばやく繰り返せることが重要です。
 
-Let’s use Live Reload to implement photo deletion, the missing piece of our Photo Gallery feature. Select your platform of choice (iOS or Android) and connect a device to your computer. Next, run either command in a terminal, based on your chosen platform:
+Photo Gallery 機能の最後の部分である、写真の削除処理を実行するために、Live Reload を使いましょう。希望するプラットフォーム（iOS または Android）を選択し、デバイスをコンピュータに接続してください。次に、選んだプラットフォームに応じて、ターミナルで適切なコマンドを実行してください。
 
 ```shell
 ionic cap run ios -l --external
@@ -26,13 +26,13 @@ ionic cap run ios -l --external
 ionic cap run android -l --external
 ```
 
-The Live Reload server will start up, and the native IDE of choice will open if not opened already. Within the IDE, click the Play button to launch the app onto your device.
+Live Reload サーバーが起動し、もし既に開いていなければ、ネイティブの IDE が開きます。IDE 内で「Play」ボタンをクリックすると、アプリがデバイス上で実行されます。
 
 ## Deleting Photos {/* #deleting-photos */}
 
-With Live Reload running and the app open on your device, let’s implement photo deletion functionality.
+Live Reload が実行中であり、アプリがデバイス上で開いている状態で、写真の削除機能を実装してみましょう。
 
-In `usePhotoGallery.ts`, add the `deletePhoto()` method. The selected photo is removed from the `photos` array first. Then, we delete the actual photo file itself using the Filesystem API.
+`usePhotoGallery.ts`の中で、`deletePhoto()`メソッドを追加してください。まず、選択された写真が`photos`配列から削除されます。その後、Filesystem API を使って、実際の写真ファイル自体を削除します。
 
 ```ts
 import type { Photo } from '@capacitor/camera';
@@ -82,7 +82,7 @@ export interface UserPhoto {
 }
 ```
 
-Next, in `Tab2Page.vue`, implement the `showActionSheet()` method. We're adding two options: "Delete", which calls `deletePhoto()` from `usePhotoGallery()`, and "Cancel". The cancel button will automatically close the action sheet when assigned the "cancel" role.
+次に `Tab2Page.vue` で `showActionSheet()` メソッドを実装します。選択肢は2つです。「Delete」は `usePhotoGallery()` の `deletePhoto()` を呼び出し、「Cancel」は "cancel" ロールを指定するとアクションシートを自動で閉じます。
 
 ```vue
 <!-- ...existing code... -->
@@ -141,7 +141,7 @@ const showActionSheet = async (photo: UserPhoto) => {
 </script>
 ```
 
-Wrap each image in a `<button>` element with a click handler. When the app user taps on a photo in our gallery, we'll display an [Action Sheet](../../api/action-sheet.mdx) dialog with the option to either delete the selected photo or cancel (close) the dialog.
+各画像を `<button>` 要素で囲み、クリックハンドラーを設定します。ユーザーがギャラリーの写真をタップすると [Action Sheet](../../api/action-sheet.mdx) が開き、選択した写真を削除するか、キャンセルして閉じるかを選べます。
 
 ```vue
 <template>
@@ -198,12 +198,14 @@ button img {
 </style>
 ```
 
-Remember that removing the photo from the `photos` array triggers the `cachePhotos` method for us automatically.
+注意してください。`photos`配列からその写真を削除すると、自動的に`cachePhotos`メソッドが呼び出されます。
 
-Tap on a photo again and choose the “Delete” option. The photo is deleted! Implemented much faster using Live Reload. 💪
+写真をもう一度タップして「Delete」を選ぶと、写真が削除されます。Live Reload で手早く実装できました。💪
 
 :::note
+
 このアプリの[完全なソースコード](https://github.com/ionic-team/tutorial-photo-gallery-vue)は GitHub で見つけることができます。
+
 :::
 
-In the final portion of this tutorial, we’ll walk you through the basics of the Appflow product used to build and deploy your application to users' devices.
+このチュートリアルの最後の部分では、アプリケーションを構築し、ユーザーのデバイスに配布するために使用される Appflow 製品の基本的な使い方について説明します。

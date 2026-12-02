@@ -1,6 +1,6 @@
 ---
 title: Security
-description: 'ユーザー入力のサニタイズ、組み込みサニタイザーからの除外など、Ionicのセキュリティ情報を確認します。Angular、React、Vueを使用したアプリのセキュリティについて学びます。'
+description: 'ユーザー入力のサニタイズ、組み込み sanitizer からの除外など、Ionicのセキュリティ情報を確認します。Angular、React、Vueを使用したアプリのセキュリティについて学びます。'
 ---
 
 <head>
@@ -16,7 +16,7 @@ import TabItem from '@theme/TabItem';
 
 Ionic には、提供するコンポーネント用の基本的なサニタイズ実装が組み込まれています。ただし、これは包括的なソリューションではありません。渡されるすべてのデータがサニタイズされていることを確認するのは開発者の責任です。異なるフレームワークには、ユーザー入力をサニタイズするための異なるソリューションがあるため、開発者は特定のフレームワークが提供する機能に精通する必要があります。
 
-フレームワークを使用していない開発者、またはフレームワークが必要なサニタイズメソッドを提供していない開発者には、[sanitize-html](https://www.npmjs.com/package/sanitize-html)の使用を推奨します。このパッケージは、開発者がアプリケーションで許可する正確なタグと属性を指定できるシンプルな HTML サニタイザーを提供します。
+フレームワークを使用していない開発者、またはフレームワークが必要なサニタイズメソッドを提供していない開発者には、[sanitize-html](https://www.npmjs.com/package/sanitize-html)の使用を推奨します。このパッケージは、開発者がアプリケーションで許可する正確なタグと属性を指定できるシンプルな HTML sanitizer を提供します。
 
 ### Angular {/* #angular */}
 
@@ -54,34 +54,38 @@ const element = <a href={userInput}>Click Me!</a>;
 
 Vue は組み込みのサニタイズメソッドを提供していません。開発者は[sanitize-html](https://www.npmjs.com/package/sanitize-html)などのパッケージを使用することを推奨します。
 
-`v-html`などのディレクティブにバインドする際のセキュリティ推奨事項については、[Vue Syntax Guide](https://vuejs.org/v2/guide/syntax.html#Raw-HTML)を参照してください。
+`v-html`などの directive にバインドする際のセキュリティ推奨事項については、[Vue Syntax Guide](https://vuejs.org/v2/guide/syntax.html#Raw-HTML)を参照してください。
 
-## `innerHTML`を介したカスタム HTML 解析の有効化 {/* #enabling-custom-html-parsing-via-innerhtml */} {/* cspell:disable-line */} {/* #enabling-custom-html-parsing-via-innerhtml */}
+## `innerHTML`を介したカスタム HTML 解析の有効化 {/* #enabling-custom-html-parsing-via-innerhtml */}
 
 `ion-alert`、`ion-infinite-scroll-content`、`ion-loading`、`ion-refresher-content`、`ion-select-option`、`ion-toast` は、特定のプロパティに対して文字列としてカスタム HTML を受け入れることができます。これらの文字列は `innerHTML` を使用して DOM に追加され、開発者が適切にサニタイズする必要があります。この動作はデフォルトで無効になっているため、影響を受けるコンポーネントに渡される値は常にプレーンテキストとして解釈されます。開発者は、[IonicConfig](../developing/config.mdx#ionicconfig)で `innerHTMLTemplatesEnabled: true` を設定することで、このカスタム HTML 動作を有効にできます。
 
-## 組み込みサニタイザーからの除外 {/* #ejecting-from-the-built-in-sanitizer */}
+## 組み込み sanitizer からの除外 {/* #ejecting-from-the-built-in-sanitizer */}
 
-`ion-toast`などのコンポーネントに複雑な HTML を追加したい開発者は、Ionic Framework に組み込まれているサニタイザーから除外する必要があります。開発者は、アプリ全体でサニタイザーを無効にするか、ケースバイケースでバイパスすることができます。
+`ion-toast`などのコンポーネントに複雑な HTML を追加したい開発者は、Ionic Framework に組み込まれている sanitizer から除外する必要があります。開発者は、アプリ全体で sanitizer を無効にするか、ケースバイケースでバイパスすることができます。
 
 :::note
-サニタイズ機能をバイパスすると、アプリケーションが[XSS 攻撃](https://en.wikipedia.org/wiki/Cross-site_scripting)に対して脆弱になる可能性があります。サニタイザーを無効にする際は、十分に注意してください。
+
+サニタイズ機能をバイパスすると、アプリケーションが[XSS 攻撃](https://en.wikipedia.org/wiki/Cross-site_scripting)に対して脆弱になる可能性があります。sanitizer を無効にする際は、十分に注意してください。
+
 :::
 
-### 設定によるサニタイザーの無効化 {/* #disabling-the-sanitizer-via-config */}
+### 設定による sanitizer の無効化 {/* #disabling-the-sanitizer-via-config */}
 
-Ionic Framework は、デフォルトで`true`に設定されている`sanitizerEnabled`というアプリケーション設定オプションを提供します。この値を`false`に設定すると、Ionic Framework の組み込みサニタイザーをグローバルに無効にできます。これは、Angular などの他のフレームワークが提供するサニタイズ機能を無効にしないことに注意してください。
+Ionic Framework は、デフォルトで`true`に設定されている`sanitizerEnabled`というアプリケーション設定オプションを提供します。この値を`false`に設定すると、Ionic Framework の組み込み sanitizer をグローバルに無効にできます。これは、Angular などの他のフレームワークが提供するサニタイズ機能を無効にしないことに注意してください。
 
-### ケースバイケースでサニタイザーをバイパス {/* #bypassing-the-sanitizer-on-a-case-by-case-basis */}
+### ケースバイケースで sanitizer をバイパス {/* #bypassing-the-sanitizer-on-a-case-by-case-basis */}
 
-開発者は、特定のシナリオでサニタイザーから除外することも選択できます。Ionic Framework は、開発者がこれを行うことを可能にする`IonicSafeString`クラスを提供します。
+開発者は、特定のシナリオで sanitizer から除外することも選択できます。Ionic Framework は、開発者がこれを行うことを可能にする`IonicSafeString`クラスを提供します。
 
 :::note
-サニタイザーをバイパスして、関連する Ionic コンポーネントでサニタイズされていないカスタム HTML を使用するには、Ionic 設定で`innerHTMLTemplatesEnabled`を`true`に設定する必要があります。
+
+sanitizer をバイパスして、関連する Ionic コンポーネントでサニタイズされていないカスタム HTML を使用するには、Ionic 設定で`innerHTMLTemplatesEnabled`を`true`に設定する必要があります。
 
 `innerHTMLTemplatesEnabled`が`false`に設定されている場合、`IonicSafeString`を使用しないでください。
 
 詳細については、[Enabling Custom HTML Parsing](#enabling-custom-html-parsing-via-innerhtml)を参照してください。
+
 :::
 
 #### 使用方法 {/* #usage */}
@@ -181,7 +185,7 @@ export const ToastExample: React.FC = () => {
 
 ## コンテンツセキュリティポリシー（CSP） {/* #content-security-policies-csp */}
 
-[コンテンツセキュリティポリシー（CSP）](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)は、クロスサイトスクリプティング（XSS）やデータインジェクションなどの特定のタイプの攻撃から Web アプリケーションを保護するのに役立つセキュリティメカニズムです。これは、スクリプト、スタイルシート、画像などのコンテンツのソースを、Web ページで読み込みおよび実行できるようにするかどうかをブラウザに指示する HTTP ヘッダーを通じて実装されます。
+[Content Security Policy（CSP）](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)は、クロスサイトスクリプティング（XSS）やデータインジェクションなどの特定のタイプの攻撃から Web アプリケーションを保護するのに役立つセキュリティメカニズムです。これは、スクリプト、スタイルシート、画像などのコンテンツのソースを、Web ページで読み込みおよび実行できるようにするかどうかをブラウザに指示する HTTP ヘッダーを通じて実装されます。
 
 CSP の主な目的は、コードインジェクション攻撃に関連するリスクを軽減することです。ポリシーを定義することで、Web 開発者は、ブラウザがさまざまなタイプのコンテンツの読み込みと実行を許可するドメインまたはソースを指定できます。これにより、悪意のあるスクリプトや不正なコンテンツによって引き起こされる可能性のある損害を効果的に制限できます。
 
@@ -198,7 +202,7 @@ CSP の主な目的は、コードインジェクション攻撃に関連する�
 
 ### Ionic と CSP {/* #ionic-and-csp */}
 
-Ionic Framework は、Web コンポーネントのスタイルシートを構築する際に使用される nonce 値を設定するのに役立つ関数を提供します。この関数は、Ionic コンポーネントが読み込まれる前に呼び出す必要があります。これは、nonce 値を Web コンポーネントに渡して、CSP 環境で使用できるようにするために必要です。
+Ionic Framework は、Web Component のスタイルシートを構築する際に使用される nonce 値を設定するのに役立つ関数を提供します。この関数は、Ionic コンポーネントが読み込まれる前に呼び出す必要があります。これは、nonce 値を Web Component に渡して、CSP 環境で使用できるようにするために必要です。
 
 ```ts
 import { setNonce } from '@ionic/core/loader';
@@ -212,18 +216,18 @@ Angular では、これはアプリケーションがブートストラップさ
 
 :::
 
-Stencil web コンポーネントで CSP を使用する方法についての詳細は、[Stencil documentation](https://stenciljs.com/docs/csp-nonce)を参照してください。
+Stencil Web Component で CSP を使用する方法についての詳細は、[Stencil documentation](https://stenciljs.com/docs/csp-nonce)を参照してください。
 
 ### Angular {/* #angular-1 */}
 
 Angular 16 以降、Angular は nonce 値を設定するための 2 つのオプションを提供します。
 
 1. ルートアプリケーション要素に`ngCspNonce`属性を`<app ngCspNonce="randomNonceGoesHere"></app>`として設定します。レスポンスを構築する際に、ヘッダーと`index.html`の両方に nonce を追加できるサーバーサイドテンプレートにアクセスできる場合は、このアプローチを使用します。
-2. [`CSP_NONCE`](https://angular.io/api/core/CSP_NONCE)インジェクショントークンを使用して nonce を提供します。実行時に nonce にアクセスでき、`index.html`をキャッシュできるようにしたい場合は、このアプローチを使用します。
+2. [`CSP_NONCE`](https://angular.io/api/core/CSP_NONCE) injection token を使用して nonce を提供します。実行時に nonce にアクセスでき、`index.html`をキャッシュできるようにしたい場合は、このアプローチを使用します。
 
 :::tip
 
-`CSP_NONCE`インジェクショントークンを提供する場合、モジュールプロジェクトの場合は`AppModule`にプロバイダーを設定し、スタンドアロンプロジェクトの場合は`bootstrapApplication`内に設定します。
+`CSP_NONCE` injection token を提供するには、NgModule を使うプロジェクトでは `AppModule` に、standalone プロジェクトでは `bootstrapApplication` に provider を設定します。
 
 :::
 

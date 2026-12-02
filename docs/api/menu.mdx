@@ -46,7 +46,7 @@ import MenuType from '@site/static/usage/v9/menu/type/index.mdx';
 
 ## Menu Sides {/* #menu-sides */}
 
-メニューはデフォルトでは`"start"`側に表示されます。左から右へ移動するアプリでは左側に、右から左へ移動するアプリでは右側に表示されます。メニューは`"start"`の反対側である`"end"`側に表示させることもできます。
+メニューはデフォルトで `"start"` 側に表示されます。書字方向が左から右のアプリでは左側、右から左のアプリでは右側です。`"end"` を指定すると、`"start"` の反対側に表示できます。
 
 アプリで両側にメニューが必要な場合は、`side`の値を`MenuController`の`open`メソッドに渡すことでメニューを開くことができます。サイドが指定されていない場合、`"start"`側のメニューが開きます。`MenuController`を使用した例については、以下の[複数のメニュー](#multiple-menus)セクションを参照してください。
 
@@ -83,15 +83,15 @@ interface MenuCustomEvent<T = any> extends CustomEvent {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -99,7 +99,7 @@ interface MenuCustomEvent<T = any> extends CustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

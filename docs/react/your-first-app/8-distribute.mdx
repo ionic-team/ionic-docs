@@ -1,28 +1,28 @@
 ---
 title: Build and Distribute your App
-description: 'Learn how to build and deploy your Ionic app using Appflow. Discover how to create builds, push live updates, and distribute your app to users.'
+description: 'Appflow を使って Ionic アプリをビルドし、Live Update を配信して、ユーザーにアプリを届ける手順を説明します。'
 sidebar_label: Distribute
 ---
 
 <head>
-  <title>Build and Deploy your App with React | Ionic Capacitor Camera</title>
+  <title>React アプリのビルドとデプロイ | Ionic Capacitor Camera</title>
 </head>
 
 最初のアプリを構築したので、みんなが使い始められるように配布したくなるでしょう。アプリケーションをビルドしてデプロイする仕組みはかなり面倒なことがあります。ここで[Appflow](https://ionic.io/docs/appflow/) の出番です。Appflow を使えば、ウェブとネイティブのビルドを効率的に生成し、ライブアプリの更新をプッシュし、アプリをアプリストアに公開し、全体のプロセスを自動化することができます。詳細は [Appflow クイックスタートガイド](https://ionic.io/docs/appflow/quickstart) を参照してください。
 
-Below we will run through an overview of the steps.
+以下では、その手順について概略を説明します。
 
 ## Connect Your Repo {/* #connect-your-repo */}
 
-Appflow works directly with Git version control and uses your existing code base as the source of truth for Deploy and Package builds. You will first need to integrate with your hosting service, such as GitHub or Bitbucket, or you can push your code directly to Appflow. Once this is completed, Appflow will have access to your code.
+Appflow は Git と連携し、既存のコードベースを Deploy ビルドと Package ビルドの正本として使用します。まず GitHub や Bitbucket などのホスティングサービスと連携するか、コードを Appflow に直接 push して、Appflow がコードにアクセスできるようにします。
 
-For more on connecting your code repository to Appflow, checkout the [Connect your Repo](https://ionic.io/docs/appflow/quickstart/connect) section inside the Appflow docs.
+コードリポジトリと Appflow の接続については、Appflow ドキュメントの [Connect your Repo](https://ionic.io/docs/appflow/quickstart/connect) を参照してください。
 
 ## Install the Appflow SDK {/* #install-the-appflow-sdk */}
 
-The Appflow SDK (also known as Ionic Deploy plugin) will allow you to take advantage of arguably two of the best Appflow features: deploying live updates to your app and bypassing the app stores. Ionic Appflow's Live Update feature is shipped with Appflow SDK and features the capabilities of detecting and syncing the updates for your app that you have pushed to your identified channels within the dashboard.
+Appflow SDK（Ionic Deploy プラグイン）を使用すると、アプリストアを介さずに更新をアプリに配信できます。SDK に含まれる Ionic Appflow の Live Update 機能は、ダッシュボードで指定した Channel に push されたアプリの更新を検出して同期します。
 
-To get the Appflow SDK plugin added to your project, you can follow the install instructions within the Appflow Dashboard by clicking on "Install Instructions" inside of the `Deploy > Destinations` section. Alternatively, you can install the plugin manually by executing the following command in your app's root directory:
+Appflow SDK プラグインをプロジェクトに追加するには、Appflow Dashboard の `Deploy > Destinations` で「Install Instructions」をクリックし、手順に従います。アプリのルートディレクトリで次のコマンドを実行して手動でインストールすることもできます。
 
 ```shell
 ionic deploy add  \
@@ -31,11 +31,11 @@ ionic deploy add  \
     --update-method="background|auto|none" \
 ```
 
-For prerequisite and additional instructions on installing the Appflow SDK, visit the [Install the Appflow SDK](https://ionic.io/docs/appflow/quickstart/installation) section inside the Appflow docs.
+Appflow SDK のインストールに必要な条件や詳しい手順は、Appflow ドキュメントの [Install the Appflow SDK](https://ionic.io/docs/appflow/quickstart/installation) を参照してください。
 
 ## Push a Commit {/* #push-a-commit */}
 
-In order for Appflow to access the latest and greatest changes to your code, you will need to push a commit via the version control integration of your choosing. For those that use GitHub or Bitbucket, this would look as follows:
+Appflow が、あなたのコードに行われている最新の変更内容にアクセスできるようにするためには、自分が選んだバージョン管理システムを通じてコミットを行う必要があります。GitHub や Bitbucket を使用している場合、その手順は次のようになります：
 
 ```shell
 git add . # stage any changes
@@ -43,62 +43,62 @@ git commit -m "added appflow sdk" #  commit staged changes
 git push origin main # push the changes from the main branch to your git host
 ```
 
-プッシュが行われた後、コミットは Appflow ダッシュボードの`Commits` タブに表示されます。詳細は、Appflow のドキュメント内の [コミットをプッシュする](https://ionic.io/docs/appflow/quickstart/push) セクションを参照してください。
+プッシュが行われた後、コミットは Appflow ダッシュボードの`Commits` タブに表示されます。詳細は、Appflow のドキュメント内の [Push a Commit](https://ionic.io/docs/appflow/quickstart/push) セクションを参照してください。
 
 ## Deploy a Live Update {/* #deploy-a-live-update */}
 
-With the Appflow SDK installed and your commit pushed up to the Dashboard, you are ready to deploy a live update to a device. The Live Update feature uses the installed Appflow SDK with your native application to listen to a particular Deploy Channel Destination. When a live update is assigned to a Channel Destination, that update will be deployed to user devices running binaries that are configured to listen to that specific Channel Destination.
+Appflow SDK をインストールしてコミットを Dashboard に push すると、実機に更新を配信できます。Live Update はネイティブアプリ内の Appflow SDK を使って、特定の Deploy Channel Destination を監視します。Channel Destination に更新を割り当てると、それを監視するよう設定されたバイナリを実行中のデバイスに更新が配信されます。
 
-To get the live update deployed, a Web build will need to be created. This can be done through the `Start build` icon from the `Commits` tab or by clicking the `New build` button in the top right corner of the `Build > Builds` tab. After selecting the correct commit to deploy, select the `Web` target platform and the `Latest` build stack. Depending on your Appflow plan, you will then be able to include custom environments, if any are configured. Finally, you can enable `Live Update` and pick the Channel to automatically assign the build to once it successfully completes.
+Live Update をデプロイするには Web ビルドが必要です。`Commits` タブの `Start build` アイコン、または `Build > Builds` タブ右上の `New build` ボタンをクリックします。デプロイするコミットを選択してから、ターゲットプラットフォームに `Web`、ビルドスタックに `Latest` を選択します。Appflow のプランによっては、設定済みのカスタム環境も指定できます。最後に `Live Update` を有効にし、ビルドの成功時に自動で割り当てる Channel を選択できます。
 
-Upon completion of the Web Build, additional versioning options are available to you. After completing this section and you have a successful Deploy build, you can then assign it to the same Channel you configured the Appflow SDK to listen to when you installed it by clicking the `Deploy live updates` button in the build detail page. The same can be done by clicking the `Deploy live updates` icon on the build in the `Build > Builds` tab and select the Channel from the dropdown.
+Web ビルドが完了すると、追加のバージョン管理オプションが使えます。このセクションの手順を終え、Deploy ビルドが成功したら、ビルド詳細ページの `Deploy live updates` ボタンをクリックして、Appflow SDK のインストール時に指定した Channel に割り当てます。`Build > Builds` タブでビルドの `Deploy live updates` アイコンをクリックし、ドロップダウンから Channel を選択しても同じ操作ができます。
 
-To receive this live update, you will need to run the app on a device or an emulator. The quickest and easiest way to do this is through the following command:
+この Live Update を受け取るには、デバイスやエミュレーター上でアプリを実行する必要があります。最も簡単な方法は、以下のコマンドを使うことです。
 
 ```shell
 ionic cordova run [ios | android] [options]
 ```
 
-アプリがデプロイしたチャンネルを正しくリッスンするように設定されている場合、セットアップ時に自動更新方法を選択していれば、起動時にアプリはすぐに更新されるはずです。バックグラウンド更新方法を選択した場合は、更新がダウンロードされたことを確認するために、約 30 秒間アプリに滞在してください。その後、アプリケーションを閉じて再度開くと、更新が適用されます！
+アプリがデプロイ先のチャンネルから更新を受け取る設定で、セットアップ時に自動更新を選んでいれば、起動時にすぐ更新されます。バックグラウンド更新を選んだ場合は、ダウンロードが完了するよう約 30 秒間アプリを開いたままにしてください。その後、アプリを閉じて開き直すと更新が適用されます。
 
-To dive into more details on the steps to deploy a live update, as well as additional information such as disabling deploy for development, check out the [Deploy a Live Update](https://ionic.io/docs/appflow/quickstart/deploy) section inside the Appflow docs.
+Live Update のデプロイ手順や、開発時にデプロイを無効にする方法については、Appflow ドキュメントの [Deploy a Live Update](https://ionic.io/docs/appflow/quickstart/deploy) を参照してください。
 
 ## Build a Native Binary {/* #build-a-native-binary */}
 
-Next up is a native binary for your app build and deploy process. This is done via the [Ionic Package](https://ionic.io/docs/appflow/package/intro) service. First things first, you will need to create a [Package build](https://ionic.io/docs/appflow/package/builds). This can be done by clicking the `Start build` icon from the `Commits` tab or by clicking the `New build` button in the top right from the `Build > Builds` tab. Then you will select the proper commit for your build and fill in all of the several required fields and any optional fields that you want to specify. After filling in all of the information and the build begins, you can check out it's progress and review the logs if you encounter any errors.
+次に、[Ionic Package](https://ionic.io/docs/appflow/package/intro) サービスを使って、ビルドとデプロイに使用するアプリのネイティブバイナリを作成します。まず [Package ビルド](https://ionic.io/docs/appflow/package/builds) を作成します。`Commits` タブの `Start build` アイコン、または `Build > Builds` タブ右上の `New build` ボタンをクリックします。ビルドするコミットを選び、必須項目と、必要に応じて任意項目を入力します。入力を終えてビルドが始まると、進捗を確認できます。エラーが発生した場合はログを参照してください。
 
-Given a successful Package build, an iOS binary (`.ipa` or IPA) or/and an Android binary (`.apk` or APK) file becomes available to you. The file can subsequently be downloaded so you can install it on a device by clicking the file name in the `Artifacts` section in the right of the build detail page or clicking the `Download IPA/APK` icon on the build in the `Build > Builds` tab.
+Package ビルドが成功すると、iOS のバイナリ（`.ipa` または IPA）、Android のバイナリ（`.apk` または APK）、またはその両方が生成されます。ビルド詳細ページの右側にある `Artifacts` セクションでファイル名をクリックするか、`Build > Builds` タブで該当するビルドの `Download IPA/APK` アイコンをクリックすると、デバイスにインストールするファイルをダウンロードできます。
 
-Further information regarding building native binaries can be found inside of the [Build a Native Binary](https://ionic.io/docs/appflow/quickstart/package) section inside the Appflow docs.
+ネイティブバイナリのビルドについては、Appflow ドキュメントの [Build a Native Binary](https://ionic.io/docs/appflow/quickstart/package) を参照してください。
 
 ## Create an Automation {/* #create-an-automation */}
 
 [Automations](https://ionic.io/docs/appflow/automation/intro) enable you and your team to utilize the full CI/CD powers of Appflow. You can create automations that trigger [Package builds](https://ionic.io/docs/appflow/package/builds) and [Deploy builds](https://ionic.io/docs/appflow/deploy/builds) every time your team commits new code to a given branch. The automations can also be configured to use different environments and native configurations for building different versions of your app for development, staging, QA and production.
 
-詳細については、Appflow ドキュメント内の[Automation の作成](https://ionic.io/docs/appflow/quickstart/automation)セクションをご覧ください。そのセクションでは単一の自動化の作成方法について説明しています。ただし、異なるブランチやワークフローのために複数の自動化を作成し、ニーズに合わせてカスタマイズすることも可能です。重要な注意点として、自動化を作成する機能は[Basic プラン](https://ionic.io/pricing)以上で利用可能です。
+詳細については、Appflow ドキュメント内の[Create an Automation](https://ionic.io/docs/appflow/quickstart/automation)セクションをご覧ください。そのセクションでは単一の自動化の作成方法について説明しています。ただし、異なるブランチやワークフローのために複数の自動化を作成し、ニーズに合わせてカスタマイズすることも可能です。重要な注意点として、自動化を作成する機能は[Basic プラン](https://ionic.io/pricing)以上で利用可能です。
 
 ## Create an Environment {/* #create-an-environment */}
 
 [Package builds](https://ionic.io/docs/appflow/package/builds) and [Deploy builds](https://ionic.io/docs/appflow/deploy/builds) can be further customized via [Environments](https://ionic.io/docs/appflow/automation/environments). This powerful feature allows you to create different configurations based on the environment variables passed in at build time. When combined with the [Automation](https://ionic.io/docs/appflow/automation/intro) feature, development teams can easily configure development, staging, and production build configurations, allowing them to embrace DevOps best practices and ship better quality updates faster than ever.
 
-Creating an Environment is available for those on our [Basic plans](https://ionic.io/pricing) and above. More information on this can be found in the [Create an Environment](https://ionic.io/docs/appflow/quickstart/environment) section within the Appflow docs.
+Environment の作成は [Basic プラン](https://ionic.io/pricing) 以上で利用できます。詳しくは Appflow ドキュメントの [Create an Environment](https://ionic.io/docs/appflow/quickstart/environment) を参照してください。
 
 ## Create a Native Configuration {/* #create-a-native-configuration */}
 
 [Native Configurations](https://ionic.io/docs/appflow/package/native-configs) allow you to easily modify common configuration values that can change between different environments (development, production, staging, etc.) so you do not need to use extra logic or manually commit them to version control. Native configurations can be attached to any [Package build](https://ionic.io/docs/appflow/package/intro) or [Automation](https://ionic.io/docs/appflow/automation/intro).
 
-Native configs can be used to:
+ネイティブの設定値を使用することで、以下のことができます：
 
-- Overwrite the unique bundle identifier or [id attribute](https://cordova.apache.org/docs/en/latest/config_ref/#widget) in `config.xml`
-- Overwrite the App Name as it will appear on the home screen of a device
-- Overwrite the [Appflow SDK (Deploy Plugin) variables and preferences](https://ionic.io/docs/appflow/deploy/api#plugin-variables)
+- `config.xml`内の、ユニークな Bundle Identifier や[id 属性](https://cordova.apache.org/docs/en/latest/config_ref/#widget)を上書きしてください。
+- デバイスのホーム画面に表示する App Name を上書きします。
+- [Appflow SDK（Deploy Plugin）の変数と設定](https://ionic.io/docs/appflow/deploy/api#plugin-variables) を上書きします。
 
-For access to the ability to create a Native Configuration, you will need to be on our [Basic plans](https://ionic.io/pricing) and above. Additional details of this feature can be found in the [Create a Native Configuration](https://ionic.io/docs/appflow/quickstart/native-config) section within the Appflow docs.
+Native Configuration の作成には [Basic プラン](https://ionic.io/pricing) 以上が必要です。詳細は Appflow ドキュメントの [Create a Native Configuration](https://ionic.io/docs/appflow/quickstart/native-config) を参照してください。
 
 ## What’s Next? {/* #whats-next */}
 
-Congratulations! You developed a complete cross-platform Photo Gallery app that runs on the web, iOS, and Android. Not only that, you have also then built the app and deployed it to your users' devices!
+おめでとうございます！ウェブ、iOS、Android で動作する、完全なクロスプラットフォーム型の Photo Gallery アプリを開発しました。それだけでなく、そのアプリを実際に構築し、ユーザーのデバイスに配布することもできました！
 
-There are many paths to follow from here. Try adding another [Ionic UI component](../../components.mdx) to the app, or more [native functionality](https://capacitorjs.com/docs/apis). The sky’s the limit. Once you have added another feature, run the build and deploy process again through Appflow to get it out to your users.
+ここからは、アプリに別の [Ionic UI コンポーネント](../../components.mdx) や[ネイティブ機能](https://capacitorjs.com/docs/apis) を追加するなど、自由に拡張できます。機能を追加したら、Appflow でもう一度ビルドとデプロイを実行し、ユーザーに届けましょう。
 
 Happy app building! 💙

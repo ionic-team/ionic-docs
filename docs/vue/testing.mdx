@@ -1,28 +1,26 @@
 ---
-title: テスト
-description: 'Vue apps created using Ionic are automatically set up for unit and end-to-end testing. Read to learn more about testing tools for Ionic components.'
+title: 'テスト'
+description: 'Ionic で作成した Vue アプリにはユニットテストと E2E テストが設定されています。Ionic コンポーネントのテストに使うツールを紹介します。'
 ---
 
 <head>
   <title>IonicアプリコンポーネントのVueユニットテストおよびエンドツーエンドテスト</title>
 </head>
 
-このドキュメントは、`@ionic/vue`で作成されたアプリケーションをテストする方法の概要を提供します。Ionic CLI で生成されたアプリケーションは、[Vitest](https://vitest.dev)および[Vue Test Utils](https://test-utils.vuejs.org)によるユニットテストのセットアップがされており、[Playwright](https://playwright.dev)によるエンドツーエンドテストにも対応しています。
+`@ionic/vue` で構築したアプリのテスト方法を説明します。Ionic CLI で生成したアプリでは、ユニットテストに [Vitest](https://vitest.dev) と [Vue Test Utils](https://test-utils.vuejs.org)、E2E テストに [Playwright](https://playwright.dev) が設定されています。ユニットテストは `tests/unit`、E2E テストは `tests/e2e` に配置します。
 
-Unit tests live in `tests/unit` and end-to-end tests live in `tests/e2e`.
+生成される `package.json` には、これらのテストを実行するスクリプトが含まれています。
 
-The generated `package.json` includes scripts for running them:
-
-| Script                    | Description                                                  |
-| ------------------------- | ------------------------------------------------------------ |
-| `npm test`                | Runs the unit tests once, then the end-to-end tests.         |
-| `npm run test:unit`       | Runs the unit tests once.                                    |
-| `npm run test:unit:watch` | Runs the unit tests and re-runs them when files change.      |
-| `npm run test:e2e`        | Runs the end-to-end tests, starting the dev server for them. |
+| Script                    | Description                                                |
+| ------------------------- | ---------------------------------------------------------- |
+| `npm test`                | ユニットテストを1回実行し、続いて E2E テストを実行します。 |
+| `npm run test:unit`       | ユニットテストを1回実行します。                            |
+| `npm run test:unit:watch` | ユニットテストを実行し、ファイルの変更時に再実行します。   |
+| `npm run test:e2e`        | 開発サーバーを起動して E2E テストを実行します。            |
 
 :::note
 
-Playwright downloads its browsers separately from the npm package. Run `npx playwright install` once before running the end-to-end tests for the first time.
+Playwright のブラウザーは npm パッケージとは別にダウンロードします。初回の E2E テストの前に `npx playwright install` を一度実行してください。
 
 :::
 
@@ -30,7 +28,7 @@ Playwright downloads its browsers separately from the npm package. Run `npx play
 
 ### コンポーネントの待機 {/* #waiting-for-components */}
 
-Ionic コンポーネントの DOM に対してアサーションを行う前にレンダリングを待つ必要がある場合は、`@ionic/core`からエクスポートされる`componentOnReady`ヘルパーを使用してください。`el.componentOnReady()`を直接呼び出さないでください。`@ionic/vue`は Stencil のカスタム要素ビルドを使用しており、このメソッドは要素上には存在しません。このヘルパーは代わりに 1 フレーム待機し、コンポーネントの内部コンテンツがレンダリングされる機会を与えます。
+Ionic コンポーネントの DOM に対してアサーションを行う前にレンダリングを待つ必要がある場合は、`@ionic/core`からエクスポートされる`componentOnReady`ヘルパーを使用してください。`el.componentOnReady()`を直接呼び出さないでください。`@ionic/vue`は Stencil の Custom Element ビルドを使用しており、このメソッドは要素上には存在しません。このヘルパーは代わりに 1 フレーム待機し、コンポーネントの内部コンテンツがレンダリングされる機会を与えます。
 
 ```ts
 import { componentOnReady } from '@ionic/core';

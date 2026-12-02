@@ -1,6 +1,6 @@
 ---
 title: Capacitor Plugins
-description: 'Capacitor offers a collection APIs that make adding native functionality to your Ionic app as simple as using any JavaScript library.'
+description: 'Capacitor の API を使うと、JavaScript ライブラリと同じ感覚で Ionic アプリにネイティブ機能を追加できます。'
 sidebar_label: Setup
 hide_table_of_contents: true
 slug: /native/setup
@@ -33,7 +33,7 @@ $ npm install @capacitor/camera
 
 一度インストールすれば、プラグインをコンポーネントにインポートし、コードから直接ネイティブ機能を呼び出すことができます。
 
-[Camera plugin](native/camera.mdx)を例にして、まずインストールしてみましょう：
+[Camera plugin](./native/camera.mdx)を例にして、まずインストールしてみましょう：
 
 ````mdx-code-block
 <Tabs
@@ -88,13 +88,13 @@ export class CameraComponent{
 </TabItem>
 <TabItem value="vue">
 
-```typescript
+```vue
 
 <template>
 ...
 </template>
 
-<script setup lang="typescript">
+<script setup lang="ts">
 import { ref } from 'vue';
 import { Camera, CameraResultType } from '@capacitor/camera';
 const imageSrc = ref<string | undefined>('');

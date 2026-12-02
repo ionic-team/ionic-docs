@@ -1,6 +1,6 @@
 ---
 title: Add to Existing Angular Project
-description: 'Learn how to add Ionic Angular to your existing Angular project. Step-by-step guide for integrating Ionic components and features into an existing Angular application.'
+description: '既存の Angular プロジェクトに Ionic Angular を追加し、Ionic のコンポーネントと機能を組み込む手順を説明します。'
 sidebar_label: Add to Existing
 ---
 
@@ -11,11 +11,11 @@ import DocsCards from '@components/global/DocsCards';
   <title>Add Ionic Angular to Existing Project: Integration Guide</title>
 </head>
 
-This guide covers how to add Ionic Angular to an existing Angular project. If you're looking to start a new project from scratch, check out the [Ionic Angular Quickstart](./quickstart.mdx) guide. For an overview of how Ionic Angular works with Angular, including version support and tooling, check out the [Ionic Angular Overview](./overview.mdx).
+このガイドでは、既存の Angular プロジェクトに Ionic Angular を追加する方法について説明しています。もし、ゼロから新しいプロジェクトを始めたい場合は、[Ionic Angular クイックスタートガイド](./quickstart.mdx)をご覧ください。Ionic Angular が Angular とどのように連携しているか、また、バージョンサポートやツールについては、[Ionic Angular の概要](./overview.mdx)をご覧ください。
 
 :::tip
 
-This guide uses `.css` file extensions for stylesheets. If you created your Angular app with a different stylesheet format (such as `.scss`, `.sass`, or `.less`), use that extension instead.
+このガイドでは、スタイルシートは`.css`という拡張子を使用しています。もし、別のスタイルシート形式（例えば`.scss`、`.sass`、`.less`など）で Angular アプリを作成した場合は、その拡張子を使用してください。
 
 :::
 
@@ -23,25 +23,25 @@ This guide uses `.css` file extensions for stylesheets. If you created your Angu
 
 :::info
 
-This guide follows the structure of an Angular app created with the Angular CLI. If you started your Angular app using a different method, your file structure and setup may differ.
+このガイドは、Angular CLI を使って作成されたアプリケーションの構造に沿っています。もし、別の方法で Angular アプリを作成した場合、ファイルの構造や設定は異なるかもしれません。
 
 :::
 
-You can add Ionic Angular to your existing Angular project using the Angular CLI's `ng add` feature or by installing it manually.
+Ionic Angular を、既存の Angular プロジェクトに追加するには、Angular CLI の`ng add`機能を使うか、手動でインストールすることができます。
 
 ### Using ng add {/* #using-ng-add */}
 
-The easiest way to add Ionic Angular is to use the Angular CLI's `ng add` feature:
+Ionic Angular を追加する最も簡単な方法は、Angular CLI の`ng add`機能を使うことです。
 
 ```bash
 ng add @ionic/angular
 ```
 
-This will install the `@ionic/angular` package and automatically configure the necessary imports and styles.
+これにより、`@ionic/angular`パッケージがインストールされ、必要なインポートやスタイルシートも自動的に設定されます。
 
 ### Manual Installation {/* #manual-installation */}
 
-If you prefer to install Ionic Angular manually, you can follow these steps:
+もし、Ionic Angular を手動でインストールしたい場合は、以下の手順に従ってください。
 
 #### 1. Install the Package {/* #1-install-the-package */}
 
@@ -51,7 +51,7 @@ npm install @ionic/angular
 
 #### 2. Add Ionic Framework Stylesheets {/* #2-add-ionic-framework-stylesheets */}
 
-Replace the existing `styles` array in `angular.json` with the following:
+`angular.json`ファイル内の既存の`styles`配列を、以下の内容で置き換えてください。
 
 ```json title="angular.json"
 "styles": [
@@ -73,7 +73,7 @@ Replace the existing `styles` array in `angular.json` with the following:
 
 :::info
 
-While `core.css` is required, `normalize.css`, `structure.css`, and `typography.css` are recommended but not required. They normalize cross-browser differences, ensure proper scrolling behavior, and provide consistent typography and form styling. Without them, you may need to handle these concerns yourself. For more details, refer to [Global Stylesheets](../layout/global-stylesheets.mdx).
+`core.css` は必須です。`normalize.css`、`structure.css`、`typography.css` は任意ですが、利用を推奨します。ブラウザーごとの表示の違いを整え、スクロール動作を保ち、文字やフォームのスタイルを統一します。これらを読み込まない場合は、自分で対応が必要になることがあります。詳細は [Global Stylesheets](../layout/global-stylesheets.mdx) を参照してください。
 
 :::
 
@@ -93,19 +93,19 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-This reflects the Angular 21 and 22 scaffold, which is zoneless by default. If your existing app is on Angular 18 through 20, it still has `provideZoneChangeDetection({ eventCoalescing: true })`; keep that provider and add `provideIonicAngular({})` alongside it. Refer to [Zoneless Change Detection](./zoneless.mdx) for details.
+これは、デフォルトで zoneless の Angular 21・22 のプロジェクト構成に対応しています。既存のアプリが Angular 18〜20 の場合は、`provideZoneChangeDetection({ eventCoalescing: true })` の provider を残し、その隣に `provideIonicAngular({})` を追加してください。詳細は [Zoneless Change Detection](./zoneless.mdx) を参照してください。
 
 ## Using Individual Components {/* #using-individual-components */}
 
-After completing the setup above, you can start using Ionic components in your existing Angular app. Here's an example of how to use them:
+上記の設定を完了した後、既存の Angular アプリで Ionic コンポーネントを使用し始めることができます。以下は、Ionic コンポーネントを使用する方法の例です。
 
-Update `src/app/app.html` to the following:
+`src/app/app.html`を以下のように更新してください。
 
 ```html title="src/app/app.html"
 <ion-button>Button</ion-button> <ion-datetime></ion-datetime>
 ```
 
-Then, import the components in `src/app/app.ts`:
+次に、`src/app/app.ts`ファイル内に、必要なコンポーネントをインポートします。
 
 ```ts title="src/app/app.ts"
 import { Component } from '@angular/core';
@@ -120,15 +120,15 @@ import { IonButton, IonDatetime } from '@ionic/angular';
 export class App {}
 ```
 
-Visit the [components](../components.mdx) page for all of the available Ionic components.
+利用可能なすべての Ionic コンポーネントについては、[コンポーネント](../components.mdx)ページをご覧ください。
 
 ## Using Ionic Pages {/* #using-ionic-pages */}
 
-If you want to use Ionic pages with full navigation and page transitions, follow these additional setup steps.
+もし、Ionic ページを使い、完全なナビゲーション機能やページ間の遷移機能を利用したい場合は、以下の手順に従って設定を行ってください。
 
 #### 1. Add Additional Ionic Framework Stylesheets {/* #1-add-additional-ionic-framework-stylesheets */}
 
-Replace the existing `styles` array in `angular.json` with the following:
+`angular.json`ファイル内の既存の`styles`配列を、以下の内容で置き換えてください。
 
 ```json title="angular.json"
 "styles": [
@@ -169,11 +169,11 @@ Replace the existing `styles` array in `angular.json` with the following:
 ]
 ```
 
-These stylesheets set up the overall page structure and provide [CSS utilities](../layout/css-utilities.mdx) for faster development. Some stylesheets are optional. For details on which stylesheets are required, check out [Global Stylesheets](../layout/global-stylesheets.mdx).
+これらのスタイルシートは、ページの構造を定義し、より迅速な開発を可能にするための[CSS ユーティリティ](../layout/css-utilities.mdx)を提供しています。一部のスタイルシートはオプションです。どのスタイルシートが必要かについては、[グローバルスタイルシート](../layout/global-stylesheets.mdx)をご覧ください。
 
 #### 2. Set up Theming {/* #2-set-up-theming */}
 
-Create a `src/theme/variables.css` file with the following content:
+`src/theme/variables.css`というファイルを以下の内容で作成してください：
 
 ```css title="src/theme/variables.css"
 /**
@@ -188,11 +188,11 @@ Create a `src/theme/variables.css` file with the following content:
 @import '@ionic/angular/css/palettes/dark.system.css';
 ```
 
-This file enables [dark mode support](../theming/dark-mode.mdx) for your Ionic app when the system is set to prefer a dark appearance. You can customize the theming behavior by uncommenting different dark palette imports or adding custom CSS variables.
+このファイルを使用すると、システムがダークテーマを推奨するように設定されている場合、Ionic アプリで[ダークモードのサポート](../theming/dark-mode.mdx)が利用できます。また、さまざまなダークテーマの設定をカスタマイズするためには、コメントを外すか、独自の CSS 変数を追加する必要があります。
 
 #### 3. Update the App Component {/* #3-update-the-app-component */}
 
-Update `src/app/app.html` to the following:
+`src/app/app.html`を以下のように更新してください。
 
 ```html title="src/app/app.html"
 <ion-app>
@@ -200,7 +200,7 @@ Update `src/app/app.html` to the following:
 </ion-app>
 ```
 
-Then, update `src/app/app.ts` to include the component imports:
+次に、`src/app/app.ts`を更新し、そのコンポーネントのインポートを追加してください。
 
 ```ts title="src/app/app.ts"
 import { Component } from '@angular/core';
@@ -217,7 +217,7 @@ export class App {}
 
 #### 4. Create a Home Page {/* #4-create-a-home-page */}
 
-Start by adding a template at `src/app/home/home.html`:
+まず、`src/app/home/home.html`というファイルにテンプレートを追加してください。
 
 ```html title="src/app/home/home.html"
 <ion-header translucent="true">
@@ -243,7 +243,7 @@ Start by adding a template at `src/app/home/home.html`:
 </ion-content>
 ```
 
-Then, create `src/app/home/home.ts` with the following:
+次に、`src/app/home/home.ts`というファイルを以下の内容で作成します。
 
 ```ts title="src/app/home/home.ts"
 import { Component } from '@angular/core';
@@ -258,7 +258,7 @@ import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
 export class HomePage {}
 ```
 
-Finally, add a `src/app/home/home.css` file:
+最後に、`src/app/home/home.css`というファイルを追加してください。
 
 ```css title="src/app/home/home.css"
 #container {
@@ -292,7 +292,7 @@ Finally, add a `src/app/home/home.css` file:
 
 #### 5. Set up Routing {/* #5-set-up-routing */}
 
-Update `src/app/app.routes.ts` to add a `home` route:
+`src/app/app.routes.ts`を更新し、`home`ルートを追加してください。
 
 ```ts title="src/app/app.routes.ts"
 import { Routes } from '@angular/router';
@@ -311,16 +311,16 @@ export const routes: Routes = [
 ];
 ```
 
-You're all set! Your Ionic Angular app is now configured with full Ionic page support. Run `ng serve` to start your development server and view your app.
+すべての準備が整いました！これで、あなたの Ionic Angular アプリは、完全な Ionic ページ機能をサポートするように設定されました。`ng serve`を実行して、開発サーバーを起動し、アプリを確認してください。
 
 ## Next Steps {/* #next-steps */}
 
-Now that you have Ionic Angular integrated into your project, check out:
+もう、Ionic Angular をプロジェクトに統合したので、以下の点を確認してください：
 
 <DocsCards>
 
 <DocsCard header="Navigation" href="/angular/navigation" icon="/icons/component-navigation-icon.png">
-  <p>Discover how to handle routing and navigation in Ionic Angular apps using the Angular Router.</p>
+  <p>Angular Router を使って Ionic Angular アプリでルーティングとナビゲーションを扱う方法を学びます。</p>
 </DocsCard>
 
 <DocsCard header="Components" href="/components" icon="/icons/guide-components-icon.png">
@@ -328,11 +328,11 @@ Now that you have Ionic Angular integrated into your project, check out:
 </DocsCard>
 
 <DocsCard header="Theming" href="/theming/basics" icon="/icons/guide-theming-icon.png">
-  <p>Learn how to customize the look and feel of your app with Ionic's powerful theming system.</p>
+  <p>Ionic のテーマ設定を使ってアプリの外観や操作感をカスタマイズする方法を学びます。</p>
 </DocsCard>
 
 <DocsCard header="Capacitor Documentation" href="https://capacitorjs.com/docs/" icon="/icons/guide-capacitor-icon.png">
-  <p>Explore how to access native device features and deploy your app to iOS, Android, and the web with Capacitor.</p>
+  <p>Capacitor で端末機能を使い、iOS、Android、Web にデプロイする方法を学びます。</p>
 </DocsCard>
 
 </DocsCards>

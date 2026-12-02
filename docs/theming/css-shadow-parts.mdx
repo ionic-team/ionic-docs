@@ -1,13 +1,13 @@
 ---
 title: CSS Shadow Parts
-description: 'CSS Shadow Partsにより、開発者はシャドウツリー内の要素のCSSプロパティをスタイル設定できます。Ionic Shadow DOMコンポーネントのカスタマイズについて詳しく学びましょう。'
+description: 'CSS Shadow Partsにより、開発者は shadow tree 内の要素のCSSプロパティをスタイル設定できます。Ionic Shadow DOMコンポーネントのカスタマイズについて詳しく学びましょう。'
 ---
 
 <head>
-  <title>CSS Shadow Parts - シャドウツリー内のCSSプロパティをスタイル設定</title>
+  <title>CSS Shadow Parts - shadow tree 内のCSSプロパティをスタイル設定</title>
 </head>
 
-CSS Shadow Parts は、開発者がシャドウツリー内の要素に CSS プロパティをスタイル設定することを可能にします。これは、Ionic Framework [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM)コンポーネントをカスタマイズする際に非常に便利です。
+CSS Shadow Parts は、開発者が shadow tree 内の要素に CSS プロパティをスタイル設定することを可能にします。これは、Ionic Framework [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM)コンポーネントをカスタマイズする際に非常に便利です。
 
 ## なぜ Shadow Parts? {/* #why-shadow-parts */}
 
@@ -21,7 +21,7 @@ Ionic Framework のコンポーネントは、すべてが Shadow DOM コンポ�
 
 Shadow DOM は、スタイルがコンポーネントから漏れて、意図せずに他の要素に適用されるのを防ぐのに便利です。例えば、`ion-button` コンポーネントに `.button` クラスを割り当てています。Shadow DOM によるカプセル化がなければ、ユーザーが自分の要素に `.button` クラスを設定した場合、Ionic Framework のボタンスタイルを継承してしまうでしょう。`ion-button` は Shadow コンポーネントであるため、これは問題ではありません。
 
-しかし、このカプセル化のために、スタイルは Shadow コンポーネントの内部要素に侵入することができません。つまり、Shadow コンポーネントがそのシャドウツリーの内部にある要素をレンダリングする場合、その内部要素を CSS で直接ターゲットにすることはできません。例として `ion-select` コンポーネントを使用すると、次のようなマークアップがレンダリングされます。
+しかし、このカプセル化のために、スタイルは Shadow コンポーネントの内部要素に侵入することができません。つまり、Shadow コンポーネントがその shadow tree の内部にある要素をレンダリングする場合、その内部要素を CSS で直接ターゲットにすることはできません。例として `ion-select` コンポーネントを使用すると、次のようなマークアップがレンダリングされます。
 
 ```html
 <ion-select>
@@ -44,11 +44,11 @@ ion-select .select-placeholder {
 
 ## Shadow Parts の説明 {/* #shadow-parts-explained */}
 
-Shadow Parts は、開発者がシャドウツリーの外側から、シャドウツリー内のスタイルを設定することを可能にします。これを行うには、[part](#exposing-a-part) を公開し 、[::part](#how-part-works) を使用してスタイルを設定する必要があります。
+Shadow Parts は、開発者が shadow tree の外側から、shadow tree 内のスタイルを設定することを可能にします。これを行うには、[part](#exposing-a-part) を公開し 、[::part](#how-part-works) を使用してスタイルを設定する必要があります。
 
 ### Parts の公開 {/* #exposing-a-part */}
 
-シャドウ DOM コンポーネントを作成する際、シャドウツリー内の要素に `part` 属性を割り当てることで、パートを追加することができます。これは Ionic Framework でコンポーネントに追加され、エンドユーザーからのアクションは必要ありません。
+Shadow DOM コンポーネントでは、shadow tree 内の要素に `part` 属性を指定して part を追加します。Ionic Framework がコンポーネントに追加するため、利用者側の設定は不要です。
 
 引き続き、例として `ion-select` コンポーネントを使用し、マークアップは以下のように更新されます。
 
@@ -66,8 +66,7 @@ Shadow Parts は、開発者がシャドウツリーの外側から、シャド�
 
 ### ::part の動作方法 {/* #how-part-works */}
 
-{/* prettier-ignore */}
-[`::part()`](https://developer.mozilla.org/en-US/docs/Web/CSS/::part) 擬似要素により、開発者はPart属性で公開されているシャドウツリー内の要素を選択することができます。
+{/* prettier-ignore */} [`::part()`](https://developer.mozilla.org/en-US/docs/Web/CSS/::part) 擬似要素により、開発者はPart属性で公開されている shadow tree 内の要素を選択することができます。
 
 `ion-select` は、値が選択されていないときにテキストをスタイル付けするための `placeholder` Part を公開していることが分かっているので、次のようにカスタマイズすることができます。
 
@@ -78,7 +77,7 @@ ion-select::part(placeholder) {
 }
 ```
 
-`part` を使ったスタイリングでは、その要素で受け付けられる任意の CSS プロパティを変更することができます。
+`::part` を使ったスタイリングでは、その要素で受け付けられる任意の CSS プロパティを変更することができます。
 
 part をターゲットにできることに加え、[擬似要素](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)を明示的に露出させずにスタイル付けすることができます。
 
@@ -110,7 +109,7 @@ Ionic Framework のコンポーネントのすべての公開部分は、その 
 コンポーネントが Parts を持つためには、以下の条件を満たしている必要があります。
 
 - [Shadow DOM](../reference/glossary.mdx#shadow) コンポーネントであること。 [Scoped](../reference/glossary.mdx#scoped) または Light DOM コンポーネントの場合、子要素を直接対象とすることができる。コンポーネントが Scoped または Shadow の場合、[コンポーネントのドキュメントページ](../components.mdx) にその名前で表示されます。
-- これは子要素を含んでいます。例えば、`ion-card-header` は Shadow コンポーネントですが、すべてのスタイルはホストエレメントに適用されます。子要素を持たないので、Parts は必要ありません。
+- これは子要素を含んでいます。例えば、`ion-card-header` は Shadow コンポーネントですが、すべてのスタイルは host 要素に適用されます。子要素を持たないので、Parts は必要ありません。
 - 子要素は構造的なものではありません。`ion-title` を含む特定のコンポーネントでは、子要素は内部要素を配置するために使用される構造的な要素です。構造的な要素をカスタマイズすることは、予期しない結果をもたらす可能性があるため、お勧めしません。
 
 :::note
@@ -123,12 +122,11 @@ Ionic Framework のコンポーネントのすべての公開部分は、その 
 
 ### ブラウザサポート {/* #browser-support */}
 
-CSS Shadow Parts は最近のすべてのメジャーブラウザでサポートされています。ただし、一部の古いバージョンでは shadow parts がサポートされていません。アプリに parts を実装する前に、[ブラウザのサポート](https://caniuse.com/#feat=mdn-css_selectors_part)が要件を満たしていることを確認してください。旧バージョンのブラウザのサポートが必要な場合は、引き続き [CSS Variables](../theming/css-variables.mdx) を使用してスタイリングすることをお勧めします。
+CSS Shadow Parts は最近のすべてのメジャーブラウザでサポートされています。ただし、一部の古いバージョンでは shadow parts がサポートされていません。アプリに parts を実装する前に、[ブラウザのサポート](https://caniuse.com/#feat=mdn-css_selectors_part)が要件を満たしていることを確認してください。旧バージョンのブラウザのサポートが必要な場合は、引き続き [CSS Variables](./css-variables.mdx) を使用してスタイリングすることをお勧めします。
 
 ### ベンダープレフィックス擬似要素 {/* #vendor-prefixed-pseudo-elements */}
 
-[ベンダープレフィックス付き](https://developer.mozilla.org/en-US/docs/Glossary/Vendor_Prefix)
-の疑似要素は、現時点ではサポートされていません。例としては、`::-webkit-scrollbar`のいずれかの疑似要素が挙げられます。
+[ベンダープレフィックス付き](https://developer.mozilla.org/en-US/docs/Glossary/Vendor_Prefix) の疑似要素は、現時点ではサポートされていません。例としては、`::-webkit-scrollbar`のいずれかの疑似要素が挙げられます。
 
 ```css
 /* Does NOT work */
@@ -161,4 +159,4 @@ my-component::part(container):last-child {
 
 例えば、`my-component::part(button)::part(label)`は何もマッチしません。これは、そうすることで意図した以上の構造的な情報を露出してしまうからです。
 
-もし `<my-component>` の内部ボタンが `part="label => button-label"` のようなものを使って、ボタンの内部 Parts をパネル自身の part 要素マップに転送していた場合、 `my-component::part(button-label)` といったセレクタはボタンのラベルだけを選び、他のラベルを無視することになるでしょう。
+もし `<my-component>` の内部ボタンが `part="label => button-label"` のようなものを使って、ボタンの内部 Parts をパネル自身の part 要素マップに転送していた場合、 `my-component::part(button-label)` といった selector はボタンのラベルだけを選び、他のラベルを無視することになるでしょう。

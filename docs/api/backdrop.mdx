@@ -1,6 +1,6 @@
 ---
 title: 'ion-backdrop'
-description: 'ion-backdrop is a full screen overlay that sits behind components that transition in on top of content, and can be tapped to dismiss them.'
+description: 'ion-backdrop は、コンテンツの上に現れるコンポーネントの背後を覆う全画面のオーバーレイです。タップすると手前のコンポーネントを閉じられます。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/backdrop/props.mdx';
@@ -14,7 +14,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Backdropは、他のコンポーネントをオーバーレイするためフルスクリーンのコンポーネントです。これらは、他のコンテンツの上に遷移するコンポーネントのバックグラウンドで役立ち、そのコンポーネントを削除するために使用できます。
+Backdrop は他のコンポーネントに重ねて画面全体を覆うコンポーネントです。別のコンテンツに重ねて表示するコンポーネントの背後に置き、そのコンポーネントを閉じるためにも使えます。
 
 ## 基本的な使い方 {/* #basic-usage */}
 
@@ -28,21 +28,21 @@ import Basic from '@site/static/usage/v9/backdrop/basic/index.mdx';
 
 バックドロップは、CSSプロパティをバックドロップ要素に直接割り当てることで、カスタマイズすることができます。一般的なプロパティには `background-color`, `background`, `opacity` があります。
 
-コンテンツに `z-index` を設定し、背景よりも高い位置に表示させることができます（デフォルトは `2` です）。
+コンテンツの `z-index` に Backdrop の値（デフォルトは `2`）より大きな値を指定すると、Backdrop の手前にコンテンツを表示できます。
 
 import Styling from '@site/static/usage/v9/backdrop/styling/index.mdx';
 
 <Styling />
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -50,7 +50,7 @@ import Styling from '@site/static/usage/v9/backdrop/styling/index.mdx';
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

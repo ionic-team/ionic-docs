@@ -1,6 +1,6 @@
 ---
-title: データストレージ
-description: 'A variety of options are available for storing data within Ionic apps made using Angular. Choose the options that best fit your storage needs.'
+title: 'データストレージ'
+description: 'Ionic Angular アプリでデータを保存する方法を紹介します。用途に合うものを選んでください。'
 sidebar_label: ストレージ
 ---
 
@@ -11,7 +11,9 @@ sidebar_label: ストレージ
 Ionic アプリケーション内でデータを保存するには、さまざまなオプションが利用可能です。アプリケーションのニーズに最も適したオプションを選択することが最善です。単一のアプリケーションが複数のオプションにまたがる要件を持つ場合もあります。
 
 :::info
+
 一部のストレージオプションはサードパーティ製プラグインや製品を伴います。そのような場合、それらのプラグインや製品を推奨またはサポートするものではありません。ここでは情報提供のみを目的として言及しています。
+
 :::
 
 以下に一般的なユースケースと解決策を示します：
@@ -22,9 +24,9 @@ Ionic アプリケーション内でデータを保存するには、さまざ�
 
 ## リレーショナルデータストレージ（モバイル専用） {/* #relational-data-storage-mobile-only */}
 
-一部のアプリケーション、特にオフラインファースト手法を採用しているものは、大量の複雑なリレーショナルデータをローカルに保存する必要がある場合があります。このようなシナリオでは、SQLite プラグインを使用できます。最も一般的な SQLite プラグインの提供元は以下の通りです：
+一部のアプリケーション、特にオフラインファースト手法を採用しているものは、大量の複雑なリレーショナルデータをローカルに保存する必要がある場合があります。このようなシナリオでは、SQLite プラグインを使用できます。代表的な SQLite プラグインには次のものがあります。
 
-- [Cordova SQLite Storage](https://github.com/storesafe/cordova-sqlite-storage) (a [convenience wrapper](https://danielsogl.gitbook.io/awesome-cordova-plugins/sqlite) also exists for this plugin to aid in implementation)
+- [Cordova SQLite Storage](https://github.com/storesafe/cordova-sqlite-storage)（このプラグインを使う際の便利な手段として、[便利なラッパー](https://danielsogl.gitbook.io/awesome-cordova-plugins/sqlite)も存在します）。
 - [Capacitor Community SQLite Plugin](https://github.com/capacitor-community/sqlite)
 
 ## 非リレーショナル型大容量データストレージ（モバイルおよび Web） {/* #non-relational-high-volume-data-storage-mobile-and-web */}

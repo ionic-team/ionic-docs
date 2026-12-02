@@ -1,5 +1,5 @@
 ---
-title: 基本的な考え方
+title: '基本的な考え方'
 description: 'Ionicアプリ開発を始めたばかりの方には、プロジェクトの背景にあるコアコンセプトとツールの高レベルの理解が役立ちます。Ionic APIについて詳しく学びましょう。'
 sidebar_label: 基本的な考え方
 ---
@@ -22,25 +22,21 @@ Ionic Framework は、アプリケーションの構成要素として機能す�
 
 ## ナビゲーション {/* #navigation */}
 
-従来の Web アプリケーションは「線形」のナビゲーションを使用します。つまりユーザーは、ページに移動して、戻るボタンを押すと戻ることができます。
-この例としては、ユーザが、Wikipedia のようなページで、ブラウザの履歴から「進む」「戻る」をつかっているのが挙げられます。
+従来の Web アプリケーションは「線形」のナビゲーションを使用します。つまりユーザーは、ページに移動して、戻るボタンを押すと戻ることができます。 この例としては、ユーザが、Wikipedia のようなページで、ブラウザの履歴から「進む」「戻る」をつかっているのが挙げられます。
 
 これとは対照的に、モバイルアプリはしばしば平行な「非線形」ナビゲーションを利用します。たとえば、タブのついたインタフェースでは、タブごとにナビゲーションスタックを個別に設定できるため、ユーザがタブ間を移動したり切り替えたりするときにユーザが自分の場所を失うことはありません。
 
 Ionic アプリは、このモバイルナビゲーションのアプローチを採用しており、Web 開発者が慣れ親しんでいるブラウザスタイルのナビゲーション概念を維持しながら、ネストすることもできる並列ナビゲーション履歴をサポートしています。
 
-Angular と`@ionic/angular`で構築するアプリは、[Angular Router](https://angular.jp/guide/router)を使用することをお勧めします。これは Angular と Ionic 4 の組み合わせから使うことができます。
+Angular と`@ionic/angular`で構築するアプリは、[Angular Router](https://angular.io/guide/router)を使用することをお勧めします。これは Angular と Ionic 4 の組み合わせから使うことができます。
 
 ## Native アクセス {/* #native-access */}
 
-Web テクノロジで構築されたアプリ（Ionic アプリなど）の素晴らしい点は、デスクトップコンピュータ、携帯電話、タブレット、自動車、冷蔵庫など、ほとんどすべてのプラットフォームで実行できることです。Ionic アプリ用のベースとなるコードは、Web 標準とこれらのプラットフォーム間で共有される共通の API に基づいているため、多くのプラットフォームで機能します。
+Ionic アプリをはじめ、Web 技術を使ったアプリは、デスクトップ、スマートフォン、タブレット、車載機器、冷蔵庫など、さまざまな環境で実行できます。各プラットフォームに共通する Web 標準と API を使うため、同じコードベースを利用できます。Ionic Framework の設計とテストの対象はモバイルです。公式の対応範囲は [Browser Support](../reference/browser-support.mdx#mobile-platforms) を参照してください。
 
-That said, Ionic Framework is designed and tested for mobile platforms. Refer to [Browser Support](../reference/browser-support.mdx#mobile-platforms) for the platforms it officially supports.
+Ionic の代表的な用途は、[App Store](https://www.apple.com/ios/app-store/) と [Play Store](https://play.google.com/) の両方からダウンロードできるアプリの開発です。iOS と Android の SDK はどちらも Ionic アプリを描画する [Web View](./webview.mdx) を提供しており、ネイティブ SDK の機能もすべて利用できます。
 
-Ionic の最も一般的な使用例の 1 つは、 [App Store](https://www.apple.com/ios/app-store/) と [Play Store](https://play.google.com/) の両方からダウンロードできるアプリを作成することです。iOS と Android の両方のソフトウェア開発キット（SDK）は、完全なネイティブ SDK アクセスを可能にしながら、あらゆる Ionic アプリをレンダリングする [Web Views](webview.mdx) を提供します。
-
-{/* prettier-ignore */}
-[Capacitor](https://capacitorjs.com/) や [Cordova](https://cordova.apache.org/) などのプロジェクトは、IonicアプリにネイティブSDKへのアクセスを与えるためによく使われています。つまり、開発者は一般的なWeb開発ツールを使ってアプリを素早く構築することができ、かつデバイスの加速度センサー、カメラ、GPSなどのネイティブ機能にアクセスすることができるのです。
+{/* prettier-ignore */} [Capacitor](https://capacitorjs.com/) や [Cordova](https://cordova.apache.org/) などのプロジェクトは、IonicアプリにネイティブSDKへのアクセスを与えるためによく使われています。つまり、開発者は一般的なWeb開発ツールを使ってアプリを素早く構築することができ、かつデバイスの加速度センサー、カメラ、GPSなどのネイティブ機能にアクセスすることができるのです。
 
 ## テーマ {/* #theming */}
 
@@ -50,21 +46,21 @@ Ionic Framework は[CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)を使
 
 多くの Ionic コンポーネントは [CustomEvent](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent) を使用して、コンポーネントの重要な状態変化を開発者に通知します。例えば、 `ion-datetime` コンポーネントは、選択された日付が変更されると `ionChange` を発行します。
 
-開発者は通常通り click などの標準的なイベントを使用することができる。しかし、コンポーネントの [shadow root](../reference/glossary.mdx#shadow) 内で発生した多くのイベントは、ホスト要素に [retargeted](https://dom.spec.whatwg.org/#retarget) されます。この結果、ユーザーが 1 回しかクリックしなくても、複数の click ハンドラが実行される可能性があります。そのため、開発者は Ionic コンポーネントの状態変化を適切に通知するために、Ionic のイベントに頼る必要があります。Ionic のイベントには、標準的なイベントとの衝突を避けるために ion というプレフィックスが付けられています。各コンポーネントのドキュメントページには、開発者がアプリケーションでリッスンできる利用可能なイベントのリストがあります。
+開発者は通常通り `click` などの標準的なイベントを使用することができる。しかし、コンポーネントの [shadow root](../reference/glossary.mdx#shadow) 内で発生した多くのイベントは、ホスト要素に [retargeted](https://dom.spec.whatwg.org/#retarget) されます。この結果、ユーザーが 1 回しかクリックしなくても、複数の `click` ハンドラが実行される可能性があります。そのため、開発者は Ionic コンポーネントの状態変化を適切に通知するために、Ionic のイベントに頼る必要があります。Ionic のイベントには、標準的なイベントとの衝突を避けるために `ion` というプレフィックスが付けられています。各コンポーネントのドキュメントページには、開発者がアプリケーションでリッスンできる利用可能なイベントのリストがあります。
 
 ## プロパティ {/* #properties */}
 
 プロパティは、Ionic コンポーネントの動作と外観を設定するために Ionic コンポーネントに設定できる JavaScript プロパティです。プロパティは各コンポーネントの[API documentation](../api.mdx)ページで定義されています。
 
-### リアクティブプロパティ {/* #reactive-properties */}
+### reactive プロパティ {/* #reactive-properties */}
 
-リアクティブプロパティは、値が変更されるとコンポーネントを自動的に更新します。これらは Ionic コンポーネントで最も一般的なタイプのプロパティです。
+reactive プロパティは、値が変更されるとコンポーネントを自動的に更新します。これらは Ionic コンポーネントで最も一般的なタイプのプロパティです。
 
 ```html
 <ion-button color="primary">Primary Button</ion-button>
 ```
 
-`color`プロパティは、ボタンの外観を設定するリアクティブプロパティです。初期レンダリング後に`color`値を変更すると、ボタンは新しい値を反映するように更新されます。
+`color`プロパティは、ボタンの外観を設定する reactive プロパティです。初期レンダリング後に`color`値を変更すると、ボタンは新しい値を反映するように更新されます。
 
 ### 仮想プロパティ {/* #virtual-properties */}
 
@@ -74,6 +70,6 @@ Ionic Framework は[CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)を使
 <ion-button mode="ios">iOS Style Button</ion-button> <ion-button mode="md">Material Design Button</ion-button>
 ```
 
-`mode`プロパティは、コンポーネントに使用するプラットフォームスタイルを決定する仮想プロパティです。コンポーネントレベルで設定することも、アプリ設定を通じてグローバルに設定することもできます。どちらの場合も、初期化中に一度設定され、コンポーネントのライフサイクル中は変更されません。
+`mode`プロパティは、コンポーネントに使用するプラットフォームスタイルを決定する仮想プロパティです。コンポーネントレベルで設定することも、アプリ設定を通じてグローバルに設定することもできます。どちらの場合も、初期化中に一度設定され、コンポーネントの lifecycle 中は変更されません。
 
 Ionic モードの詳細については、[Platform Styles documentation](../theming/platform-styles.mdx)を参照してください。

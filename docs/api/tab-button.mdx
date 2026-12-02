@@ -1,6 +1,6 @@
 ---
-description: 'ion-tab-button is placed inside of an ion-tab-bar. It sets the layout of its icon and label, and connects to an ion-tab.'
 title: 'ion-tab-button'
+description: 'ion-tab-button は ion-tab-bar の中に配置します。アイコンとラベルのレイアウトを指定し、ion-tab と関連付けます。'
 ---
 
 import Tabs from '@theme/Tabs';
@@ -17,9 +17,9 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-タブボタンは、[タブバー](tab-bar.mdx)の内部に配置される UI コンポーネントです。タブボタンを使用すると、アイコンとラベルのレイアウトを指定し、[タブビュー](tab.mdx)に接続できます。
+タブボタンは、[タブバー](./tab-bar.mdx)の内部に配置される UI コンポーネントです。タブボタンを使用すると、アイコンとラベルのレイアウトを指定し、[タブビュー](./tab.mdx)に接続できます。
 
-タブの設定の詳細については、[tabs ドキュメント](tabs.mdx)を参照してください。
+タブの設定の詳細については、[tabs ドキュメント](./tabs.mdx)を参照してください。
 
 ## 使い方 {/* #usage */}
 
@@ -145,7 +145,7 @@ export const TabButtonExample: React.FC = () => (
 
 <TabItem value="vue">
 
-```html
+```vue
 <template>
   <ion-tabs>
     <!-- Tab bar -->
@@ -174,8 +174,8 @@ export const TabButtonExample: React.FC = () => (
 </template>
 
 <script setup lang="ts">
-  import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/vue';
-  import { calendar, informationCircle, map, personCircle } from 'ionicons/icons';
+import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/vue';
+import { calendar, informationCircle, map, personCircle } from 'ionicons/icons';
 </script>
 ```
 
@@ -183,15 +183,15 @@ export const TabButtonExample: React.FC = () => (
 
 </Tabs>
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -199,7 +199,7 @@ export const TabButtonExample: React.FC = () => (
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

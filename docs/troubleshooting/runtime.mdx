@@ -1,6 +1,6 @@
 ---
-title: ランタイムの問題
-description: 'There are many causes of app runtime issues. Read how to solve issues such as a blank app, plugins not working, Angular change detection, and more with Ionic.'
+title: 'ランタイムの問題'
+description: 'Ionic アプリで画面が真っ白になる、プラグインが動作しない、Angular の変更検知が問題になるなど、実行時の不具合と対処方法を紹介します。'
 ---
 
 <head>
@@ -15,13 +15,13 @@ description: 'There are many causes of app runtime issues. Read how to solve iss
 
 :::
 
-この事象が発生しうる理由がいくつかあります。もしあなたがフォーラム上で解決策を見つけられなかった場合、これらを確認して下さい:
+原因はいくつか考えられます。[Ionic フォーラム](https://forum.ionicframework.com) で解決策が見つからない場合は、以下を確認してください。
 
-- ポリフィルには古い android のブラウザ/バージョンは含まれない
+- polyfill には古い android のブラウザ/バージョンは含まれない
 
-`@angular/cli@7.3` 以上のプロジェクトの場合、ポリフィルは自動的に含まれます。その前に作成されたプロジェクトでは、ポリフィルを手動で有効にする必要があります。
+`@angular/cli@7.3` 以上のプロジェクトの場合、polyfill は自動的に含まれます。その前に作成されたプロジェクトでは、polyfill を手動で有効にする必要があります。
 
-`src/polyfills.ts` にて、Android 4.4 をサポートするために ES6 ポリフィルをすべて有効にする必要があります。
+`src/polyfills.ts` にて、Android 4.4 をサポートするために ES6 polyfill をすべて有効にする必要があります。
 
 あるいは、プロジェクトを更新して、`@angular/cli` パッケージと `@angular-devkit` パッケージの最新リリースを使用し、`angular.json` のビルドオプションオブジェクトに `es5BrowserSupport` オプションを含めることもできます:
 
@@ -37,26 +37,26 @@ description: 'There are many causes of app runtime issues. Read how to solve iss
     "production": {
 ```
 
-これにより、古いブラウザに必要なポリフィルが自動的に追加されます。
+これにより、古いブラウザに必要な polyfill が自動的に追加されます。
 
-## ディレクティブが動作しない {/* #directive-not-working */}
+## directive が動作しない {/* #directive-not-working */}
 
 :::note
 
-なぜ私のカスタムコンポーネント/ディレクティブは動作しないのでしょうか？
+なぜ私のカスタムコンポーネント/directive は動作しないのでしょうか？
 
 :::
 
 あなたが確認できるものがいくつか存在します。
 
-- セレクタにスペルミスがない
-- 属性、要素、クラスとして、セレクタを正確に使用している
-- セレクタの構文が適切:
-  - 属性セレクタの場合は `[attr]`
-  - 要素セレクタの場合は `element`
-  - クラスセレクタの場合は `.class`
+- selector にスペルミスがない
+- 属性、要素、クラスとして、selector を正確に使用している
+- selector の構文が適切:
+  - 属性 selector の場合は `[attr]`
+  - 要素 selector の場合は `element`
+  - class selector の場合は `.class`
 
-以下に、属性セレクタの例を挙げます:
+以下に、属性 selector の例を挙げます:
 
 ```tsx
 @Directive({
@@ -90,15 +90,9 @@ class MyPage { }
 
 :::
 
-一般的に、我々は標準的なクリックイベントを要素に追加する場合は `(click)` のみを勧めています。
-これには `<button>` や `<a>` 要素も含まります。これにより、
-画面を読むときに各要素がクリック可能であることを伝えることができるため、アクセシビリティを
-向上します。
+`(click)` イベントは、`<button>` や `<a>` など、もともとクリックできる要素だけに追加することを推奨します。スクリーンリーダーがクリック可能な要素として伝えられるため、アクセシビリティが向上します。
 
-しかしながら、おそらくあなたは通常はなクリックできない要素に `(click)` イベントを要素に追加することを
-求められるかもしれません。もしあなたがこれを実行すると、要素をクリックしてイベントが発火するまで
-`300ms` の遅延が発生するかもしれません。この遅延を改善するには、あなたは
-要素に `tappable` 属性を追加することができます。
+通常はクリックできない要素に `(click)` イベントを追加する必要がある場合もあります。この場合、クリックしてからイベントが発火するまでに `300ms` の遅延が生じることがあります。遅延をなくすには、要素に `tappable` 属性を追加してください。
 
 ```html
 <div tappable (click)="doClick()">I am clickable!</div>
@@ -108,21 +102,21 @@ class MyPage { }
 
 :::note
 
-Why does Angular change detection run very frequently when my components are initializing?
+なぜ、コンポーネントの初期化時に、Angular の変更検出が頻繁に実行されるのでしょうか？
 
 :::
 
-Angular uses a library called [zone.js](https://github.com/angular/angular/tree/master/packages/zone.js/) which helps it determine when to run change detection.
+Angular は、変更検知をいつ実行するかを判断するために [zone.js](https://github.com/angular/angular/tree/master/packages/zone.js/) というライブラリを使用します。
 
-As of zone.js `0.8.27`, certain APIs for Web Components also cause change detection to run. This can have the undesirable side effect of your app slowing down when a large number of components are initializing.
+zone.js `0.8.27` 以降では、一部の Web Components API も変更検知を引き起こします。そのため、多数のコンポーネントの初期化時にアプリが遅くなる場合があります。
 
-To prevent this from happening, the zone.js flag that manages this portion of change detection can be disabled. In the `src` directory of your application, create a file called `zone-flags.ts`. Place the following code into the file:
+この動作を防ぐには、該当する変更検知を制御する zone.js のフラグを無効にします。アプリの `src` ディレクトリに `zone-flags.ts` を作成し、次のコードを記述します。
 
 ```tsx
 (window as any).__Zone_disable_customElements = true;
 ```
 
-The `zone-flags.ts` file then needs to be imported into your application's `polyfills.ts` file. Be sure to import it _before_ `zone.js` is imported:
+アプリの `polyfills.ts` で `zone-flags.ts` を import します。必ず `zone.js` より前に import してください。
 
 ```tsx
 ...
@@ -133,7 +127,7 @@ import 'zone.js/dist/zone'; // Included with Angular CLI
 ...
 ```
 
-This change will only affect applications that depend on zone.js `0.8.27` or newer. Older versions will not be affected by this change.
+この変更が影響するのは zone.js `0.8.27` 以降を使うアプリだけです。それ以前のバージョンの動作は変わりません。
 
 :::note
 
@@ -143,8 +137,7 @@ This change will only affect applications that depend on zone.js `0.8.27` or new
 
 ## Cordova プラグインがブラウザ上で動作しない {/* #cordova-plugins-not-working-in-the-browser */}
 
-あなたの開発中のある時点で、Cordova プラグインを呼び出そうとしますが、
-警告:
+あなたの開発中のある時点で、Cordova プラグインを呼び出そうとしますが、 警告:
 
 ```shell
 [Warning] Native: tried calling StatusBar.styleDefault, but Cordova is not
@@ -152,11 +145,9 @@ available. Make sure to include cordova.js or run in a device/simulator
 (app.bundle.js, line 83388)
 ```
 
-これは、あなたがネイティブプラグインを呼び出そうとしますが、Cordova プラグインが利用できないときに発生します。
-ありがたいことに、Ionic Native はエラーの代わりに良い警告を表示してくれます。
+これは、あなたがネイティブプラグインを呼び出そうとしますが、Cordova プラグインが利用できないときに発生します。 ありがたいことに、Ionic Native はエラーの代わりに良い警告を表示してくれます。
 
-他のケースでは、プラグインが Ionic Native を介して利用されない場合、プラグインは
-より曖昧な警告を表示することができます。
+他のケースでは、プラグインが Ionic Native を介して利用されない場合、プラグインは より曖昧な警告を表示することができます。
 
 ```shell
 EXCEPTION: Error: Uncaught (in promise): TypeError: undefined is not an object
@@ -167,10 +158,7 @@ EXCEPTION: Error: Uncaught (in promise): TypeError: undefined is not an object
 
 ## provider の複数のインスタンス {/* #multiple-instances-of-a-provider */}
 
-あなたは provider をすべてのコンポーネントで利用可能にしたいので、すべてのコンポーネントに provider を注入した場合、
-provider の複数のインスタンスが生成されます。
-子コンポーネントで使用できるようにする場合は、親コンポーネントに一度だけ Provider を
-注入する必要があります。
+あなたは provider をすべてのコンポーネントで利用可能にしたいので、すべてのコンポーネントに provider を注入した場合、 provider の複数のインスタンスが生成されます。 子コンポーネントで使用できるようにする場合は、親コンポーネントに一度だけ provider を注入する必要があります。
 
 ```tsx
 let id = 0;
@@ -185,10 +173,10 @@ export class MyService {
 @Component({
   selector: 'my-component',
   template: 'Hello World',
-  providers: [MyService], // <-- MyService の新しいインスタンスの生成 :(
-}) // 不要。なぜなら MyService は App の providers の中だらか
+  providers: [MyService], // <-- Creates a new instance of MyService :(
+}) // Unnecessary because MyService is in App's providers
 class MyComp {
-  // id は 1, s は MyApp とは異なる MyService インスタンス
+  // id is 1, s is a different MyService instance than MyApp
   constructor(s: MyService) {
     console.log('MyService id is: ' + s.id);
   }
@@ -196,11 +184,11 @@ class MyComp {
 
 @Component({
   template: '<my-component></my-component>',
-  providers: [MyService], // MyService はここのみ必要
+  providers: [MyService], // MyService only needs to be here
   directives: [MyComp],
 })
 class MyApp {
-  // id は 0
+  // id is 0
   constructor(s: MyService) {
     console.log('MyService id is: ' + s.id);
   }
@@ -211,10 +199,10 @@ class MyApp {
 
 ## 関数のコールバックで`this`にアクセスすると`undefined`が返されます {/* #accessing-this */}
 
-Certain components, such as [counterFormatter on ion-input](../api/input.mdx#prop-counter-formatter) and [pinFormatter on ion-range](../api/range.mdx#prop-pin-formatter), allow developers to pass callbacks. It's important that you bind the correct `this` value if you plan to access `this` from within the context of the callback. You may need to access `this` when using Angular components or when using class components in React. There are two ways to bind `this`:
+[counterFormatter on ion-input](../api/input.mdx#prop-counter-formatter)や[pinFormatter on ion-range](../api/range.mdx#prop-pin-formatter)といったコンポーネントでは、開発者がコールバックを通じてデータを処理することができます。コールバックの中で`this`を利用する場合、正しい`this`の値を指定することが重要です。Angular のコンポーネントを使用する際や、React でクラスコンポーネントを使用する際にも、`this`にアクセスする必要があるかもしれません。`this`をバインドする方法は 2 つあります。
 
-The first way to bind `this` is to use the `bind()` method on a function instance. If you want to pass a callback called `counterFormatterFn`, then you would write `counterFormatterFn.bind(this)`.
+`this`をバインドする最初の方法は、関数インスタンスに対して`bind()`メソッドを使用することです。もし、`counterFormatterFn`という名前のコールバックを渡したい場合は、`counterFormatterFn.bind(this)`と書きます。
 
-The second way to bind `this` is to use an [arrow function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) when defining the callback. This works because JavaScript does not create a new `this` binding for arrow functions.
+`this` をバインドするもう 1 つの方法は、コールバックを[アロー関数](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) で定義することです。JavaScript はアロー関数に対して新しい `this` バインディングを作成しないため、この方法が使えます。
 
-See its [MDN page](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this) for more information on how `this` works in JavaScript.
+`this`が JavaScript でどのように機能するかについては、[MDN のページ](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this)をご覧ください。

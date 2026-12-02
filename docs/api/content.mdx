@@ -18,9 +18,7 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Contentコンポーネントは、スクロール可能領域を制御するいくつかの便利なメソッドを備えた、
-使いやすいコンテンツ領域を提供します。
-1つのビューに表示できるコンテンツは1つだけです。
+Contentコンポーネントは、スクロール可能領域を制御するいくつかの便利なメソッドを備えた、 使いやすいコンテンツ領域を提供します。 1つのビューに表示できるコンテンツは1つだけです。
 
 Contentは、他の多くのIonicコンポーネントと同様に、 [CSS Utilities](../layout/css-utilities.mdx) で提供されるグローバルスタイルを使用するか、CSSおよび使用可能な [CSS Custom Properties](#css-custom-properties) を使用して個別にスタイル設定することによって、`padding` や `margin` などを変更するようにカスタマイズできます。
 
@@ -48,9 +46,9 @@ import Fullscreen from '@site/static/usage/v9/content/fullscreen/index.mdx';
 
 ## コンテンツの固定 {/* #fixed-content */}
 
-スクロール可能な領域の外側に要素を配置するには、`fixed`スロットに割り当てます。そうすることで、その要素はコンテンツの左上に[絶対位置](https://developer.mozilla.org/en-US/docs/Web/CSS/position#absolute_positioning)されます。要素の位置を変えるには、CSSの[top, right, bottom, left](https://developer.mozilla.org/en-US/docs/Web/CSS/position)プロパティを使ってスタイルを設定することができます。
+スクロール可能な領域の外側に要素を配置するには、`fixed` slot に割り当てます。そうすることで、その要素はコンテンツの左上に[絶対位置](https://developer.mozilla.org/en-US/docs/Web/CSS/position#absolute_positioning)されます。要素の位置を変えるには、CSSの[top, right, bottom, left](https://developer.mozilla.org/en-US/docs/Web/CSS/position)プロパティを使ってスタイルを設定することができます。
 
-The `fixedSlotPlacement` property is used to determine if content in the `fixed` slot is placed before or after the main content in the DOM. When set to `before`, fixed slot content will be placed before the main content and will therefore receive keyboard focus before the main content receives keyboard focus. This can be useful when the main content contains an infinitely-scrolling list, preventing a [FAB](./fab.mdx) or other fixed content from being reachable by pressing the tab key.
+`fixedSlotPlacement` プロパティは、DOM 内で `fixed` slot の内容をメインコンテンツの前後どちらに置くかを指定します。`before` にすると固定 slot はメインコンテンツの前に配置され、先にキーボードフォーカスを受け取ります。メインコンテンツに無限スクロールのリストがあり、Tab キーで [FAB](./fab.mdx) などの固定コンテンツに到達できない場合に便利です。
 
 import Fixed from '@site/static/usage/v9/content/fixed/index.mdx';
 
@@ -86,7 +84,7 @@ import CSSParts from '@site/static/usage/v9/content/theming/css-shadow-parts/ind
 
 <CSSParts />
 
-### CSSカスタムプロパティ {/* #css-custom-properties */}
+### CSS Custom Properties {/* #css-custom-properties */}
 
 import CSSProps from '@site/static/usage/v9/content/theming/css-properties/index.mdx';
 
@@ -94,9 +92,9 @@ import CSSProps from '@site/static/usage/v9/content/theming/css-properties/index
 
 ### Safe Area Padding {/* #safe-area-padding */}
 
-The content component will not automatically apply padding to any of its sides to account for the [safe area](../theming/advanced.mdx#safe-area-padding). This is because the content component is often used in conjunction with other components that apply their own padding, such as [headers](./header.mdx) and [footers](./footer.mdx). However, if the content component is being used on its own, it may be desired to apply padding to the safe area. This can be done through CSS by using the `--ion-safe-area-(dir)` variables described in [Application Variables](../theming/advanced.mdx#application-variables).
+content コンポーネントは、[セーフエリア](../theming/advanced.mdx#safe-area-padding) を考慮したパディングを自動では追加しません。通常は、独自にパディングを適用する [header](./header.mdx) や [footer](./footer.mdx) と組み合わせて使うためです。単独で使う場合にセーフエリアのパディングが必要であれば、[Application Variables](../theming/advanced.mdx#application-variables) に記載されている `--ion-safe-area-(dir)` 変数を CSS で使用します。
 
-The most common use case for this is to apply padding to the top of the content to account for the status bar. This can be done by setting the `padding-top` property to the value of the `--ion-safe-area-top` variable.
+この機能を最も一般的に使用するのは、コンテンツの上部にパディングを適用して、ステータスバーを考慮に入れることです。これは、`padding-top`プロパティを`--ion-safe-area-top`変数の値に設定することで実現できます。
 
 ```css
 ion-content::part(scroll) {
@@ -104,7 +102,7 @@ ion-content::part(scroll) {
 }
 ```
 
-Another common use case is to apply padding to the left side of the content to account for the notch when the device is in landscape mode and the notch is on the left side. This can be done by setting the `padding-left` property to the value of the `--ion-safe-area-left` variable.
+もう一つの一般的な使い方は、内容の左側にパディングを適用することです。これにより、デバイスが横向きの状態で、ノッチが左側に位置している場合でも、その影響を補うことができます。これは、`padding-left`プロパティを`--ion-safe-area-left`変数の値に設定することで実現できます。
 
 ```css
 ion-content::part(scroll) {
@@ -156,15 +154,15 @@ interface ScrollCustomEvent extends ScrollBaseCustomEvent {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -172,7 +170,7 @@ interface ScrollCustomEvent extends ScrollBaseCustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties-1 */}
+## CSS Custom Properties {/* #css-custom-properties-1 */}
 
 <CustomProps />
 

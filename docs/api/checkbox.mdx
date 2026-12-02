@@ -28,7 +28,7 @@ import Basic from '@site/static/usage/v9/checkbox/basic/index.mdx';
 
 ## Label Placement {/* #label-placement */}
 
-開発者は `labelPlacement` プロパティを使用して、ラベルをコントロールに対してどのように配置するかを制御できます。このプロパティはフレックスボックスの `flex-direction` プロパティを反映しています。
+開発者は `labelPlacement` プロパティを使用して、ラベルをコントロールに対してどのように配置するかを制御できます。このプロパティは flexbox の `flex-direction` プロパティを反映しています。
 
 import LabelPlacement from '@site/static/usage/v9/checkbox/label-placement/index.mdx';
 
@@ -36,11 +36,11 @@ import LabelPlacement from '@site/static/usage/v9/checkbox/label-placement/index
 
 ## Alignment {/* #alignment */}
 
-Developers can use the `alignment` property to control how the label and control are aligned on the cross axis. This property mirrors the flexbox `align-items` property.
+開発者は`alignment`プロパティを使用して、ラベルとコントロールがクロス軸上でどのように配置されるかを制御できます。このプロパティは、flexbox の`align-items`プロパティを反映しています。
 
 :::note
 
-Stacked checkboxes can be aligned using the `alignment` property. This can be useful when the label and control need to be centered horizontally.
+スタックされたチェックボックスは、`alignment`プロパティを使って整列させることができます。これは、ラベルとコントロールが水平方向に中央に配置される必要がある場合に便利です。
 
 :::
 
@@ -50,7 +50,7 @@ import Alignment from '@site/static/usage/v9/checkbox/alignment/index.mdx';
 
 ## Justification {/* #justification */}
 
-開発者は `justify` プロパティを使用して、ラベルとコントロールの行の詰め方を制御することができます。このプロパティはフレックスボックスの `justify-content` プロパティを反映しています。
+開発者は `justify` プロパティを使用して、ラベルとコントロールの行の詰め方を制御することができます。このプロパティは flexbox の `justify-content` プロパティを反映しています。
 
 import Justify from '@site/static/usage/v9/checkbox/justify/index.mdx';
 
@@ -70,7 +70,7 @@ import Indeterminate from '@site/static/usage/v9/checkbox/indeterminate/index.md
 
 ## Links inside of Labels {/* #links-inside-of-labels */}
 
-Checkbox labels can sometimes be accompanied with links. These links can provide more information related to the checkbox. However, clicking the link should not check the checkbox. To achieve this, we can use [stopPropagation](https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation) to prevent the click event from bubbling. When using this approach, the rest of the label still remains clickable.
+チェックボックスのラベルには、関連する情報へのリンクを含めることがあります。リンクをクリックしたときにチェックボックスの状態が変わらないようにするには、[stopPropagation](https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation) でクリックイベントのバブリングを止めます。ラベルの他の部分は引き続きクリックできます。
 
 import LabelLink from '@site/static/usage/v9/checkbox/label-link/index.mdx';
 
@@ -78,9 +78,9 @@ import LabelLink from '@site/static/usage/v9/checkbox/label-link/index.mdx';
 
 ## Helper & Error Text {/* #helper--error-text */}
 
-Helper and error text can be used inside of a checkbox with the `helperText` and `errorText` property. The error text will not be displayed unless the `ion-invalid` and `ion-touched` classes are added to the `ion-checkbox`. This ensures errors are not shown before the user has a chance to enter data.
+Checkbox には `helperText` と `errorText` プロパティで補足説明とエラーテキストを設定できます。エラーテキストは `ion-invalid` と `ion-touched` の両方のクラスを `ion-checkbox` に追加したときだけ表示されます。これにより、ユーザーが入力する機会を得る前にエラーが表示されるのを防ぎます。
 
-In Angular, this is done automatically through form validation. In JavaScript, React and Vue, the class needs to be manually added based on your own validation.
+Angular では、これはフォームバリデーションによって自動的に行われます。JavaScript、React、Vue では、独自のバリデーションに基づいてクラスを手動で追加する必要があります。
 
 import HelperError from '@site/static/usage/v9/checkbox/helper-error/index.mdx';
 
@@ -88,7 +88,7 @@ import HelperError from '@site/static/usage/v9/checkbox/helper-error/index.mdx';
 
 ## Theming {/* #theming */}
 
-### CSSカスタムプロパティ {/* #css-custom-properties */}
+### CSS Custom Properties {/* #css-custom-properties */}
 
 import CSSProps from '@site/static/usage/v9/checkbox/theming/css-properties/index.mdx';
 
@@ -120,11 +120,11 @@ interface CheckboxCustomEvent<T = any> extends CustomEvent {
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -132,7 +132,7 @@ interface CheckboxCustomEvent<T = any> extends CustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties-1 */}
+## CSS Custom Properties {/* #css-custom-properties-1 */}
 
 <CustomProps />
 

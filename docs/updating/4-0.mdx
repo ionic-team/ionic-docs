@@ -1,6 +1,6 @@
 ---
 title: Updating to v4
-description: Learn how to update an app to Ionic 4 from Ionic 1, 2, or 3.
+description: Ionic 1、2、3 のアプリを Ionic 4 にアップデートする手順を説明します。
 ---
 
 import Tabs from '@theme/Tabs';
@@ -8,11 +8,11 @@ import TabItem from '@theme/TabItem';
 
 # Updating to Ionic 4
 
-## Updating from Ionic 3 to 4 {/* #updating-from-ionic-3-to-4 */}
+## Ionic 3 から Ionic 4 へのアップデートについて {/* #updating-from-ionic-3-to-4 */}
 
 :::note
 
-This guide assumes that you have already updated your app to the latest version of Ionic 3. If you are using Ionic 1 or 2, Make sure to follow the [Updating from Ionic 1 to 4 Guide](#updating-from-ionic-1-to-4) instead.
+このガイドでは、アプリを Ionic 3 の最新バージョンに更新していることを前提としています。もし Ionic 1 や 2 を使用している場合は、[Ionic 1 から 4 へのアップグレード方法についてのガイド](#updating-from-ionic-1-to-4)に従ってください。
 
 :::
 
@@ -22,38 +22,38 @@ Ionic 3 から Ionic 4 への**破壊的変更の完全なリスト**につい�
 
 :::
 
-We suggest the following general process when migrating an existing application from Ionic 3 to 4:
+Ionic 3 から Ionic 4 へ既存のアプリケーションを移行する際には、以下の一般的なプロセスを参考にしてください。
 
 1. `blank`スターターを使用して新しいプロジェクトを生成します（[アプリの開始](../developing/starting.mdx)を参照）。
 1. `src/providers`から`src/app/services`へ Angular サービスをコピーします。
-   - サービスには、`@Injectable()`デコレーター内で`{ providedIn: 'root' }`を含める必要があります。詳細は Angular [プロバイダーのドキュメント](https://angular.io/guide/providers)を参照してください。
-1. アプリのその他のルートレベルのアイテム（パイプ、コンポーネントなど）をコピーします。ディレクトリ構造が`src/components`から`src/app/components`に変更されることに注意してください。
+   - サービスには、`@Injectable()` decorator 内で`{ providedIn: 'root' }`を含める必要があります。詳細は Angular [provider のドキュメント](https://angular.io/guide/providers)を参照してください。
+1. アプリのその他のルートレベルのアイテム（pipe、コンポーネントなど）をコピーします。ディレクトリ構造が`src/components`から`src/app/components`に変更されることに注意してください。
 1. グローバル Sass スタイルを`src/app/app.scss`から`src/global.scss`へコピーします。
 1. 残りのアプリケーションをページ単位または機能単位でコピーします。以下の点に注意してください:
-   - エミュレートされたシャドウ DOM はデフォルトで有効になっています
-   - ページ/コンポーネントの Sass はページ/コンポーネントタグでラップせず、Angular の[`styleUrls`](https://angular.io/api/core/Component#styleUrls)オプションを`@Component`デコレーターで使用する必要があります
+   - エミュレートされた Shadow DOM はデフォルトで有効になっています
+   - ページ/コンポーネントの Sass はページ/コンポーネントタグでラップせず、Angular の[`styleUrls`](https://angular.io/api/core/Component#styleUrls)オプションを`@Component` decorator で使用する必要があります
    - RxJS は v5 から v6 に更新されています（[RxJS の変更](#rxjs-changes)を参照）
-   - 特定のライフサイクルフックは Angular のフックに置き換える必要があります（[ライフサイクルイベント](#lifecycle-events)を参照）
+   - 特定の lifecycle hook は Angular の hook に置き換える必要があります（[lifecycle event](#lifecycle-events)を参照）
    - マークアップの変更が必要な場合があります（移行ツール利用可能、[マークアップ変更](#markup-changes)を参照）
 
-In many cases, using the Ionic CLI to generate a new object and then copying the code also works very well. For example: `ionic g service weather` will create a shell `Weather` service and test. The code can then be copied from the older project with minor modifications as needed. This helps to ensure the proper structure is followed. This also generates shells for unit tests.
+多くの場合、Ionic CLI を使って新しいオブジェクトを生成し、そのコードをコピーするという方法でも十分に効果的です。例えば、`ionic g service weather`と実行すると、`Weather`というサービスが作成され、テストも行われます。その後、古いプロジェクトからコードをコピーし、必要に応じて少し修正するだけで済みます。これにより、適切な構造が保たれることが保証されます。また、これによりユニットテスト用のシェルも生成されます。
 
 ### Changes in Package Name {/* #changes-in-package-name */}
 
-In Ionic 4, the package name is `@ionic/angular`. Uninstall Ionic 3 and install Ionic 4 using the new package name:
+Ionic 4 では、パッケージ名は`@ionic/angular`です。Ionic 3 をアンインストールした後、新しいパッケージ名を使って Ionic 4 をインストールしてください。
 
 ```shell
 $ npm uninstall ionic-angular
 $ npm install @ionic/angular@v4-lts
 ```
 
-While migrating an app, update the imports from `ionic-angular` to `@ionic/angular`.
+アプリを移行する際には、`ionic-angular`から`@ionic/angular`へのインポートを更新してください。
 
 ### Project structure {/* #project-structure */}
 
-One of the major changes between an Ionic 3 app and an Ionic 4 app is the overall project layout and structure. In v3, Ionic apps had a custom convention for how an app should be set up and what that folder structure should look like. In v4, this has been changed to follow the recommended setup of each supported framework.
+Ionic 3 のアプリと Ionic 4 のアプリとの間で最も大きく異なる点は、プロジェクトのレイアウトや構造です。v3 では、Ionic アプリの構成方法やフォルダ構造について、独自の規則がありました。しかし、v4 では、各フレームワークが推奨する方法に従った構成になっています。
 
-For example, if an app is using Angular, that project structure will be exactly what an Angular CLI app would be. This change, while not too difficult to accommodate, helps to keep common patterns and documentation consistent.
+例えば、もしアプリケーションが Angular を使用している場合、そのプロジェクトの構造は、Angular CLI を使ったアプリケーションの構造と完全に同じになります。このような変更は、それほど難しいものではありませんが、共通のパターンやドキュメントを一貫して保つために役立ちます。
 
 ````mdx-code-block
 <Tabs
@@ -124,15 +124,15 @@ tslint.json
 </Tabs>
 ````
 
-The above comparison is an example of a v4 app's project structure. For developers with experience in a vanilla Angular project, this should feel really familiar.
+上記の比較は、v4 版のアプリケーションのプロジェクト構造の例です。Vanilla Angular でプロジェクトを構築してきた開発者にとっては、これは非常に馴染み深い構造だと思います。
 
-There is a `src/` directory that acts as the home for the app. This includes the `index.html`, any assets, environment configuration, and any app-specific config files.
+`src/`というディレクトリがあり、これがアプリのホームディレクトリとして機能します。ここには、`index.html`ファイルや、各種アセット、環境設定、そしてアプリ固有の設定ファイルが含まれています。
 
-While migrating an app to take advantage of this new layout, it is suggested that a new project "base" is made with the CLI. Then, with the new project layout, migrate the features of the app piece by piece. Pages/components/etc. should be moved into the `src/app/` folder.
+この新しいレイアウトを利用するためにアプリを移行する際には、CLI を使って新しいプロジェクトを作成することが推奨されます。その後、新しいプロジェクトのレイアウトに合わせて、アプリの各機能を一つずつ移行します。ページやコンポーネントなどは、`src/app/`フォルダーに移動させる必要があります。
 
-Ensure your Ionic configuration file has the appropriate `type`. The project type for v3 is `ionic-angular`. The project type for v4 is `angular`. If this value is incorrect, the CLI may invoke the incorrect build scripts.
+Ionic の設定ファイルに、適切な`type`が設定されていることを確認してください。v3 の場合、プロジェクトのタイプは`ionic-angular`です。v4 の場合は`angular`です。この値が正しくない場合、CLI は間違ったビルドスクリプトを実行してしまう可能性があります。
 
-See the following `ionic.config.json` as an example:
+以下の`ionic.config.json`を例としてご覧ください。
 
 ```json
 {
@@ -147,15 +147,15 @@ V3 から V4 の間で、RxJS はバージョン 6 に更新されました。�
 
 ### Lifecycle Events {/* #lifecycle-events */}
 
-With V4, we're now able to utilize the typical events provided by [Angular](https://angular.io/guide/lifecycle-hooks). But for certain cases, you might want to have access to the events fired when a component has finished animating during its route change. In this case, the `ionViewWillEnter`, `ionViewDidEnter`, `ionViewWillLeave`, and `ionViewDidLeave` have been ported over from V3. Use these events to coordinate actions with Ionic's own animations system.
+V4 では、[Angular](https://angular.io/guide/lifecycle-hooks)が提供する典型的なイベントを利用できるようになりました。しかし、特定の場合には、コンポーネントがルートの変更中にアニメーションを終了したときに発生するイベントにもアクセスしたい場合があります。そのような場合には、`ionViewWillEnter`、`ionViewDidEnter`、`ionViewWillLeave`、`ionViewDidLeave`といったイベントが V3 から移植されています。これらのイベントを使って、Ionic 自身のアニメーションシステムと連携させることができます。
 
-Older events like `ionViewDidLoad`, `ionViewCanLeave`, and `ionViewCanEnter` have been removed, and the proper Angular alternatives should be used.
+`ionViewDidLoad`、`ionViewCanLeave`、`ionViewCanEnter`といった古いイベントは廃止されました。代わりに、Angular で適切なコードを使用するべきです。
 
-For more details, check out the [router-outlet docs](../api/router-outlet.mdx)
+詳細については、[router-outlet のドキュメント](../api/router-outlet.mdx)をご覧ください。
 
 ### Overlay Components {/* #overlay-components */}
 
-In prior versions of Ionic, overlay components such as Loading, Toast, or Alert were created synchronously. In Ionic v4, these components are all created asynchronously. As a result of this, the API is now promise-based.
+以前の Ionic では、Loading、Toast、Alert などのオーバーレイコンポーネントは同期的に生成されていました。Ionic v4 ではすべて非同期で生成されるため、API は Promise ベースになりました。
 
 ```tsx
 // v3
@@ -169,7 +169,7 @@ showAlert() {
 }
 ```
 
-In v4, promises are used:
+v4 では Promise を使用します。
 
 ```tsx
 showAlert() {
@@ -193,17 +193,17 @@ async showAlert() {
 
 ### Navigation {/* #navigation */}
 
-In V4, navigation received the most changes. Now, instead of using Ionic's own `NavController`, we integrate with the official Angular Router. This not only provides a consistent routing experience across apps, but is much more dependable. The Angular team has an [excellent guide](http://angular.io/guide/router) on their docs site that covers the Router in great detail.
+V4 では、ナビゲーションに関する変更が最も多く行われました。今では、Ionic 自身の`NavController`を使用するのではなく、公式の Angular Router を利用しています。これにより、アプリ間で一貫したルーティング体験が得られます。また、Angular チームのドキュメントサイトには、Router について詳しく説明した[優れたガイド](http://angular.io/guide/router)があります。
 
-To provide the platform-specific animations that users are used to, we have created `ion-router-outlet` for Angular Apps. This behaves in a similar manner to Angular's `router-outlet` but provides a stack-based navigation (tabs) and animations.
+ユーザーが慣れ親しんでいる、プラットフォームに特化したアニメーションを提供するために、`ion-router-outlet`を Angular アプリ用に作成しました。このコンポーネントは、Angular の`router-outlet`と同様の動作をしますが、スタックベースのナビゲーション機能やアニメーションも提供します。
 
-For a detailed explanation in navigation works in a V4 project, check out the [Angular navigation guide](../angular/navigation.mdx).
+V4 プロジェクトにおけるナビゲーションの仕組みについて、詳細な説明は[Angular ナビゲーションガイド](../angular/navigation.mdx)をご覧ください。
 
 ### Lazy Loading {/* #lazy-loading */}
 
-Since Navigation has changed, the mechanism for lazy loading has also changed in V4.
+ナビゲーションの仕組みが変わったため、V4 では、遅延読み込みの仕組みも変更されました。
 
-In v3, a typical lazy loading setup worked like this:
+v3 では、典型的な遅延ロードの設定は、以下のように行われていました。
 
 ```tsx
 // home.page.ts
@@ -221,7 +221,7 @@ export class HomePage {}
 export class HomePageModule {}
 ```
 
-However, in v4, lazy loading is done via the `loadChildren` method of the Angular router:
+しかし、v4 では、遅延読み込みは Angular のルーターの`loadChildren`メソッドを通じて実行されます。
 
 ```tsx
 // home.module.ts
@@ -247,35 +247,35 @@ export class HomePageModule {}
 export class AppModule {}
 ```
 
-For a detailed explanation of lazy loading in V4 project, check out the [Angular navigation guide](../angular/navigation.mdx#lazy-loading-routes).
+V4 プロジェクトにおける遅延ロードの詳細な説明については、[Angular ナビゲーションガイド](../angular/navigation.mdx#lazy-loading-routes)をご覧ください。
 
 ### Markup Changes {/* #markup-changes */}
 
-Since v4 moved to Custom Elements, there's been a significant change to the markup for each component. These changes have all been made to follow the Custom Elements spec, and have been documented in a [dedicated file on GitHub](https://github.com/ionic-team/ionic/blob/master/angular/BREAKING.md#breaking-changes).
+v4 で Custom Elements に移行したため、各コンポーネントのマークアップが大きく変わりました。いずれも Custom Elements の仕様に合わせた変更で、詳細は [GitHub の専用ファイル](https://github.com/ionic-team/ionic/blob/master/angular/BREAKING.md#breaking-changes) に記載されています。
 
-To help with these markup changes, we've released a TSLint-based [Migration Tool](https://github.com/ionic-team/v4-migration-tslint), which detects issues and can even fix some of them automatically.
+これらのマークアップの変更を支援するために、TSLint を基盤とした[移行ツール](https://github.com/ionic-team/v4-migration-tslint)をリリースしました。このツールは、問題を検出することができ、場合によっては、その問題を自動的に解決することもできます。
 
-## Updating from Ionic 1 to 4 {/* #updating-from-ionic-1-to-4 */}
+## Ionic 1 から Ionic 4 へのアップデートについて {/* #updating-from-ionic-1-to-4 */}
 
-### Ionic 1 to Ionic 4: What’s Involved? {/* #ionic-1-to-ionic-4-whats-involved */}
+### Ionic 1 から Ionic 4 への変換には、どのような手順が必要でしょうか？ {/* #ionic-1-to-ionic-4-whats-involved */}
 
-Migrating from Ionic 1 to Ionic 4 involves moving from AngularJS (aka Angular 1) to Angular 7+. There are many architectural differences between these versions, so some of the app code will have to be rewritten. The amount of work involved depends on the complexity and size of your app.
+Ionic 1 から Ionic 4 への移行というのは、AngularJS（別名：Angular 1）から Angular 7+への移行ということです。これらのバージョン間には多くのアーキテクチャ的な違いがありますので、アプリのコードの一部を書き直す必要があります。どれだけの作業が必要になるかは、アプリの複雑さやサイズによって異なります。
 
-One upside is that for the most part, the Ionic UI components you know and love from V1 haven’t changed much.
+利点の 1 つは、V1 で使い慣れた Ionic UI コンポーネントの大半がほとんど変わっていないことです。
 
-Here are some considerations to review before beginning the upgrade:
+アップグレードを始める前に、確認しておくべき点があります。
 
-- **App complexity**: Naturally, the larger and more complex the app is, the longer it will take to migrate.
-- **Framework support**: In 2019, Ionic will release full support for React. You can also use Ionic Framework components [without a framework](../intro/cdn.mdx). Since these are not production-ready yet, we recommend sticking with Angular or waiting until the other framework support is available.
-- **Budget and team makeup**: The length of a migration project will vary based on the size of your team, the complexity of the app, and the amount of time allotted to make the transition.
+- **アプリの複雑さ**: アプリが大きく複雑になるほど、移行に時間がかかります。
+- **フレームワークのサポート**: Ionic は 2019 年に React の正式サポートをリリースする予定です。Ionic Framework のコンポーネントは[フレームワークなし](../intro/cdn.mdx) でも使用できます。これらはまだ本番向けではないため、Angular を引き続き使用するか、他のフレームワークのサポートを待つことを推奨します。
+- **予算とチーム構成**: 移行にかかる期間は、チームの規模、アプリの複雑さ、移行に割り当てられる時間によって異なります。
 
 ### Suggested Strategy {/* #suggested-strategy */}
 
-Once your development team has identified a good time frame for beginning the migration, Ionic recommends feature-freezing the Ionic 1 application and getting the code in order: Fix any major bugs, eliminate tech debt, and reorganize as you see fit. Then, identify which features to migrate over and which to abandon.
+開発チームが、移行を開始するのに適したタイミングを決めたら、Ionic では Ionic 1 アプリケーションを「フィーチャーフリーズ状態」にして、コードを整理することをお勧めします。重大なバグを修正し、技術的な問題を解決し、適切にコードを再構成してください。その後、どの機能を移行するか、どの機能を捨てるかを決定してください。
 
-Once the Ionic 1 app is stable, create a new Ionic 4 project. The majority of the dev team’s attention should be given to the new project; only bugs should be fixed in the Ionic 1 app to ensure that the transition happens as quickly and smoothly as possible.
+Ionic 1 アプリが安定したら、新しい Ionic 4 プロジェクトを作成します。開発チームのほとんどの人々の注意を新しいプロジェクトに向けてください。Ionic 1 アプリに修正すべきバグは、できるだけ少なくして、移行ができるだけスムーズに行われるようにしましょう。
 
-Once the team is comfortable that the Ionic 4 app has become stable and has fulfilled a core set of features, you can then shut down the Ionic 1 app.
+Ionic 4 アプリが安定して動作し、必要な機能をすべて果たしたと確認したら、その時点で Ionic 1 アプリを終了させることができます。
 
 ### Moving From AngularJS to Angular {/* #moving-from-angularjs-to-angular */}
 
@@ -287,4 +287,4 @@ Please reference official [Angular upgrade guide](https://angular.io/guide/upgra
 
 ### Need Assistance? {/* #need-assistance */}
 
-If your team would like assistance with the migration, please [reach out to us](https://ionicframework.com/enterprise-engine)! Ionic offers Advisory Services, which includes Ionic 4 training, architecture reviews, and migration assistance.
+移行の支援が必要な場合は[お問い合わせください](https://ionicframework.com/enterprise-engine)。Ionic の Advisory Services では、Ionic 4 のトレーニング、アーキテクチャのレビュー、移行支援を提供しています。

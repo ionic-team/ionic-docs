@@ -14,8 +14,8 @@ import TabItem from '@theme/TabItem';
 
 Ionic は、[Input](../api/input.mdx)、[Searchbar](../api/searchbar.mdx)、[Textarea](../api/textarea.mdx)などのコンポーネントに`setFocus` API を提供し、開発者が要素に手動でフォーカスを設定できるようにします。この API は`autofocus`属性の代わりに使用し、以下のタイミングで呼び出す必要があります：
 
-- ルーティングアプリケーションでページが入力されたときの`ionViewDidEnter`ライフサイクルイベント。
-- オーバーレイが表示されたときのオーバーレイの`didPresent`ライフサイクルイベント。
+- ルーティングアプリケーションでページが入力されたときの`ionViewDidEnter` lifecycle event。
+- オーバーレイが表示されたときのオーバーレイの`didPresent` lifecycle event。
 - アプリケーションが読み込まれたときのバニラ JavaScript アプリケーションの`appload`イベント。
 - ユーザーのジェスチャーやインタラクションの結果。
 
@@ -40,7 +40,7 @@ import Basic from '@site/static/usage/v9/input/set-focus/index.mdx';
 
 ### ルーティング {/* #routing */}
 
-開発者は、`ionViewDidEnter`ライフサイクルイベントを使用して、ページが入力されたときに要素にフォーカスを設定できます。
+開発者は、`ionViewDidEnter` lifecycle event を使用して、ページが入力されたときに要素にフォーカスを設定できます。
 
 ````mdx-code-block
 <Tabs
@@ -100,7 +100,7 @@ export default Home;
 </TabItem>
 <TabItem value="vue">
 
-```html
+```vue
 <template>
   <ion-page>
     <ion-input ref="input" label="setFocus" label-placement="floating"></ion-input>
@@ -108,17 +108,17 @@ export default Home;
 </template>
 
 <script setup lang="ts">
-  import { IonInput, IonPage, onIonViewDidEnter } from '@ionic/vue';
-  import { ref } from 'vue';
+import { IonInput, IonPage, onIonViewDidEnter } from '@ionic/vue';
+import { ref } from 'vue';
 
-  const input = ref();
-  onIonViewDidEnter(() => {
-    requestAnimationFrame(() => {
-      // requestAnimationFrame is currently required due to:
-      // https://github.com/ionic-team/ionic-framework/issues/24434
-      input.value.$el.setFocus();
-    });
+const input = ref();
+onIonViewDidEnter(() => {
+  requestAnimationFrame(() => {
+    // requestAnimationFrame is currently required due to:
+    // https://github.com/ionic-team/ionic-framework/issues/24434
+    input.value.$el.setFocus();
   });
+});
 </script>
 ```
 
@@ -128,7 +128,7 @@ export default Home;
 
 ### オーバーレイ {/* #overlays */}
 
-開発者は、`didPresent`ライフサイクルイベントを使用して、オーバーレイが表示されたときに要素にフォーカスを設定できます。
+開発者は、`didPresent` lifecycle event を使用して、オーバーレイが表示されたときに要素にフォーカスを設定できます。
 
 ````mdx-code-block
 <Tabs
@@ -215,7 +215,7 @@ export default Home;
 </TabItem>
 <TabItem value="vue">
 
-```html
+```vue
 <template>
   <ion-modal @didPresent="onDidPresent">
     <ion-input ref="input"></ion-input>
@@ -223,14 +223,14 @@ export default Home;
 </template>
 
 <script setup lang="ts">
-  import { IonInput, IonModal } from '@ionic/vue';
-  import { ref } from 'vue';
+import { IonInput, IonModal } from '@ionic/vue';
+import { ref } from 'vue';
 
-  const input = ref();
+const input = ref();
 
-  function onDidPresent() {
-    input.value.$el.setFocus();
-  }
+function onDidPresent() {
+  input.value.$el.setFocus();
+}
 </script>
 ```
 

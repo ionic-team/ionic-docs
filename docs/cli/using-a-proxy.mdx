@@ -1,18 +1,18 @@
 ---
-description: 'Configure the Ionic CLI to work behind a proxy, using the CLI config file or an environment variable.'
+description: 'CLI の設定ファイルまたは環境変数を使って、プロキシ経由で Ionic CLI を利用する方法を説明します。'
 ---
 
 # プロキシを利用する
 
-Proxy support is built-in to the Ionic CLI. Proxy settings can be configured via the config file or an environment variable.
+Ionic CLI には、プロキシ機能が内蔵されています。プロキシの設定は、設定ファイルや環境変数を通じて行うことができます。
 
-To configure proxy settings via the config file, run the following with the URL of the proxy server:
+設定ファイルを通じてプロキシ設定を設定するには、プロキシサーバーの URL を指定して、以下のコマンドを実行してください。
 
 ```shell
 ionic config set -g proxy http://proxy.example.com:8888
 ```
 
-To configure proxy settings via an environment variable, use one of the following:
+環境変数を通じてプロキシの設定を変更する場合は、以下のいずれかを使用してください。
 
 ```shell
 $ export HTTP_PROXY="http://proxy.example.com:8888" # also used by npm
@@ -22,7 +22,7 @@ $ export IONIC_HTTP_PROXY="http://proxy.example.com:8888"
 
 ### 他の CLI {/* #other-clis */}
 
-Each CLI that you use must be configured separately to proxy network requests.
+使用する各 CLI は、ネットワークリクエストをプロキシするように、個別に設定する必要があります。
 
 #### npm {/* #npm */}
 
@@ -38,7 +38,7 @@ git config --global http.proxy http://proxy.example.com:8888
 
 ### SSL の設定 {/* #ssl-configuration */}
 
-The Ionic CLI can be configured to use various SSL settings for HTTP requests.
+Ionic CLI では、HTTP リクエストに使用する SSL 設定を様々に設定することができます。
 
 ```shell
 $ ionic config set -g ssl.cafile /path/to/cafile # file path to your CA root certificate
@@ -46,4 +46,4 @@ $ ionic config set -g ssl.certfile /path/to/certfile # file path to a client cer
 $ ionic config set -g ssl.keyfile /path/to/keyfile # file path to a client key file
 ```
 
-The `cafile`, `certfile`, and `keyfile` entries can be manually edited as arrays of strings in `~/.ionic/config.json` to include multiple files.
+`cafile`、`certfile`、`keyfile`といったエントリは、`~/.ionic/config.json`ファイル内で文字列の配列として手動で編集することができます。これにより、複数のファイルを指定することができます。

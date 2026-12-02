@@ -1,5 +1,5 @@
 ---
-title: UIコンポーネント
+title: 'UIコンポーネント'
 description: 'Ionic Framework には、アプリのユーザーインターフェイスをすばやく簡単に構築できる、カード、リスト、タブなどの高レベルな UI コンポーネントが標準で用意されています。'
 hide_table_of_contents: true
 ---
@@ -16,7 +16,7 @@ import DocsCards from '@components/global/DocsCards';
   `}</style>
 </head>
 
-Ionic アプリは、コンポーネントと呼ばれる高レベルのビルディングブロックで構成されており、アプリの UI を迅速に構築できます。Ionic には、カード、リスト、タブなど、多数のコンポーネントが標準装備されています。基本を理解したら、各コンポーネントとサブコンポーネントの完全なリストについては[API Index](api.mdx)を参照してください。
+Ionic アプリは、コンポーネントと呼ばれる高レベルのビルディングブロックで構成されており、アプリの UI を迅速に構築できます。Ionic には、カード、リスト、タブなど、多数のコンポーネントが標準装備されています。基本を理解したら、各コンポーネントとサブコンポーネントの完全なリストについては[API Index](./api.mdx)を参照してください。
 
 <DocsCards>
 <DocsCard header="Accordion" href="/api/accordion" img="/icons/feature-component-accordion-icon.png">
@@ -48,7 +48,7 @@ Ionic アプリは、コンポーネントと呼ばれる高レベルのビル�
 </DocsCard>
 
 <DocsCard header="Checkbox" href="/api/checkbox" icon="/icons/component-checkbox-icon.png">
-  <p>Checkboxを使用して、択一の決定をする必要があることをユーザーに知らせることができます。</p>
+  <p>Checkbox は、二択の判断が必要であることをユーザーに示すのに使えます。</p>
 </DocsCard>
 
 <DocsCard header="Chip" href="/api/chip" icon="/icons/component-chip-icon.png">
@@ -62,9 +62,9 @@ Ionic アプリは、コンポーネントと呼ばれる高レベルのビル�
 <DocsCard header="Date & Time Pickers" href="/api/datetime" img="/icons/feature-component-datetime-icon.png">
   <p>Date & Timeピッカーは、ユーザーが日付と時刻を簡単に選択できるインターフェースを提供するために使用されます。</p>
 </DocsCard>
-{/* prettier-ignore */}
+
 <DocsCard header="Floating Action Button" href="/api/fab" icon="/icons/component-fab-icon.png">
-  <p>フローティングアクションボタン（FAB）は、画面上で主要な、または最も一般的なアクションを実行する円形のボタンです。</p>
+  <p>FAB は、画面の主要な操作を実行する円形のボタンです。</p>
 </DocsCard>
 
 <DocsCard header="Grid" href="/api/grid" icon="/icons/component-grid-icon.png">
@@ -84,8 +84,8 @@ Ionic アプリは、コンポーネントと呼ばれる高レベルのビル�
 </DocsCard>
 
 <DocsCard header="Item" href="/api/item" img="/icons/feature-component-item-icon.png">
-  アイテムは、テキスト、アイコン、アバター、画像、入力、およびその他のネイティブまたはカスタム要素を含むことができる要素です。
-  アイテムはスワイプ、削除、並べ替え、編集などが可能です。
+  アイテムは、テキスト、アイコン、アバター、画像、入力、およびその他のネイティブまたは Custom Element
+  を含むことができる要素です。 アイテムはスワイプ、削除、並べ替え、編集などが可能です。
 </DocsCard>
 
 <DocsCard header="List" href="/api/list" icon="/icons/component-lists-icon.png">
@@ -96,13 +96,13 @@ Ionic アプリは、コンポーネントと呼ばれる高レベルのビル�
   アバター、アイコン、画像、サムネイルを含むメディアコンポーネントのコレクションで、視覚
   コンテンツを強化するように設計されています。
 </DocsCard>
-{/* prettier-ignore */}
+
 <DocsCard header="Menu" href="/api/menu" icon="/icons/component-menu-icon.png">
-  <p>Menuは一般的なナビゲーションパターンです。それらは常時画面上に表示することも、必要に応じて表示することもできます。</p>
+  <p>メニューは一般的なナビゲーション形式で、常時表示するほか、必要なときだけ開くこともできます。</p>
 </DocsCard>
-{/* prettier-ignore */}
+
 <DocsCard header="Modal" href="/api/modal" icon="/icons/component-modal-icon.png">
-  <p>Modalはは、一時的なUIを表示するために画面内および画面外にスライドするため、ログインページまたはサインアップページによく使用されます。</p>
+  <p>モーダルはスライドして画面に出入りする一時的な UI で、ログインや新規登録のページによく使われます。</p>
 </DocsCard>
 
 <DocsCard header="Navigation" href="/api/nav" icon="/icons/component-navigation-icon.png">
@@ -126,7 +126,7 @@ Ionic アプリは、コンポーネントと呼ばれる高レベルのビル�
 </DocsCard>
 
 <DocsCard header="Refresher" href="/api/refresher" img="/icons/feature-component-refresher-icon.png">
-  <p>Refresherは、コンテンツコンポーネントにプルツーリフレッシュ機能を提供します。</p>
+  <p>Refresher は Content に pull-to-refresh 機能を追加します。</p>
 </DocsCard>
 
 <DocsCard header="Reorder" href="/api/reorder" icon="/icons/component-reorder-icon.png">
@@ -142,15 +142,15 @@ Ionic アプリは、コンポーネントと呼ばれる高レベルのビル�
 </DocsCard>
 
 <DocsCard header="Segment" href="/api/segment" icon="/icons/component-segment-icon.png">
-  <p>Segmentsは、フィルターまたはViewの切り替えとして使用できる一連の専用ボタンを提供します。</p>
+  <p>Segment は一度に 1 つだけ選択できるボタンを並べ、フィルターやビューの切り替えに使えます。</p>
 </DocsCard>
 
 <DocsCard header="Select" href="/api/select" icon="/icons/component-select-icon.png">
-  <p>SelectはネイティブのHTML選択に似ていますが、Sortと選択が少し改善されています。</p>
+  <p>Select は HTML 標準の select 要素に似ていますが、並べ替えと選択の機能が改良されています。</p>
 </DocsCard>
-{/* prettier-ignore */}
+
 <DocsCard header="Tabs" href="/api/tabs" img="/icons/feature-component-tabs-icon.png">
-  <p>Tabsを使用すると、タブ付きナビゲーション、つまり現代のアプリケーションの標準的なナビゲーションパターンが有効になります。</p>
+  <p>タブは、アプリで一般的なタブナビゲーションを提供します。</p>
 </DocsCard>
 
 <DocsCard header="Toast" href="/api/toast" icon="/icons/component-toast-icon.png">
@@ -158,7 +158,7 @@ Ionic アプリは、コンポーネントと呼ばれる高レベルのビル�
 </DocsCard>
 
 <DocsCard header="Toggle" href="/api/toggle" icon="/icons/component-toggle-icon.png">
-  <p>Togglesは択一のInputでありオプションやスイッチによく使われます。</p>
+  <p>Toggle は 2 つの状態を切り替える入力要素で、設定項目やスイッチによく使われます。</p>
 </DocsCard>
 
 <DocsCard header="Toolbar" href="/api/toolbar" icon="/icons/component-toolbar-icon.png">
@@ -166,6 +166,6 @@ Ionic アプリは、コンポーネントと呼ばれる高レベルのビル�
 </DocsCard>
 
 <DocsCard header="Typography" href="/api/text" icon="/icons/component-typography-icon.png">
-  <p>Typographyは、アプリケーション内のテキストのスタイルを設定したり、色を変更したりするために使用されます。</p>
+  <p>Text はアプリ内のテキストにスタイルを適用したり、色を変えたりするために使います。</p>
 </DocsCard>
 </DocsCards>

@@ -1,6 +1,6 @@
 ---
 title: Debugging
-description: "Ionic Framework's ultimate guide to debugging apps in iOS Safari and Android Chrome. Read our debugging guide to get started with your Ionic apps today."
+description: 'iOS の Safari と Android の Chrome で Ionic アプリをデバッグする方法を説明します。'
 ---
 
 <head>
@@ -22,33 +22,33 @@ Live Reload は、デバイス上のネイティブ機能（プラグインな�
 
 ## iOS and Safari {/* #ios-and-safari */}
 
-Safari can be used to debug an Ionic app on a connected iOS device or iOS simulator.
+Safari を使えば、接続されている iOS デバイスや iOS シミュレータ上で、Ionic アプリのデバッグを行うことができます。
 
-First, on the iOS device, enable **Web Inspector** from Settings > Safari > Advanced.
+まず iOS デバイスで Settings > Safari > Advanced を開き、**Web Inspector** を有効にします。
 
-Next, open Safari on a Mac then enable **Show Develop menu in menu bar** under Safari > Preferences > Advanced.
+次に、Mac で Safari を開き、Safari > Preferences > Advanced の **Show Develop menu in menu bar** を有効にします。
 
-Run the iOS simulator or connect your iOS device to your Mac, then run the Ionic app that you want to debug.
+iOS シミュレータを実行するか、iOS デバイスを Mac に接続してください。その後、デバッグしたい Ionic アプリを実行します。
 
 Safari 内で、ツールバーから**Develop**を選択します。ドロップダウンメニューにはデバイスとアプリの名前が表示されます。アプリ名にカーソルを合わせ、**localhost**をクリックします。これにより、Safari 開発者ツールを使用して、デバイス上で実行されている Ionic アプリを検査およびデバッグするための新しいウィンドウが開きます。
 
 ## Android and Chrome {/* #android-and-chrome */}
 
-Use Google Chrome's DevTools to debug an app when it is running in the browser using the `ionic serve` command, deployed to an emulator, or on a physical device.
+Google Chrome の DevTools を使って、ブラウザ内で`ionic serve`コマンドを使ってアプリを実行している際のデバッグを行います。また、エミュレータ上でデプロイされている場合や、実際のデバイス上でアプリを実行している場合も同様です。
 
-To inspect a physical device, first you need to have developer mode enabled. Connect your Android device to the computer then go to `Settings > About` scroll to `Build Number` and tap that 7 times. This will activate a new option in the **Settings** menu called **Developer Options**.
+実機を調べるには、まず開発者モードを有効にします。Android デバイスをコンピューターに接続し、`Settings > About` を開いて `Build Number` までスクロールし、そこを 7 回タップします。**Settings** メニューに **Developer Options** が表示されます。
 
-Next, go to `Settings > Developer Options` and ensure that the developer options switch is toggled on. Scroll down to **USB Debugging** and ensure that it is also enabled. Developer Options & USB Debugging are enabled by default in the Android emulator.
+次に `Settings > Developer Options` を開き、Developer Options がオンになっていることを確認します。**USB Debugging** までスクロールし、こちらも有効にしてください。Android エミュレーターでは、Developer Options と USB Debugging はデフォルトで有効です。
 
-Open the Chrome browser and navigate to the URL `chrome://inspect/#devices`. Your connected Android device should show up in the list of Remote Targets.
+Chrome を開き、`chrome://inspect/#devices` にアクセスします。接続した Android デバイスが Remote Targets の一覧に表示されます。
 
-On your device, open the Ionic app that you would like to debug using Chrome.
+お使いのデバイス上で、Chrome を使ってデバッグしたい Ionic アプリを開いてください。
 
-With your app running on the device, head back to Chrome and click on **inspect** under your device in the list of remote targets. This will open the Chrome Developer Tools in a new window. You will then be able to use all of the Chrome DevTools to debug the application as it runs on your device.
+実機でアプリを起動した状態で Chrome に戻り、Remote Targets 一覧でデバイスの下にある **inspect** をクリックします。Chrome DevTools が別のウィンドウで開き、実機で動作しているアプリをすべての開発者ツールでデバッグできます。
 
 :::note
 
-The app preview may not automatically appear when you open Chrome Developer Tools due to a minor bug. To make it appear, click on the **Elements** tab then click on any DOM element then toggle off and on any CSS rule and the app preview window will appear.
+Chrome Developer Tools を開くと、アプリのプレビューが自動的に表示されないことがあります。この問題を解決するには、**Elements**タブをクリックし、任意の DOM 要素を選択した後、CSS ルールをオンまたはオフに変更してください。そうすると、アプリのプレビューウィンドウが表示されるようになります。
 
 :::
 
@@ -56,13 +56,13 @@ The app preview may not automatically appear when you open Chrome Developer Tool
 
 [Visual Studio Code](https://code.visualstudio.com/) can also be used to debug an Ionic app running in the Chrome web browser.
 
-To do this, run your app in the browser using `ionic serve`. Take note of the port that your app is running on. Next, open your Ionic project using Visual Studio Code.
+これを行うには、`ionic serve`を使ってブラウザでアプリを実行します。アプリがどのポートで実行されているかを確認してください。その後、Visual Studio Code を使って Ionic プロジェクトを開きます。
 
-In the far-left vertical menu within VS Code, click on the `run` icon. If you are configuring this for the first time in your project, click on the option to create a `launch.json` file. Select **Chrome** from the environment options dropdown. This will automatically generate a `launch.json` file with configurations for launching Chrome against localhost.
+VS Code の一番左側の垂直メニューで、`run`アイコンをクリックしてください。もし、この設定をプロジェクトで初めて行う場合は、`launch.json`ファイルを作成するオプションを選択してください。環境設定のドロップダウンから**Chrome**を選択してください。そうすると、localhost で Chrome を起動するための設定が含まれた`launch.json`ファイルが自動的に生成されます。
 
-Make sure that the port used in the url property of your `launch.json` file matches the port that you observed earlier when you ran `ionic serve`. Using an incorrect port number will not work.
+`launch.json` ファイルの url プロパティで指定したポートが、先ほど `ionic serve` を実行したときのポートと一致することを確認してください。ポート番号が異なると接続できません。
 
-In the debug target dropdown menu, select **Launch against Chrome**, then click run. This will open a new instance of the Chrome browser and VS code will attach to it. You can set breakpoints and use the other debugging tools within VS Code while your app is running in Chrome.
+デバッグ対象のドロップダウンで **Launch against Chrome** を選択し、実行をクリックします。新しい Chrome が起動し、VS Code が接続します。アプリを Chrome で実行しながら、VS Code で breakpoint を設定したり、他のデバッグツールを使ったりできます。
 
 ## Debugging with Visual Studio Code in Android {/* #debugging-with-visual-studio-code-in-android */}
 
@@ -70,9 +70,9 @@ In the debug target dropdown menu, select **Launch against Chrome**, then click 
 
 [The plugin](https://marketplace.visualstudio.com/items?itemName=mpotthoff.vscode-android-webview-debug) creates a bridge between the device and the Visual Studio Code developer tools and permits debugging right from the editor.
 
-In order to use this plugin to debug your Ionic apps, first install it then start your app in the Android emulator or connect your Android device and run the app. You may need to enable USB debugging on your Android device.
+このプラグインで Ionic アプリをデバッグするには、まずプラグインをインストールし、Android エミュレーターまたは接続した Android デバイスでアプリを起動します。実機では USB デバッグを有効にする必要がある場合があります。
 
-In the root of your Ionic project, create a folder called `.vscode` and inside that folder create a file called `launch.json`. Inside `launch.json`, enter the following code to configure the plugin to debug Ionic apps:
+Ionic プロジェクトのルートディレクトリに`.vscode`というフォルダを作成してください。そのフォルダ内に`launch.json`というファイルを作成してください。`launch.json`内には、Ionic アプリケーションをデバッグするための設定を記述します。
 
 ```json
 {
@@ -92,10 +92,10 @@ In the root of your Ionic project, create a folder called `.vscode` and inside t
 }
 ```
 
-Next, launch the debugging process, selecting your device and Ionic app. VS Code will attach to both the Android device and Ionic app and you can now debug your app, which includes setting breakpoints.
+次に、デバッグプロセスを開始します。デバイスと Ionic アプリを選択してください。そうすると、VS Code が Android デバイスと Ionic アプリの両方に接続されます。これで、breakpoint を設定しながらアプリをデバッグすることができます。
 
 :::note
 
-ブレークポイントを設定できず、**「生成されたコードが見つからないためブレークポイントは無視されました（ソースマップの問題？）」**というエラーが表示される場合、それはトランスパイルされた JavaScript ファイルへのパスが正しくないことを意味します。デバッグコンソールで`.scripts`コマンドを使用して読み込まれたスクリプトを一覧表示してください。`launch.json`構成ファイルの`sourceMapPathOverrides`キーで異なる値を試して、スクリプトのパスが正しいことを確認してください。
+breakpoint を設定できず、**"Breakpoint ignored because generated code not found (source map problem?)"** と表示される場合は、変換後の JavaScript ファイルへのパスが正しくありません。Debug Console で `.scripts` を実行して、読み込まれたスクリプトを一覧表示します。`launch.json` の `sourceMapPathOverrides` の値を変えながら、パスが正しく解決されることを確認してください。
 
 :::

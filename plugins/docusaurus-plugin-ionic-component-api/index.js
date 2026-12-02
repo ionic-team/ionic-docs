@@ -28,25 +28,20 @@ module.exports = function (context, options) {
        * Generates the markdown files for all components in a given version.
        * @param {*} version The version, e.g.: v6
        * @param {*} npmTag The npm tag, e.g.: 6 or next
-       * @param {*} lang The language, e.g.: en or ja
        * @param {*} isCurrentVersion Whether or not this is the current version of the docs
        */
-      const generateMarkdownForVersion = async (version, npmTag, lang, isCurrentVersion) => {
+      const generateMarkdownForVersion = async (version, npmTag, isCurrentVersion) => {
         let COMPONENT_LINK_REGEXP;
-        const components = await (async () => {
-          const data = isCurrentVersion
-            ? require(process.cwd() + `/scripts/data/translated-api.json`)
-            : await (await fetch(`https://unpkg.com/@ionic/docs@${npmTag}/core.json`)).json();
-          // The API data's links carry the `/docs` baseUrl, which doubles once this
-          // content is built as a locale of the main site. Drop it and let Docusaurus
-          // add the right one.
-          return JSON.parse(dropBaseUrl(JSON.stringify(data))).components;
-        })();
-        // const response =
-        //   isCurrentVersion && lang === 'ja'
-        //     ? await fetch(`https://raw.githubusercontent.com/ionic-jp/ionic-docs/main/scripts/data/translated-api.json`)
-        //     : await fetch(`https://unpkg.com/@ionic/docs@${npmTag}/core.json`);
-        // const { components } = JSON.parse(dropBaseUrl(await response.text()));
+        const response = await fetch(`https://unpkg.com/@ionic/docs@${npmTag}/core.json`);
+        const translations = isCurrentVersion ? require('../../scripts/data/translated-cache-api.json') : {};
+        const { components } = JSON.parse(await response.text(), (key, value) => {
+          if (typeof value !== 'string') return value;
+          if (key === 'docs') {
+            const source = value.replaceAll('\n', ' ');
+            if (Object.hasOwn(translations, source)) return dropBaseUrl(translations[source]);
+          }
+          return dropBaseUrl(value);
+        });
 
         const names = components.map((component) => component.tag.slice(4));
         // matches all relative markdown links to a component, e.g. (../button)
@@ -73,7 +68,7 @@ module.exports = function (context, options) {
       for (const version of options.versions) {
         const npmTag = version.slice(1);
 
-        await generateMarkdownForVersion(version, npmTag, context.i18n.currentLocale, false);
+        await generateMarkdownForVersion(version, npmTag, false);
       }
 
       let npmTag = 'latest';
@@ -83,12 +78,7 @@ module.exports = function (context, options) {
         npmTag = currentVersion.path.slice(1);
       }
       // Latest version
-      await generateMarkdownForVersion(
-        currentVersion.path || currentVersion.label,
-        npmTag,
-        context.i18n.currentLocale,
-        true
-      );
+      await generateMarkdownForVersion(currentVersion.path || currentVersion.label, npmTag, true);
 
       return data;
     },

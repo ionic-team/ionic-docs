@@ -1,6 +1,6 @@
 ---
-title: プレビュー
-description: 'Previewing provides many different options to test native functionality based on needs. Use this feature to easily run your Ionic app locally in a web browser.'
+title: 'プレビュー'
+description: '用途に合わせてネイティブ機能をテストするプレビュー方法と、Web ブラウザーで Ionic アプリをローカル実行する方法を紹介します。'
 ---
 
 <head>
@@ -10,8 +10,8 @@ description: 'Previewing provides many different options to test native function
 ネイティブ機能のテストには、ターゲットとするプラットフォームやニーズに応じて、さまざまなオプションがあります。
 
 - Web ブラウザでローカルに実行する (ネイティブ機能については [Platform Detection](../core-concepts/cross-platform.mdx) を使用します)
-- [iOS へのデプロイ](ios.mdx)
-- [Android へのデプロイ](android.mdx)
+- [iOS へのデプロイ](./ios.mdx)
+- [Android へのデプロイ](./android.mdx)
 
 ## ウェブブラウザでローカルに実行する {/* #run-locally-in-a-web-browser */}
 
@@ -37,14 +37,13 @@ $ ionic serve
 
 :::note
 
-If the external link isn't listed on the terminal, then run `ionic serve --external` to generate it.
+もし、外部リンクがターミナル上に表示されていない場合は、`ionic serve --external`を実行して、そのリンクを生成してください。
 
 :::
 
-ネイティブ機能を実装する際は、[Platform Detection](../core-concepts/cross-platform.mdx)を使用してください。
-実際のデバイスでテストする準備ができたら、[iOS](ios.mdx)および[Android](android.mdx)に関するガイドを参照してください。
+ネイティブ機能を実装する際は、[Platform Detection](../core-concepts/cross-platform.mdx)を使用してください。 実際のデバイスでテストする準備ができたら、[iOS](./ios.mdx)および[Android](./android.mdx)に関するガイドを参照してください。
 
-## モバイルビューポートのシミュレーション {/* #simulating-a-mobile-viewport */}
+## モバイル viewport のシミュレーション {/* #simulating-a-mobile-viewport */}
 
 各主要ブラウザベンダーは、モバイルエミュレーションのための開発者向けツールを提供しています。これらのツールは、エミュレートするデバイスの種類を変更する機能を備えています。
 
@@ -62,7 +61,7 @@ If the external link isn't listed on the terminal, then run `ionic serve --exter
 
 :::note
 
-前提条件：Safari の詳細オプションで「メニューバーに開発メニューを表示する」オプションが有効になっている必要があります。
+Safari の Advanced 設定で「Show Develop menu in menu bar」を有効にしておきます。
 
 :::
 
@@ -76,7 +75,7 @@ If the external link isn't listed on the terminal, then run `ionic serve --exter
 
 ### Firefox {/* #firefox */}
 
-アプリケーションを、サービスを受けるローカルまたはリモートのアドレスで開いてください。例えば、`http://localhost:4200`です。次に、Windows/Linux では Ctrl+Shift+M`、MacではCmd+Opt+M`を押して、Firefox の開発者ツールを開きます。
+ローカルまたはリモートの配信先（たとえば `http://localhost:4200`）でアプリを開きます。次に、Windows/Linux では `Ctrl+Shift+M`、Mac では `Cmd+Opt+M` を押して Firefox の開発者ツールを開きます。
 
 <img src="/docs/img/developing/previewing/firefox-responsive-design-mode.png" alt="Firefox Responsive Design Mode" />
 

@@ -1,6 +1,6 @@
 ---
-title: Vueナビゲーション
-description: 'This Vue Navigation guide covers how routing works in Vue apps. Learn how to create multi-page apps with rich page transitions using Ionic and Vue Router.'
+title: 'Vueナビゲーション'
+description: 'Ionic Vue アプリでのルーティングと、Ionic と Vue Router で画面遷移を備えた複数ページのアプリを作る方法を説明します。'
 sidebar_label: ナビゲーション/ルーティング
 ---
 
@@ -95,7 +95,7 @@ const routes: RouteRecordRaw[] = [
 
 `home` route で開始し、`detail` route に移動するボタンを追加するとします。`detail` route に移動するには、次の HTML を使用します:
 
-```html
+```vue
 <ion-button router-link="/detail">Go to detail</ion-button>
 ```
 
@@ -122,23 +122,23 @@ const router = useRouter();
 
 ### Navigating using `router-link` {/* #navigating-using-router-link */}
 
-The `router-link` attribute can be set on any Ionic Vue component, and the router will navigate to the route specified when the component is clicked. The `router-link` attribute accepts string values as well as named routes, just like `router.push` from Vue Router. For additional control, the `router-direction` and `router-animation` attributes can be set as well.
+`router-link`属性は、どの Ionic Vue コンポーネントにも設定できます。そして、コンポーネントをクリックすると、指定されたルートに移動します。`router-link`属性では、文字列値や名前付きルートを使用できます。これは、Vue Router の`router.push`と同じです。さらに、より細かい制御を行うために、`router-direction`や`router-animation`といった属性も設定できます。
 
-The `router-direction` attribute accepts values of `"forward"`, `"back"`, or `"root"` and is used to control the direction of the page transition.
+`router-direction`属性は、`"forward"`、`"back"`、または`"root"`の値を取り得ます。この属性は、ページの移動方向を制御するために使用されます。
 
 `router-animation` 属性は `AnimationBuilder` 関数を受け入れ、提供されたコンポーネントをクリックしたときのみ使用されるカスタムページ遷移を提供するために使用されます。`AnimationBuilder` 型は Ionic Animation インスタンスを返す関数です。Ionic Vue でのアニメーションの使用方法については、[Animations ドキュメント](../utilities/animations.mdx)を参照してください。
 
-```html
+```vue
 <ion-button router-link="/page2" router-direction="back" :router-animation="myAnimation">Click Me</ion-button>
 ```
 
 ### Navigating using `useIonRouter` {/* #navigating-using-useionrouter */}
 
-One downside of using `router-link` is that you cannot run custom code prior to navigating. This makes tasks such as firing off a network request prior to navigation difficult. You could use Vue Router directly, but then you lose the ability to control the page transition. This is where the `useIonRouter` utility is helpful.
+`router-link`を使用する際の欠点は、ナビゲーションを行う前にカスタムコードを実行することはできない点です。これにより、ナビゲーション前にネットワークリクエストを発行するといった作業が困難になります。Vue Router を直接使用することもできますが、その場合はページの遷移を制御する機能が失われます。このような場合に、`useIonRouter`というユーティリティが役立ちます。
 
-The `useIonRouter` utility is a function that provides methods for programmatic navigation while having full control over the page transitions. This makes it easy to run custom code before navigating.
+`useIonRouter`というユーティリティは、ページの遷移を完全に制御しながら、プログラムによるナビゲーションを行うためのメソッドを提供するものです。これにより、ナビゲーションを行う前に、カスタムコードを実行することが容易になります。
 
-This first example lets us push a new page onto the stack with a custom page transition:
+この最初の例では、カスタムのページ遷移を使って、新しいページをスタックに追加することができます。
 
 ```js
 import { useIonRouter } from '@ionic/vue';
@@ -148,7 +148,7 @@ const ionRouter = useIonRouter();
 ionRouter.push('/page2', customAnimation);
 ```
 
-`useIonRouter` provides convenience `push`, `replace`, `back`, and `forward` methods to make it easy to use common navigation actions. It also provides a `navigate` method which can be used in more complex navigation scenarios:
+`useIonRouter`は、`push`、`replace`、`back`、`forward`といった便利なメソッドを提供しており、一般的なナビゲーション操作を簡単に実行できます。また、`navigate`メソッドも用意されており、より複雑なナビゲーションシナリオで使用できます。
 
 ```js
 import { useIonRouter } from '@ionic/vue';
@@ -158,11 +158,11 @@ const ionRouter = useIonRouter();
 ionRouter.navigate('/page2', 'forward', 'replace', customAnimation);
 ```
 
-The example above has the app navigate to `/page2` with a custom animation that uses the forward direction. In addition, the `replace` value ensures that the app replaces the current history entry when navigating.
+上の例では、アプリが `/page2` に移動する際に、フォワード方向を使用したカスタムアニメーションが適用されます。また、`replace`値によって、アプリが現在の履歴情報を置き換えることが保証されます。
 
 :::note
 
-`useIonRouter` uses the Vue `inject()` function and should only be used inside of your `setup()` function.
+`useIonRouter`は、Vue の`inject()`関数を利用しています。したがって、この関数は`setup()`関数内でのみ使用する必要があります。
 
 :::
 
@@ -172,11 +172,11 @@ The example above has the app navigate to `/page2` with a custom animation that 
 
 Vue Router には[router.go](https://router.vuejs.org/api/#go) メソッドがあり、開発者はアプリケーションの履歴を前後に移動できます。例を見てみましょう。
 
-Say you have the following application history:
+次のようなアプリケーションの履歴があるとします：
 
 `/pageA` --> `/pageB` --> `/pageC`
 
-If you were to call `router.go(-2)` on `/pageC`, you would be brought back to `/pageA`. If you then called `router.go(2)`, you would be brought to `/pageC`.
+もし、`/pageC`で`router.go(-2)`を呼び出した場合、再び`/pageA`に戻ります。その後、`router.go(2)`を呼び出すと、`/pageC`に移動します。
 
 `router.go()` の重要な特徴は、アプリケーションの履歴が線形であることを前提としている点です。これは非線形ルーティングを使用するアプリケーションでは `router.go()` を使用すべきでないことを意味します。詳細は [線形ルーティングと非線形ルーティング](#linear-routing-versus-non-linear-routing)を参照してください。
 
@@ -203,15 +203,15 @@ const routes: RouteRecordRaw[] = [
 ];
 ```
 
-Here, we have the same setup as before only this time `DetailPage` has been replaced with an import call. This will result in the `DetailPage` component no longer being part of the chunk that is requested on application load.
+ここでは、以前と同じ設定ですが、今回は`DetailPage`をインポートコールに置き換えました。その結果、`DetailPage`コンポーネントは、アプリケーションが読み込まれる際に必要とされるチャンクの一部ではなくなります。
 
 ## Linear Routing versus Non-Linear Routing {/* #linear-routing-versus-non-linear-routing */}
 
 ### Linear Routing {/* #linear-routing */}
 
-If you have built a web app that uses routing, you likely have used linear routing before. Linear routing means that you can move forward or backward through the application history by pushing and popping pages.
+ルーティングを使う Web アプリを作ったことがあれば、線形ルーティングを使ったことがあるでしょう。線形ルーティングでは、ページを履歴に push したり履歴から pop したりして、アプリ内を前後に移動します。
 
-The following is an example of linear routing in a mobile app:
+以下は、モバイルアプリにおける線形ルーティングの例です。
 
 <video
   style={{
@@ -223,21 +223,21 @@ The following is an example of linear routing in a mobile app:
   controls
 ></video>
 
-The application history in this example has the following path:
+この例におけるアプリケーションの履歴は、以下のパスになっています。
 
 `Accessibility` --> `VoiceOver` --> `Speech`
 
-When we press the back button, we follow that same routing path except in reverse. Linear routing is helpful in that it allows for simple and predictable routing behaviors. It also means we can use Vue Router APIs such as [router.go()](#navigating-using-routergo).
+戻るボタンを押すと、同じ経路を逆順にたどります。線形ルーティングはシンプルで、移動先を予測しやすい方式です。[router.go()](#navigating-using-routergo) などの Vue Router API も使用できます。
 
-The downside of linear routing is that it does not allow for complex user experiences such as tab views. This is where non-linear routing comes into play.
+線形ルーティングの欠点は、タブビューなどの複雑なユーザー体験を実現できないことです。そこで、非線形ルーティングが役立ちます。
 
 ### Non-Linear Routing {/* #non-linear-routing */}
 
-Non-linear routing is a concept that may be new to many web developers learning to build mobile apps with Ionic.
+非線形ルーティングとは、Ionic を使ってモバイルアプリを開発することを学んでいる多くのウェブ開発者にとって、新しい概念かもしれません。
 
-Non-linear routing means that the view that the user should go back to is not necessarily the previous view that was displayed on the screen.
+非線形ルーティングとは、ユーザーが戻るべき表示内容が、必ずしも画面に表示されていた前の表示内容とは限らないということを意味します。
 
-The following is an example of non-linear routing:
+以下は、非線形ルーティングの例です。
 
 <video
   style={{
@@ -249,29 +249,29 @@ The following is an example of non-linear routing:
   controls
 ></video>
 
-In the example above, we start on the `Originals` tab. Tapping a card brings us to the `Ted Lasso` view within the `Originals` tab.
+上の例では、まず「`Originals`」タブから始めます。カードをタップすると、「`Originals`」タブ内の「`Ted Lasso`」の画面に移動します。
 
-From here, we switch to the `Search` tab. Then, we tap the `Originals` tab again and are brought back to the `Ted Lasso` view. At this point, we have started using non-linear routing.
+ここからは、「`Search`」タブに移ります。その後、再び「`Originals`」タブをタップすると、再び「`Ted Lasso`」のビューに戻ります。この時点で、私たちは非線形のルーティングを使用し始めています。
 
-Why is this non-linear routing? The previous view we were on was the `Search` view. However, pressing the back button on the `Ted Lasso` view should bring us back to the root `Originals` view. This happens because each tab in a mobile app is treated as its own stack. The [Working with Tabs](#working-with-tabs) sections goes over this in more detail.
+なぜこれが非線形ルーティングなのでしょうか。直前に表示していたのは `Search` ビューです。それでも `Ted Lasso` ビューの戻るボタンを押すと、そのタブのルートである `Originals` ビューに戻ります。モバイルアプリではタブごとに独立したナビゲーションスタックを持つためです。詳しくは[タブの使い方](#working-with-tabs)を参照してください。
 
-If tapping the back button simply called `router.go(-1)` from the `Ted Lasso` view, we would be brought back to the `Search` view which is not correct.
+もし、バックボタンをタップすると、`Ted Lasso`ビューから`router.go(-1)`というメソッドが呼び出されるだけであれば、私たちは再び`Search`ビューに戻ってしまいます。これは正しくありません。
 
-Non-linear routing allows for sophisticated user flows that linear routing cannot handle. However, certain linear routing APIs such as `router.go()` cannot be used in this non-linear environment. This means that `router.go()` should not be used when using tabs or nested outlets.
+非線形ルーティングでは、線形ルーティングで扱えない複雑な画面遷移を実現できます。ただし、`router.go()` など一部の線形ルーティング API はこの環境で使用できません。タブやネストした outlet を使用するときは `router.go()` を使わないでください。
 
 ### どちらを選ぶべきか {/* #which-one-should-i-choose */}
 
-We recommend keeping your application as simple as possible until you need to add non-linear routing. Non-linear routing is very powerful, but it also adds a considerable amount of complexity to mobile applications.
+非線形ルーティングを導入する必要があるまで、アプリケーションをできるだけシンプルに保つことをお勧めします。非線形ルーティングは非常に強力ですが、同時にモバイルアプリケーションにかなりの複雑さをもたらします。
 
-The two most common uses of non-linear routing is with tabs and nested `ion-router-outlet`s. We recommend only using non-linear routing if your application meets the tabs or nested router outlet use cases.
+非線形ルーティングの代表的な使用例は、タブと、ネストした `ion-router-outlet` です。アプリがタブまたはネストした router outlet を使う場合にのみ、非線形ルーティングを推奨します。
 
 タブについての詳細は、[タブの操作](#working-with-tabs)を参照してください。
 
-ネストされたルーターアウトレットについての詳細は、[ネストされたルート](#nested-routes)を参照してください。
+ネストされた router outlet についての詳細は、[ネストされたルート](#nested-routes)を参照してください。
 
 ## Shared URLs versus Nested Routes {/* #shared-urls-versus-nested-routes */}
 
-A common point of confusion when setting up routing is deciding between shared URLs or nested routes. This part of the guide will explain both and help you decide which one to use.
+ルーティングを設定する際によくある混乱の原因の一つは、共有 URL とネストされたルートのどちらを使うかを決めることです。このガイドでは、両方について説明し、どちらを使用するべきかを決める手助けをします。
 
 ### 共有 URL {/* #shared-urls */}
 
@@ -321,7 +321,7 @@ const routes: RouteRecordRaw[] = [
 
 共有 URL は、URL の 2 つのページ間の関係を維持しながら、ページ A からページ B に遷移する場合に便利です。前述の例では、 `/dashboard` ページのボタンで `/dashboard/stats` ページに移行できます。2 つのページ間の関係は、a) ページの遷移と b) URL によって維持されます。
 
-ネストされたルートは、アウトレット A でコンテンツを表示しつつ、ネストされたアウトレット B 内にサブコンテンツを表示したい場合に使用します。最も一般的な使用例はタブです。タブの Ionic スターターアプリケーションを読み込むと、最初の `ion-router-outlet` が `ion-tab-bar` および `ion-tabs` コンポーネントをレンダリングします。`ion-tabs` コンポーネントは別の `ion-router-outlet` をレンダリングし、各タブのコンテンツをレンダリングする役割を担います。
+ネストされたルートは、outlet A でコンテンツを表示しつつ、ネストされた outlet B 内にサブコンテンツを表示したい場合に使用します。最も一般的な使用例はタブです。タブの Ionic スターターアプリケーションを読み込むと、最初の `ion-router-outlet` が `ion-tab-bar` および `ion-tabs` コンポーネントをレンダリングします。`ion-tabs` コンポーネントは別の `ion-router-outlet` をレンダリングし、各タブのコンテンツをレンダリングする役割を担います。
 
 モバイルアプリケーションでネストされたルートが意味をなすユースケースはほとんどありません。疑わしい場合は、共有 URL ルート設定を使用します。ネストされたルーティングをタブ以外のコンテキストで使用すると、アプリのナビゲーションが混乱する可能性があるため、使用しないように強く注意しています。
 
@@ -395,19 +395,19 @@ import { ellipse, square, triangle } from 'ionicons/icons';
 </script>
 ```
 
-以前に Ionic Framework を使ったことがある人なら、このことをよく知っているはずです。`ion-tabs` コンポーネントを作成し、 `ion-tab-bar` を提供します。`ion-tab-bar` は `ion-tab-button` コンポーネントを提供し、それぞれにルータの設定の対応するタブに関連付けられた `tab` プロパティがあります。
+Ionic Framework でアプリを作ったことがあれば、おなじみの構成です。`ion-tabs` コンポーネントを作成し、`ion-tab-bar` を配置します。`ion-tab-bar` 内の各 `ion-tab-button` は、`tab` プロパティでルーター設定の対応するタブに関連付けられます。また、`ion-router-outlet` を配置して、`ion-tabs` が各タブのビューを描画する outlet として使います。
 
-### タブ内の子ルート {/* #how-tabs-in-ionic-work */}
+### Ionic のタブの仕組み {/* #how-tabs-in-ionic-work */}
 
-Each tab in Ionic is treated as an individual navigation stack. This means if you have three tabs in your application, each tab has its own navigation stack. Within each stack you can navigate forwards (push a view) and backwards (pop a view).
+Ionic では、各タブは独立したナビゲーションスタックとして扱われます。つまり、アプリケーション内に 3 つのタブがある場合、各タブにはそれぞれ独自のナビゲーションスタックがあります。各スタック内では、前に進む（ビューをプッシュする）ことも、後ろに戻ることもできます。
 
-This behavior is important to note as it is different than most tab implementations that are found in other web based UI libraries. Other libraries typically manage tabs as one single history stack.
+他の Web UI ライブラリに多いタブの実装とは動作が異なる点に注意してください。一般に、他のライブラリではすべてのタブを 1 つの履歴スタックで管理します。
 
 Ionic は開発者がモバイルアプリを作るのを助けることに重点を置いているため、Ionic のタブはネイティブのモバイルタブにできるだけ近づくよう設計されています。その結果、Ionic のタブには他の UI ライブラリのタブ実装とは異なる挙動がある場合があります。これらの違いについて詳しく知りたい場合は続きをお読みください。
 
 ### Child Routes within Tabs {/* #child-routes-within-tabs */}
 
-When adding additional routes to tabs you should write them as sibling routes with the parent tab as the path prefix. The example below defines the `/tabs/tab1/view` route as a sibling of the `/tabs/tab1` route. Since this new route has the `tab1` prefix, it will be rendered inside of the `Tabs` component, and Tab 1 will still be selected in the `ion-tab-bar`.
+タブにルートを追加するときは、親タブのパスをプレフィックスとする兄弟ルートとして定義します。次の例では、`/tabs/tab1/view` を `/tabs/tab1` の兄弟ルートとして定義しています。新しいルートには `tab1` プレフィックスがあるため、`Tabs` コンポーネント内に描画され、`ion-tab-bar` では Tab 1 が選択されたままになります。
 
 ```tsx
 const routes: RouteRecordRaw[] = [
@@ -446,19 +446,19 @@ const routes: RouteRecordRaw[] = [
 
 ### Switching Between Tabs {/* #switching-between-tabs */}
 
-Since each tab is its own navigation stack, it is important to note that these navigation stacks should never interact. This means that there should never be a button in Tab 1 that routes a user to Tab 2. In other words, tabs should only be changed by the user tapping a tab button in the tab bar.
+各タブは、それ自体が独立したナビゲーションスタックです。したがって、これらのナビゲーションスタックが互いに干渉してはいけない点に注意が必要です。つまり、タブ 1 内に、ユーザーをタブ 2 に移動させるボタンは存在してはいけません。言い換えれば、タブの切り替えは、タブバー内のタブボタンをタップすることによってのみ行われるべきです。
 
-A good example of this in practice is the iOS App Store and Google Play Store mobile applications. These apps both provide tabbed interfaces, but neither one ever routes the user across tabs. For example, the "Games" tab in the iOS App Store app never directs users to the "Search" tab and vice versa.
+実例として、iOS の App Store と Google Play ストアのモバイルアプリがあります。どちらもタブを使いますが、ユーザーを別のタブに移動させることはありません。たとえば iOS の App Store では「Games」タブから「Search」タブに遷移することはなく、その逆もありません。
 
 タブでよくあるいくつかの間違いについて説明しましょう。
 
-**A Settings Tab That Multiple Tabs Reference**
+**複数のタブから参照する Settings タブ**
 
-A common practice is to create a Settings view as its own tab. This is great if developers need to present several nested settings menus. However, other tabs should never try to route to the Settings tab. As we mentioned above, the only way that the Settings tab should be activated is by a user tapping the appropriate tab button.
+Settings ビューを独立したタブにすると、設定メニューに複数の階層があるときに便利です。ただし、他のタブから Settings タブにルーティングしないでください。前述のとおり、Settings タブを開くのはユーザーがそのタブボタンをタップしたときだけです。
 
-If you find that your tabs need to reference the Settings tab, we recommend making the Settings view a modal by using `ion-modal`. This is a practice found in the iOS App Store app. With this approach, any tab can present the modal without breaking the mobile tabs pattern of each tab being its own stack.
+複数のタブから「Settings」タブを開く必要がある場合は、`ion-modal` で「Settings」ビューをモーダルとして表示することを推奨します。iOS の App Store アプリでも採用されている方法です。各タブが独立したスタックを保ったまま、どのタブからでもモーダルを開けます。
 
-The example below shows how the iOS App Store app handles presenting an "Account" view from multiple tabs. By presenting the "Account" view in a modal, the app can work within the mobile tabs best practices to show the same view across multiple tabs.
+次の例は、iOS の App Store アプリが複数のタブから「Account」ビューを表示する方法を示しています。「Account」をモーダルで開くことで、モバイルのタブのベストプラクティスに沿って、どのタブからも同じビューを表示できます。
 
 <video
   style={{
@@ -472,11 +472,11 @@ The example below shows how the iOS App Store app handles presenting an "Account
 
 **Reusing Views Across Tabs**
 
-Another common practice is to present the same view in multiple tabs. Developers often try to do this by having the view contained in a single tab, with other tabs routing to that tab. As we mentioned above, this breaks the mobile tabs pattern and should be avoided.
+複数のタブで同じビューを表示することもよくあります。ビューを 1 つのタブに置いて他のタブからそこに遷移させたくなりますが、前述のとおりモバイルのタブの動作パターンから外れるため、避けてください。
 
-Instead, we recommend having routes in each tab that reference the same component. This is a practice done in popular apps like Spotify. For example, you can access an album or podcast from the "Home", "Search", and "Your Library" tabs. When accessing the album or podcast, users stay within that tab. The app does this by creating routes per tab and sharing a common component in the codebase.
+各タブに同じコンポーネントを参照するルートを設けることを推奨します。Spotify などのアプリで使われている方法です。たとえば「Home」「Search」「Your Library」のどのタブからもアルバムやポッドキャストを開け、その間もユーザーは同じタブ内に留まります。タブごとにルートを作成し、コード内でコンポーネントを共有することで実現できます。
 
-The example below shows how the Spotify app reuses the same album component to show content in multiple tabs. Notice that each screenshot shows the same album but from a different tab.
+以下の例は、Spotify アプリが、同じアルバムコンポーネントを再利用して、複数のタブでコンテンツを表示する方法を示しています。各スクリーンショットでは、同じアルバムが表示されていますが、それぞれ異なるタブから表示されています。
 
 |                      Home Tab                       |                      Search Tab                       |
 | :-------------------------------------------------: | :---------------------------------------------------: |
@@ -486,15 +486,15 @@ The example below shows how the Spotify app reuses the same album component to s
 
 ### IonRouterOutlet {/* #ionrouteroutlet */}
 
-`IonRouterOutlet` コンポーネントは、ビューをレンダリングするためのコンテナを提供します。これは他の Vue アプリケーションに見られる `RouterView` コンポーネントに似ていますが、 `IonRouterOutlet` は同じアウトレット内の DOM で複数のページをレンダリングできるという点が異なります。コンポーネントが `IonRouterOutlet` でレンダリングされる場合、これは Ionic Framework "Page"と見なされます。ルーター・アウトレット・コンテナーは、ページ間の遷移アニメーションを制御するだけでなく、ページがいつ作成および破棄されるかを制御します。これにより、ビューを切り替えるときにビュー間の状態を維持することができます。
+`IonRouterOutlet` コンポーネントは、ビューをレンダリングするためのコンテナを提供します。これは他の Vue アプリケーションに見られる `RouterView` コンポーネントに似ていますが、 `IonRouterOutlet` は同じ outlet 内の DOM で複数のページをレンダリングできるという点が異なります。コンポーネントが `IonRouterOutlet` でレンダリングされる場合、これは Ionic Framework "Page"と見なされます。router outlet・コンテナーは、ページ間の遷移アニメーションを制御するだけでなく、ページがいつ作成および破棄されるかを制御します。これにより、ビューを切り替えるときにビュー間の状態を維持することができます。
 
 テンプレートで `IonRouterOutlet` を設定する際には、内部に何も提供してはいけません。`IonRouterOutlet` は子コンポーネントにネストすることができますが、通常アプリ内のナビゲーションが混乱しやすくなるため、この方法は避けることを推奨します。詳細は [共有 URL とネストされたルート](#shared-urls-versus-nested-routes) を参照してください。
 
 ### IonPage {/* #ionpage */}
 
-The `IonPage` component wraps each view in an Ionic Vue app and allows page transitions and stack navigation to work properly. Each view that is navigated to using the router must include an `IonPage` component.
+`IonPage`コンポーネントは、Ionic Vue アプリ内の各ビューをラップし、ページ間の遷移やスタックナビゲーションが正常に機能するようにします。ルーターを使って移動する各ビューには、必ず`IonPage`コンポーネントを含める必要があります。
 
-`IonPage` is also required for proper styling. It provides a flex container that ensures page content, such as `IonContent`, is properly sized and does not overlap other UI elements like `IonTabBar`.
+適切にスタイルを適用するには `IonPage` も必要です。これが flex container となり、`IonContent` などのページコンテンツが適切なサイズで表示され、`IonTabBar` などの他の UI 要素と重ならないようにします。
 
 ```vue
 <template>
@@ -513,7 +513,7 @@ import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue
 </script>
 ```
 
-Components presented via `IonModal` or `IonPopover` do not typically need an `IonPage` component unless you need a wrapper element. In that case, we recommend using `IonPage` so that the component dimensions are still computed properly.
+`IonModal`や`IonPopover`を通じて表示されるコンポーネントは、通常、`IonPage`コンポーネントは必要ありません。ただし、ラッパー要素が必要な場合は、`IonPage`を使用することをお勧めします。そうすることで、コンポーネントのサイズが正しく計算されるようになります。
 
 ## Functions {/* #functions */}
 
@@ -521,9 +521,9 @@ Components presented via `IonModal` or `IonPopover` do not typically need an `Io
 
 ▸ **useIonRouter**(): [`UseIonRouterResult`](./utility-functions.mdx#useionrouterresult)
 
-Returns the Ionic router instance, containing API methods for navigating, customizing page transitions and routing context for native features. This function can be used in combination with the [`useRouter`](https://router.vuejs.org/api/index.html#userouter) function from Vue.
+Ionic のルーターインスタンスを返します。ナビゲーションやページ遷移のカスタマイズに使う API メソッドと、ネイティブ機能向けのルーティングコンテキストが含まれています。Vue の [`useRouter`](https://router.vuejs.org/api/index.html#userouter) 関数と組み合わせて使えます。
 
-For example usages, please refer to our [Utility Functions](./utility-functions.mdx#useionrouter).
+具体的な使用例については、[ユーティリティ関数](./utility-functions.mdx#useionrouter)をご覧ください。
 
 ## URL パラメーター {/* #url-parameters */}
 
@@ -579,11 +579,11 @@ URL からの`id`パラメータは prop として受け取られ、画面にレ
 
 Vue Router には構成可能な履歴モードが付属しています。異なるオプションと、それぞれを使用する理由を確認しましょう。
 
-- `createWebHistory`: This option creates an HTML5 history. It leverages the History API to achieve URL navigation without a page reload. This is the most common history mode for single page applications. When in doubt, use `createWebHistory`.
+- `createWebHistory`: HTML5 の履歴を作成します。History API を利用し、ページを再読み込みせずに URL 間を移動できます。シングルページアプリケーションで最も一般的な履歴モードです。迷った場合は `createWebHistory` を使ってください。
 
-- `createWebHashHistory`: This option adds a hash (`#`) to your URL. This is useful for web applications with no host or when you do not have full control over the server routes. Search engines sometimes ignore hash fragments, so you should use `createWebHistory` instead if SEO is important for your application.
+- `createWebHashHistory`: このオプションを使用すると、URL にハッシュ記号(`#`)が追加されます。これは、ホストがない場合や、サーバーのルートを完全に制御できない場合に便利です。ただし、検索エンジンは hash fragment を無視することがあるので、SEO が重要な場合は、`createWebHistory`を使用するべきです。
 
-- `createMemoryHistory`: This option creates an in-memory based history. This is mainly used to handle server-side rendering (SSR).
+- `createMemoryHistory`: メモリ内に履歴を作成します。主にserver-side rendering（SSR）で使用します。
 
 ## More Information {/* #more-information */}
 

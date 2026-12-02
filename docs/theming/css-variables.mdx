@@ -1,10 +1,10 @@
 ---
-title: CSS変数
+title: 'CSS変数'
 description: 'Ionicコンポーネントは、カスタムアプリプロパティを簡単にするためにCSS変数で構築されています。1か所に値を保存し、複数の場所から参照できます。'
 ---
 
 <head>
-  <title>CSS変数 | 変数とコンポーネント用のCSSカスタムプロパティ</title>
+  <title>CSS変数 | 変数とコンポーネント用の CSS custom properties</title>
 </head>
 
 Ionic のコンポーネントは、アプリケーションを簡単にカスタマイズできるように[CSS 変数](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_variables)を使用して構築されています。CSS 変数を使用すると、1 か所に保存している値を、他の複数の場所から参照できます。また、実行時に動的に CSS を変更することを可能にします（以前は CSS プリプロセッサが必要でした）。CSS 変数を使用すると、ブランディングやテーマに合わせて Ionic コンポーネントをオーバーライドすることが、これまでになく簡単になります。
@@ -13,7 +13,7 @@ Ionic のコンポーネントは、アプリケーションを簡単にカス�
 
 ### グローバル変数 {/* #global-variables */}
 
-CSS 変数は、アプリケーション内で`:root` セレクターでグローバルに設定できます。また、特定のモードに対してのみ適用することもできます。Ionic が提供するグローバル変数の詳細については、[Ionic 変数](#ionic-variables)を参照してください。
+CSS 変数は、アプリケーション内で`:root` selector でグローバルに設定できます。また、特定のモードに対してのみ適用することもできます。Ionic が提供するグローバル変数の詳細については、[Ionic 変数](#ionic-variables)を参照してください。
 
 Ionic CLI を使用して Angular、React、または Vue プロジェクトを開始すると Ionic のデフォルト変数を上書きすることができる `src/theme/variables.scss` が作成されます。
 
@@ -40,7 +40,7 @@ Ionic CLI を使用して Angular、React、または Vue プロジェクトを�
 
 ### コンポーネント変数 {/* #component-variables */}
 
-特定のコンポーネントに CSS 変数を設定するには、そのセレクター内に変数を追加します。コンポーネントレベルの変数についての詳細は、[Ionic 変数](#ionic-variables)を参照してください。
+特定のコンポーネントに CSS 変数を設定するには、その selector 内に変数を追加します。コンポーネントレベルの変数についての詳細は、[Ionic 変数](#ionic-variables)を参照してください。
 
 ```css
 /* Set the color on all ion-button elements */
@@ -88,8 +88,8 @@ const color = el.style.getPropertyValue('--background');
 
 ### コンポーネント変数 {/* #component-variables-1 */}
 
-Ionic では、`--background` や `--color` など、コンポーネントレベルで存在する変数を提供しています。コンポーネントが受け入れるカスタムプロパティの一覧は、その `CSS Custom Properties` セクションの [API リファレンス](../api.mdx)を確認してください。例えば、[Button CSS カスタムプロパティ](../api/button.mdx#css-custom-properties) を参照してください。
+Ionic では、`--background` や `--color` など、コンポーネントレベルで存在する変数を提供しています。コンポーネントが受け入れる CSS custom properties の一覧は、その `CSS Custom Properties` セクションの [API リファレンス](../api.mdx)を確認してください。例えば、[Button CSS custom properties](../api/button.mdx#css-custom-properties) を参照してください。
 
 ### グローバル変数 {/* #global-variables-1 */}
 
-Ionic は、アプリケーション全体のテーマ設定を簡単にするために提供するいくつかのグローバル変数があります。詳細については、[Colors](colors.mdx)、[Themes](themes.mdx)、および [Advanced Theming](advanced.mdx)を参照してください。
+Ionic は、アプリケーション全体のテーマ設定を簡単にするために提供するいくつかのグローバル変数があります。詳細については、[Colors](./colors.mdx)、[Themes](./themes.mdx)、および [Advanced Theming](./advanced.mdx)を参照してください。

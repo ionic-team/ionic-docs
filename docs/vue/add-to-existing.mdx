@@ -1,6 +1,6 @@
 ---
 title: Add to Existing Vue Project
-description: 'Learn how to add Ionic Vue to your existing Vue project. Step-by-step guide for integrating Ionic components and features into an existing Vue application.'
+description: '既存の Vue プロジェクトに Ionic Vue を追加し、Ionic のコンポーネントと機能を組み込む手順を説明します。'
 sidebar_label: Add to Existing
 ---
 
@@ -11,11 +11,11 @@ import DocsCards from '@components/global/DocsCards';
   <title>Add Ionic Vue to Existing Project: Integration Guide</title>
 </head>
 
-This guide covers how to add Ionic Vue to an existing Vue project. If you're looking to start a new project from scratch, check out the [Ionic Vue Quickstart](./quickstart.mdx) guide. For an overview of how Ionic Vue works with Vue, including version support and tooling, check out the [Ionic Vue Overview](./overview.mdx).
+このガイドでは、既存の Vue プロジェクトに Ionic Vue を追加する方法について説明しています。もし、ゼロから新しいプロジェクトを始めたい場合は、[Ionic Vue クイックスタートガイド](./quickstart.mdx)をご覧ください。Ionic Vue が Vue とどのように連携しているか、バージョンサポートやツールについては、[Ionic Vue の概要](./overview.mdx)をご覧ください。
 
 :::tip
 
-This guide uses JavaScript examples. If you're using TypeScript, the setup process is the same, but you'll use `.ts` file extensions instead of `.js`.
+このガイドでは、JavaScript の例が使用されています。TypeScript を使用している場合でも、設定手順は同じですが、ファイル拡張子は`.js`ではなく`.ts`になります。
 
 :::
 
@@ -23,11 +23,11 @@ This guide uses JavaScript examples. If you're using TypeScript, the setup proce
 
 :::info
 
-This guide follows the structure of a Vue app created with `create-vue` (which uses Vite). If you started your Vue app using a different tool (such as Vue CLI), your file structure and setup may differ.
+このガイドでは `create-vue`（Vite を使用）で作成した Vue アプリの構成に従います。Vue CLI など別のツールで作成したアプリでは、ファイル構成や設定が異なる場合があります。
 
 :::
 
-Follow these steps to add Ionic Vue to your existing Vue project:
+以下の手順に従って、Ionic Vue を既存の Vue プロジェクトに追加してください。
 
 #### 1. Install the Packages {/* #1-install-the-packages */}
 
@@ -37,7 +37,7 @@ npm install @ionic/vue @ionic/vue-router vue-router
 
 #### 2. Configure Ionic Vue {/* #2-configure-ionic-vue */}
 
-Update `src/main.js` to include `IonicVue` and import the required Ionic Framework stylesheets:
+`src/main.js`を更新し、`IonicVue`を追加し、必要な Ionic Framework のスタイルシートをインポートしてください。
 
 ```javascript title="src/main.js"
 import { createApp } from 'vue';
@@ -58,15 +58,15 @@ createApp(App).use(IonicVue).mount('#app');
 
 :::info
 
-While `core.css` is required, `normalize.css`, `structure.css`, and `typography.css` are recommended but not required. They normalize cross-browser differences, ensure proper scrolling behavior, and provide consistent typography and form styling. Without them, you may need to handle these concerns yourself. For more details, refer to [Global Stylesheets](../layout/global-stylesheets.mdx).
+`core.css` は必須です。`normalize.css`、`structure.css`、`typography.css` は任意ですが、利用を推奨します。ブラウザーごとの表示の違いを整え、スクロール動作を保ち、文字やフォームのスタイルを統一します。これらを読み込まない場合は、自分で対応が必要になることがあります。詳細は [Global Stylesheets](../layout/global-stylesheets.mdx) を参照してください。
 
 :::
 
 ## Using Individual Components {/* #using-individual-components */}
 
-After completing the setup above, you can start using Ionic components in your existing Vue app. Here's an example of how to use them:
+上記の設定を完了した後、既存の Vue アプリで Ionic コンポーネントを使用し始めることができます。以下は、Ionic コンポーネントを使用する方法の例です。
 
-Update `src/App.vue` to the following:
+`src/App.vue`を以下のように更新してください。
 
 ```vue title="src/App.vue"
 <template>
@@ -79,15 +79,15 @@ import { IonButton, IonDatetime } from '@ionic/vue';
 </script>
 ```
 
-Visit the [components](../components.mdx) page for all of the available Ionic components.
+利用可能なすべての Ionic コンポーネントについては、[コンポーネント](../components.mdx)ページをご覧ください。
 
 ## Using Ionic Pages {/* #using-ionic-pages */}
 
-If you want to use Ionic pages with full navigation and page transitions, follow these additional setup steps.
+もし、Ionic ページを使い、完全なナビゲーション機能やページ間の遷移機能を利用したい場合は、以下の手順に従って設定を行ってください。
 
 #### 1. Add Additional Ionic Framework Stylesheets {/* #1-add-additional-ionic-framework-stylesheets */}
 
-Update the imported stylesheets in `src/main.js`:
+`src/main.js`内のインポートされたスタイルシートを更新してください。
 
 ```javascript title="src/main.js"
 /* Core CSS required for Ionic components to work properly */
@@ -107,18 +107,18 @@ import '@ionic/vue/css/flex-utils.css';
 import '@ionic/vue/css/display.css';
 ```
 
-These stylesheets set up the overall page structure and provide [CSS utilities](../layout/css-utilities.mdx) for faster development. Some stylesheets are optional. For details on which stylesheets are required, check out [Global Stylesheets](../layout/global-stylesheets.mdx).
+これらのスタイルシートは、ページの構造を定義し、より迅速な開発を可能にするための[CSS ユーティリティ](../layout/css-utilities.mdx)を提供しています。一部のスタイルシートはオプションです。どのスタイルシートが必要かについては、[グローバルスタイルシート](../layout/global-stylesheets.mdx)をご覧ください。
 
 #### 2. Set up Theming {/* #2-set-up-theming */}
 
-Create a `src/theme/variables.css` file with the following content:
+`src/theme/variables.css`というファイルを以下の内容で作成してください：
 
 ```css title="src/theme/variables.css"
 /* For information on how to create your own theme, please refer to:
 https://ionicframework.com/docs/theming/ */
 ```
 
-Then, import the file and the dark palette stylesheet in `src/main.js`:
+次に、ファイルと、暗い色調のパレットスタイルシートを `src/main.js` にインポートします。
 
 ```javascript title="src/main.js"
 import { createApp } from 'vue';
@@ -159,11 +159,11 @@ import './theme/variables.css';
 createApp(App).use(IonicVue).mount('#app');
 ```
 
-The `variables.css` file can be used to create custom Ionic Framework themes. The `dark.system.css` import enables [dark mode support](../theming/dark-mode.mdx) for your Ionic app when the system is set to prefer a dark appearance. You can customize the theming behavior by uncommenting different dark palette imports or adding custom CSS variables to `theme/variables.css`.
+`variables.css` ファイルでは、Ionic Framework のカスタムテーマを作成できます。`dark.system.css` をインポートすると、システムが暗い外観を優先する設定のときに Ionic アプリが[ダークモード](../theming/dark-mode.mdx) になります。別のダークパレットのインポートをコメント解除したり、`theme/variables.css` にカスタム CSS 変数を追加したりしてテーマを調整できます。
 
 #### 3. Update the App Component {/* #3-update-the-app-component */}
 
-Update `src/App.vue` to the following:
+`src/App.vue`を以下のように更新してください。
 
 ```vue title="src/App.vue"
 <template>
@@ -179,7 +179,7 @@ import { IonApp, IonRouterOutlet } from '@ionic/vue';
 
 #### 4. Create a Home Page {/* #4-create-a-home-page */}
 
-Create a new file at `src/views/HomePage.vue` with the following:
+`src/views/HomePage.vue`というファイルを新しく作成し、以下の内容を記述してください。
 
 ```vue title="src/views/HomePage.vue"
 <template>
@@ -247,7 +247,7 @@ import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue
 
 #### 5. Set up Routing {/* #5-set-up-routing */}
 
-Add a file at `src/router/index.js` defining the routes:
+`src/router/index.js`というファイルに、ルートを定義するコードを追加してください。
 
 ```javascript title="src/router/index.js"
 import { createRouter, createWebHistory } from '@ionic/vue-router';
@@ -273,7 +273,7 @@ const router = createRouter({
 export default router;
 ```
 
-Update `src/main.js` to include the router:
+`src/main.js`を更新し、ルーターを追加してください。
 
 ```javascript title="src/main.js"
 import { createApp } from 'vue';
@@ -319,16 +319,16 @@ router.isReady().then(() => {
 });
 ```
 
-You're all set! Your Ionic Vue app is now configured with full Ionic page support. Run `npm run dev` to start your development server and view your app.
+すべての準備が整いました！これで、Ionic Vue アプリは、完全な Ionic ページ機能をサポートするように設定されました。開発サーバーを起動するには、`npm run dev`を実行してください。そうすると、アプリを確認できます。
 
 ## Next Steps {/* #next-steps */}
 
-Now that you have Ionic Vue integrated into your project, check out:
+もう、Ionic Vue を自分のプロジェクトに統合したわけですから、以下の点を確認してみてください：
 
 <DocsCards>
 
 <DocsCard header="Navigation" href="/vue/navigation" icon="/icons/component-navigation-icon.png">
-  <p>Discover how to handle routing and navigation in Ionic Vue apps using the Vue Router.</p>
+  <p>Vue Router を使った Ionic Vue アプリのルーティングとナビゲーションを学びます。</p>
 </DocsCard>
 
 <DocsCard header="Components" href="/components" icon="/icons/guide-components-icon.png">
@@ -336,11 +336,11 @@ Now that you have Ionic Vue integrated into your project, check out:
 </DocsCard>
 
 <DocsCard header="Theming" href="/theming/basics" icon="/icons/guide-theming-icon.png">
-  <p>Learn how to customize the look and feel of your app with Ionic's powerful theming system.</p>
+  <p>Ionic のテーマ設定を使ってアプリの外観や操作感をカスタマイズする方法を学びます。</p>
 </DocsCard>
 
 <DocsCard header="Capacitor Documentation" href="https://capacitorjs.com/docs/" icon="/icons/guide-capacitor-icon.png">
-  <p>Explore how to access native device features and deploy your app to iOS, Android, and the web with Capacitor.</p>
+  <p>Capacitor で端末機能を使い、iOS、Android、Web にデプロイする方法を学びます。</p>
 </DocsCard>
 
 </DocsCards>

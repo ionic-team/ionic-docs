@@ -26,9 +26,9 @@ import Basic from '@site/static/usage/v9/infinite-scroll/basic/index.mdx';
 
 <Basic />
 
-## 無限スクロールのコンテンツ {/* #loading-text-and-spinner */}
+## 読み込み中のテキストとスピナー {/* #loading-text-and-spinner */}
 
-`ion-infinite-scroll`コンポーネントは、無限スクロールのロジックを持っています。コンテンツを表示するには、子コンポーネントが必要です。Ionicは、デフォルトでその `ion-infinite-scroll-content` コンポーネントを使用します。このコンポーネントは、無限スクロールを表示し、無限スクロールの状態に応じて外観を変更します。ユーザが使用しているプラットフォームに応じて最適なスピナーが表示されます。ただし、`ion-infinite-scroll-content` コンポーネントのプロパティを設定することにより、デフォルトのスピナーを変更したり、テキストを追加することができます。
+`ion-infinite-scroll-content` は無限スクロールの状態を画面に表示します。デフォルトでは、状態に応じて表示が変わり、プラットフォームに合ったスピナーが表示されます。スピナーと読み込み中のテキストは、`ion-infinite-scroll-content` のプロパティで変更できます。
 
 import InfiniteScrollContent from '@site/static/usage/v9/infinite-scroll/infinite-scroll-content/index.mdx';
 
@@ -44,7 +44,7 @@ import CustomContent from '@site/static/usage/v9/infinite-scroll/custom-infinite
 
 ## Virtual Scrollの使い方 {/* #usage-with-virtual-scroll */}
 
-無限スクロールにはスクロールコンテナが必要です。仮想スクロールソリューションを使用する場合は、`ion-content` のスクロールを無効にし、`.ion-content-scroll-host` クラスターゲットで、どの要素コンテナがスクロールコンテナを担当するかを指定する必要があります。
+無限スクロールにはスクロールコンテナが必要です。仮想スクロールを使う場合は、`ion-content` のスクロールを無効にし、スクロールコンテナとして使う要素に `.ion-content-scroll-host` クラスを指定します。
 
 ```html
 <ion-content scroll-y="false">
@@ -99,15 +99,15 @@ interface InfiniteScrollCustomEvent extends CustomEvent {
 }
 ```
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -115,7 +115,7 @@ interface InfiniteScrollCustomEvent extends CustomEvent {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

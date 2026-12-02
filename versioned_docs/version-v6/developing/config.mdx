@@ -14,15 +14,15 @@ import GlobalExample from './config/global/index.mdx';
 
 <GlobalExample />
 
-## コンポーネント単位のコンフィグ
+## Per-Component Config
 
-Ionic Config はリアクティブではありません。コンポーネントがレンダリングされた後にコンフィグの値を更新すると、以前の値が適用されます。リアクティブな値が必要な場合は、config を更新するのではなく、コンポーネントのプロパティを使用することが推奨されます。
+Ionic Config はリアクティブではありません。コンポーネントの描画後に設定を更新しても、コンポーネントは以前の値を使い続けます。変更を反映させるには、コンポーネントのプロパティを使うことを推奨します。
 
 import PerComponentExample from './config/per-component/index.mdx';
 
 <PerComponentExample />
 
-## プラットフォームごとの設定 Per-Platform Config
+## Per-Platform Config
 
 Ionic Config は、プラットフォームごとに設定することもできます。例えば、遅い可能性のあるデバイス上のブラウザでアプリを実行している場合、アニメーションを無効にすることができる。開発者は、プラットフォーム・ユーティリティーを利用してこれを実現することができます。
 
@@ -101,7 +101,7 @@ class AppComponent {
 
 ## Interfaces
 
-### Config オプション
+### IonicConfig
 
 以下は Ionic が使用する設定オプションのリストです。
 

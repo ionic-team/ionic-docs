@@ -1,6 +1,6 @@
 ---
 title: 'ion-segment-content'
-description: 'ion-segment-contents are wrapper elements used to control the display of child elements when using swipeable segments.'
+description: 'ion-segment-content は、スワイプ可能なセグメントで子要素の表示を制御するラッパー要素です。'
 ---
 
 import Props from '@ionic-internal/component-api/v9/segment-content/props.mdx';
@@ -18,11 +18,11 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-セグメントコンテンツは、スワイプ可能なセグメントを使用する際に子要素の表示を制御するためのラッパー要素です。セグメントコンテンツ要素は、[セグメント](./segment.mdx)にリンクされた単一の[セグメントビュー](./segment-view.mdx)インスタンスの子要素です。セグメントコンテンツの使用方法については、[スワイプ可能なセグメント](./segment.mdx#swipeable-segments)のドキュメントを参照してください。
+Segment Content は、スワイプ可能な Segment で子要素の表示を制御するラッパー要素です。各 Segment Content は 1 つの [Segment View](./segment-view.mdx) の子要素で、その Segment View が [Segment](./segment.mdx) と連携します。Segment Content の使い方は[スワイプ可能な Segment](./segment.mdx#swipeable-segments)の説明を参照してください。
 
 ## Usage {/* #usage */}
 
-Each `ion-segment-content` needs a unique `id` attribute. This will be used to link the segment content to a segment button via the button's [contentId property](./segment-button.mdx#properties).
+各 `ion-segment-content` には一意の `id` 属性が必要です。この値をセグメントボタンの [contentId プロパティ](./segment-button.mdx#properties) に指定して、コンテンツとボタンを関連付けます。
 
 {/* Reuse swipeable segments playground */}
 
@@ -50,6 +50,6 @@ import Swipeable from '@site/static/usage/v9/segment/swipeable/index.mdx';
 
 <CustomProps />
 
-## スロット {/* #slots */}
+## Slots {/* #slots */}
 
 <Slots />

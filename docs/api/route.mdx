@@ -23,13 +23,13 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 :::note
 
-Note: このコンポーネントは、vanilla と Stencil での JavaScriptプロジェクトでのみ使用してください。Angularプロジェクトでは、[`ion-router-outlet`](router-outlet.mdx) と Angularルータを使用してください。
+Note: このコンポーネントは、vanilla と Stencil での JavaScriptプロジェクトでのみ使用してください。Angularプロジェクトでは、[`ion-router-outlet`](./router-outlet.mdx) と Angular router を使用してください。
 
 :::
 
-## ナビゲーションフック {/* #navigation-hooks */}
+## ナビゲーション hook {/* #navigation-hooks */}
 
-ナビゲーションフックは、タスクを実行したり、ナビゲーションガードとして動作させるために使用することができます。フックは、各 `ion-route` の `beforeEnter` と `beforeLeave` プロパティに関数を提供することで使用します。`true` を返すとナビゲーションを進めることができ、`false` を返すとナビゲーションがキャンセルされる。NavigationHookOptions` 型のオブジェクトを返すと、ナビゲーションを別のページにリダイレクトすることができます。
+ナビゲーション hook は、タスクを実行したり、navigation guard として動作させるために使用することができます。hook は、各 `ion-route` の `beforeEnter` と `beforeLeave` プロパティに関数を提供することで使用します。`true` を返すとナビゲーションを進めることができ、`false` を返すとナビゲーションがキャンセルされます。`NavigationHookOptions` 型のオブジェクトを返すと、ナビゲーションを別のページにリダイレクトすることができます。
 
 ## Interfaces {/* #interfaces */}
 
@@ -119,7 +119,7 @@ import { alertController } from '@ionic/core';
 
 @Component({
   tag: 'router-example',
-  styleUrl: 'router-example.css'
+  styleUrl: 'router-example.css',
 })
 export class RouterExample {
   render() {
@@ -130,7 +130,7 @@ export class RouterExample {
         <ion-route url="/new-message" component="page-new-message" beforeLeave={hasUnsavedDataGuard}></ion-route>
         <ion-route url="/login" component="page-login"></ion-route>
       </ion-router>
-    )
+    );
   }
 }
 
@@ -142,7 +142,7 @@ const isLoggedInGuard = async () => {
   } else {
     return { redirect: '/login' }; // If a user is not logged in, they will be redirected to the /login page
   }
-}
+};
 
 const hasUnsavedDataGuard = async () => {
   const hasUnsavedData = await checkData(); // Replace this with actual validation
@@ -152,7 +152,7 @@ const hasUnsavedDataGuard = async () => {
   } else {
     return true;
   }
-}
+};
 
 const confirmDiscardChanges = async () => {
   const alert = await alertController.create({
@@ -166,23 +166,23 @@ const confirmDiscardChanges = async () => {
       {
         text: 'Discard',
         role: 'destructive',
-      }
-    ]
+      },
+    ],
   });
 
   await alert.present();
 
   const { role } = await alert.onDidDismiss();
 
-  return (role === 'Cancel') ? false : true;
-}
+  return role === 'Cancel' ? false : true;
+};
 ```
 
 </TabItem>
 
 <TabItem value="vue">
 
-```html
+```vue
 <template>
   <ion-router>
     <ion-route url="/home" component="page-home"></ion-route>
@@ -193,50 +193,50 @@ const confirmDiscardChanges = async () => {
 </template>
 
 <script>
-  import { alertController } from '@ionic/vue';
+import { alertController } from '@ionic/vue';
 
-  const isLoggedInGuard = async () => {
-    const isLoggedIn = await UserData.isLoggedIn(); // Replace this with actual login validation
+const isLoggedInGuard = async () => {
+  const isLoggedIn = await UserData.isLoggedIn(); // Replace this with actual login validation
 
-    if (isLoggedIn) {
-      return true;
-    } else {
-      return { redirect: '/login' }; // If a user is not logged in, they will be redirected to the /login page
-    }
-  };
+  if (isLoggedIn) {
+    return true;
+  } else {
+    return { redirect: '/login' }; // If a user is not logged in, they will be redirected to the /login page
+  }
+};
 
-  const hasUnsavedDataGuard = async () => {
-    const hasUnsavedData = await checkData(); // Replace this with actual validation
+const hasUnsavedDataGuard = async () => {
+  const hasUnsavedData = await checkData(); // Replace this with actual validation
 
-    if (hasUnsavedData) {
-      return await confirmDiscardChanges();
-    } else {
-      return true;
-    }
-  };
+  if (hasUnsavedData) {
+    return await confirmDiscardChanges();
+  } else {
+    return true;
+  }
+};
 
-  const confirmDiscardChanges = async () => {
-    const alert = await alertController.create({
-      header: 'Discard Unsaved Changes?',
-      message: 'Are you sure you want to leave? Any unsaved changed will be lost.',
-      buttons: [
-        {
-          text: 'Cancel',
-          role: 'Cancel',
-        },
-        {
-          text: 'Discard',
-          role: 'destructive',
-        },
-      ],
-    });
+const confirmDiscardChanges = async () => {
+  const alert = await alertController.create({
+    header: 'Discard Unsaved Changes?',
+    message: 'Are you sure you want to leave? Any unsaved changed will be lost.',
+    buttons: [
+      {
+        text: 'Cancel',
+        role: 'Cancel',
+      },
+      {
+        text: 'Discard',
+        role: 'destructive',
+      },
+    ],
+  });
 
-    await alert.present();
+  await alert.present();
 
-    const { role } = await alert.onDidDismiss();
+  const { role } = await alert.onDidDismiss();
 
-    return role === 'Cancel' ? false : true;
-  };
+  return role === 'Cancel' ? false : true;
+};
 </script>
 ```
 
@@ -244,15 +244,15 @@ const confirmDiscardChanges = async () => {
 
 </Tabs>
 
-## プロパティ {/* #properties */}
+## Properties {/* #properties */}
 
 <Props />
 
-## イベント {/* #events */}
+## Events {/* #events */}
 
 <Events />
 
-## メソッド {/* #methods */}
+## Methods {/* #methods */}
 
 <Methods />
 
@@ -260,7 +260,7 @@ const confirmDiscardChanges = async () => {
 
 <Parts />
 
-## CSSカスタムプロパティ {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 

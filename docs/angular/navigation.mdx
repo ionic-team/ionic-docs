@@ -1,5 +1,5 @@
 ---
-title: Angular ナビゲーション
+title: 'Angular ナビゲーション'
 description: 'この Angular ナビゲーションガイドでは、Ionic と Angular で構築したアプリのルーティングの仕組み、基本的なルーティング、リダイレクトについて説明します。'
 sidebar_label: ナビゲーション/ルーティング
 ---
@@ -33,7 +33,7 @@ import { RouterModule } from '@angular/router';
 })
 ```
 
-URL path と Component の組み合わせを確認する最も簡単な方法は、ここをみるすることです。アプリがロードされると、ルーターはユーザーがロードしようとしている URL を読むことで動作を開始します。私たちのサンプルでは、Route は `''` を参照します。これは本質的に私たちのインデックスルートとなります。そうすると、一致するエントリを探し出して、 `LoginComponent` がロードされます。かなり簡単です。この処理は `path` が一致するまで、設定されているすべての Route のエントリを参照します。しかし、初期ロードと異なるパスをロードしたい場合はどうなりますか？
+この設定は、パスとコンポーネントの対応表です。アプリが起動すると、ルーターはユーザーが開こうとしている URL を読み取ります。この例では、インデックスルートに当たる `''` に一致すると `LoginComponent` を読み込みます。ルーター設定の各エントリで、同じようにパスからコンポーネントを選びます。では、初回の読み込みで別のパスを開くにはどうすればよいでしょうか。
 
 ## リダイレクトの処理 {/* #handling-redirects */}
 
@@ -47,7 +47,7 @@ URL path と Component の組み合わせを確認する最も簡単な方法は
 ];
 ```
 
-このリダイレクトでは、アプリのインデックス（`''`）を探しはじめると、`login` にリダイレクトします。最後の `pathMatch` キーは、ルータにパスの検索方法を指示するために必要です。
+このリダイレクトでは、アプリのインデックスパスが読み込まれたら `login` ルートに移動します。最後の `pathMatch` キーで、ルーターがパスを照合する方法を指定します。
 
 `full` を使用すると、たとえ最後まで `/route1/route2/route3` と一致する path がなかったとしても、フルパスを比較する必要があることをルータに伝えることができます。つまり、次のようになります。
 
@@ -121,7 +121,7 @@ Angular Router には、開発者がアプリケーションの履歴を前後�
 
 次のようなアプリケーションの履歴があるとします：
 
-`/pageA` --> `/pageB` --> `/pageC`。
+`/pageA` --> `/pageB` --> `/pageC`
 
 もし `/pageC` で `LocationStrategy.historyGo(-2)` を呼び出すと、 `/pageA` に戻る。その後、 `LocationStrategy.historyGo(2)` を呼び出すと、 `/pageC` に戻る。
 
@@ -129,7 +129,7 @@ Angular Router には、開発者がアプリケーションの履歴を前後�
 
 ## ルートの遅延読み込み {/* #lazy-loading-routes */}
 
-現在のルート設定では、すべての Component が、ルートとなる `app.module` と同じ `chunk` に含まれているので理想的ではありません。代わりに、ルータにはコンポーネントを独自の `chunk` に分離できるように設定されています。
+現在の設定では、各ルートのコンポーネントがアプリの root にある app.module と同じチャンクに含まれます。ルーターの設定を変えれば、コンポーネントごとにチャンクを分けられます。
 
 ```tsx
 
@@ -170,13 +170,13 @@ import { LoginComponent } from './login.component';
 
 :::
 
-ここでは、`RouterModule` のインポートとともに、典型的な `Angular Module` の設定がありますが、`RouterModule` では `forChild` によってコンポーネントを使用することを宣言しています。この設定では、ビルドを実行するときに、`App Component`（Root）、 `login Component` 、および `detail Component` において別々のチャンクを作成します。
+ここでは通常の Angular Module と同様に RouterModule をインポートし、`forChild` を使ってルートを設定し、コンポーネントを宣言しています。この設定でビルドすると、アプリ本体、ログイン、詳細の各コンポーネントに個別のチャンクが生成されます。
 
 ## Standalone Components {/* #standalone-components */}
 
-Standalone components allow developers to lazy load a component on a route without having to declare the component to an Angular module.
+standalone コンポーネントを使用すると、開発者は、Angular モジュールにコンポーネントを宣言することなく、特定のルートでそのコンポーネントを遅延ロードすることができます。
 
-Developers can use the existing syntax for standalone component routing from Angular:
+standalone コンポーネントのルーティングには、Angular の既存の構文を使えます。
 
 ```ts
 @NgModule({
@@ -194,7 +194,7 @@ export class AppRoutingModule {}
 
 :::tip
 
-If you are using `routerLink`, `routerDirection`, or `routerAction` be sure to also import the `IonRouterLink` directive for Ionic components or the `IonRouterLinkWithHref` directive for `<a>` elements. An example of this is available in the [Ionic Angular Build Options docs](./build-options.mdx#migrating-from-modules-to-standalone).
+`routerLink`、`routerDirection`、`routerAction`を使用する場合は、Ionic コンポーネント用の`IonRouterLink` directive や、`<a>`要素用の`IonRouterLinkWithHref` directive も必ずインポートしてください。この例は、[Ionic Angular のビルドオプションに関するドキュメント](./build-options.mdx#migrating-from-modules-to-standalone)で確認できます。
 
 :::
 
@@ -210,9 +210,9 @@ import NavigationPlayground from '@site/static/usage/v9/navigation/index.mdx';
 
 ### Linear Routing {/* #linear-routing */}
 
-If you have built a web app that uses routing, you likely have used linear routing before. Linear routing means that you can move forward or backward through the application history by pushing and popping pages.
+ルーティングを使う Web アプリを作ったことがあれば、線形ルーティングを使ったことがあるでしょう。線形ルーティングでは、ページを履歴に push したり履歴から pop したりして、アプリ内を前後に移動します。
 
-The following is an example of linear routing in a mobile app:
+以下は、モバイルアプリにおける線形ルーティングの例です。
 
 <video
   style={{
@@ -224,21 +224,21 @@ The following is an example of linear routing in a mobile app:
   controls
 ></video>
 
-The application history in this example has the following path:
+この例におけるアプリケーションの履歴は、以下のパスになっています。
 
 `Accessibility` --> `VoiceOver` --> `Speech`
 
-When we press the back button, we follow that same routing path except in reverse. Linear routing is helpful in that it allows for simple and predictable routing behaviors. It also means we can use router Angular Router APIs such as [LocationStrategy.historyGo()](#navigating-using-locationstrategyhistorygo).
+戻るボタンを押すと、同じ経路を逆順にたどります。線形ルーティングはシンプルで、移動先を予測しやすい方式です。[LocationStrategy.historyGo()](#navigating-using-locationstrategyhistorygo) などの Angular Router API も使用できます。
 
-The downside of linear routing is that it does not allow for complex user experiences such as tab views. This is where non-linear routing comes into play.
+線形ルーティングの欠点は、タブビューなどの複雑なユーザー体験を実現できないことです。そこで、非線形ルーティングが役立ちます。
 
 ### Non-Linear Routing {/* #non-linear-routing */}
 
-Non-linear routing is a concept that may be new to many web developers learning to build mobile apps with Ionic.
+非線形ルーティングとは、Ionic を使ってモバイルアプリを開発することを学んでいる多くのウェブ開発者にとって、新しい概念かもしれません。
 
-Non-linear routing means that the view that the user should go back to is not necessarily the previous view that was displayed on the screen.
+非線形ルーティングとは、ユーザーが戻るべき表示内容が、必ずしも画面に表示されていた前の表示内容とは限らないということを意味します。
 
-The following is an example of non-linear routing:
+以下は、非線形ルーティングの例です。
 
 <video
   style={{
@@ -250,33 +250,33 @@ The following is an example of non-linear routing:
   controls
 ></video>
 
-In the example above, we start on the `Originals` tab. Tapping a card brings us to the `Ted Lasso` view within the `Originals` tab.
+上の例では、まず「`Originals`」タブから始めます。カードをタップすると、「`Originals`」タブ内の「`Ted Lasso`」の画面に移動します。
 
-From here, we switch to the `Search` tab. Then, we tap the `Originals` tab again and are brought back to the `Ted Lasso` view. At this point, we have started using non-linear routing.
+ここからは、「`Search`」タブに移ります。その後、再び「`Originals`」タブをタップすると、再び「`Ted Lasso`」のビューに戻ります。この時点で、私たちは非線形のルーティングを使用し始めています。
 
-Why is this non-linear routing? The previous view we were on was the `Search` view. However, pressing the back button on the `Ted Lasso` view should bring us back to the root `Originals` view. This happens because each tab in a mobile app is treated as its own stack. The [Working with Tabs](#working-with-tabs) sections goes over this in more detail.
+なぜこれが非線形ルーティングなのでしょうか。直前に表示していたのは `Search` ビューです。それでも `Ted Lasso` ビューの戻るボタンを押すと、そのタブのルートである `Originals` ビューに戻ります。モバイルアプリではタブごとに独立したナビゲーションスタックを持つためです。詳しくは[タブの使い方](#working-with-tabs)を参照してください。
 
-If tapping the back button simply called `LocationStrategy.historyGo(-1)` from the `Ted Lasso` view, we would be brought back to the `Search` view which is not correct.
+もし、バックボタンをタップすると、`Ted Lasso`ビューから`LocationStrategy.historyGo(-1)`というメソッドが呼び出されるだけであれば、私たちは再び`Search`ビューに戻ってしまいます。これは正しくありません。
 
-Non-linear routing allows for sophisticated user flows that linear routing cannot handle. However, certain linear routing APIs such as `LocationStrategy.historyGo()` cannot be used in this non-linear environment. This means that `LocationStrategy.historyGo()` should not be used when using tabs or nested outlets.
+非線形ルーティングでは、線形ルーティングで扱えない複雑な画面遷移を実現できます。ただし、`LocationStrategy.historyGo()` など一部の線形ルーティング API はこの環境で使用できません。タブやネストした outlet を使用するときは `LocationStrategy.historyGo()` を使わないでください。
 
-### Which one should I choose? {/* #which-one-should-i-choose */}
+### どちらを選ぶべきか {/* #which-one-should-i-choose */}
 
-We recommend keeping your application as simple as possible until you need to add non-linear routing. Non-linear routing is very powerful, but it also adds a considerable amount of complexity to mobile applications.
+非線形ルーティングを導入する必要があるまで、アプリケーションをできるだけシンプルに保つことをお勧めします。非線形ルーティングは非常に強力ですが、同時にモバイルアプリケーションにかなりの複雑さをもたらします。
 
-The two most common uses of non-linear routing is with tabs and nested `ion-router-outlet`s. We recommend only using non-linear routing if your application meets the tabs or nested router outlet use cases.
+非線形ルーティングの代表的な使用例は、タブと、ネストした `ion-router-outlet` です。アプリがタブまたはネストした router outlet を使う場合にのみ、非線形ルーティングを推奨します。
 
 タブの詳細については、[タブの操作](#working-with-tabs)を参照してください。
 
-ネストされたルーターアウトレットの詳細については、[ネストされたルート](#nested-routes)を参照してください。
+ネストされた router outlet の詳細については、[ネストされたルート](#nested-routes)を参照してください。
 
 ## Shared URLs versus Nested Routes {/* #shared-urls-versus-nested-routes */}
 
-A common point of confusion when setting up routing is deciding between shared URLs or nested routes. This part of the guide will explain both and help you decide which one to use.
+ルーティングを設定する際によくある混乱の原因の一つは、共有 URL とネストされたルートのどちらを使うかを決めることです。このガイドでは、両方について説明し、どちらを使用するべきかを決める手助けをします。
 
 ### Shared URLs {/* #shared-urls */}
 
-Shared URLs is a route configuration where routes have pieces of the URL in common. The following is an example of a shared URL configuration:
+共有 URL は、ルートが共通の URL の一部を持つルート設定です。共有 URL 設定の例を次に示します:
 
 ```tsx
 const routes: Routes = [
@@ -291,11 +291,11 @@ const routes: Routes = [
 ];
 ```
 
-The above routes are considered "shared" because they reuse the `dashboard` piece of the URL.
+上記のルートは、URL の `dashboard` 部分を再利用するため、 "shared" と見なされます。
 
 ### Nested Routes {/* #nested-routes */}
 
-Nested Routes is a route configuration where routes are listed as children of other routes. The following is an example of a nested route configuration:
+Nested Routes は、ルートが他のルートの子としてリストされるルート設定です。ネストされたルート設定の例を次に示します:
 
 ```tsx
 const routes: Routes = [
@@ -316,15 +316,15 @@ const routes: Routes = [
 ];
 ```
 
-The above routes are nested because they are in the `children` array of the parent route. Notice that the parent route renders the `DashboardRouterOutlet` component. When you nest routes, you need to render another instance of `ion-router-outlet`.
+上記のルートは、親ルートの `children` 配列にあるため、ネストされています。親ルートが `DashboardRouterOutlet` コンポーネントをレンダリングしていることに注目してください。ルートをネストする場合は、 `ion-router-outlet` の別のインスタンスをレンダリングする必要があります。
 
-### Which one should I choose? {/* #which-one-should-i-choose-1 */}
+### どちらを選ぶべきか {/* #which-one-should-i-choose-1 */}
 
-Shared URLs are great when you want to transition from page A to page B while preserving the relationship between the two pages in the URL. In our previous example, a button on the `/dashboard` page could transition to the `/dashboard/stats` page. The relationship between the two pages is preserved because of a) the page transition and b) the url.
+共有 URL は、URL の 2 つのページ間の関係を維持しながら、ページ A からページ B に遷移する場合に便利です。前述の例では、 `/dashboard` ページのボタンで `/dashboard/stats` ページに移行できます。2 つのページ間の関係は、a) ページの遷移と b) URL によって維持されます。
 
-ネストされたルートは、アウトレット A でコンテンツを表示しつつ、ネストされたアウトレット B 内にサブコンテンツを表示したい場合に使用するべきです。最も一般的な使用例はタブです。タブの Ionic スターターアプリケーションをロードすると、最初の`ion-router-outlet`が`ion-tab-bar`と`ion-tabs`コンポーネントをレンダリングします。`ion-tabs`コンポーネントは別の`ion-router-outlet`をレンダリングし、各タブの内容を表示する役割を持っています。
+ネストされたルートは、outlet A でコンテンツを表示しつつ、ネストされた outlet B 内にサブコンテンツを表示したい場合に使用するべきです。最も一般的な使用例はタブです。タブの Ionic スターターアプリケーションをロードすると、最初の`ion-router-outlet`が`ion-tab-bar`と`ion-tabs`コンポーネントをレンダリングします。`ion-tabs`コンポーネントは別の`ion-router-outlet`をレンダリングし、各タブの内容を表示する役割を持っています。
 
-There are very few use cases in which nested routes make sense in mobile applications. When in doubt, use the shared URL route configuration. We strongly caution against using nested routing in contexts other than tabs as it can quickly make navigating your app confusing.
+モバイルアプリケーションでネストされたルートが意味をなすユースケースはほとんどありません。疑わしい場合は、共有 URL ルート設定を使用します。ネストされたルーティングをタブ以外のコンテキストで使用すると、アプリのナビゲーションが混乱する可能性があるため、使用しないように強く注意しています。
 
 ## Working with Tabs {/* #working-with-tabs */}
 
@@ -373,19 +373,19 @@ const routes: Routes = [
 </ion-tabs>
 ```
 
-Ionic を使ってアプリを作成したことがあれば、このマークアップはおなじみのはずです。`ion-tabs` コンポーネントを作成し、`ion-tab-bar` を提供します。`ion-tab-bar` は、 `tab`と一緒に`ion-tab-button`を提供します。最新の `@ionic/angular` はもはや `<ion-tab>` を必要とせず、開発者がタブバーを完全にカスタマイズできるようになり、すべての設定は Router の設定によって行えるようになりました。
+Ionic でアプリを作ったことがあれば、おなじみの構成です。`ion-tabs` コンポーネントを作成し、`ion-tab-bar` を配置します。`ion-tab-bar` 内の `ion-tab-button` は、`tab` プロパティでルーター設定の対応するタブの outlet に関連付けられます。最新の `@ionic/angular` では `<ion-tab>` が不要になり、タブバーを自由にカスタマイズできます。タブの構成はルーター設定で一元管理します。
 
-### How Tabs in Ionic Work {/* #how-tabs-in-ionic-work */}
+### Ionic のタブの仕組み {/* #how-tabs-in-ionic-work */}
 
-Each tab in Ionic is treated as an individual navigation stack. This means if you have three tabs in your application, each tab has its own navigation stack. Within each stack you can navigate forwards (push a view) and backwards (pop a view).
+Ionic では、各タブは独立したナビゲーションスタックとして扱われます。つまり、アプリケーション内に 3 つのタブがある場合、各タブにはそれぞれ独自のナビゲーションスタックがあります。各スタック内では、前に進む（ビューをプッシュする）ことも、後ろに戻ることもできます。
 
-This behavior is important to note as it is different than most tab implementations that are found in other web based UI libraries. Other libraries typically manage tabs as one single history stack.
+他の Web UI ライブラリに多いタブの実装とは動作が異なる点に注意してください。一般に、他のライブラリではすべてのタブを 1 つの履歴スタックで管理します。
 
 Ionic は開発者がモバイルアプリを構築するのを支援することに重点を置いているため、Ionic のタブはネイティブモバイルのタブにできるだけ近づくように設計されています。その結果、Ionic のタブには他の UI ライブラリのタブ実装とは異なる挙動が見られる場合があります。これらの違いのいくつかについて詳しく知るには、続きを読んでください。
 
 ### Child Routes within Tabs {/* #child-routes-within-tabs */}
 
-When adding additional routes to tabs you should write them as sibling routes with the parent tab as the path prefix. The example below defines the `/tabs/tab1/view` route as a sibling of the `/tabs/tab1` route. Since this new route has the `tab1` prefix, it will be rendered inside of the `Tabs` component, and Tab 1 will still be selected in the `ion-tab-bar`.
+タブにルートを追加するときは、親タブのパスをプレフィックスとする兄弟ルートとして定義します。次の例では、`/tabs/tab1/view` を `/tabs/tab1` の兄弟ルートとして定義しています。新しいルートには `tab1` プレフィックスがあるため、`Tabs` コンポーネント内に描画され、`ion-tab-bar` では Tab 1 が選択されたままになります。
 
 ```ts
 const routes: Routes = [
@@ -441,19 +441,19 @@ const routes: Routes = [
 
 ### Switching Between Tabs {/* #switching-between-tabs */}
 
-Since each tab is its own navigation stack, it is important to note that these navigation stacks should never interact. This means that there should never be a button in Tab 1 that routes a user to Tab 2. In other words, tabs should only be changed by the user tapping a tab button in the tab bar.
+各タブは、それ自体が独立したナビゲーションスタックです。したがって、これらのナビゲーションスタックが互いに干渉してはいけない点に注意が必要です。つまり、タブ 1 内に、ユーザーをタブ 2 に移動させるボタンは存在してはいけません。言い換えれば、タブの切り替えは、タブバー内のタブボタンをタップすることによってのみ行われるべきです。
 
-A good example of this in practice is the iOS App Store and Google Play Store mobile applications. These apps both provide tabbed interfaces, but neither one ever routes the user across tabs. For example, the "Games" tab in the iOS App Store app never directs users to the "Search" tab and vice versa.
+実例として、iOS の App Store と Google Play ストアのモバイルアプリがあります。どちらもタブを使いますが、ユーザーを別のタブに移動させることはありません。たとえば iOS の App Store では「Games」タブから「Search」タブに遷移することはなく、その逆もありません。
 
 タブでよくあるいくつかの間違いについて見ていきましょう。
 
-**A Settings Tab That Multiple Tabs Reference**
+**複数のタブから参照する Settings タブ**
 
-A common practice is to create a Settings view as its own tab. This is great if developers need to present several nested settings menus. However, other tabs should never try to route to the Settings tab. As we mentioned above, the only way that the Settings tab should be activated is by a user tapping the appropriate tab button.
+Settings ビューを独立したタブにすると、設定メニューに複数の階層があるときに便利です。ただし、他のタブから Settings タブにルーティングしないでください。前述のとおり、Settings タブを開くのはユーザーがそのタブボタンをタップしたときだけです。
 
-If you find that your tabs need to reference the Settings tab, we recommend making the Settings view a modal by using `ion-modal`. This is a practice found in the iOS App Store app. With this approach, any tab can present the modal without breaking the mobile tabs pattern of each tab being its own stack.
+複数のタブから「Settings」タブを開く必要がある場合は、`ion-modal` で「Settings」ビューをモーダルとして表示することを推奨します。iOS の App Store アプリでも採用されている方法です。各タブが独立したスタックを保ったまま、どのタブからでもモーダルを開けます。
 
-The example below shows how the iOS App Store app handles presenting an "Account" view from multiple tabs. By presenting the "Account" view in a modal, the app can work within the mobile tabs best practices to show the same view across multiple tabs.
+次の例は、iOS の App Store アプリが複数のタブから「Account」ビューを表示する方法を示しています。「Account」をモーダルで開くことで、モバイルのタブのベストプラクティスに沿って、どのタブからも同じビューを表示できます。
 
 <video
   style={{
@@ -467,11 +467,11 @@ The example below shows how the iOS App Store app handles presenting an "Account
 
 **Reusing Views Across Tabs**
 
-Another common practice is to present the same view in multiple tabs. Developers often try to do this by having the view contained in a single tab, with other tabs routing to that tab. As we mentioned above, this breaks the mobile tabs pattern and should be avoided.
+複数のタブで同じビューを表示することもよくあります。ビューを 1 つのタブに置いて他のタブからそこに遷移させたくなりますが、前述のとおりモバイルのタブの動作パターンから外れるため、避けてください。
 
-Instead, we recommend having routes in each tab that reference the same component. This is a practice done in popular apps like Spotify. For example, you can access an album or podcast from the "Home", "Search", and "Your Library" tabs. When accessing the album or podcast, users stay within that tab. The app does this by creating routes per tab and sharing a common component in the codebase.
+各タブに同じコンポーネントを参照するルートを設けることを推奨します。Spotify などのアプリで使われている方法です。たとえば「Home」「Search」「Your Library」のどのタブからもアルバムやポッドキャストを開け、その間もユーザーは同じタブ内に留まります。タブごとにルートを作成し、コード内でコンポーネントを共有することで実現できます。
 
-The example below shows how the Spotify app reuses the same album component to show content in multiple tabs. Notice that each screenshot shows the same album but from a different tab.
+以下の例は、Spotify アプリが、同じアルバムコンポーネントを再利用して、複数のタブでコンテンツを表示する方法を示しています。各スクリーンショットでは、同じアルバムが表示されていますが、それぞれ異なるタブから表示されています。
 
 |                      Home Tab                       |                      Search Tab                       |
 | :-------------------------------------------------: | :---------------------------------------------------: |

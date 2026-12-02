@@ -93,7 +93,7 @@ import Separators from '@site/static/usage/v9/input-otp/separators/index.mdx';
 - フォームバリデーション状態： CSSクラスによって視覚的に示される `valid` と `invalid` の状態
 - Angularの場合：バリデーション状態は、フレームワークの値アクセサとフォームバリデーションによって自動的に管理されます
 - 他のフレームワークの場合: 開発者は `ion-valid`、`ion-invalid`、`ion-touched` クラスを手動で追加する必要があります
-- `onvalid` スタイルはタッチされたときのみ表示されます (`ion-touched`)
+- `ion-invalid` のスタイルは、入力欄が操作済み（`ion-touched`）の場合にのみ表示されます
 - `ion-valid` スタイルはフォーカスされたときのみ表示されます (`has-focus`)
 
 import States from '@site/static/usage/v9/input-otp/states/index.mdx';
@@ -115,7 +115,8 @@ import States from '@site/static/usage/v9/input-otp/states/index.mdx';
 
 - 数字のみのパターンには `type="number"` を使い、数字キーボードを表示します。
 - 英数字キーボードを表示するには、文字を含むパターンには `type="text"` を使用します。
-  :::
+
+:::
 
 import Pattern from '@site/static/usage/v9/input-otp/pattern/index.mdx';
 
@@ -125,11 +126,11 @@ import Pattern from '@site/static/usage/v9/input-otp/pattern/index.mdx';
 
 ### Colors {/* #colors */}
 
-`color`プロパティは入力ボックスのカラーパレットを変更します。アウトライン塗りつぶしの場合、このプロパティはキャレットカラー、ハイライトカラー、ボーダーカラーを変更します。 `solid` 塗りつぶしの場合、このプロパティはキャレットカラーとハイライトカラーを変更します。
+`color` プロパティで入力欄の配色を変更できます。`outline` ではキャレット、ハイライト、枠線の色が変わります。`solid` ではキャレットとハイライトの色が変わります。
 
 :::note
 
-The `color` property does _not_ change the text color of the input OTP. For that, use the [`--color` CSS property](#css-custom-properties-1).
+`color` プロパティでは OTP 入力の文字色は変わりません。文字色には [`--color` CSS プロパティ](#css-custom-properties-1) を使います。
 
 :::
 
@@ -139,7 +140,7 @@ import Colors from '@site/static/usage/v9/input-otp/theming/colors/index.mdx';
 
 ### CSS Custom Properties {/* #css-custom-properties */}
 
-Input OTPはスコープされたカプセル化を使用しています。これは、実行時に各スタイルに追加のクラスを追加することで、CSSを自動的にスコープすることを意味します。CSSでスコープされたセレクタをオーバーライドするには、[より高い特異性](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) セレクタが必要です。そのため、クラスを追加してカスタマイズすることをお勧めします。特定のスタイルが `fill` に基づいて適用されるため、`fill` のプロパティを個別にオーバーライドする必要があるかもしれません。
+Input OTP は scoped encapsulation を使い、実行時に各スタイルにクラスを追加して CSS の適用範囲を限定します。scoped selector を上書きするには、[詳細度の高い](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) selector が必要です。`ion-input-otp` を直接指定してもスタイルは変更できないため、クラスを追加してカスタマイズすることをおすすめします。 一部のスタイルは `fill` に応じて適用されるため、fill ごとにプロパティの上書きが必要になる場合があります。
 
 import CSSProps from '@site/static/usage/v9/input-otp/theming/css-properties/index.mdx';
 
@@ -155,13 +156,13 @@ Input OTPのキーボードナビゲーションは、[ARIA Authoring Practices 
 
 | Key | Description |
 | --- | --- |
-| <kbd>Tab</kbd> | When first tabbing into the component, focus moves to the first empty box. If all boxes are filled, focus moves to the last box. Once inside the component, tabbing moves to the next focusable element on the page. |
-| <kbd>Shift</kbd> + <kbd>Tab</kbd> | When tabbing backwards into the component, focus moves to the first empty box. If all boxes are filled, focus moves to the last box. Once inside the component, shift tabbing focus moves to the previous focusable element on the page. |
-| <kbd>ArrowRight</kbd> | Moves focus to the next input box, stopping at the first empty box. In RTL mode, moves focus back to any previous box that contains a value. |
-| <kbd>ArrowLeft</kbd> | Moves focus back to any previous box that contains a value. In RTL mode, moves focus to the next input box, stopping at the first empty box. |
-| Any character matching the `pattern` property | Fills the current box and automatically moves focus to the next empty box. If all boxes are filled, focus remains on the last box. If the current box has a value, override the value with the entered character. In RTL mode, input fills boxes from right to left. |
-| <kbd>Backspace</kbd> | In an empty box: moves focus back one box and clears its value. <br/> In a box with a value: clears that value. <br/> With values in boxes to the right: shifts them all one position to the left. In RTL mode, with values in boxes to the left: shifts them all one position to the right. |
-| <kbd>Ctrl</kbd> + <kbd>V</kbd> <br/> <kbd>Cmd</kbd> + <kbd>V</kbd> | Pastes content starting from the first box, regardless of which box is currently focused. All existing values are cleared before pasting. For example, if you have "1234" in all boxes and paste "56", the result will be "56" in the first two boxes with the remaining boxes empty. If the pasted content is longer than the available boxes, the extra characters are ignored. |
+| <kbd>Tab</kbd> | Tab キーで初めてコンポーネントに移動すると、最初の空欄にフォーカスします。すべて入力済みの場合は最後の欄にフォーカスします。コンポーネント内で再度 Tab キーを押すと、ページ内の次のフォーカス可能な要素に移動します。 |
+| <kbd>Shift</kbd> + <kbd>Tab</kbd> | Shift + Tab で逆方向からコンポーネントに移動すると、最初の空欄にフォーカスします。すべて入力済みの場合は最後の欄にフォーカスします。コンポーネント内で再度 Shift + Tab を押すと、ページ内の前のフォーカス可能な要素に移動します。 |
+| <kbd>ArrowRight</kbd> | 次の入力欄にフォーカスを移し、最初の空欄で止まります。RTL モードでは、値が入っている前の欄に戻ります。 |
+| <kbd>ArrowLeft</kbd> | 値が入っている前の欄にフォーカスを戻します。RTL モードでは、次の入力欄に移り、最初の空欄で止まります。 |
+| `pattern` プロパティに一致する文字 | 現在の欄に入力し、次の空欄にフォーカスを移します。すべて入力済みなら最後の欄に留まります。現在の欄にすでに値があれば、入力した文字で上書きします。RTL モードでは右から左へ入力します。 |
+| <kbd>Backspace</kbd> | 空欄の場合は、1 つ前の欄に戻り、その値を消去します。<br/> 入力済みの欄では、その欄の値を消去します。<br/> 右側の欄に値がある場合は、すべて 1 つ左に詰めます。RTL モードでは、左側の欄に値があればすべて 1 つ右に詰めます。 |
+| <kbd>Ctrl</kbd> + <kbd>V</kbd> <br/> <kbd>Cmd</kbd> + <kbd>V</kbd> | フォーカスの位置にかかわらず、既存の値をすべて消去し、最初の欄から順に貼り付けます。たとえば「1234」を入力した状態で「56」を貼り付けると、最初の 2 欄に「5」「6」が入り、残りは空欄になります。欄の数を超える文字は無視されます。 |
 
 ## Properties {/* #properties */}
 

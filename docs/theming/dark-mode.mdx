@@ -1,8 +1,6 @@
 ---
-title: ダークモード
+title: 'ダークモード'
 description: '開発者は、ユーザーの好みをサポートするためにネイティブアプリケーションにダークモードCSSを追加しています。Ionicアプリのダークカラースキームについて詳しく学びましょう。'
-initialTab: 'preview'
-inlineHtmlPreviews: true
 ---
 
 import Tabs from '@theme/Tabs';
@@ -55,7 +53,7 @@ import '@ionic/vue/css/palettes/dark.always.css';
 
 </Tabs>
 
-これは[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)セレクタに[application colors](./themes.mdx#application-colors)と[stepped colors](./themes.mdx#stepped-colors)を設定します。
+これにより、[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root) セレクターに [application colors](./themes.mdx#application-colors) と [stepped colors](./themes.mdx#stepped-colors) を設定します。
 
 次の例は、ダークモードのシステム設定に関係なく、常にダークパレットを表示します。
 
@@ -65,7 +63,7 @@ import AlwaysDarkMode from '@site/static/usage/v9/theming/always-dark-mode/index
 
 :::caution[重要]
 
-Ionic のダークパレットを上書きするために`.ios`や`.md`セレクターをターゲットにするのは避けてください。これらのクラスは各コンポーネントに追加され、グローバルに定義された変数よりも優先されます。代わりに、`:root`要素のモード固有クラスをターゲットにすることができます。
+Ionic のダークパレットを上書きするために`.ios`や`.md` selector をターゲットにするのは避けてください。これらのクラスは各コンポーネントに追加され、グローバルに定義された変数よりも優先されます。代わりに、`:root`要素のモード固有クラスをターゲットにすることができます。
 
 :::
 
@@ -106,7 +104,7 @@ import '@ionic/vue/css/palettes/dark.system.css';
 
 </Tabs>
 
-これは、[`prefers-color-scheme` の CSS メディアクエリ](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)が `dark` である場合に、[アプリケーションカラー](./themes.mdx#application-colors)と[ステップカラー](./themes.mdx#stepped-colors)を設定します。`prefers-color-scheme` メディアクエリは[すべてのモダンブラウザ](https://caniuse.com/#feat=prefers-color-scheme)でサポートされています。古いブラウザのサポートが必要な場合は、[CSS クラス](#css-class)を使用することをお勧めします。
+これは、[`prefers-color-scheme` の CSS media query](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)が `dark` である場合に、[アプリケーションカラー](./themes.mdx#application-colors)と[ステップカラー](./themes.mdx#stepped-colors)を設定します。`prefers-color-scheme` media query は[すべてのモダンブラウザ](https://caniuse.com/#feat=prefers-color-scheme)でサポートされています。古いブラウザのサポートが必要な場合は、[CSS クラス](#css-class)を使用することをお勧めします。
 
 以下の例では、ダークモードを表示するタイミングを決定するためにシステム設定を使用しています。
 
@@ -122,7 +120,7 @@ import SystemDarkMode from '@site/static/usage/v9/theming/system-dark-mode/index
 
 :::caution[重要]
 
-Ionic のダークパレットを上書きするために`.ios`や`.md`セレクターをターゲットにするのは避けてください。これらのクラスは各コンポーネントに追加され、グローバルに定義された変数よりも優先されます。代わりに、`:root`要素のモード固有クラスをターゲットにすることができます。
+Ionic のダークパレットを上書きするために`.ios`や`.md` selector をターゲットにするのは避けてください。これらのクラスは各コンポーネントに追加され、グローバルに定義された変数よりも優先されます。代わりに、`:root`要素のモード固有クラスをターゲットにすることができます。
 
 :::
 
@@ -163,13 +161,13 @@ import '@ionic/vue/css/palettes/dark.class.css';
 
 </Tabs>
 
-これは `.ion-palette-dark` セレクタの [application colors](./themes.mdx#application-colors) と [stepped colors](./themes.mdx#stepped-colors) を設定するもので、開発者がアプリに適用する必要があります。
+これは `.ion-palette-dark` selector の [application colors](./themes.mdx#application-colors) と [stepped colors](./themes.mdx#stepped-colors) を設定するもので、開発者がアプリに適用する必要があります。
 
 次の例では、サイト設定、システム設定、トグルを組み合わせて、ダークモードを表示するタイミングを決めています。サイトのパレットはシステム設定よりも優先されます。デモのロード時にシステム設定がサイトのパレットと異なる場合、サイトのパレットが使用されます。
 
 :::info
 
-Not sure how to change the system settings? Here's how to enable dark mode on [Windows 11](https://support.microsoft.com/en-us/windows/change-colors-in-windows-d26ef4d6-819a-581c-1581-493cfcc005fe) and on [macOS](https://support.apple.com/en-us/HT208976).
+システム設定の変更方法がわからない場合は、[Windows 11](https://support.microsoft.com/en-us/windows/change-colors-in-windows-d26ef4d6-819a-581c-1581-493cfcc005fe) と [macOS](https://support.apple.com/en-us/HT208976) でダークモードを有効にする方法を参照してください。
 
 :::
 
@@ -201,7 +199,7 @@ color-scheme: light dark;
 
 | Default scrollbar | Scrollbar with `color-scheme` |
 | --- | --- |
-| ![A default light-themed scrollbar in an application interface.](/img/theming/color-scheme-light.png 'Default scrollbar appearance without dark mode') | ![A dark-themed scrollbar in an application interface, demonstrating the effect of the 'color-scheme' property.](/img/theming/color-scheme-dark.png "Scrollbar appearance with dark mode 'color-scheme' applied") |
+| ![アプリに表示されたデフォルトのライトテーマのスクロールバー。](/img/theming/color-scheme-light.png 'Default scrollbar appearance without dark mode') | ![アプリに表示されたダークテーマのスクロールバー。'color-scheme' プロパティの効果を示しています。](/img/theming/color-scheme-dark.png "Scrollbar appearance with dark mode 'color-scheme' applied") |
 
 `color-scheme`に関する詳細については、[Web.dev のカラースキームガイド](https://web.dev/color-scheme/)を参照してください。
 
@@ -221,7 +219,7 @@ iOS 15 の Safari でステータスバー下のテーマカラーや、macOS �
 
 Ionic には推奨のダークパレットがあり、3 種類の方法で有効にできます： [always](#always)、[system](#system)の設定に基づく方法、[CSS class](#css-class)を使用する方法です。それぞれの方法には、対応する名前のダークパレットファイルをインポートすることが含まれます。
 
-各ファイルの内容は、参考のために以下に含まれています。これらの変数は、該当するダークパレットファイルをインポートすることで設定されるため、アプリにコピーする必要はありません。さらなるカスタマイズのための追加変数を含む、変更される変数の詳細については、[Themes](themes.mdx)セクションを参照してください。
+各ファイルの内容は、参考のために以下に含まれています。これらの変数は、該当するダークパレットファイルをインポートすることで設定されるため、アプリにコピーする必要はありません。さらなるカスタマイズのための追加変数を含む、変更される変数の詳細については、[Themes](./themes.mdx)セクションを参照してください。
 
 <Tabs groupId="darkFiles" defaultValue="always" values={[{ value: 'always', label: 'Always (dark.always.css)' }, { value: 'system', label: 'System (dark.system.css)' }, { value: 'class', label: 'Class (dark.class.css)' }]}>
 
@@ -229,13 +227,13 @@ Ionic には推奨のダークパレットがあり、3 種類の方法で有効
 
 **always**ダークパレットは、以下のように動作します：
 
-1. `:root`セレクタで、すべての[モード](platform-styles.mdx#ionic-modes)の[Ionic カラー](colors.mdx)をダークパレットに補完するように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)セレクタは、[詳細度](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、`html` セレクタと同一です。
-2. `:root.ios`セレクタを使用して、`ios`デバイスでダークパレットの変数を設定します。
-3. `:root.md`セレクタを使用して、`md`デバイスでダークパレットの変数を設定します。
+1. `:root` selector で、すべての[modes](./platform-styles.mdx#ionic-modes)の[Ionic colors](./colors.mdx)をダークパレットに合うように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)selector は、[specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、selector `html`と同一です。
+2. `:root.ios` selector を使用して、`ios`デバイスでダークパレットの変数を設定します。
+3. `:root.md` selector を使用して、`md`デバイスでダークパレットの変数を設定します。
 
 :::caution
 
-Ionic ダークパレット変数のいずれかをオーバーライドする場合は、specificity に注意することが重要です。たとえば、`--ion-item-background`変数は各モードで設定されているため、`:root`セレクタでオーバーライドできません。`:root.ios`などのより高い specificity セレクタが必要です。
+Ionic ダークパレット変数のいずれかをオーバーライドする場合は、詳細度に注意することが重要です。たとえば、`--ion-item-background`変数は各モードで設定されているため、`:root` selector でオーバーライドできません。`:root.ios`などのより高い詳細度の selector が必要です。
 
 :::
 
@@ -251,14 +249,14 @@ Ionic のダークパレットの内容は[GitHub で確認できます](https:/
 
 **system**ダークパレットは、以下のように動作します：
 
-1. `:root`セレクタで、すべての[modes](platform-styles.mdx#ionic-modes)の[Ionic colors](colors.mdx)をダークパレットに補完するように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)セレクタは、[specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、セレクタ`html`と同一です。
-2. `:root.ios`セレクタを使用して、`ios`デバイスでダークパレットの変数を設定します。
-3. `:root.md`セレクタを使用して、`md`デバイスでダークパレットの変数を設定します。
-4. [`prefers-color-scheme` の CSS メディアクエリ](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)が`dark`の場合にのみ、これらの変数を適用します。
+1. `:root` selector で、すべての[modes](./platform-styles.mdx#ionic-modes)の[Ionic colors](./colors.mdx)をダークパレットに合うように設定します。[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)selector は、[specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity)が高いことを除いて、selector `html`と同一です。
+2. `:root.ios` selector を使用して、`ios`デバイスでダークパレットの変数を設定します。
+3. `:root.md` selector を使用して、`md`デバイスでダークパレットの変数を設定します。
+4. [`prefers-color-scheme` の CSS media query](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)が`dark`の場合にのみ、これらの変数を適用します。
 
 :::caution
 
-Ionic ダークパレット変数のいずれかをオーバーライドする場合は、詳細度に注意することが重要です。たとえば、`--ion-item-background`変数は各モードで設定されているため、`:root`セレクタでオーバーライドできません。`:root.ios`などのより高い詳細度のセレクタが必要です。
+Ionic ダークパレット変数のいずれかをオーバーライドする場合は、詳細度に注意することが重要です。たとえば、`--ion-item-background`変数は各モードで設定されているため、`:root` selector でオーバーライドできません。`:root.ios`などのより高い詳細度の selector が必要です。
 
 :::
 
@@ -274,13 +272,13 @@ Ionic のダークパレットの内容は[GitHub で確認できます](https:/
 
 **class**ダークパレットは、以下のように動作します：
 
-1. `.ion-palette-dark`セレクタで、すべての[modes](platform-styles.mdx#ionic-modes)の[Ionic colors](colors.mdx)をダークパレットに補完するように設定します。`.ion-palette-dark`クラスは、アプリの`html`要素に追加する必要があります。
-2. `.ion-palette-dark.ios`セレクタを使用して、`ios`デバイスでダークパレットの変数を設定します。
-3. `.ion-palette-dark.md`セレクタを使用して、`md`デバイスでダークパレットの変数を設定します。
+1. `.ion-palette-dark` selector で、すべての[modes](./platform-styles.mdx#ionic-modes)の[Ionic colors](./colors.mdx)をダークパレットに合うように設定します。`.ion-palette-dark`クラスは、アプリの`html`要素に追加する必要があります。
+2. `.ion-palette-dark.ios` selector を使用して、`ios`デバイスでダークパレットの変数を設定します。
+3. `.ion-palette-dark.md` selector を使用して、`md`デバイスでダークパレットの変数を設定します。
 
 :::caution
 
-Ionic ダークパレット変数のいずれかをオーバーライドする場合は、specificity に注意することが重要です。たとえば、`--ion-item-background`変数は各モードで設定されているため、`.ion-palette-dark`セレクタでオーバーライドできません。`.ion-palette-dark.ios`などのより高い specificity セレクタが必要です。
+Ionic ダークパレット変数のいずれかをオーバーライドする場合は、specificity に注意することが重要です。たとえば、`--ion-item-background`変数は各モードで設定されているため、`.ion-palette-dark` selector でオーバーライドできません。`.ion-palette-dark.ios`などのより高い specificity selector が必要です。
 
 :::
 
