@@ -237,13 +237,13 @@ setNonce('randomNonceGoesHere');
 </TabItem>
 <TabItem value="javascript">
 
-```ts
-import { setNonce } from '@ionic/core/loader';
-
-setNonce('randomNonceGoesHere');
+```html title="index.html"
+<head>
+  <meta name="csp-nonce" content="randomNonceGoesHere" />
+</head>
 ```
 
-If your app imports components from `@ionic/core/components` instead of using the loader, import `setNonce` from `@ionic/core/components`.
+Ionic reads the nonce from this tag when it adds component styles, however Ionic is loaded. If your app imports from `@ionic/core/loader` or `@ionic/core/components`, you can call `setNonce` from that package instead.
 
 </TabItem>
 <TabItem value="react">
