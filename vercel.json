@@ -1166,14 +1166,13 @@
     { "source": "/docs/pro/:rest(.*)", "destination": "/docs/appflow/:rest" },
     { "source": "/docs/resources/:rest(.*)", "destination": "/docs/v3/developer-resources/:rest" },
     { "source": "/docs/v2/:rest(.*)", "destination": "/docs/v3/:rest" },
-    { "source": "/docs/v7:rest(.*)", "destination": "/docs:rest", "permanent": false },
     { "source": "/", "destination": "/docs" },
     {
       "source": "/docs/angular",
       "destination": "/docs/angular/overview"
     },
     {
-      "source": "/docs/:version(v6|v7|v8)/angular",
+      "source": "/docs/:version(v5|v6|v7|v8)/angular",
       "destination": "/docs/:version/angular/overview"
     },
     {
@@ -1253,7 +1252,7 @@
       "destination": "/docs/vue/overview"
     },
     {
-      "source": "/docs/:version(v6|v7|v8)/vue",
+      "source": "/docs/:version(v5|v6|v7|v8)/vue",
       "destination": "/docs/:version/vue/overview"
     },
     { "source": "/docs/vue/your-first-app/2-taking-photos", "destination": "/docs/vue/your-first-app/taking-photos" },
