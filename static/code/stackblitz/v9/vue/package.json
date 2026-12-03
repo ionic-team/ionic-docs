@@ -11,7 +11,7 @@
     "@ionic/vue": "9.0.14",
     "@ionic/vue-router": "9.0.14",
     "vue": "^3.2.25",
-    "vue-router": "5.5.3"
+    "vue-router": "5.6.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",
