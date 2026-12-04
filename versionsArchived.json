@@ -1,1 +1,5 @@
-{}
+{
+  "v7": "https://ionic-docs-v7.vercel.app/docs/v7",
+  "v6": "https://ionic-docs-v6.vercel.app/docs/v6",
+  "v5": "https://ionic-docs-v5.vercel.app/docs/v5"
+}

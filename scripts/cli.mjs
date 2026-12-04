@@ -32,8 +32,6 @@ function writePage(page) {
   const content = writeMarkdownHeadingId(data, { syntax: 'mdx-comment' });
   writeFileSync(`docs/${path}`, content);
   writeFileSync(`versioned_docs/version-v8/${path}`, content);
-  writeFileSync(`versioned_docs/version-v7/${path}`, content);
-  writeFileSync(`versioned_docs/version-v6/${path}`, content);
 }
 
 function renderFrontmatter({ name, groups }) {
