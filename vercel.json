@@ -1173,7 +1173,7 @@
       "destination": "/docs/angular/overview"
     },
     {
-      "source": "/docs/:version(v6|v7|v8)/angular",
+      "source": "/docs/:version(v5|v6|v7|v8)/angular",
       "destination": "/docs/:version/angular/overview"
     },
     {
@@ -1253,7 +1253,7 @@
       "destination": "/docs/vue/overview"
     },
     {
-      "source": "/docs/:version(v6|v7|v8)/vue",
+      "source": "/docs/:version(v5|v6|v7|v8)/vue",
       "destination": "/docs/:version/vue/overview"
     },
     { "source": "/docs/vue/your-first-app/2-taking-photos", "destination": "/docs/vue/your-first-app/taking-photos" },

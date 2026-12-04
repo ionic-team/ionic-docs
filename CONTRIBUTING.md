@@ -380,8 +380,13 @@ The archived URL has to point at a build that _included_ `<archiving>`, so you b
 Everything from here on refers to `<archiving>`:
 
 2. **Build `<archiving>`.** Make sure it is in `versions.json`. If you are refreshing an already-archived version, move it out of `versionsArchived.json` and back into `versions.json`, and add it back to the generation scripts in step 10. Commit, push and let Vercel deploy.
-3. **Promote the deployment.** In the Vercel dashboard, open that deployment and **Promote to Production** so it does not get cleaned up. Wait for the build to finish before pushing again, or it may get canceled.
-4. **Copy its URL.** Use the deployment's unique `ionic-docs-<hash>-ionic1.vercel.app` URL, not the branch or production alias.
+3. **Alias the deployment.** Vercel's retention policy deletes old deployments, and promoting one to production does not protect it, since the next `main` deploy takes the production alias away. A preview deployment with its own alias is kept. Wait for the build to finish before pushing again, or it may get canceled. Then copy the deployment's unique `ionic-docs-<hash>-ionic1.vercel.app` URL from the Vercel dashboard and run:
+
+   ```shell
+   npx vercel alias set ionic-docs-<hash>-ionic1.vercel.app ionic-docs-<archiving>.vercel.app --scope ionic
+   ```
+
+4. **Use the alias as its URL.** Link to `https://ionic-docs-<archiving>.vercel.app`, never the deployment URL, so a rebuild only has to move the alias.
 5. **Archive it.** Remove `<archiving>` from `versions.json`, then add it to `versionsArchived.json` with `/docs/<archiving>` appended and no trailing slash (a trailing slash causes a brief 404 flash):
 
    _`versions.json`_
@@ -398,9 +403,10 @@ Everything from here on refers to `<archiving>`:
 
    ```json
    {
-     "<archiving>": "https://ionic-docs-<hash>-ionic1.vercel.app/docs/<archiving>",
-     "v6": "https://ionic-docs-lq0if04rc-ionic1.vercel.app/docs/v6",
-     "v5": "https://ionic-docs-5utg8ms4c-ionic1.vercel.app/docs/v5"
+     "<archiving>": "https://ionic-docs-<archiving>.vercel.app/docs/<archiving>",
+     "v7": "https://ionic-docs-v7.vercel.app/docs/v7",
+     "v6": "https://ionic-docs-v6.vercel.app/docs/v6",
+     "v5": "https://ionic-docs-v5.vercel.app/docs/v5"
    }
    ```
 
