@@ -5,8 +5,7 @@
 
 <script setup>
   import { ref, computed, onMounted } from 'vue';
-  import { IonButton } from '@ionic/vue';
-  import { getMode } from '@ionic/core';
+  import { IonButton, getMode } from '@ionic/vue';
 
   const mode = ref('');
 
@@ -14,7 +13,7 @@
   const fill = computed(() => (mode.value === 'ios' ? 'outline' : 'solid'));
 
   onMounted(() => {
-    mode.value = getMode() || 'md';
+    mode.value = getMode();
   });
 </script>
 ```

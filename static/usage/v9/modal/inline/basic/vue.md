@@ -47,7 +47,7 @@
     IonItem,
     IonInput,
   } from '@ionic/vue';
-  import { OverlayEventDetail } from '@ionic/core/components';
+  import type { OverlayEventDetail } from '@ionic/vue';
   import { ref } from 'vue';
 
   const message = ref('This modal example uses triggers to automatically open a modal when the button is clicked.');

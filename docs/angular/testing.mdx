@@ -111,11 +111,11 @@ When doing component class testing, the component object is accessed using the c
 
 ### Waiting for Components {/* #waiting-for-components */}
 
-When testing Ionic components, use the `componentOnReady` helper exported from `@ionic/core` rather than calling `el.componentOnReady()` directly. The `el.componentOnReady()` method only exists on lazy-loaded elements and calling it directly throws an error on custom-element builds, which is what standalone projects use. The helper handles both. It awaits the element's own `componentOnReady()` promise when that exists. Otherwise it waits one animation frame, giving the component's inner contents a chance to render. Wait for the callback before asserting against the rendered DOM or running accessibility tests.
+When testing Ionic components, use the `componentOnReady` helper exported from `@ionic/angular` (or `@ionic/angular/lazy` in lazy loaded apps) rather than calling `el.componentOnReady()` directly. The `el.componentOnReady()` method only exists on lazy-loaded elements and calling it directly throws an error on custom-element builds, which is what standalone projects use. The helper handles both. It awaits the element's own `componentOnReady()` promise when that exists. Otherwise it waits one animation frame, giving the component's inner contents a chance to render. Wait for the callback before asserting against the rendered DOM or running accessibility tests.
 
 ```tsx
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { componentOnReady } from '@ionic/core';
+import { componentOnReady } from '@ionic/angular';
 import { HomePage } from './home.page';
 
 describe('HomePage', () => {
