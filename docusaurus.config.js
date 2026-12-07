@@ -100,6 +100,7 @@ module.exports = {
         "try{var f=localStorage.getItem('docusaurus.tab.framework');f&&document.documentElement.setAttribute('data-saved-framework',f)}catch(e){}",
     },
   ],
+  clientModules: [require.resolve('./src/client-modules/archive-host.ts')],
   presets: [
     [
       '@docusaurus/preset-classic',

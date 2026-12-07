@@ -348,7 +348,7 @@ The Ionic documentation's `main` branch is deployed automatically and separately
 
 ### Archiving a Version
 
-Archived versions are served from a frozen Vercel deployment instead of being rebuilt on every `main` deploy, which keeps build times and memory usage low. That deployment is a full snapshot of the site, so it serves every version that was in the build. Two files control this:
+Archived versions are served from a frozen Vercel deployment instead of being rebuilt on every `main` deploy, which keeps build times and memory usage low. That deployment is a full snapshot of the site, so it serves every version that was in the build. On the archive's host, [`archive-host.ts`](./src/client-modules/archive-host.ts) sends any page outside the archived version to the live site, so readers never land on the snapshot of the others. Two files control this:
 
 - [`versions.json`](./versions.json): lists the older versions Docusaurus rebuilds on every deploy. It does not include the current version, which is built from `docs/` and takes its label from `versions.current` in `docusaurus.config.js`.
 - [`versionsArchived.json`](./versionsArchived.json): maps each archived version to the frozen deployment URL the version picker links to.
@@ -385,6 +385,8 @@ Everything from here on refers to `<archiving>`:
    ```shell
    npx vercel alias set ionic-docs-<hash>-ionic1.vercel.app ionic-docs-<archiving>.vercel.app --scope ionic
    ```
+
+   When refreshing an archive, alias the new deployment to `ionic-docs-<archiving>-test.vercel.app` first and check that the version dropdown's current version opens `ionicframework.com`, then move the real alias.
 
 4. **Use the alias as its URL.** Link to `https://ionic-docs-<archiving>.vercel.app`, never the deployment URL, so a rebuild only has to move the alias.
 5. **Archive it.** Remove `<archiving>` from `versions.json`, then add it to `versionsArchived.json` with `/docs/<archiving>` appended and no trailing slash (a trailing slash causes a brief 404 flash):
