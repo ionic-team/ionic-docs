@@ -1,14 +1,11 @@
 ---
 title: Ionic JavaScript Quickstart
+description: 'Ionic JavaScript Quickstart covers the basics of JavaScript and Ionic, including any Ionic-specific features. Learn how to build JavaScript apps.'
 sidebar_label: Quickstart
 ---
 
 <head>
   <title>Ionic JavaScript Quickstart: JavaScript Basics</title>
-  <meta
-    name="description"
-    content="Ionic JavaScript Quickstart covers the basics of JavaScript and Ionic, including any Ionic-specific features. Learn how to build JavaScript apps."
-  />
 </head>
 
 import DocsCard from '@components/global/DocsCard';
@@ -16,12 +13,11 @@ import DocsCards from '@components/global/DocsCards';
 
 Welcome! This guide will walk you through the basics of Ionic JavaScript development using Vite. You'll learn how to set up your development environment, create a simple project, explore the project structure, and understand how Ionic components work. This is perfect for getting familiar with Ionic JavaScript before building your first real app.
 
-If you're looking for a high-level overview of what Ionic JavaScript is and how it fits into the web development ecosystem, refer to the [Ionic JavaScript Overview](overview).
+If you're looking for a high-level overview of what Ionic JavaScript is and how it fits into the web development ecosystem, refer to the [Ionic JavaScript Overview](./overview.mdx).
 
-## Prerequisites
+## Prerequisites {/* #prerequisites */}
 
-Before you begin, make sure you have Node.js and npm installed on your machine.
-You can check by running:
+Before you begin, make sure you have Node.js and npm installed on your machine. You can check by running:
 
 ```shell
 node -v
@@ -30,7 +26,7 @@ npm -v
 
 If you don't have Node.js and npm, [download Node.js](https://nodejs.org/en/download) (which includes npm).
 
-## Create a Project with Vite
+## Create a Project with Vite {/* #create-a-project-with-vite */}
 
 First, create a new Vite project with vanilla JavaScript:
 
@@ -55,7 +51,7 @@ npm run dev
 
 Open your browser and visit the URL shown in the console.
 
-## Explore the Project Structure
+## Explore the Project Structure {/* #explore-the-project-structure */}
 
 Your new app's directory will look like this:
 
@@ -81,7 +77,7 @@ All file paths in the examples below are relative to the project root directory.
 
 Let's configure the project, initialize Ionic, and add components to create our app.
 
-## Configure Vite
+## Configure Vite {/* #configure-vite */}
 
 Install the `vite-plugin-static-copy` package:
 
@@ -122,7 +118,7 @@ export default defineConfig({
 
 This copies the necessary Ionic files that Capacitor will need to work with lazy loaded Ionic components.
 
-## Initialize Ionic
+## Initialize Ionic {/* #initialize-ionic */}
 
 Replace the contents of `main.js` with the following:
 
@@ -154,7 +150,7 @@ import '@ionic/core/css/display.css';
 
 This initializes Ionic based on the environment and then imports all of the available CSS files.
 
-## Add the App Component
+## Add the App Component {/* #add-the-app-component */}
 
 Update your `index.html` to configure the metadata and use Ionic components:
 
@@ -186,7 +182,7 @@ Update your `index.html` to configure the metadata and use Ionic components:
 
 This sets up the root of your application, using Ionic's `ion-app`, `ion-router`, and `ion-router-outlet` components. The key change is replacing the default `<div id="app">` with Ionic's routing and layout components. The router outlet is where your pages will be displayed.
 
-## View Routes
+## View Routes {/* #view-routes */}
 
 Routes are defined in the `index.html` using `ion-route` components inside the `ion-router`:
 
@@ -199,7 +195,7 @@ Routes are defined in the `index.html` using `ion-route` components inside the `
 
 When you visit the root URL (`/`), the `home-page` component will be loaded. When you visit the `/new` URL, the `new-page` component will be loaded. We will define these components next.
 
-## Add the Home Page
+## Add the Home Page {/* #add-the-home-page */}
 
 Create a new directory called `pages` inside the `src` folder, then add a file called `HomePage.js` in that directory with the following content:
 
@@ -232,7 +228,7 @@ This creates a custom element called `home-page` that contains the layout for yo
 
 :::tip[Learn More]
 
-For detailed information about Ionic layout components, refer to the [Header](/api/header.mdx), [Toolbar](/api/toolbar.mdx), [Title](/api/title.mdx), and [Content](/api/content.mdx) documentation.
+For detailed information about Ionic layout components, refer to the [Header](../api/header.mdx), [Toolbar](../api/toolbar.mdx), [Title](../api/title.mdx), and [Content](../api/content.mdx) documentation.
 
 :::
 
@@ -250,9 +246,9 @@ At this point your browser should be displaying the Home page.
 
 ![Screenshot of the Ionic Core Home page](/img/guides/quickstart/unstyled-home-page.png 'Ionic Core Home Component')
 
-## Add an Ionic Component
+## Add an Ionic Component {/* #add-an-ionic-component */}
 
-You can enhance your Home page with more Ionic UI components. For example, add a [Button](/api/button.mdx) to navigate to another page. Update the `HomePage` component in `HomePage.js`:
+You can enhance your Home page with more Ionic UI components. For example, add a [Button](../api/button.mdx) to navigate to another page. Update the `HomePage` component in `HomePage.js`:
 
 ```js title="src/pages/HomePage.js"
 class HomePage extends HTMLElement {
@@ -281,7 +277,7 @@ class HomePage extends HTMLElement {
 customElements.define('home-page', HomePage);
 ```
 
-## Add a New Page
+## Add a New Page {/* #add-a-new-page */}
 
 Add a new file named `NewPage.js` to `src/pages` with the following content:
 
@@ -307,7 +303,7 @@ class NewPage extends HTMLElement {
 customElements.define('new-page', NewPage);
 ```
 
-This creates a page with a [Back Button](/api/back-button.mdx) in the [Toolbar](/api/toolbar.mdx). The back button will automatically handle navigation back to the previous page, or to `/` if there is no history.
+This creates a page with a [Back Button](../api/back-button.mdx) in the [Toolbar](../api/toolbar.mdx). The back button will automatically handle navigation back to the previous page, or to `/` if there is no history.
 
 Next, update the `<script>` tag which imports the Home page in the `index.html` file to also import the New page:
 
@@ -318,7 +314,7 @@ Next, update the `<script>` tag which imports the Home page in the `index.html` 
 </script>
 ```
 
-## Navigate to the New Page
+## Navigate to the New Page {/* #navigate-to-the-new-page */}
 
 To navigate to the new page, update the button in `HomePage.js` to be inside of an `ion-router-link`:
 
@@ -332,11 +328,11 @@ When the button is clicked, Ionic's router will automatically navigate to the `/
 
 :::info
 
-Navigating can also be performed programmatically using `document.querySelector('ion-router').push('/new')`. Refer to the [Ionic Router documentation](/api/router.mdx) for more information.
+Navigating can also be performed programmatically using `document.querySelector('ion-router').push('/new')`. Refer to the [Ionic Router documentation](../api/router.mdx) for more information.
 
 :::
 
-## Add Icons to the New Page
+## Add Icons to the New Page {/* #add-icons-to-the-new-page */}
 
 Ionic JavaScript comes with [Ionicons](https://ionic.io/ionicons/) support. To use icons, you need to import them, register them with `addIcons`, and then use them with the `ion-icon` component.
 
@@ -381,9 +377,9 @@ class NewPage extends HTMLElement {
 customElements.define('new-page', NewPage);
 ```
 
-For more information, refer to the [Icon documentation](/api/icon.mdx) and the [Ionicons documentation](https://ionic.io/ionicons/).
+For more information, refer to the [Icon documentation](../api/icon.mdx) and the [Ionicons documentation](https://ionic.io/ionicons/).
 
-## Call Component Methods
+## Call Component Methods {/* #call-component-methods */}
 
 Let's add a button that can scroll the content area to the bottom. Update `NewPage.js` to include scrollable content and a scroll button:
 
@@ -450,9 +446,9 @@ To call methods on Ionic components:
 1. Get a reference to the component element using `querySelector`
 2. Call the method directly on the element
 
-You can find available methods for each component in the [Methods](/api/content.mdx#methods) section of their API documentation.
+You can find available methods for each component in the [Methods](../api/content.mdx#methods) section of their API documentation.
 
-## Run on a Device
+## Run on a Device {/* #run-on-a-device */}
 
 Ionic's components work everywhere: on iOS, Android, and PWAs. To deploy to mobile, use [Capacitor](https://capacitorjs.com):
 
@@ -475,11 +471,11 @@ npx cap open android
 
 Refer to [Capacitor's Getting Started guide](https://capacitorjs.com/docs/getting-started/with-ionic) for more.
 
-## Framework Integrations
+## Framework Integrations {/* #framework-integrations */}
 
 Ionic Core also works with other frameworks and libraries that support custom elements, such as [Alpine.js](https://alpinejs.dev/), [Lit](https://lit.dev/), and [Svelte](https://svelte.dev/). However, when using Ionic Core with these libraries, you won't have the built-in form and routing capabilities that are tightly coupled with Ionic's official Angular, React, and Vue framework integrations, and will need to use their respective routing and form solutions instead.
 
-## Explore More
+## Explore More {/* #explore-more */}
 
 This guide covered the basics of creating an Ionic JavaScript app with Vite, adding navigation, and introducing Capacitor for native builds. To dive deeper, check out:
 
@@ -497,15 +493,15 @@ This guide covered the basics of creating an Ionic JavaScript app with Vite, add
   <p>Learn more about JavaScript's core concepts, tools, and best practices from MDN Web Docs.</p>
 </DocsCard>
 
-<DocsCard header="Navigation" href="/api/router" icon="/icons/component-navigation-icon.png">
+<DocsCard header="Navigation" href="/v8/api/router" icon="/icons/component-navigation-icon.png">
   <p>Discover how to handle routing and navigation in Ionic JavaScript apps using the Ionic Router.</p>
 </DocsCard>
 
-<DocsCard header="Components" href="/components" icon="/icons/guide-components-icon.png">
+<DocsCard header="Components" href="/v8/components" icon="/icons/guide-components-icon.png">
   <p>Explore Ionic's rich library of UI components for building beautiful apps.</p>
 </DocsCard>
 
-<DocsCard header="Theming" href="/theming/basics" icon="/icons/guide-theming-icon.png">
+<DocsCard header="Theming" href="/v8/theming/basics" icon="/icons/guide-theming-icon.png">
   <p>Learn how to customize the look and feel of your app with Ionic's powerful theming system.</p>
 </DocsCard>
 

@@ -1,0 +1,112 @@
+/// Draws an SVG as a pseudo-element, tinted with the current text color.
+///
+/// The icon is a mask rather than a background image, so it inherits `color`
+/// from whatever it sits inside and needs no light and dark variants.
+///
+/// `$url` has to be passed by the caller rather than resolved here, because the
+/// two places this is used resolve relative paths differently. Sass inlines the
+/// partials under `theme/` into `custom.scss`, so their paths are relative
+/// to `src/css/`, while a `.module.scss` is compiled where it sits and its
+/// paths are relative to its own directory.
+@mixin icon-mask($url, $size: 12px) {
+  content: '';
+  width: $size;
+  height: $size;
+  background-color: currentColor;
+  mask-image: url($url);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+/// The pill shared by every tab and toggle button on the site: Docusaurus tabs,
+/// framework tabs and playground switchers, and the playground's mode buttons.
+/// Add `toggle-button-selected` to the selected one.
+///
+/// `$dark` selects dark mode. A `.module.scss` has to pass it wrapped in
+/// `:global()`, or CSS modules would rename it.
+@mixin toggle-button($dark: "html[data-theme='dark']") {
+  --toggle-button-color: var(--c-indigo-90);
+  --toggle-button-selected-color: var(--c-blue-90);
+  --toggle-button-selected-background: var(--c-blue-10);
+
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 10px;
+
+  @include toggle-button-unselected;
+  border: none;
+  border-radius: 100px;
+
+  font-family: inherit;
+  font-size: 12px;
+  line-height: normal;
+
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+
+  #{$dark} & {
+    --toggle-button-color: var(--c-carbon-20);
+    --toggle-button-selected-color: #fff;
+    --toggle-button-selected-background: var(--c-carbon-70);
+  }
+
+  // Reserves the width of the bold selected label, so selecting one doesn't
+  // shift the ones after it. Reads the label from the `data-text` attribute
+  // that `ToggleButton` and the `Tabs` wrapper in `src/theme` set.
+  &::after {
+    content: attr(data-text);
+    font-weight: 500;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    visibility: hidden;
+
+    height: 0;
+  }
+
+  @media speech {
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/// The look of a toggle button that isn't selected. `toggle-button` includes it;
+/// include it on its own only to undo `toggle-button-selected`.
+@mixin toggle-button-unselected {
+  background-color: transparent;
+  color: var(--toggle-button-color);
+  font-weight: 400;
+}
+
+@mixin toggle-button-selected {
+  background-color: var(--toggle-button-selected-background);
+  color: var(--toggle-button-selected-color);
+  font-weight: 500;
+}
+
+/// The keyboard focus ring on every tab and toggle button. It sits inside the
+/// element, because tab lists scroll sideways and would clip a ring outside it.
+@mixin focus-ring {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: -2px;
+}
+
+/// Runs its block for each framework a reader can save, with the framework a
+/// group shows for it, the way `useFrameworkChoice` picks: the same one, or
+/// Angular for a saved Angular (Standalone) where a group has no Standalone. The
+/// list matches `FRAMEWORKS` in `src/utils/frameworks.ts`.
+///
+/// The framework tabs and playgrounds use it to show the reader's saved
+/// framework before the page's scripts load, from the attribute the inline
+/// script in `docusaurus.config.js` sets on `<html>`.
+@mixin each-saved-framework {
+  @each $framework in angular, angular-standalone, javascript, react, vue {
+    @content($framework, $framework);
+  }
+
+  @content(angular-standalone, angular);
+}

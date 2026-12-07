@@ -1,9 +1,5 @@
 /* Dark theme overrides */
 [data-theme="dark"] .playground {
-  --playground-btn-color: var(--c-carbon-20);
-  --playground-btn-selected-color: #fff;
-  --playground-btn-selected-background: var(--c-carbon-70);
-
   --playground-btn-icon-color: var(--c-carbon-20);
   --playground-btn-icon-hover-background: rgba(67, 79, 93, 0.5);
 
@@ -14,6 +10,8 @@
   --playground-tabs-background: var(--c-carbon-90);
   --playground-tab-btn-color: var(--c-carbon-20);
   --playground-tab-btn-border-color: transparent;
+  --playground-tabs-arrow-background: var(--c-carbon-90);
+  --playground-tabs-arrow-color: var(--c-carbon-20);
 
   --playground-console-item-separator-color: var(--c-carbon-80);
   --playground-console-warning-background: #332B00;
@@ -26,9 +24,6 @@
 
 .playground {
   /**
-   * @prop --playground-btn-color The text color of the button in the toolbar.
-   * @prop --playground-btn-selected-color The text color of the button in the toolbar when selected.
-   * @prop --playground-btn-selected-background The background color of the button in the toolbar when selected.
    * @prop --playground-btn-icon-color The text color of the button icon in the toolbar.
    * @prop --playground-btn-icon-hover-background The background color of the button icon in the toolbar when hovered.
    * @prop --playground-separator-color The color of the separator/border in the toolbar.
@@ -36,6 +31,8 @@
    * @prop --playground-tabs-background: The background color of the tabs bar not including the active tab button.
    * @prop --playground-tab-btn-color: The text color of the tab buttons.
    * @prop --playground-tab-btn-border-color: The border color of the tab buttons.
+   * @prop --playground-tabs-arrow-background The background of the arrows that scroll the tabs bar, fading in from the tabs.
+   * @prop --playground-tabs-arrow-color The color of the arrows that scroll the tabs bar.
    * @prop --playground-console-item-separator-color The color of the separator/border between console UI items.
    * @prop --playground-console-warning-background The background color of warning items in the console UI.
    * @prop --playground-console-warning-color The text color of warning items in the console UI.
@@ -44,9 +41,6 @@
    * @prop --playground-console-error-color The text color of error items in the console UI.
    * @prop --playground-console-error-separator-color The color of the top and bottom separator/border for error items in the console UI.
    */
-  --playground-btn-color: var(--c-indigo-90);
-  --playground-btn-selected-color: var(--c-blue-90);
-  --playground-btn-selected-background: var(--c-blue-10);
   --playground-btn-icon-hover-background: var(--c-indigo-20);
   --playground-btn-icon-color: var(--c-indigo-80);
   --playground-separator-color: var(--c-indigo-30);
@@ -55,6 +49,8 @@
   --playground-tabs-background: var(--c-indigo-20);
   --playground-tab-btn-color: var(--c-carbon-100);
   --playground-tab-btn-border-color: var(--c-indigo-30);
+  --playground-tabs-arrow-background: linear-gradient(90deg, rgba(233, 237, 243, 0.9), var(--c-indigo-30));
+  --playground-tabs-arrow-color: var(--c-carbon-100);
 
   --playground-console-item-separator-color: var(--c-indigo-20);
   --playground-console-warning-background: var(--c-yellow-10);
@@ -121,7 +117,7 @@
   border-left: 1px solid var(--playground-separator-color);
 }
 
-.playground__control-group .playground__control-button:last-child {
+.playground__control-group:not(.playground__control-group--end) > :last-child {
   margin-right: 12px;
 }
 
@@ -129,55 +125,6 @@
   margin-left: auto;
   display: flex;
   gap: 4px;
-}
-
-.playground__control-button {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 6px 10px;
-
-  color: var(--playground-btn-color);
-  background-color: transparent;
-  border: none;
-  border-radius: 100px;
-
-  font-size: 12px;
-
-  appearance: none;
-  cursor: pointer;
-  transition: background-color .2s, color .2s;
-}
-
-.playground__control-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-/* fix layout shifting when button is bolded on select */
-/* has the same text as the button, but bolded in advance to nudge the width */
-.playground__control-button::after {
-  content: attr(data-text);
-  font-weight: 500;
-  overflow: hidden;
-  pointer-events: none;
-  user-select: none;
-  visibility: hidden;
-
-  height: 0;
-}
-
-@media speech {
-  .playground__control-button::after {
-    display: none;
-  }
-}
-
-.playground__control-button--selected {
-  background-color: var(--playground-btn-selected-background);
-  color: var(--playground-btn-selected-color);
-  font-weight: 500;
 }
 
 /* Icon buttons at the end of the toolbar */
@@ -331,8 +278,6 @@
 .playground .tabs {
   background: var(--playground-tabs-background);
 
-  --ifm-tabs-spacing: 0;
-
   /**
    * This fixes an issue in WebKit that causes the
    * border radius to not be respected when hovering
@@ -343,29 +288,102 @@
    */
   border-radius: 16px 16px 0px 0px;
   transform: translateZ(0);
+
+  /* Keeps a tab the keyboard scrolls to clear of the rounded corners, so its focus ring isn't cut off. */
+  scroll-padding-inline: 16px;
 }
 
-.playground .tabs-nav {
-  margin-block-start: 0px !important;
+/* The arrows that scroll the file tabs, laid over the ends of the bar by `ScrollableTabs`. */
+.playground__tabs-scroller {
+  position: relative;
+}
+
+.playground__tabs-arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 32px;
+  height: 40px;
+  padding: 0 4px;
+  border: 0;
+  border-top-right-radius: 16px;
+  background: var(--playground-tabs-arrow-background);
+  color: var(--playground-tabs-arrow-color);
+  cursor: pointer;
+}
+
+/* Mirrors the end arrow, flipping its gradient, chevron, and rounded corner together. */
+.playground__tabs-arrow--start {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+
+/*
+ * The first and last tabs can sit under the bar's rounded corners, which would cut
+ * off their focus ring. The first one takes the corner's shape, and the last one
+ * leaves room after it so it never reaches the corner.
+ */
+.playground .tabs__item:first-child {
+  border-top-left-radius: 16px;
+}
+
+.playground .tabs__item:last-child {
+  margin-right: 16px;
 }
 
 .playground .tabs__item {
   color: var(--playground-tab-btn-color);
   font-size: 12px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
   display: inline-flex;
   align-items: center;
+  border: 1px solid transparent;
   border-radius: 0;
+  padding-block-start: calc(var(--ifm-tabs-padding-vertical) - 1px);
   white-space: nowrap;
   height: 40px;
+  transition: border-color 0.2s ease-out, opacity 0.2s ease-out;
 }
 
-.playground .tabs__item:last-child {
-  margin-right: 40px;
+.playground .tabs__item:hover {
+  background-color: inherit;
 }
 
-.playground__tab-item.hidden {
-  height: 0px;
-  overflow: hidden;
+.playground .tabs__item:hover:not(.tabs__item--active) {
+  opacity: 0.7;
+}
+
+/* The file's icon, picked by the `data-file-type` that `getFileType` sets. */
+.playground .tabs__item::before {
+  content: '';
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  margin: 0 8px;
+  background: url('./icons/file-default.svg') center / contain no-repeat;
+}
+
+.playground .tabs__item[data-file-type='css']::before {
+  background-image: url('./icons/file-css.svg');
+}
+
+.playground .tabs__item[data-file-type='html']::before {
+  background-image: url('./icons/file-html.svg');
+}
+
+.playground .tabs__item[data-file-type='ts']::before {
+  background-image: url('./icons/file-ts.svg');
+}
+
+.playground .tabs__item[data-file-type='vue']::before {
+  background-image: url('./icons/file-vue.svg');
 }
 
 .playground .tabs__item:not(.tabs__item--active) {

@@ -1,5 +1,6 @@
 ---
 title: 'ion-radio-group'
+description: 'A radio group is a group of radio buttons. Radio groups allow a user to select at most one radio button from a set. Learn more about ion-radio-group usage.'
 ---
 
 import Props from '@ionic-internal/component-api/v8/radio-group/props.mdx';
@@ -11,19 +12,15 @@ import Slots from '@ionic-internal/component-api/v8/radio-group/slots.mdx';
 
 <head>
   <title>ion-radio-group: Radio Button Group Usage for Ionic Apps</title>
-  <meta
-    name="description"
-    content="A radio group is a group of radio buttons. Radio groups allow a user to select at most one radio button from a set. Learn more about ion-radio-group usage."
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
-A radio group is a container for a group of [radios](./radio). It allows a user to select at most one radio button from a set. Checking one radio button that belongs to a radio group unchecks any previous checked radio button within the same group. For example usage of the radio group, refer to the [radio](./radio) documentation.
+A radio group is a container for a group of [radios](./radio.mdx). It allows a user to select at most one radio button from a set. Checking one radio button that belongs to a radio group unchecks any previous checked radio button within the same group. For example usage of the radio group, refer to the [radio](./radio.mdx) documentation.
 
-## Interfaces
+## Interfaces {/* #interfaces */}
 
-### RadioGroupChangeEventDetail
+### RadioGroupChangeEventDetail {/* #radiogroupchangeeventdetail */}
 
 ```typescript
 interface RadioGroupChangeEventDetail<T = any> {
@@ -31,7 +28,7 @@ interface RadioGroupChangeEventDetail<T = any> {
 }
 ```
 
-### RadioGroupCustomEvent
+### RadioGroupCustomEvent {/* #radiogroupcustomevent */}
 
 While not required, this interface can be used in place of the `CustomEvent` interface for stronger typing with Ionic events emitted from this component.
 
@@ -42,26 +39,26 @@ interface RadioGroupCustomEvent<T = any> extends CustomEvent {
 }
 ```
 
-## Properties
+## Properties {/* #properties */}
 
 <Props />
 
-## Events
+## Events {/* #events */}
 
 <Events />
 
-## Methods
+## Methods {/* #methods */}
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS Shadow Parts {/* #css-shadow-parts */}
 
 <Parts />
 
-## CSS Custom Properties
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 
-## Slots
+## Slots {/* #slots */}
 
 <Slots />

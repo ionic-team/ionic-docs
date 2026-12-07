@@ -1,5 +1,6 @@
 ---
 title: 'ion-item'
+description: "ion-item elements for iOS/Android contain text, icons, images, and other custom elements. They're placed in a list and can be input, deleted, edited, and more."
 ---
 
 import Props from '@ionic-internal/component-api/v9/item/props.mdx';
@@ -9,28 +10,25 @@ import Parts from '@ionic-internal/component-api/v9/item/parts.mdx';
 import CustomProps from '@ionic-internal/component-api/v9/item/custom-props.mdx';
 import Slots from '@ionic-internal/component-api/v9/item/slots.mdx';
 
+import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import BestPracticeFigure from '@components/global/BestPracticeFigure';
-import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 <head>
   <title>ion-item: Input, Edit, or Delete iOS and Android Item Elements</title>
-  <meta
-    name="description"
-    content="ion-item elements for iOS/Android contain text, icons, images, and other custom elements. They're placed in a list and can be input, deleted, edited, and more."
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-Items are elements that can contain text, icons, avatars, images, inputs, and any other native or custom elements. Items should only be used as rows in a [List](./list) with other items. Items can be swiped, deleted, reordered, edited, and more.
+Items are elements that can contain text, icons, avatars, images, inputs, and any other native or custom elements. Items should only be used as rows in a [List](./list.mdx) with other items. Items can be swiped, deleted, reordered, edited, and more.
 
 ## Basic Usage {/* #basic-usage */}
 
-Items left align text and wrap when the text is wider than the item. We can modify this behavior using the CSS Utilities provided by Ionic Framework, such as using `.ion-text-nowrap` in the below example. Refer to the [CSS Utilities Documentation](/layout/css-utilities.mdx) for more classes that can be added to an item to transform the text.
+Items left align text and wrap when the text is wider than the item. We can modify this behavior using the CSS Utilities provided by Ionic Framework, such as using `.ion-text-nowrap` in the below example. Refer to the [CSS Utilities Documentation](../layout/css-utilities.mdx) for more classes that can be added to an item to transform the text.
 
 import Basic from '@site/static/usage/v9/item/basic/index.mdx';
 
@@ -42,7 +40,7 @@ While items in a list take many forms, they typically support 5 different conten
 
 ### Supporting Visuals {/* #supporting-visuals */}
 
-Supporting visuals are decorative icons or other adornments for an item. Common examples of supporting visuals are [Avatars](./avatar), [Icons](./icon), and [Thumbnails](./thumbnail). Since this content is not required to understand the intent of the item, it is typically hidden from screen readers using `aria-hidden="true"`.
+Supporting visuals are decorative icons or other adornments for an item. Common examples of supporting visuals are [Avatars](./avatar.mdx), [Icons](./icon.mdx), and [Thumbnails](./thumbnail.mdx). Since this content is not required to understand the intent of the item, it is typically hidden from screen readers using `aria-hidden="true"`.
 
 If a visual is required to interact with the item, such as an icon button, then the visual is an [action](#actions) not a supporting visual.
 
@@ -78,8 +76,8 @@ The text content type includes form control labels or other visible text. This t
   text={
     <>
       If you find that you need a few more sentences to clarify the item's purpose, consider moving the additional
-      sentences to a <a href={useBaseUrl('api/note')}>Note</a> at the bottom of the list. Adding the item to its own
-      list makes it clear which item the text is associated with.
+      sentences to a <Link to="/api/note">Note</Link> at the bottom of the list. Adding the item to its own list makes
+      it clear which item the text is associated with.
     </>
   }
   doText="Move long text outside of the list"
@@ -102,7 +100,7 @@ In the example below, we are creating a list with different types of text. The "
 
 The "Allow Notifications" label on the toggle has additional text underneath it that notes users can disable notifications. Since this text is short, it is placed inside of the item.
 
-Below that list is another list containing a textarea with a [Note](./note) containing long text underneath. The textarea was placed in its own list to make it apparent that the long text is associated with the textarea and not any other fields.
+Below that list is another list containing a textarea with a [Note](./note.mdx) containing long text underneath. The textarea was placed in its own list to make it apparent that the long text is associated with the textarea and not any other fields.
 
 import Text from '@site/static/usage/v9/item/content-types/text/index.mdx';
 
@@ -110,7 +108,7 @@ import Text from '@site/static/usage/v9/item/content-types/text/index.mdx';
 
 ### Metadata {/* #metadata */}
 
-Metadata provides additional context for an item such as status text or counts. Components like [Badge](./badge) or [Note](./note) are great ways of showing metadata.
+Metadata provides additional context for an item such as status text or counts. Components like [Badge](./badge.mdx) or [Note](./note.mdx) are great ways of showing metadata.
 
 <BestPracticeFigure
   text="Limit the amount of metadata you include to only the most relevant information."
@@ -148,7 +146,7 @@ Metadata provides additional context for an item such as status text or counts. 
   }
 />
 
-In the example below, we are creating two lists with different kinds of metadata. The first list uses [Note](./note) to show how many tasks are in each to-do list.
+In the example below, we are creating two lists with different kinds of metadata. The first list uses [Note](./note.mdx) to show how many tasks are in each to-do list.
 
 The second list mimics the iOS Mail app to show an inbox. This list makes use of custom metadata including an "unread message" indicator in the "start" slot as well as a timestamp and custom detail icon in the "end" slot. The "unread message" indicator is highlighted in blue to draw the user's attention to the unread messages, while the timestamp is more subtle.
 
@@ -165,15 +163,14 @@ Developers should avoid creating [nested interactives](https://dequeuniversity.c
 <BestPracticeFigure
   text={
     <>
-      Actions can be added by using the <a href={useBaseUrl('api/item-sliding')}>Item Sliding</a> component. Actions can
-      also be placed directly inside of the Item without the use of Item Sliding, but this should be limited to no more
-      than 2 actions.
+      Actions can be added by using the <Link to="/api/item-sliding">Item Sliding</Link> component. Actions can also be
+      placed directly inside of the Item without the use of Item Sliding, but this should be limited to no more than 2
+      actions.
     </>
   }
   doText={
     <>
-      Use an <a href={useBaseUrl('api/item-sliding')}>Item Sliding</a> to reveal multiple actions by swiping on the
-      Item.
+      Use an <Link to="/api/item-sliding">Item Sliding</Link> to reveal multiple actions by swiping on the Item.
     </>
   }
   doNotText="Don't put more than 2 actions within an Item."
@@ -206,8 +203,8 @@ Controls are form components such as checkboxes, inputs, radios, and more. Each 
     <>
       Metadata such as helper text or character counts should not be used on form controls in list views. If such
       metadata is needed, the form control should be placed outside of a list.{' '}
-      <a href={useBaseUrl('api/input#filled-inputs')}>Filled Inputs</a> are a great way of visually defining the input
-      container outside of a list.
+      <Link to="/api/input#filled-inputs">Filled Inputs</Link> are a great way of visually defining the input container
+      outside of a list.
     </>
   }
   doText="Place inputs with metadata outside of the list."
@@ -229,8 +226,7 @@ Controls are form components such as checkboxes, inputs, radios, and more. Each 
 <BestPracticeFigure
   text={
     <>
-      Alternatively, the metadata can be placed in a <a href={useBaseUrl('api/note')}>Note</a> at the bottom of the
-      list.
+      Alternatively, the metadata can be placed in a <Link to="/api/note">Note</Link> at the bottom of the list.
     </>
   }
   doText="Place metadata for inputs at the end of a list."
@@ -253,7 +249,7 @@ Controls are form components such as checkboxes, inputs, radios, and more. Each 
   text={
     <>
       Items should typically have no more than two controls. If you need more controls, consider adding the additional
-      controls in a <a href={useBaseUrl('api/modal')}>Modal</a> that is accessible from the item.
+      controls in a <Link to="/api/modal">Modal</Link> that is accessible from the item.
     </>
   }
   doText="Move additional controls to a submenu accessible from the item."
@@ -290,7 +286,7 @@ import Clickable from '@site/static/usage/v9/item/clickable/index.mdx';
 
 Items support client-side navigation using the `routerLink` property. Setting `routerLink` renders the item as an anchor and navigates to the specified route when tapped. The `routerDirection` property controls the transition animation direction, and `routerAnimation` accepts a custom animation builder.
 
-<Tabs groupId="framework" defaultValue="angular" values={[{ value: 'angular', label: 'Angular' }, { value: 'javascript', label: 'Javascript' }, { value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}>
+<FrameworkTabs defaultValue="angular">
 
 <TabItem value="angular">
 
@@ -324,7 +320,7 @@ export class ExampleComponent {}
 
 <TabItem value="javascript">
 
-In JavaScript, set the `router-link` attribute on `ion-item` to navigate using [ion-router](./router).
+In JavaScript, set the `router-link` attribute on `ion-item` to navigate using [ion-router](./router.mdx).
 
 ```html
 <ion-list>
@@ -367,7 +363,7 @@ export default Example;
 
 In Vue, use the `router-link` attribute on `ion-item`. The `router-direction` and `router-animation` attributes are also available for controlling the transition.
 
-```html
+```vue
 <template>
   <ion-list>
     <ion-item router-link="/home">
@@ -380,13 +376,13 @@ In Vue, use the `router-link` attribute on `ion-item`. The `router-direction` an
 </template>
 
 <script setup lang="ts">
-  import { IonItem, IonLabel, IonList } from '@ionic/vue';
+import { IonItem, IonLabel, IonList } from '@ionic/vue';
 </script>
 ```
 
 </TabItem>
 
-</Tabs>
+</FrameworkTabs>
 
 ## Detail Arrows {/* #detail-arrows */}
 
@@ -442,10 +438,10 @@ import CSSProps from '@site/static/usage/v9/item/theming/css-properties/index.md
 
 The following guidelines will help ensure your list items are easy to understand and use.
 
-1. Items should only be used inside of [Lists](./list).
+1. Items should only be used inside of [Lists](./list.mdx).
 2. Items inside of a list should be presented in a consistent format. For example, if your items present decorative icons, the icons should be positioned in the same way between items.
 3. Items should never render [nested interactives](https://dequeuniversity.com/rules/axe/4.4/nested-interactive). Screen readers are unable to select the correct interactive element when nested interactives are used. For example, avoid placing a button inside of an `ion-item` that has `button="true"`.
-4. Use [content types](#content-types) correctly. The Item component is designed to be a row in a [List](./list) and should not be used as a general purpose container.
+4. Use [content types](#content-types) correctly. The Item component is designed to be a row in a [List](./list.mdx) and should not be used as a general purpose container.
 
 ## Accessibility {/* #accessibility */}
 
@@ -466,10 +462,10 @@ An `<ion-item>` has the following keyboard interactions when any of these condit
 
 When an `<ion-item>` renders a native `<button>` element, the keyboard interactions follow the same pattern as the [button role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/button_role#keyboard_interactions):
 
-| Key              | Description                                                                                                                           |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Key | Description |
+| --- | --- |
 | <kbd>Enter</kbd> | Activates the item, triggering its `click` event. If the item is within a form and has `type` set to `"submit"`, it submits the form. |
-| <kbd>Space</kbd> | Activates the item, triggering its `click` event. Does not submit the form, even if the item `type` is `"submit"`.                    |
+| <kbd>Space</kbd> | Activates the item, triggering its `click` event. Does not submit the form, even if the item `type` is `"submit"`. |
 
 #### Anchor {/* #anchor */}
 

@@ -1,8 +1,9 @@
 ---
 title: 'ion-tab-button'
+description: 'ion-tab-button is placed inside of an ion-tab-bar. It sets the layout of its icon and label, and connects to an ion-tab.'
 ---
 
-import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 import Props from '@ionic-internal/component-api/v8/tab-button/props.mdx';
@@ -16,13 +17,13 @@ import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
 <EncapsulationPill type="shadow" />
 
-A tab button is a UI component that is placed inside of a [tab bar](tab-bar.mdx). The tab button can specify the layout of the icon and label and connect to a [tab view](tab.mdx).
+A tab button is a UI component that is placed inside of a [tab bar](./tab-bar.mdx). The tab button can specify the layout of the icon and label and connect to a [tab view](./tab.mdx).
 
-Refer to the [tabs documentation](tabs.mdx) for more details on configuring tabs.
+Refer to the [tabs documentation](./tabs.mdx) for more details on configuring tabs.
 
-## Usage
+## Usage {/* #usage */}
 
-<Tabs groupId="framework" defaultValue="angular" values={[{ value: 'angular', label: 'Angular' }, { value: 'javascript', label: 'Javascript' }, { value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}>
+<FrameworkTabs defaultValue="angular">
 
 <TabItem value="angular">
 
@@ -180,28 +181,28 @@ export const TabButtonExample: React.FC = () => (
 
 </TabItem>
 
-</Tabs>
+</FrameworkTabs>
 
-## Properties
+## Properties {/* #properties */}
 
 <Props />
 
-## Events
+## Events {/* #events */}
 
 <Events />
 
-## Methods
+## Methods {/* #methods */}
 
 <Methods />
 
-## CSS Shadow Parts
+## CSS Shadow Parts {/* #css-shadow-parts */}
 
 <Parts />
 
-## CSS Custom Properties
+## CSS Custom Properties {/* #css-custom-properties */}
 
 <CustomProps />
 
-## Slots
+## Slots {/* #slots */}
 
 <Slots />

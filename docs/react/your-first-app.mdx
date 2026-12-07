@@ -1,14 +1,11 @@
 ---
 title: 'Your First Ionic App: React'
+description: 'This React tutorial teaches the fundamentals of Ionic app development by creating a realistic app step-by-step. Learn to run your first Ionic app with React.'
 sidebar_label: Build Your First App
 ---
 
 <head>
   <title>Build Your First Ionic Mobile App with React | Ionic Capacitor Camera</title>
-  <meta
-    name="description"
-    content="This React tutorial teaches the fundamentals of Ionic app development by creating a realistic app step-by-step. Learn to run your first Ionic app with React."
-  />
 </head>
 
 The great thing about Ionic is that with one codebase, you can build for any platform using just HTML, CSS, and JavaScript. Follow along as we learn the fundamentals of Ionic app development by creating a realistic app step by step.
@@ -32,7 +29,7 @@ Highlights include:
 
 - One React-based codebase that runs on the web, iOS, and Android using Ionic Framework [UI components](../components.mdx).
 - Deployed as a native iOS and Android mobile app using [Capacitor](https://capacitorjs.com), Ionic's official native app runtime.
-- Photo Gallery functionality powered by the Capacitor [Camera](/native/camera.mdx), [Filesystem](/native/filesystem.mdx), and [Preferences](/native/preferences.mdx) APIs.
+- Photo Gallery functionality powered by the Capacitor [Camera](../native/camera.mdx), [Filesystem](../native/filesystem.mdx), and [Preferences](../native/preferences.mdx) APIs.
 
 Find the [complete app code](https://github.com/ionic-team/tutorial-photo-gallery-react) referenced in this guide on GitHub.
 
@@ -92,7 +89,7 @@ npm install @capacitor/camera @capacitor/preferences @capacitor/filesystem
 
 ### PWA Elements {/* #pwa-elements */}
 
-Some Capacitor plugins, including the [Camera API](/native/camera.mdx), provide the web-based functionality and UI via the Ionic [PWA Elements library](https://github.com/ionic-team/pwa-elements).
+Some Capacitor plugins, including the [Camera API](../native/camera.mdx), provide the web-based functionality and UI via the Ionic [PWA Elements library](https://github.com/ionic-team/pwa-elements).
 
 It's a separate dependency, so install it next:
 
@@ -103,15 +100,15 @@ npm install @ionic/pwa-elements
 Next, import `@ionic/pwa-elements` by editing `src/main.tsx`.
 
 ```tsx
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App';
 // CHANGE: Add the following import
 import { defineCustomElements } from '@ionic/pwa-elements/loader';
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+
+import App from './App';
 
 // CHANGE: Call the element loader before the render call
 defineCustomElements(window);
-
 const container = document.getElementById('root');
 const root = createRoot(container!);
 root.render(
@@ -143,6 +140,7 @@ Open `/src/pages/Tab2.tsx`. It contains:
 
 ```tsx
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+
 import ExploreContainer from '../components/ExploreContainer';
 import './Tab2.css';
 
@@ -195,10 +193,11 @@ export default Tab2;
 We put the visual aspects of our app into `<IonContent>`. In this case, it’s where we’ll add a button that opens the device’s camera as well as displays the image captured by the camera. Start by adding a [floating action button](../api/fab.mdx) (FAB) to the bottom of the page and set the camera image as the icon.
 
 ```tsx
-// CHANGE: Add the following import
-import { camera } from 'ionicons/icons';
 // CHANGE: Update the following import
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonFab, IonFabButton, IonIcon } from '@ionic/react';
+// CHANGE: Add the following import
+import { camera } from 'ionicons/icons';
+
 // CHANGE: Remove or comment out `ExploreContainer`
 // import ExploreContainer from '../components/ExploreContainer';
 import './Tab2.css';
@@ -238,7 +237,6 @@ export default Tab2;
 Next, open `src/App.tsx`. Change the label to "Photos" and the `ellipse` icon to `images` for the middle tab button.
 
 ```tsx
-import { Route, Navigate } from 'react-router-dom';
 import {
   IonApp,
   IonIcon,
@@ -252,11 +250,15 @@ import {
 import { IonReactRouter } from '@ionic/react-router';
 // CHANGE: Update the following import
 import { images, square, triangle } from 'ionicons/icons';
+import { Navigate, Route } from 'react-router-dom';
+
 import Tab1 from './pages/Tab1';
 import Tab2 from './pages/Tab2';
 import Tab3 from './pages/Tab3';
 
 /* ...existing Ionic styles... */
+
+setupIonicReact();
 
 const App: React.FC = () => (
   <IonApp>

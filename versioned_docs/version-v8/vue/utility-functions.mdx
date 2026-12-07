@@ -1,12 +1,16 @@
+---
+description: 'Ionic Vue utility functions make common tasks easier, such as managing the on-screen keyboard and the hardware back button.'
+---
+
 # Utility Functions
 
 Ionic Vue ships with several utility functions that you can use in your application to make certain tasks easier such as managing the on-screen keyboard and the hardware back button.
 
-## Router
+## Router {/* #router */}
 
-### Functions
+### Functions {/* #functions */}
 
-#### useIonRouter
+#### useIonRouter {/* #useionrouter */}
 
 ▸ **useIonRouter**(): [`UseIonRouterResult`](#useionrouterresult)
 
@@ -42,9 +46,9 @@ if (ionRouter.canGoBack()) {
 
 For additional APIs with Vue routing, please refer to the [Vue Router documentation](https://router.vuejs.org/api/index.html).
 
-### Interfaces
+### Interfaces {/* #interfaces */}
 
-#### UseIonRouterResult
+#### UseIonRouterResult {/* #useionrouterresult */}
 
 ```ts
 import { AnimationBuilder } from '@ionic/vue';
@@ -71,9 +75,9 @@ useIonRouter(): UseIonRouterResult;
 
 - The `replace` method is the equivalent of calling `ionRouter.navigate(location, 'root', 'replace', animation)`.
 
-Refer to the [Vue Navigation Documentation](./navigation#navigating-using-useionrouter) for more usage examples.
+Refer to the [Vue Navigation Documentation](./navigation.mdx#navigating-using-useionrouter) for more usage examples.
 
-## Hardware Back Button
+## Hardware Back Button {/* #hardware-back-button */}
 
 The `useBackButton` function can be used to register a callback function to fire whenever the hardware back button on Android is pressed. Additionally it accepts a priority parameter, allowing developers to customize which handler fires first if multiple handlers are registered.
 
@@ -87,7 +91,7 @@ useBackButton(10, () => {
 });
 ```
 
-### Interfaces
+### Interfaces {/* #interfaces-1 */}
 
 ```ts
 type Handler = (processNextHandler: () => void) => Promise<any> | void | null;
@@ -98,15 +102,15 @@ interface UseBackButtonResult {
 useBackButton(priority: number, handler: Handler): UseBackButtonResult;
 ```
 
-Refer to the [Hardware Back Button Documentation](../developing/hardware-back-button) for more information and usage examples.
+Refer to the [Hardware Back Button Documentation](../developing/hardware-back-button.mdx) for more information and usage examples.
 
 :::note
 
-The `useBackButton` callback will only fire when your app is running in Capacitor or Cordova. Refer to [Hardware Back Button Support](/developing/hardware-back-button.mdx#support) for more information.
+The `useBackButton` callback will only fire when your app is running in Capacitor or Cordova. Refer to [Hardware Back Button Support](../developing/hardware-back-button.mdx#support) for more information.
 
 :::
 
-## Keyboard
+## Keyboard {/* #keyboard */}
 
 The `useKeyboard` function returns an object that contains the state of the on-screen keyboard. This object provides information such as whether or not the on-screen keyboard is presented and what the height of the keyboard is in pixels. This information is provided in a Vue `ref` so it will be reactive in your application.
 
@@ -121,7 +125,7 @@ watch(keyboardHeight, () => {
 });
 ```
 
-### Interfaces
+### Interfaces {/* #interfaces-2 */}
 
 ```ts
 interface UseKeyboardResult {
@@ -133,9 +137,9 @@ interface UseKeyboardResult {
 useKeyboard(): UseKeyboardResult;
 ```
 
-Refer to the [Keyboard Documentation](../developing/keyboard) for more information and usage examples.
+Refer to the [Keyboard Documentation](../developing/keyboard.mdx) for more information and usage examples.
 
-## Ionic Lifecycles
+## Ionic Lifecycles {/* #ionic-lifecycles */}
 
 Ionic Vue provides several lifecycle hooks for the `setup()` function to tap into the Ionic Framework page lifecycle.
 
@@ -167,4 +171,4 @@ Pages in your app need to be using the `IonPage` component in order for lifecycl
 
 :::
 
-Refer to the [Vue Lifecycle Documentation](./lifecycle) for more information and usage examples.
+Refer to the [Vue Lifecycle Documentation](./lifecycle.mdx) for more information and usage examples.

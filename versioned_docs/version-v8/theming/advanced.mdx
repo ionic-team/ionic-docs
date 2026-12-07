@@ -1,5 +1,6 @@
 ---
 title: Advanced Theming
+description: 'CSS-based theming enables apps to customize colors quickly by loading a CSS file or changing CSS property values. Read to learn about Ionic Advanced Theming.'
 sidebar_label: Advanced
 ---
 
@@ -7,15 +8,11 @@ import CodeColor from '@components/page/theming/CodeColor';
 
 <head>
   <title>Advanced Theming: Quickly Customize App Colors using CSS | Ionic</title>
-  <meta
-    name="description"
-    content="CSS-based theming enables apps to customize colors quickly by loading a CSS file or changing CSS property values. Read to learn about Ionic Advanced Theming."
-  />
 </head>
 
 CSS-based theming enables apps to customize the colors quickly by loading a CSS file or changing a few CSS property values.
 
-## `theme-color` Meta
+## `theme-color` Meta {/* #theme-color-meta */}
 
 The `theme-color` value for a meta tag indicates a color that browsers can use to customize the display of a page or of the surrounding interface. This kind of meta tag can also accept media queries which allow developers to set the theme color for both light and dark modes.
 
@@ -34,8 +31,8 @@ The example below demonstrates how to use `theme-color` to style the browser int
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#eb445a" />
 ```
 
-| Light Mode                                                                                                         | Dark Mode                                                                                                       |
-| ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Light Mode | Dark Mode |
+| --- | --- |
 | ![The light mode theme color in a browser interface.](/img/theming/theme-color-light.png 'Light Mode Theme Color') | ![The dark mode theme color in a browser interface.](/img/theming/theme-color-dark.png 'Dark Mode Theme Color') |
 
 The `theme-color` meta can also be used to customize the toolbar in Safari on macOS Monterey or newer.
@@ -52,25 +49,25 @@ Browsers will prefer the `theme-color` meta over `theme` in `manifest.json` if b
 
 For more information, refer to the [MDN theme-color documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta/name/theme-color).
 
-## Global Variables
+## Global Variables {/* #global-variables */}
 
 While the application and stepped variables in the themes section are useful for changing the colors of an application, often times there is a need for variables that are used in multiple components. The following variables are shared across components to change global padding settings and more.
 
-### Application Variables
+### Application Variables {/* #application-variables */}
 
-| Name                        | Description                                                                                          |
-| --------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `--ion-font-family`         | Font family of the app                                                                               |
-| `--ion-statusbar-padding`   | Statusbar padding top of the app                                                                     |
-| `--ion-safe-area-top`       | Adjust the safe area inset top of the app                                                            |
-| `--ion-safe-area-right`     | Adjust the safe area inset right of the app                                                          |
-| `--ion-safe-area-bottom`    | Adjust the safe area inset bottom of the app                                                         |
-| `--ion-safe-area-left`      | Adjust the safe area inset left of the app                                                           |
-| `--ion-margin`              | Adjust the margin of the [Margin attributes](../layout/css-utilities.mdx#margin)                     |
-| `--ion-padding`             | Adjust the padding of the [Padding attributes](../layout/css-utilities.mdx#padding)                  |
+| Name | Description |
+| --- | --- |
+| `--ion-font-family` | Font family of the app |
+| `--ion-statusbar-padding` | Statusbar padding top of the app |
+| `--ion-safe-area-top` | Adjust the safe area inset top of the app |
+| `--ion-safe-area-right` | Adjust the safe area inset right of the app |
+| `--ion-safe-area-bottom` | Adjust the safe area inset bottom of the app |
+| `--ion-safe-area-left` | Adjust the safe area inset left of the app |
+| `--ion-margin` | Adjust the margin of the [Margin attributes](../layout/css-utilities.mdx#margin) |
+| `--ion-padding` | Adjust the padding of the [Padding attributes](../layout/css-utilities.mdx#padding) |
 | `--ion-placeholder-opacity` | Adjust the opacity of the placeholders used in the input, textarea, searchbar, and select components |
 
-### Grid Variables
+### Grid Variables {/* #grid-variables */}
 
 | Name                           | Description                                    |
 | ------------------------------ | ---------------------------------------------- |
@@ -86,9 +83,9 @@ While the application and stepped variables in the themes section are useful for
 | `--ion-grid-column-padding-lg` | Padding of the grid columns for lg breakpoints |
 | `--ion-grid-column-padding-xl` | Padding of the grid columns for xl breakpoints |
 
-## Known Limitations with Variables
+## Known Limitations with Variables {/* #known-limitations-with-variables */}
 
-### The Alpha Problem
+### The Alpha Problem {/* #the-alpha-problem */}
 
 There is not yet full [browser support](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#Browser_compatibility) for alpha use of a hex color. The [`rgba()`](<https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#rgb()_and_rgba()>) function only accepts a value in `R, G, B, A` (Red, Green, Blue, Alpha) format. The following code shows examples of correct and incorrect values passed to `rgba()`.
 
@@ -111,7 +108,7 @@ There is not yet full [browser support](https://developer.mozilla.org/en-US/docs
 
 :::note
 
-Refer to the [CSS Variables](css-variables.mdx) section for more information on how to get and set CSS variables.
+Refer to the [CSS Variables](./css-variables.mdx) section for more information on how to get and set CSS variables.
 
 :::
 
@@ -137,7 +134,7 @@ body {
 }
 ```
 
-### Variables in Media Queries
+### Variables in Media Queries {/* #variables-in-media-queries */}
 
 CSS variables in [media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries) are not currently supported, but there are open drafts to add [custom media queries](https://drafts.csswg.org/mediaqueries-5/#custom-mq) and [custom environment variables](https://drafts.csswg.org/css-env-1/) that would solve this problem! However, with the current state of support, the following will **not** work:
 
@@ -151,7 +148,7 @@ CSS variables in [media queries](https://developer.mozilla.org/en-US/docs/Web/CS
 }
 ```
 
-### Modifying CSS Color Variables
+### Modifying CSS Color Variables {/* #modifying-css-color-variables */}
 
 While it is possible to easily alter a color in Sass using its built-in functions, it is currently not as easy to modify colors set in CSS Variables. This can be accomplished in CSS by splitting the [RGB](https://developer.mozilla.org/en-US/docs/Glossary/RGB) or [HSL](https://en.wikipedia.org/wiki/HSL_and_HSV) channels and modifying each value, but it is complex and has missing functionality.
 
@@ -182,18 +179,18 @@ After running through the Sass compiler, the colors will have the following valu
 
 However, because CSS variables can be set at runtime and are more dynamic, it is not currently possible to manipulate them using a simple function.
 
-This is normally not a problem, but when an application needs to have dynamic theming it presents issues. In Ionic, this is the reason that there are [variations to each color](colors.mdx#layered-colors), and it is also why [stepped colors](themes.mdx#stepped-colors) are necessary for theming.
+This is normally not a problem, but when an application needs to have dynamic theming it presents issues. In Ionic, this is the reason that there are [variations to each color](./colors.mdx#layered-colors), and it is also why [stepped colors](./themes.mdx#stepped-colors) are necessary for theming.
 
 There are drafts and issues discussing [color modification proposals](https://github.com/w3c/csswg-drafts/issues/3187) that would make this possible.
 
-## Safe Area Padding
+## Safe Area Padding {/* #safe-area-padding */}
 
 The safe area of a display is the section that is not covered by the device's notch, status bar, or other elements that are part of the device's UI and not the app's. The dimensions of the safe area are different across devices and orientations (portrait or landscape).
 
 For example, below are screenshots of an iPhone 14 Pro Max. The red section is the safe area, and the white sections are places where the app's content would be covered up.
 
-| Portrait                                                                       | Landscape                                                                        |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Portrait | Landscape |
+| --- | --- |
 | <img src={require('@site/static/img/theming/ios-portrait-top.png').default} /> | <img src={require('@site/static/img/theming/ios-landscape-left.png').default} /> |
 
 To accommodate this, Ionic automatically adds padding to certain components. For example, the first `ion-toolbar` component placed in an `ion-modal` will receive padding according to the top edge of the device's safe area. This avoids the device's notch covering up the header text.

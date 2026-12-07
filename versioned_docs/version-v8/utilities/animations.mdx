@@ -1,20 +1,17 @@
 ---
 title: Animations
+description: 'Ionic apps use Web Animations API to build and run animations. Learn how this utility lets developers build complex animations in a platform agnostic manner.'
 ---
 
 import Codepen from '@components/global/Codepen';
-import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 <head>
   <title>Animations: Web Animations API to Build and Run on Ionic Apps</title>
-  <meta
-    name="description"
-    content="Ionic apps use Web Animations API to build and run animations. Learn how this utility lets developers build complex animations in a platform agnostic manner."
-  />
 </head>
 
-## Overview
+## Overview {/* #overview */}
 
 Ionic Animations is a tool that enables developers to create complex animations in a platform-agnostic manner, without requiring a specific framework or an Ionic app.
 
@@ -22,21 +19,10 @@ Creating efficient animations can be challenging, as developers are limited by t
 
 Ionic Animations, on the other hand, uses the [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API), which offloads all the computation and running of animations to the browser. This approach allows the browser to optimize the animations and ensure their smooth execution. In cases where Web Animations are not supported, Ionic Animations will fall back to [CSS Animations](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Animations/Using_CSS_animations), which should have a negligible difference in performance.
 
-## Installation
+## Installation {/* #installation */}
 
 ````mdx-code-block
-<Tabs
-  groupId="framework"
-  defaultValue="javascript"
-  values={[
-    { value: 'javascript', label: 'JavaScript' },
-    { value: 'typescript', label: 'TypeScript' },
-    { value: 'angular', label: 'Angular' },
-    { value: 'angular-standalone', label: 'Angular (Standalone)' },
-    { value: 'react', label: 'React' },
-    { value: 'vue', label: 'Vue' },
-  ]
-}>
+<FrameworkTabs defaultValue="javascript">
 <TabItem value="javascript">
 
 Developers using Ionic Core and JavaScript should install the latest version of `@ionic/core`.
@@ -54,7 +40,7 @@ const animation = createAnimation()
 
 ```
 </TabItem>
-<TabItem value="typescript">
+<TabItem value="typescript" label="TypeScript">
 
 Developers using Ionic Core and TypeScript should install the latest version of `@ionic/core`.
 
@@ -153,10 +139,10 @@ const animation = createAnimation()
 
 ```
 </TabItem>
-</Tabs>
+</FrameworkTabs>
 ````
 
-## Basic Animations
+## Basic Animations {/* #basic-animations */}
 
 In the example below, an animation that changes the opacity on the `ion-card` element and moves it from left to right along the X axis has been created. This animation will run an infinite number of times, and each iteration of the animation will last 1500ms.
 
@@ -166,7 +152,7 @@ import Basic from '@site/static/usage/v8/animations/basic/index.mdx';
 
 <Basic />
 
-## Keyframe Animations
+## Keyframe Animations {/* #keyframe-animations */}
 
 Ionic Animations allows you to control the intermediate steps in an animation using keyframes. Any valid CSS property can be used here, and you can even use CSS Variables as values.
 
@@ -180,7 +166,7 @@ In the example above, the card element will transition from its initial width, t
 
 Each keyframe object contains an `offset` property. `offset` is a value between 0 and 1 that defines the keyframe step. Offset values must go in ascending order and cannot repeat.
 
-## Grouped Animations
+## Grouped Animations {/* #grouped-animations */}
 
 Multiple elements can be animated at the same time and controlled via a single parent animation object. Child animations inherit properties such as duration, easing, and iterations unless otherwise specified. A parent animation's `onFinish` callback will not be called until all child animations have completed.
 
@@ -190,7 +176,7 @@ import Group from '@site/static/usage/v8/animations/group/index.mdx';
 
 <Group />
 
-## Before and After Hooks
+## Before and After Hooks {/* #before-and-after-hooks */}
 
 Ionic Animations provides hooks that let you alter an element before an animation runs and after an animation completes. These hooks can be used to perform DOM reads and writes as well as add or remove classes and inline styles.
 
@@ -202,7 +188,7 @@ import BeforeAndAfterHooks from '@site/static/usage/v8/animations/before-and-aft
 
 <BeforeAndAfterHooks />
 
-## Chained Animations
+## Chained Animations {/* #chained-animations */}
 
 Animations can be chained to run one after the other. The `play` method returns a Promise that resolves when the animation has completed.
 
@@ -210,9 +196,9 @@ import Chain from '@site/static/usage/v8/animations/chain/index.mdx';
 
 <Chain />
 
-## Gesture Animations
+## Gesture Animations {/* #gesture-animations */}
 
-Ionic Animations gives developers the ability to create powerful gesture-based animations by integrating seamlessly with [Ionic Gestures](gestures.mdx).
+Ionic Animations gives developers the ability to create powerful gesture-based animations by integrating seamlessly with [Ionic Gestures](./gestures.mdx).
 
 In the following example we are creating a track along which we can drag the card element. Our `animation` object will take care of moving the card element either left or right, and our `gesture` object will instruct the `animation` object which direction to move in.
 
@@ -220,7 +206,7 @@ import Gesture from '@site/static/usage/v8/animations/gesture/index.mdx';
 
 <Gesture />
 
-## Preference-Based Animations
+## Preference-Based Animations {/* #preference-based-animations */}
 
 Developers can also tailor their animations to user preferences such as `prefers-reduced-motion` and `prefers-color-scheme` using CSS Variables.
 
@@ -232,17 +218,17 @@ import PreferenceBased from '@site/static/usage/v8/animations/preference-based/i
 
 <PreferenceBased />
 
-## Overriding Ionic Component Animations
+## Overriding Ionic Component Animations {/* #overriding-ionic-component-animations */}
 
 Certain Ionic components allow developers to provide custom animations. All animations are provided as either properties on the component or are set via a global config.
 
-### Modals
+### Modals {/* #modals */}
 
 import ModalOverride from '@site/static/usage/v8/animations/modal-override/index.mdx';
 
 <ModalOverride />
 
-## Performance Considerations
+## Performance Considerations {/* #performance-considerations */}
 
 CSS and Web Animations are usually handled on the compositor thread. This is different than the main thread where layout, painting, styling, and your JavaScript is executed. It is recommended that you prefer using properties that can be handled on the compositor thread for optimal animation performance.
 
@@ -250,7 +236,7 @@ Animating properties such as `height` and `width` cause additional layouts and p
 
 For information on which CSS properties cause layouts or paints to occur, refer to [CSS Triggers](https://csstriggers.com/).
 
-## Debugging
+## Debugging {/* #debugging */}
 
 For debugging animations in Chrome, there is a great blog post about inspecting animations using the Chrome DevTools: https://developers.google.com/web/tools/chrome-devtools/inspect-styles/animations.
 
@@ -267,25 +253,25 @@ const animation = createAnimation('my-animation-identifier')
   .fromTo('opacity', '1', '0');
 ```
 
-## API
+## API {/* #api */}
 
 This section provides a list of all the methods and properties available on the `Animation` class.
 
-### Interfaces
+### Interfaces {/* #interfaces */}
 
-#### AnimationDirection
+#### AnimationDirection {/* #animationdirection */}
 
 ```tsx
 type AnimationDirection = 'normal' | 'reverse' | 'alternate' | 'alternate-reverse';
 ```
 
-#### AnimationFill
+#### AnimationFill {/* #animationfill */}
 
 ```tsx
 type AnimationFill = 'auto' | 'none' | 'forwards' | 'backwards' | 'both';
 ```
 
-#### AnimationBuilder
+#### AnimationBuilder {/* #animationbuilder */}
 
 ```tsx
 type AnimationBuilder = (baseEl: any, opts?: any) => Animation;
@@ -297,7 +283,7 @@ type AnimationBuilder = (baseEl: any, opts?: any) => Animation;
 
 :::
 
-#### AnimationCallbackOptions
+#### AnimationCallbackOptions {/* #animationcallbackoptions */}
 
 ```tsx
 interface AnimationCallbackOptions {
@@ -308,7 +294,7 @@ interface AnimationCallbackOptions {
 }
 ```
 
-#### AnimationPlayOptions
+#### AnimationPlayOptions {/* #animationplayoptions */}
 
 ```tsx
 interface AnimationPlayOptions {
@@ -321,7 +307,7 @@ interface AnimationPlayOptions {
 }
 ```
 
-### Properties
+### Properties {/* #properties */}
 
 | Name                           | Description                                       |
 | ------------------------------ | ------------------------------------------------- |
@@ -329,39 +315,39 @@ interface AnimationPlayOptions {
 | `elements: HTMLElement[]`      | All elements attached to an animation.            |
 | `parentAnimation?: Animation`  | The parent animation of a given animation object. |
 
-### Methods
+### Methods {/* #methods */}
 
-| Name                                                                                                                 | Description                                                                                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `addAnimation(animationToAdd: Animation \| Animation[]): Animation`                                                  | Group one or more animations together to be controlled by a parent animation.                                                                                                                |
-| `addElement(el: Element \| Element[] \| Node \| Node[] \| NodeList): Animation`                                      | Add one or more elements to the animation.                                                                                                                                                   |
-| `afterAddClass(className: string \| string[]): Animation`                                                            | Add a class or array of classes to be added to all elements in an animation after the animation ends.                                                                                        |
-| `afterAddRead(readFn: (): void): Animation`                                                                          | Add a function that performs a DOM read to be run after the animation ends.                                                                                                                  |
-| `afterAddWrite(writeFn: (): void): Animation`                                                                        | Add a function that performs a DOM write to be run after the animation ends.                                                                                                                 |
-| `afterClearStyles(propertyNames: string[]): Animation`                                                               | Add an array of property names to be cleared from the inline styles on all elements in an animation after the animation ends.                                                                |
-| `afterRemoveClass(className: string \| string[]): Animation`                                                         | Add a class or an array of classes to be removed from all elements in an animation after the animation ends.                                                                                 |
-| `afterStyles(styles: { [property: string]: any }): Animation`                                                        | Add an object of styles to be applied to all elements in an animation after the animation ends.                                                                                              |
-| `beforeAddClass(className: string \| string[]): Animation`                                                           | Add a class or array of classes to be added to all elements in an animation before the animation starts.                                                                                     |
-| `beforeAddRead(readFn: (): void): Animation`                                                                         | Add a function that performs a DOM read to be run before the animation starts.                                                                                                               |
-| `beforeAddWrite(writeFn: (): void): Animation`                                                                       | Add a function that performs a DOM write to be run before the animation starts.                                                                                                              |
-| `beforeClearStyles(propertyNames: string[]): Animation`                                                              | Add an array of property names to be cleared from the inline styles on all elements in an animation before the animation starts.                                                             |
-| `beforeRemoveClass(className: string \| string[]): Animation`                                                        | Add a class or an array of classes to be removed from all elements in an animation before the animation starts.                                                                              |
-| `beforeStyles(styles: { [property: string]: any }): Animation`                                                       | Add an object of styles to be applied to all elements in an animation before the animation starts.                                                                                           |
-| `direction(direction?: AnimationDirection): Animation`                                                               | Set the direction the animation should play in.                                                                                                                                              |
-| `delay(delay?: number): Animation`                                                                                   | Set the delay for the start of the animation in milliseconds.                                                                                                                                |
-| `destroy(clearStyleSheets?: boolean): Animation`                                                                     | Destroy the animation and clear all elements, child animations, and keyframes.                                                                                                               |
-| `duration(duration?: number): Animation`                                                                             | Set the duration of the animation in milliseconds.                                                                                                                                           |
-| `easing(easing?: string): Animation`                                                                                 | Set the easing of the animation in milliseconds. Refer to [Easing Effects](https://developer.mozilla.org/en-US/docs/Web/API/EffectTiming/easing#Value) for a list of accepted easing values. |
-| `from(property: string, value: any): Animation`                                                                      | Set the start styles of the animation.                                                                                                                                                       |
-| `fromTo(property: string, fromValue: any, toValue: any): Animation`                                                  | Set the start and end styles of the animation.                                                                                                                                               |
-| `fill(fill?: AnimationFill): Animation`                                                                              | Set how the animation applies styles to its elements before and after the animation's execution.                                                                                             |
-| `iterations(iterations: number): Animation`                                                                          | Set the number of times the animation cycle should be played before stopping.                                                                                                                |
-| `keyframes(keyframes: any[]): Animation`                                                                             | Set the keyframes for an animation.                                                                                                                                                          |
-| `onFinish(callback: (didComplete: boolean, animation: Animation): void, opts?: AnimationCallbackOptions): Animation` | Add a callback to be run upon the animation ending.                                                                                                                                          |
-| `pause(): Animation`                                                                                                 | Pause the animation.                                                                                                                                                                         |
-| `play(opts?: AnimationPlayOptions): Promise<void>`                                                                   | Play the animation.                                                                                                                                                                          |
-| `progressEnd(playTo?: 0 \| 1, step: number, dur?: number): Animation`                                                | Stop seeking through an animation.                                                                                                                                                           |
-| `progressStart(forceLinearEasing?: boolean, step?: number): Animation`                                               | Begin seeking through an animation.                                                                                                                                                          |
-| `progressStep(step: number): Animation`                                                                              | Seek through an animation.                                                                                                                                                                   |
-| `stop(): Animation`                                                                                                  | Stop the animation and reset all elements to their initial state.                                                                                                                            |
-| `to(property: string, value: any): Animation`                                                                        | Set the end styles of the animation.                                                                                                                                                         |
+| Name | Description |
+| --- | --- |
+| `addAnimation(animationToAdd: Animation \| Animation[]): Animation` | Group one or more animations together to be controlled by a parent animation. |
+| `addElement(el: Element \| Element[] \| Node \| Node[] \| NodeList): Animation` | Add one or more elements to the animation. |
+| `afterAddClass(className: string \| string[]): Animation` | Add a class or array of classes to be added to all elements in an animation after the animation ends. |
+| `afterAddRead(readFn: (): void): Animation` | Add a function that performs a DOM read to be run after the animation ends. |
+| `afterAddWrite(writeFn: (): void): Animation` | Add a function that performs a DOM write to be run after the animation ends. |
+| `afterClearStyles(propertyNames: string[]): Animation` | Add an array of property names to be cleared from the inline styles on all elements in an animation after the animation ends. |
+| `afterRemoveClass(className: string \| string[]): Animation` | Add a class or an array of classes to be removed from all elements in an animation after the animation ends. |
+| `afterStyles(styles: { [property: string]: any }): Animation` | Add an object of styles to be applied to all elements in an animation after the animation ends. |
+| `beforeAddClass(className: string \| string[]): Animation` | Add a class or array of classes to be added to all elements in an animation before the animation starts. |
+| `beforeAddRead(readFn: (): void): Animation` | Add a function that performs a DOM read to be run before the animation starts. |
+| `beforeAddWrite(writeFn: (): void): Animation` | Add a function that performs a DOM write to be run before the animation starts. |
+| `beforeClearStyles(propertyNames: string[]): Animation` | Add an array of property names to be cleared from the inline styles on all elements in an animation before the animation starts. |
+| `beforeRemoveClass(className: string \| string[]): Animation` | Add a class or an array of classes to be removed from all elements in an animation before the animation starts. |
+| `beforeStyles(styles: { [property: string]: any }): Animation` | Add an object of styles to be applied to all elements in an animation before the animation starts. |
+| `direction(direction?: AnimationDirection): Animation` | Set the direction the animation should play in. |
+| `delay(delay?: number): Animation` | Set the delay for the start of the animation in milliseconds. |
+| `destroy(clearStyleSheets?: boolean): Animation` | Destroy the animation and clear all elements, child animations, and keyframes. |
+| `duration(duration?: number): Animation` | Set the duration of the animation in milliseconds. |
+| `easing(easing?: string): Animation` | Set the easing of the animation in milliseconds. Refer to [Easing Effects](https://developer.mozilla.org/en-US/docs/Web/API/EffectTiming/easing#Value) for a list of accepted easing values. |
+| `from(property: string, value: any): Animation` | Set the start styles of the animation. |
+| `fromTo(property: string, fromValue: any, toValue: any): Animation` | Set the start and end styles of the animation. |
+| `fill(fill?: AnimationFill): Animation` | Set how the animation applies styles to its elements before and after the animation's execution. |
+| `iterations(iterations: number): Animation` | Set the number of times the animation cycle should be played before stopping. |
+| `keyframes(keyframes: any[]): Animation` | Set the keyframes for an animation. |
+| `onFinish(callback: (didComplete: boolean, animation: Animation): void, opts?: AnimationCallbackOptions): Animation` | Add a callback to be run upon the animation ending. |
+| `pause(): Animation` | Pause the animation. |
+| `play(opts?: AnimationPlayOptions): Promise<void>` | Play the animation. |
+| `progressEnd(playTo?: 0 \| 1, step: number, dur?: number): Animation` | Stop seeking through an animation. |
+| `progressStart(forceLinearEasing?: boolean, step?: number): Animation` | Begin seeking through an animation. |
+| `progressStep(step: number): Animation` | Seek through an animation. |
+| `stop(): Animation` | Stop the animation and reset all elements to their initial state. |
+| `to(property: string, value: any): Animation` | Set the end styles of the animation. |

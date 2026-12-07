@@ -1,19 +1,16 @@
 ---
 title: Overlay Components
+description: 'Learn how to use overlay components like modals and popovers in Ionic Angular, including passing custom injectors for dependency injection.'
 sidebar_label: Overlays
 ---
 
 <head>
   <title>Angular Overlay Components: Modals, Popovers with Custom Injectors</title>
-  <meta
-    name="description"
-    content="Learn how to use overlay components like modals and popovers in Ionic Angular, including passing custom injectors for dependency injection."
-  />
 </head>
 
 Ionic provides overlay components such as modals and popovers that display content on top of your application. In Angular, these overlays can be created using controllers like `ModalController` and `PopoverController`.
 
-## Creating Overlays
+## Creating Overlays {/* #creating-overlays */}
 
 Overlays can be created programmatically using their respective controllers:
 
@@ -41,13 +38,13 @@ export class HomeComponent {
 }
 ```
 
-## Custom Injectors
+## Custom Injectors {/* #custom-injectors */}
 
 By default, overlay components use the root injector for dependency injection. This means that services or tokens provided at the route level or within a specific component tree are not accessible inside the overlay.
 
 The `injector` option allows you to pass a custom Angular `Injector` when creating a modal or popover. This enables overlay components to access services and tokens that are not available in the root injector.
 
-### Use Cases
+### Use Cases {/* #use-cases */}
 
 Custom injectors are useful when you need to:
 
@@ -55,7 +52,7 @@ Custom injectors are useful when you need to:
 - Use Angular CDK's `Dir` directive for bidirectional text support
 - Access any providers that are not registered at the root level
 
-### Usage
+### Usage {/* #usage */}
 
 To use a custom injector, pass it to the `create()` method:
 
@@ -101,7 +98,7 @@ export class MyModalComponent {
 }
 ```
 
-### Creating a Custom Injector
+### Creating a Custom Injector {/* #creating-a-custom-injector */}
 
 You can also create a custom injector with specific providers:
 
@@ -139,7 +136,7 @@ export class FeatureComponent {
 }
 ```
 
-### Using with Angular CDK Directionality
+### Using with Angular CDK Directionality {/* #using-with-angular-cdk-directionality */}
 
 A common use case is providing the Angular CDK `Dir` directive to overlays for bidirectional text support:
 
@@ -169,7 +166,7 @@ export class FeatureComponent {
 }
 ```
 
-### Popover Controller
+### Popover Controller {/* #popover-controller */}
 
 The `PopoverController` supports the same `injector` option:
 
@@ -199,7 +196,7 @@ export class FeatureComponent {
 }
 ```
 
-## Angular Options Types
+## Angular Options Types {/* #angular-options-types */}
 
 Ionic Angular exports its own `ModalOptions` and `PopoverOptions` types that extend the core options with Angular-specific properties like `injector`:
 
@@ -212,14 +209,14 @@ These types are exported from `@ionic/angular` and `@ionic/angular/standalone`:
 import type { ModalOptions, PopoverOptions } from '@ionic/angular/standalone';
 ```
 
-## Docs for Overlays in Ionic
+## Docs for Overlays in Ionic {/* #docs-for-overlays-in-ionic */}
 
 For full docs and usage examples, visit the docs page for each of the overlays in Ionic:
 
-- [Action Sheet](https://ionicframework.com/docs/api/action-sheet)
-- [Alert](https://ionicframework.com/docs/api/alert)
-- [Loading](https://ionicframework.com/docs/api/loading)
-- [Modal](https://ionicframework.com/docs/api/modal)
-- [Picker](https://ionicframework.com/docs/api/picker)
-- [Popover](https://ionicframework.com/docs/api/popover)
-- [Toast](https://ionicframework.com/docs/api/toast)
+- [Action Sheet](../api/action-sheet.mdx)
+- [Alert](../api/alert.mdx)
+- [Loading](../api/loading.mdx)
+- [Modal](../api/modal.mdx)
+- [Picker](../api/picker.mdx)
+- [Popover](../api/popover.mdx)
+- [Toast](../api/toast.mdx)
