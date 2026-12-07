@@ -3,7 +3,7 @@ title: Haptics
 description: 'Ionic components play haptics as touch feedback. Read to learn how to listen for the ionHaptic event to replace, skip, or play your own haptics.'
 ---
 
-import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 <head>
@@ -24,14 +24,14 @@ Calling `preventDefault()` on the event skips the built-in haptic for that event
 
 The table below shows which components dispatch `ionHaptic` and when.
 
-| Component           | When                                                                               | `detail.type`                                        |
-| ------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `ion-action-sheet`  | Pressing and dragging across buttons in `ios` mode, when the buttons do not scroll | `selectionStart`, `selectionChanged`, `selectionEnd` |
-| `ion-alert`         | Pressing and dragging across buttons in `ios` mode                                 | `selectionStart`, `selectionChanged`, `selectionEnd` |
-| `ion-picker-column` | Scrolling the column on iOS                                                        | `selectionStart`, `selectionChanged`, `selectionEnd` |
-| `ion-refresher`     | Pulling far enough to refresh with the native iOS refresher                        | `impact`                                             |
-| `ion-reorder-group` | Dragging an item to reorder it                                                     | `selectionStart`, `selectionChanged`, `selectionEnd` |
-| `ion-toggle`        | Dragging the toggle, or tapping it on iOS                                          | `selection`                                          |
+| Component | When | `detail.type` |
+| --- | --- | --- |
+| `ion-action-sheet` | Pressing and dragging across buttons in `ios` mode, when the buttons do not scroll | `selectionStart`, `selectionChanged`, `selectionEnd` |
+| `ion-alert` | Pressing and dragging across buttons in `ios` mode | `selectionStart`, `selectionChanged`, `selectionEnd` |
+| `ion-picker-column` | Scrolling the column on iOS | `selectionStart`, `selectionChanged`, `selectionEnd` |
+| `ion-refresher` | Pulling far enough to refresh with the native iOS refresher | `impact` |
+| `ion-reorder-group` | Dragging an item to reorder it | `selectionStart`, `selectionChanged`, `selectionEnd` |
+| `ion-toggle` | Dragging the toggle, or tapping it on iOS | `selection` |
 
 Some components use these components internally. `ion-datetime` renders `ion-picker-column` inside its shadow root, so a listener outside the datetime receives `ion-datetime` as `event.target`. Use `event.composedPath()[0]` to get the inner component. `ion-select` opens an `ion-alert` or `ion-action-sheet`, so the event comes from that overlay instead of the select.
 
@@ -39,14 +39,14 @@ Some components use these components internally. `ion-datetime` renders `ion-pic
 
 The `detail` of the event describes the haptic Ionic would play. Its `type` matches the [Capacitor Haptics](../native/haptics.mdx) method Ionic would call, except `selection`, which has no matching method.
 
-| `detail.type`      | Extra properties                                           | Description                                                                                      |
-| ------------------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `selection`        |                                                            | A one-time selection change. Ionic plays this as a light `impact`.                               |
-| `selectionStart`   |                                                            | A gesture that changes the selection has started.                                                |
-| `selectionChanged` |                                                            | The selection changed during a gesture.                                                          |
-| `selectionEnd`     |                                                            | The gesture has ended.                                                                           |
-| `impact`           | `style`: `'LIGHT'`, `'MEDIUM'`, or `'HEAVY'`               | A collision between user interface elements.                                                     |
-| `notification`     | `notificationType`: `'SUCCESS'`, `'WARNING'`, or `'ERROR'` | A task has succeeded, produced a warning, or failed. No built-in component dispatches this type. |
+| `detail.type` | Extra properties | Description |
+| --- | --- | --- |
+| `selection` |  | A one-time selection change. Ionic plays this as a light `impact`. |
+| `selectionStart` |  | A gesture that changes the selection has started. |
+| `selectionChanged` |  | The selection changed during a gesture. |
+| `selectionEnd` |  | The gesture has ended. |
+| `impact` | `style`: `'LIGHT'`, `'MEDIUM'`, or `'HEAVY'` | A collision between user interface elements. |
+| `notification` | `notificationType`: `'SUCCESS'`, `'WARNING'`, or `'ERROR'` | A task has succeeded, produced a warning, or failed. No built-in component dispatches this type. |
 
 ### Gestures {/* #gestures */}
 
@@ -59,17 +59,7 @@ A gesture dispatches `selectionStart`, then one `selectionChanged` for each chan
 The examples below listen for every `ionHaptic` event and log what Ionic would play.
 
 ````mdx-code-block
-<Tabs
-  groupId="framework"
-  defaultValue="javascript"
-  values={[
-    { value: 'javascript', label: 'JavaScript' },
-    { value: 'angular', label: 'Angular' },
-    { value: 'angular-standalone', label: 'Angular (Standalone)' },
-    { value: 'react', label: 'React' },
-    { value: 'vue', label: 'Vue' },
-  ]
-}>
+<FrameworkTabs defaultValue="javascript">
 <TabItem value="javascript">
 
 ```javascript
@@ -148,7 +138,7 @@ onMounted(() => document.addEventListener('ionHaptic', onHaptic));
 onUnmounted(() => document.removeEventListener('ionHaptic', onHaptic));
 ```
 </TabItem>
-</Tabs>
+</FrameworkTabs>
 ````
 
 :::note

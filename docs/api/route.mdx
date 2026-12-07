@@ -1,8 +1,9 @@
 ---
 title: 'ion-route'
+description: 'The ion-route component takes a component and renders it when the Browser URL matches the URL property. Learn more about the API route component for Ionic Apps.'
 ---
 
-import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 import Props from '@ionic-internal/component-api/v9/route/props.mdx';
@@ -14,10 +15,6 @@ import Slots from '@ionic-internal/component-api/v9/route/slots.mdx';
 
 <head>
   <title>ion-route: API Route Component for Ionic Framework Apps</title>
-  <meta
-    name="description"
-    content="The ion-route component takes a component and renders it when the Browser URL matches the URL property. Learn more about the API route component for Ionic Apps."
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -26,7 +23,7 @@ The route component takes a component and renders it when the Browser URL matche
 
 :::note
 
-Note: this component should only be used with vanilla and Stencil JavaScript projects. For Angular projects, use [`ion-router-outlet`](router-outlet.mdx) and the Angular router.
+Note: this component should only be used with vanilla and Stencil JavaScript projects. For Angular projects, use [`ion-router-outlet`](./router-outlet.mdx) and the Angular router.
 
 :::
 
@@ -62,7 +59,7 @@ With these routes:
 
 The component reads `pathMatch` like any other property:
 
-<Tabs groupId="framework" defaultValue="javascript" values={[{ value: 'javascript', label: 'Javascript' }, { value: 'stencil', label: 'Stencil' }]}>
+<FrameworkTabs defaultValue="javascript">
 
 <TabItem value="javascript">
 
@@ -83,7 +80,7 @@ customElements.define(
 
 </TabItem>
 
-<TabItem value="stencil">
+<TabItem value="stencil" label="Stencil">
 
 ```typescript
 import { Component, Prop, h } from '@stencil/core';
@@ -106,7 +103,7 @@ export class PageNotFound {
 
 </TabItem>
 
-</Tabs>
+</FrameworkTabs>
 
 ### Matching Priority {/* #matching-priority */}
 
@@ -116,13 +113,13 @@ When a catch-all route and a route without a catch-all both match the whole path
 
 Using the routes from the example above:
 
-| Path                  | Without catch-alls | With catch-alls        | Why                                                                                           |
-| --------------------- | ------------------ | ---------------------- | --------------------------------------------------------------------------------------------- |
-| `/admin`              | `page-admin`       | `page-admin`           | `/admin` and `/admin/*` both have one fixed segment, so the route without the catch-all wins. |
-| `/admin/users/1`      | `page-admin-user`  | `page-admin-user`      | `/admin/users/:id` has more fixed segments than `/admin/*`.                                   |
-| `/admin/settings`     | `page-admin`       | `page-admin-not-found` | `page-admin` only matched by ignoring `settings`, so the catch-all wins.                      |
-| `/admin/users/1/edit` | `page-admin-user`  | `page-admin-not-found` | `page-admin-user` only matched by ignoring `edit`, so the catch-all wins.                     |
-| `/settings`           | No match           | `page-not-found`       | No other route matches.                                                                       |
+| Path | Without catch-alls | With catch-alls | Why |
+| --- | --- | --- | --- |
+| `/admin` | `page-admin` | `page-admin` | `/admin` and `/admin/*` both have one fixed segment, so the route without the catch-all wins. |
+| `/admin/users/1` | `page-admin-user` | `page-admin-user` | `/admin/users/:id` has more fixed segments than `/admin/*`. |
+| `/admin/settings` | `page-admin` | `page-admin-not-found` | `page-admin` only matched by ignoring `settings`, so the catch-all wins. |
+| `/admin/users/1/edit` | `page-admin-user` | `page-admin-not-found` | `page-admin-user` only matched by ignoring `edit`, so the catch-all wins. |
+| `/settings` | No match | `page-not-found` | No other route matches. |
 
 When more than one catch-all route matches, the one with the most fixed segments wins. Segments from parent routes count toward this total, so a catch-all route nested inside another route can handle unknown paths below it.
 
@@ -162,7 +159,7 @@ interface NavigationHookOptions {
 
 ## Usage {/* #usage */}
 
-<Tabs groupId="framework" defaultValue="javascript" values={[{ value: 'javascript', label: 'Javascript' }, { value: 'stencil', label: 'Stencil' }, { value: 'vue', label: 'Vue' }]}>
+<FrameworkTabs defaultValue="javascript">
 
 <TabItem value="javascript">
 
@@ -229,7 +226,7 @@ const confirmDiscardChanges = async () => {
 
 </TabItem>
 
-<TabItem value="stencil">
+<TabItem value="stencil" label="Stencil">
 
 ```typescript
 import { Component, h } from '@stencil/core';
@@ -300,7 +297,7 @@ const confirmDiscardChanges = async () => {
 
 <TabItem value="vue">
 
-```html
+```vue
 <template>
   <ion-router>
     <ion-route url="/home" component="page-home"></ion-route>
@@ -311,56 +308,56 @@ const confirmDiscardChanges = async () => {
 </template>
 
 <script>
-  import { alertController } from '@ionic/vue';
+import { alertController } from '@ionic/vue';
 
-  const isLoggedInGuard = async () => {
-    const isLoggedIn = await UserData.isLoggedIn(); // Replace this with actual login validation
+const isLoggedInGuard = async () => {
+  const isLoggedIn = await UserData.isLoggedIn(); // Replace this with actual login validation
 
-    if (isLoggedIn) {
-      return true;
-    } else {
-      return { redirect: '/login' }; // If a user is not logged in, they will be redirected to the /login page
-    }
-  };
+  if (isLoggedIn) {
+    return true;
+  } else {
+    return { redirect: '/login' }; // If a user is not logged in, they will be redirected to the /login page
+  }
+};
 
-  const hasUnsavedDataGuard = async () => {
-    const hasUnsavedData = await checkData(); // Replace this with actual validation
+const hasUnsavedDataGuard = async () => {
+  const hasUnsavedData = await checkData(); // Replace this with actual validation
 
-    if (hasUnsavedData) {
-      return await confirmDiscardChanges();
-    } else {
-      return true;
-    }
-  };
+  if (hasUnsavedData) {
+    return await confirmDiscardChanges();
+  } else {
+    return true;
+  }
+};
 
-  const confirmDiscardChanges = async () => {
-    const alert = await alertController.create({
-      header: 'Discard Unsaved Changes?',
-      message: 'Are you sure you want to leave? Any unsaved changed will be lost.',
-      buttons: [
-        {
-          text: 'Cancel',
-          role: 'Cancel',
-        },
-        {
-          text: 'Discard',
-          role: 'destructive',
-        },
-      ],
-    });
+const confirmDiscardChanges = async () => {
+  const alert = await alertController.create({
+    header: 'Discard Unsaved Changes?',
+    message: 'Are you sure you want to leave? Any unsaved changed will be lost.',
+    buttons: [
+      {
+        text: 'Cancel',
+        role: 'Cancel',
+      },
+      {
+        text: 'Discard',
+        role: 'destructive',
+      },
+    ],
+  });
 
-    await alert.present();
+  await alert.present();
 
-    const { role } = await alert.onDidDismiss();
+  const { role } = await alert.onDidDismiss();
 
-    return role === 'Cancel' ? false : true;
-  };
+  return role === 'Cancel' ? false : true;
+};
 </script>
 ```
 
 </TabItem>
 
-</Tabs>
+</FrameworkTabs>
 
 ## Properties {/* #properties */}
 

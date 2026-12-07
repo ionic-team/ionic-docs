@@ -1,5 +1,6 @@
 ---
 title: 'ion-toggle'
+description: 'Toggle changes the state of a single option. Use ion-toggle to create customizable toggle buttons that can be switched on or off for your applications.'
 ---
 
 import Props from '@ionic-internal/component-api/v9/toggle/props.mdx';
@@ -11,10 +12,6 @@ import Slots from '@ionic-internal/component-api/v9/toggle/slots.mdx';
 
 <head>
   <title>ion-toggle: Custom Toggle Button for Ionic Applications</title>
-  <meta
-    name="description"
-    content="Toggle changes the state of a single option. Use ion-toggle to create customizable toggle buttons that can be switched on or off for your applications."
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -39,7 +36,7 @@ import OnOff from '@site/static/usage/v9/toggle/on-off/index.mdx';
 
 ### Custom On / Off Icons {/* #custom-on--off-icons */}
 
-The icons shown when on/off labels are enabled can be set to any [Ionicon](https://ionic.io/ionicons) or the `src` of an SVG file using the `checkedIcon` and `uncheckedIcon` properties. To change the icons for every toggle in an app, use the `toggleCheckedIcon` and `toggleUncheckedIcon` [global config](/developing/config.mdx#ionicconfig) options. A property set on a toggle takes priority over the global config.
+The icons shown when on/off labels are enabled can be set to any [Ionicon](https://ionic.io/ionicons) or the `src` of an SVG file using the `checkedIcon` and `uncheckedIcon` properties. To change the icons for every toggle in an app, use the `toggleCheckedIcon` and `toggleUncheckedIcon` [global config](../developing/config.mdx#ionicconfig) options. A property set on a toggle takes priority over the global config.
 
 Custom icons are hidden from assistive technology, so the toggle's label needs to describe the setting on its own. Pick icons that keep the checked and unchecked states visually distinct.
 
@@ -49,7 +46,7 @@ import OnOffIcons from '@site/static/usage/v9/toggle/on-off-icons/index.mdx';
 
 ## Toggles in a List {/* #toggles-in-a-list */}
 
-Toggles can also be used in a list view by using the [Item](./item) and [List](./list) components.
+Toggles can also be used in a list view by using the [Item](./item.mdx) and [List](./list.mdx) components.
 
 import List from '@site/static/usage/v9/toggle/list/index.mdx';
 

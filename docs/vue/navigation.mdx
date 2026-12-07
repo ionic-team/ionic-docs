@@ -1,5 +1,6 @@
 ---
 title: Vue Navigation
+description: 'This Vue Navigation guide covers how routing works in Vue apps. Learn how to create multi-page apps with rich page transitions using Ionic and Vue Router.'
 sidebar_label: Navigation/Routing
 ---
 
@@ -7,10 +8,6 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <head>
   <title>Vue Navigation: Use Ionic + Vue Router to Create Multi-Page Apps</title>
-  <meta
-    name="description"
-    content="This Vue Navigation guide covers how routing works in Vue apps. Learn how to create multi-page apps with rich page transitions using Ionic and Vue Router."
-  />
 </head>
 
 This guide covers how routing works in an app built with Ionic and Vue.
@@ -31,10 +28,11 @@ Here is a sample routing configuration that defines a single route to the "/home
 
 ```tsx
 import { createRouter, createWebHistory } from '@ionic/vue-router';
-import { RouteRecordRaw } from 'vue-router';
+import type { RouteRecordRaw } from 'vue-router';
+
 import HomePage from '@/views/Home.vue';
 
-const routes: Array<RouteRecordRaw> = [
+const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'Home',
@@ -57,7 +55,7 @@ On the app's initial load, the app will render the `HomePage` component as that 
 What if we wanted to land a different path on our initial load? For this, we can use router redirects. Redirects work the same way that a typical route object does, but just includes some different keys:
 
 ```tsx
-const routes: Array<RouteRecordRaw> = [
+const routes: RouteRecordRaw[] = [
   {
     path: '/',
     redirect: '/home',
@@ -77,7 +75,7 @@ In our redirect, we look for the index path of our app. Then if we load that, we
 This is all great, but how does one actually navigate to a route? For this, we can use the `router-link` property. Let's create a new routing setup:
 
 ```tsx
-const routes: Array<RouteRecordRaw> = [
+const routes: RouteRecordRaw[] = [
   {
     path: '/',
     redirect: '/home',
@@ -97,7 +95,7 @@ const routes: Array<RouteRecordRaw> = [
 
 Say we start on the `home` route, and we want to add a button that takes us to the `detail` route. We can do this using the following HTML to navigate to the `detail` route:
 
-```html
+```vue
 <ion-button router-link="/detail">Go to detail</ion-button>
 ```
 
@@ -128,9 +126,9 @@ The `router-link` attribute can be set on any Ionic Vue component, and the route
 
 The `router-direction` attribute accepts values of `"forward"`, `"back"`, or `"root"` and is used to control the direction of the page transition.
 
-The `router-animation` attribute accepts an `AnimationBuilder` function and is used to provide a custom page transition that is only used when clicking the component it is provided on. The `AnimationBuilder` type is a function that returns an Ionic Animation instance. Refer to the [Animations documentation](../utilities/animations) for more information on using animations in Ionic Vue.
+The `router-animation` attribute accepts an `AnimationBuilder` function and is used to provide a custom page transition that is only used when clicking the component it is provided on. The `AnimationBuilder` type is a function that returns an Ionic Animation instance. Refer to the [Animations documentation](../utilities/animations.mdx) for more information on using animations in Ionic Vue.
 
-```html
+```vue
 <ion-button router-link="/page2" router-direction="back" :router-animation="myAnimation">Click Me</ion-button>
 ```
 
@@ -168,7 +166,7 @@ The example above has the app navigate to `/page2` with a custom animation that 
 
 :::
 
-Refer to the [useIonRouter documentation](./utility-functions#router) for more details as well as type information.
+Refer to the [useIonRouter documentation](./utility-functions.mdx#router) for more details as well as type information.
 
 ### Navigating using `router.go` {/* #navigating-using-routergo */}
 
@@ -187,7 +185,7 @@ A key characteristic of `router.go()` is that it expects your application histor
 The current way our routes are setup makes it so they are included in the same initial chunk when loading the app, which is not always ideal. Instead, we can set up our routes so that components are loaded as they are needed:
 
 ```tsx
-const routes: Array<RouteRecordRaw> = [
+const routes: RouteRecordRaw[] = [
   {
     path: '/',
     redirect: '/home',
@@ -280,7 +278,7 @@ A common point of confusion when setting up routing is deciding between shared U
 Shared URLs is a route configuration where routes have pieces of the URL in common. The following is an example of a shared URL configuration:
 
 ```tsx
-const routes: Array<RouteRecordRaw> = [
+const routes: RouteRecordRaw[] = [
   {
     path: '/dashboard',
     component: DashboardMainPage,
@@ -299,7 +297,7 @@ The above routes are considered "shared" because they reuse the `dashboard` piec
 Nested Routes is a route configuration where routes are listed as children of other routes. The following is an example of a nested route configuration:
 
 ```tsx
-const routes: Array<RouteRecordRaw> = [
+const routes: RouteRecordRaw[] = [
   {
     path: '/dashboard/:id',
     component: DashboardRouterOutlet,
@@ -332,7 +330,7 @@ There are very few use cases in which nested routes make sense in mobile applica
 When working with tabs, Ionic Vue needs a way to know which view belongs to which tab. The `IonTabs` component comes in handy here, but let's examine the routing setup for this:
 
 ```tsx
-const routes: Array<RouteRecordRaw> = [
+const routes: RouteRecordRaw[] = [
   {
     path: '/',
     redirect: '/tabs/tab1',
@@ -412,7 +410,7 @@ Since Ionic is focused on helping developers build mobile apps, the tabs in Ioni
 When adding additional routes to tabs you should write them as sibling routes with the parent tab as the path prefix. The example below defines the `/tabs/tab1/view` route as a sibling of the `/tabs/tab1` route. Since this new route has the `tab1` prefix, it will be rendered inside of the `Tabs` component, and Tab 1 will still be selected in the `ion-tab-bar`.
 
 ```tsx
-const routes: Array<RouteRecordRaw> = [
+const routes: RouteRecordRaw[] = [
   {
     path: '/',
     redirect: '/tabs/tab1',
@@ -521,18 +519,18 @@ Components presented via `IonModal` or `IonPopover` do not typically need an `Io
 
 ### useIonRouter {/* #useionrouter */}
 
-▸ **useIonRouter**(): [`UseIonRouterResult`](utility-functions#useionrouterresult)
+▸ **useIonRouter**(): [`UseIonRouterResult`](./utility-functions.mdx#useionrouterresult)
 
 Returns the Ionic router instance, containing API methods for navigating, customizing page transitions and routing context for native features. This function can be used in combination with the [`useRouter`](https://router.vuejs.org/api/index.html#userouter) function from Vue.
 
-For example usages, please refer to our [Utility Functions](utility-functions#useionrouter).
+For example usages, please refer to our [Utility Functions](./utility-functions.mdx#useionrouter).
 
 ## URL Parameters {/* #url-parameters */}
 
 Let's expand upon our original routing example to show how we can use URL parameters. We recommend [passing URL parameters as props](https://router.vuejs.org/guide/essentials/passing-props.html) so that the component does not need a direct reference to the router, which makes it easier to reuse and test in isolation.
 
 ```tsx
-const routes: Array<RouteRecordRaw> = [
+const routes: RouteRecordRaw[] = [
   {
     path: '/',
     redirect: '/home',

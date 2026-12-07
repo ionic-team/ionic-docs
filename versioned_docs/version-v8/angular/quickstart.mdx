@@ -1,14 +1,11 @@
 ---
 title: Ionic Angular Quickstart
+description: 'Ionic Angular Quickstart covers the basics of Angular and Ionic, including any Ionic-specific features. Learn how to build Angular apps using the Ionic CLI.'
 sidebar_label: Quickstart
 ---
 
 <head>
   <title>Ionic Angular Quickstart Using Ionic CLI: Angular Basics</title>
-  <meta
-    name="description"
-    content="Ionic Angular Quickstart covers the basics of Angular and Ionic, including any Ionic-specific features. Learn how to build Angular apps using the Ionic CLI."
-  />
 </head>
 
 import DocsCard from '@components/global/DocsCard';
@@ -16,12 +13,11 @@ import DocsCards from '@components/global/DocsCards';
 
 Welcome! This guide will walk you through the basics of Ionic Angular development. You'll learn how to set up your development environment, generate a simple project, explore the project structure, and understand how Ionic components work. This is perfect for getting familiar with Ionic Angular before building your first real app.
 
-If you're looking for a high-level overview of what Ionic Angular is and how it fits into the Angular ecosystem, refer to the [Ionic Angular Overview](overview).
+If you're looking for a high-level overview of what Ionic Angular is and how it fits into the Angular ecosystem, refer to the [Ionic Angular Overview](./overview.mdx).
 
-## Prerequisites
+## Prerequisites {/* #prerequisites */}
 
-Before you begin, make sure you have Node.js and npm installed on your machine.
-You can check by running:
+Before you begin, make sure you have Node.js and npm installed on your machine. You can check by running:
 
 ```shell
 node -v
@@ -30,9 +26,9 @@ npm -v
 
 If you don't have Node.js and npm, [download Node.js](https://nodejs.org/en/download) (which includes npm).
 
-## Create a Project with the Ionic CLI
+## Create a Project with the Ionic CLI {/* #create-a-project-with-the-ionic-cli */}
 
-First, install the latest [Ionic CLI](../cli):
+First, install the latest [Ionic CLI](../cli.mdx):
 
 ```shell
 npm install -g @ionic/cli
@@ -53,7 +49,7 @@ After running `ionic serve`, your project will open in the browser.
 
 ![Screenshot of the Ionic Angular Home page](/img/guides/quickstart/home-page.png 'Ionic Angular Home Component')
 
-## Explore the Project Structure
+## Explore the Project Structure {/* #explore-the-project-structure */}
 
 Your new app's directory will look like this:
 
@@ -79,7 +75,7 @@ All file paths in the examples below are relative to the project root directory.
 
 Let's walk through these files to understand the app's structure.
 
-## View the App Component
+## View the App Component {/* #view-the-app-component */}
 
 The root of your app is defined in `app.component.ts`:
 
@@ -107,7 +103,7 @@ And its template in `app.component.html`:
 
 This sets up the root of your application, using Ionic's `ion-app` and `ion-router-outlet` components. The router outlet is where your pages will be displayed.
 
-## View Routes
+## View Routes {/* #view-routes */}
 
 Routes are defined in `app.routes.ts`:
 
@@ -129,7 +125,7 @@ export const routes: Routes = [
 
 When you visit the root URL (`/`), the `HomePage` component will be loaded.
 
-## View the Home Page
+## View the Home Page {/* #view-the-home-page */}
 
 The Home page component, defined in `home.page.ts`, imports the Ionic components it uses:
 
@@ -174,17 +170,17 @@ And the template, in the `home.page.html` file, uses those components:
 </ion-content>
 ```
 
-This creates a page with a header and scrollable content area. The second header shows a [collapsible large title](/api/title.mdx#collapsible-large-titles) that displays on iOS devices when at the top of the content, then condenses to show the smaller title in the first header when scrolling down.
+This creates a page with a header and scrollable content area. The second header shows a [collapsible large title](../api/title.mdx#collapsible-large-titles) that displays on iOS devices when at the top of the content, then condenses to show the smaller title in the first header when scrolling down.
 
 :::tip[Learn More]
 
-For detailed information about Ionic layout components, refer to the [Header](/api/header.mdx), [Toolbar](/api/toolbar.mdx), [Title](/api/title.mdx), and [Content](/api/content.mdx) documentation.
+For detailed information about Ionic layout components, refer to the [Header](../api/header.mdx), [Toolbar](../api/toolbar.mdx), [Title](../api/title.mdx), and [Content](../api/content.mdx) documentation.
 
 :::
 
-## Add an Ionic Component
+## Add an Ionic Component {/* #add-an-ionic-component */}
 
-You can enhance your Home page with more Ionic UI components. For example, add a [Button](/api/button.mdx) at the end of the `ion-content`:
+You can enhance your Home page with more Ionic UI components. For example, add a [Button](../api/button.mdx) at the end of the `ion-content`:
 
 ```html title="src/app/home/home.page.html"
 <ion-content>
@@ -205,7 +201,7 @@ import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/a
 })
 ```
 
-## Add a New Page
+## Add a New Page {/* #add-a-new-page */}
 
 To add a new page, generate it with the CLI:
 
@@ -215,7 +211,7 @@ ionic generate page new
 
 A route will be automatically added to `app.routes.ts`.
 
-In `new.page.html`, you can add a [Back Button](/api/back-button.mdx) to the [Toolbar](/api/toolbar.mdx):
+In `new.page.html`, you can add a [Back Button](../api/back-button.mdx) to the [Toolbar](../api/toolbar.mdx):
 
 ```html title="src/app/new/new.page.html"
 <ion-header [translucent]="true">
@@ -241,7 +237,7 @@ import { IonBackButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar 
 
 The `ion-back-button` will automatically handle navigation back to the previous page, or to `/` if there is no history.
 
-## Navigate to the New Page
+## Navigate to the New Page {/* #navigate-to-the-new-page */}
 
 To navigate to the new page, update the button in `home.page.html`:
 
@@ -262,11 +258,11 @@ import { RouterLink } from '@angular/router';
 
 :::info
 
-Navigating can also be performed using Angular's Router service. Refer to the [Angular Navigation documentation](/angular/navigation.mdx#navigating-to-different-routes) for more information.
+Navigating can also be performed using Angular's Router service. Refer to the [Angular Navigation documentation](./navigation.mdx#navigating-to-different-routes) for more information.
 
 :::
 
-## Add Icons to the New Page
+## Add Icons to the New Page {/* #add-icons-to-the-new-page */}
 
 Ionic Angular comes with [Ionicons](https://ionic.io/ionicons/) pre-installed. You can use any icon by setting the `name` property on the `ion-icon` component. Add the following icons to `new.page.html`:
 
@@ -307,9 +303,9 @@ export class NewPage implements OnInit {
 
 Alternatively, you can register icons in `app.component.ts` to use them throughout your app.
 
-For more information, refer to the [Icon documentation](/api/icon.mdx) and the [Ionicons documentation](https://ionic.io/ionicons/).
+For more information, refer to the [Icon documentation](../api/icon.mdx) and the [Ionicons documentation](https://ionic.io/ionicons/).
 
-## Call Component Methods
+## Call Component Methods {/* #call-component-methods */}
 
 Let's add a button that can scroll the content area to the bottom.
 
@@ -393,9 +389,9 @@ To call methods on Ionic components:
 1. Create a `ViewChild` reference for the component
 2. Call the method directly on the component instance
 
-You can find available methods for each component in the [Methods](/api/content.mdx#methods) section of their API documentation.
+You can find available methods for each component in the [Methods](../api/content.mdx#methods) section of their API documentation.
 
-## Run on a Device
+## Run on a Device {/* #run-on-a-device */}
 
 Ionic's components work everywhere: on iOS, Android, and PWAs. To deploy to mobile, use [Capacitor](https://capacitorjs.com):
 
@@ -414,13 +410,13 @@ ionic cap open android
 
 Refer to [Capacitor's Getting Started guide](https://capacitorjs.com/docs/getting-started/with-ionic) for more.
 
-## Explore More
+## Explore More {/* #explore-more */}
 
 This guide covered the basics of creating an Ionic Angular app, adding navigation, and introducing Capacitor for native builds. To dive deeper, check out:
 
 <DocsCards>
 
-<DocsCard header="Build Your First App" href="your-first-app" icon="/icons/component-content-icon.png">
+<DocsCard header="Build Your First App" href="/v8/angular/your-first-app" icon="/icons/component-content-icon.png">
   <p>Build a real Photo Gallery app with Ionic Angular and native device features.</p>
 </DocsCard>
 
@@ -428,15 +424,15 @@ This guide covered the basics of creating an Ionic Angular app, adding navigatio
   <p>Learn more about Angular's core concepts, tools, and best practices from the official Angular documentation.</p>
 </DocsCard>
 
-<DocsCard header="Navigation" href="navigation" icon="/icons/component-navigation-icon.png">
+<DocsCard header="Navigation" href="/v8/angular/navigation" icon="/icons/component-navigation-icon.png">
   <p>Discover how to handle routing and navigation in Ionic Angular apps using the Angular Router.</p>
 </DocsCard>
 
-<DocsCard header="Components" href="/components" icon="/icons/guide-components-icon.png">
+<DocsCard header="Components" href="/v8/components" icon="/icons/guide-components-icon.png">
   <p>Explore Ionic's rich library of UI components for building beautiful apps.</p>
 </DocsCard>
 
-<DocsCard header="Theming" href="/theming/basics" icon="/icons/guide-theming-icon.png">
+<DocsCard header="Theming" href="/v8/theming/basics" icon="/icons/guide-theming-icon.png">
   <p>Learn how to customize the look and feel of your app with Ionic's powerful theming system.</p>
 </DocsCard>
 

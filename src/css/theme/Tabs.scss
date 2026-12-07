@@ -1,0 +1,43 @@
+@use '../mixins';
+
+html[data-theme='light'] {
+  --ifm-tabs-color: var(--c-indigo-90);
+  --ifm-tabs-color-active: var(--c-carbon-100);
+}
+
+html[data-theme='dark'] {
+  --ifm-tabs-color: #fff;
+  --ifm-tabs-color-active: #fff;
+}
+
+:root {
+  --ifm-tabs-padding-horizontal: 0.5rem;
+  --ifm-tabs-padding-vertical: 0.625rem;
+}
+
+/*
+ * Every tab looks like the playground's toggle buttons, so a page's tabs and
+ * its playgrounds match. The playground's file tabs keep their own look,
+ * refer to `Playground/playground.css`.
+ */
+.tabs:not(.playground__tabs) .tabs__item {
+  @include mixins.toggle-button;
+
+  // Replaces Infima's hover background, which would cover the selected one.
+  &:hover {
+    background-color: transparent;
+  }
+
+  &.tabs__item--active {
+    @include mixins.toggle-button-selected;
+  }
+}
+
+// Every tab, including the playground's file tabs, shows the same focus ring.
+.tabs__item:focus-visible {
+  @include mixins.focus-ring;
+}
+
+.tabs-container > div {
+  margin-block-start: 0.75rem !important;
+}

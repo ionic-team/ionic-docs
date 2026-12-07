@@ -1,5 +1,6 @@
 ---
 title: 'ion-modal'
+description: 'ion-modal is a dialog that appears on top of mobile app content, and must be dismissed before interaction resumes. Learn more about custom modal components.'
 ---
 
 import Props from '@ionic-internal/component-api/v9/modal/props.mdx';
@@ -11,10 +12,6 @@ import Slots from '@ionic-internal/component-api/v9/modal/slots.mdx';
 
 <head>
   <title>ion-modal: Ionic Mobile App Custom Modal API Component</title>
-  <meta
-    name="description"
-    content="ion-modal is a dialog that appears on top of mobile app content, and must be dismissed before interaction resumes. Learn more about custom modal components."
-  />
 </head>
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
@@ -236,7 +233,7 @@ import AnimationsExample from '@site/static/usage/v9/modal/styling/animations/in
 
 ## Custom Dialogs {/* #custom-dialogs */}
 
-While `ion-modal` is most often used for full-page views, cards, or sheets, it is also possible to use it for custom dialogs. This is useful if developers need an interface that is more complex than what components such as [ion-alert](./alert) or [ion-loading](./loading) provide.
+While `ion-modal` is most often used for full-page views, cards, or sheets, it is also possible to use it for custom dialogs. This is useful if developers need an interface that is more complex than what components such as [ion-alert](./alert.mdx) or [ion-loading](./loading.mdx) provide.
 
 import CustomDialogs from '@site/static/usage/v9/modal/custom-dialogs/index.mdx';
 
@@ -390,7 +387,7 @@ interface ModalDragEventDetail {
 
 ### Labels {/* #labels */}
 
-Modals have a [`dialog`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/dialog_role) role. As a result, developers **must** properly label their modals. If the modal is using `ion-title`, the text inside can be used to label the modal itself by setting [`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby) on `ion-modal`. If the modal contains additional descriptive text, this text can be associated with the modal by using [`aria-describedby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby).
+Modals have a [`dialog`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/dialog_role) role. As a result, developers **must** properly label their modals. Set [`aria-label`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label) on `ion-modal`, or pass it in `htmlAttributes` when creating the modal with a controller. `aria-labelledby` and `aria-describedby` set on `ion-modal` do not apply to the modal, because the element with the `dialog` role is inside the modal's shadow root.
 
 ### Screen Readers {/* #screen-readers */}
 

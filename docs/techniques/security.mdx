@@ -1,16 +1,13 @@
 ---
 title: Security
+description: "View Ionic's security info for sanitizing user input, ejecting from the built-in sanitizer, and more. Learn about app security using Angular, React, and Vue."
 ---
 
 <head>
   <title>Security for Angular, React, and Vue Apps - Ionic Framework</title>
-  <meta
-    name="description"
-    content="View Ionic's security info for sanitizing user input, ejecting from the built-in sanitizer, and more. Learn about app security using Angular, React, and Vue."
-  />
 </head>
 
-import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 ## Sanitizing User Input {/* #sanitizing-user-input */}
@@ -94,16 +91,7 @@ Refer to [Enabling Custom HTML Parsing](#enabling-custom-html-parsing-via-innerh
 #### Usage {/* #usage */}
 
 ````mdx-code-block
-<Tabs
-  groupId="framework"
-  defaultValue="angular"
-  values={[
-    { value: 'angular', label: 'Angular' },
-    { value: 'angular-standalone', label: 'Angular (Standalone)' },
-    { value: 'javascript', label: 'JavaScript' },
-    { value: 'react', label: 'React' },
-  ]
-}>
+<FrameworkTabs defaultValue="angular">
 <TabItem value="angular">
 
 ```tsx
@@ -183,7 +171,7 @@ export const ToastExample: React.FC = () => {
 };
 ```
 </TabItem>
-</Tabs>
+</FrameworkTabs>
 ````
 
 ## Content Security Policies (CSP) {/* #content-security-policies-csp */}
@@ -208,17 +196,7 @@ Developers can assign a CSP to their application by setting a meta tag with the 
 Ionic Framework needs the nonce value when it constructs the web component stylesheets so that the components can be used in a CSP environment. Set the nonce before any Ionic components are loaded. Angular, React, and Vue apps call `setNonce` from their Ionic package. JavaScript apps can add a `csp-nonce` meta tag instead.
 
 ````mdx-code-block
-<Tabs
-  groupId="framework"
-  defaultValue="angular"
-  values={[
-    { value: 'angular', label: 'Angular' },
-    { value: 'angular-standalone', label: 'Angular (Standalone)' },
-    { value: 'javascript', label: 'JavaScript' },
-    { value: 'react', label: 'React' },
-    { value: 'vue', label: 'Vue' },
-  ]
-}>
+<FrameworkTabs defaultValue="angular">
 <TabItem value="angular">
 
 ```ts title="src/main.ts"
@@ -262,7 +240,7 @@ import { setNonce } from '@ionic/vue';
 setNonce('randomNonceGoesHere');
 ```
 </TabItem>
-</Tabs>
+</FrameworkTabs>
 ````
 
 For more information on how to use CSPs with Stencil web components, refer to the [Stencil documentation](https://stenciljs.com/docs/csp-nonce).
