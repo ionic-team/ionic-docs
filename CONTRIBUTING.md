@@ -362,7 +362,7 @@ For example, when `v9` becomes current: `v8` is `<last-current>` and `v7` is `<a
 
 The archived URL has to point at a build that _included_ `<archiving>`, so you build it first, then move it to `versionsArchived.json`:
 
-1. **Check the `vercel.json` redirects.** The frozen deployment bakes in whatever `vercel.json` looked like at build time, and it serves every version in that build. Any `:version(...)` group missing a version therefore stays broken on that host for good. Make sure the groups already list `<last-current>`, which is the one most likely to be missing since it only just moved into `versions.json`. The `angular`, `react`, `vue` and `javascript` landing pages each need a group, as no version ships an index page for them:
+1. **Check the `vercel.json` redirects.** The frozen deployment bakes in whatever `vercel.json` looked like at build time, and it serves every version in that build. Any landing page group missing a version therefore stays broken on that host for good. Make sure the landing page groups already list `<last-current>`, which is the one most likely to be missing since it only just moved into `versions.json`. The `angular`, `react`, `vue` and `javascript` landing pages each need a group, as no version ships an index page for them:
 
    ```json
    {
@@ -376,6 +376,8 @@ The archived URL has to point at a build that _included_ `<archiving>`, so you b
    ```
 
    The groups accumulate, so existing entries stay in place whether or not that version is archived and you are only ever adding to them. The `javascript` group only covers versions that have a `javascript/` section.
+
+   Leave the archived version groups from step 6 alone here. They only ever get `<archiving>`, since adding `<last-current>` would send the live version to an archive that does not exist yet.
 
 Everything from here on refers to `<archiving>`:
 
