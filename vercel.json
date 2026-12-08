@@ -1176,6 +1176,16 @@
       "destination": "https://ionic-docs-:version.vercel.app/docs/:version/:path+",
       "permanent": false
     },
+    {
+      "source": "/docs/ja/:version(v5|v6|v7){/}?",
+      "destination": "https://ionic-docs-:version.vercel.app/docs/:version",
+      "permanent": false
+    },
+    {
+      "source": "/docs/ja/:version(v5|v6|v7)/:path+",
+      "destination": "https://ionic-docs-:version.vercel.app/docs/:version/:path+",
+      "permanent": false
+    },
     { "source": "/", "destination": "/docs" },
     {
       "source": "/docs/angular",

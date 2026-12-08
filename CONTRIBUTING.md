@@ -412,7 +412,7 @@ Everything from here on refers to `<archiving>`:
    }
    ```
 
-6. **Redirect old links to the archive.** In `vercel.json`, add `<archiving>` to the two archived version groups, so old `ionicframework.com/docs/<archiving>` links open the same page on the archive instead of a 404. The first group covers the version root with or without a trailing slash, since the archive serves it only without one:
+6. **Redirect old links to the archive.** In `vercel.json`, add `<archiving>` to the archived version groups, so old `ionicframework.com/docs/<archiving>` links open the same page on the archive instead of a 404. The first group covers the version root with or without a trailing slash, since the archive serves it only without one. The `ja` groups send old Japanese links to the English page, since archives are built in English only:
 
    ```json
    {
@@ -422,6 +422,16 @@ Everything from here on refers to `<archiving>`:
    },
    {
      "source": "/docs/:version(v5|v6|v7|<archiving>)/:path+",
+     "destination": "https://ionic-docs-:version.vercel.app/docs/:version/:path+",
+     "permanent": false
+   },
+   {
+     "source": "/docs/ja/:version(v5|v6|v7|<archiving>){/}?",
+     "destination": "https://ionic-docs-:version.vercel.app/docs/:version",
+     "permanent": false
+   },
+   {
+     "source": "/docs/ja/:version(v5|v6|v7|<archiving>)/:path+",
      "destination": "https://ionic-docs-:version.vercel.app/docs/:version/:path+",
      "permanent": false
    }
