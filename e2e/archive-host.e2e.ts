@@ -51,6 +51,8 @@ test.describe('archive host', () => {
   });
 
   test('sends a first load outside the archived version to the live site', async ({ page }) => {
+    // Without the site's JavaScript, only the head script can redirect, before the page paints.
+    await page.route(`${ARCHIVE}/docs/assets/js/**`, (route) => route.abort());
     await page.goto(`${ARCHIVE}/docs/api/button?q=1#properties`);
 
     await expect(page).toHaveURL(`${LIVE}/docs/api/button?q=1#properties`);

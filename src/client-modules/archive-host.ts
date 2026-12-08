@@ -8,8 +8,9 @@
  * archive host, any path outside the archived version goes to the same path on
  * the live site, which redirects other archived versions to their own hosts.
  *
- * Does nothing on any other host. Runs on the first load and before every
- * client-side navigation, which never reaches the server.
+ * Does nothing on any other host. Runs before every client-side navigation,
+ * which never reaches the server. A first load is redirected before it paints
+ * by a head script in `docusaurus.config.js` that matches the same hosts.
  */
 import type { ClientModule } from '@docusaurus/types';
 

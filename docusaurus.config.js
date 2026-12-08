@@ -99,6 +99,15 @@ module.exports = {
       innerHTML:
         "try{var f=localStorage.getItem('docusaurus.tab.framework');f&&document.documentElement.setAttribute('data-saved-framework',f)}catch(e){}",
     },
+    {
+      // On an archive host, sends a first load outside the archived version to the live site before
+      // the page paints. Client-side navigation is handled by `src/client-modules/archive-host.ts`,
+      // which matches the same hosts.
+      tagName: 'script',
+      attributes: {},
+      innerHTML:
+        "(function(){var m=location.hostname.match(/^ionic-docs-(v\\d+)(?:-test)?\\.vercel\\.app$/);if(!m)return;var p='/docs/'+m[1];if(location.pathname!==p&&location.pathname.indexOf(p+'/')!==0)location.replace('https://ionicframework.com'+location.pathname+location.search+location.hash)})()",
+    },
   ],
   clientModules: [require.resolve('./src/client-modules/archive-host.ts')],
   presets: [
