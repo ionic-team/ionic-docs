@@ -152,6 +152,15 @@ module.exports = {
             },
           },
         },
+        // Will be passed to @docusaurus/plugin-sitemap.
+        sitemap: {
+          // Each version's root page gets a trailing slash, such as /docs/v8/, which
+          // the host doesn't serve. List every URL without one.
+          createSitemapItems: async ({ defaultCreateSitemapItems, ...params }) => {
+            const items = await defaultCreateSitemapItems(params);
+            return items.map((item) => ({ ...item, url: item.url.replace(/\/$/, '') }));
+          },
+        },
         // Will be passed to @docusaurus/plugin-google-tag-manager.
         googleTagManager: {
           containerId: 'GTM-TKMGCBC',
