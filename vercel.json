@@ -1166,7 +1166,26 @@
     { "source": "/docs/pro/:rest(.*)", "destination": "/docs/appflow/:rest" },
     { "source": "/docs/resources/:rest(.*)", "destination": "/docs/v3/developer-resources/:rest" },
     { "source": "/docs/v2/:rest(.*)", "destination": "/docs/v3/:rest" },
-    { "source": "/docs/v7:rest(.*)", "destination": "/docs:rest", "permanent": false },
+    {
+      "source": "/docs/:version(v5|v6|v7){/}?",
+      "destination": "https://ionic-docs-:version.vercel.app/docs/:version",
+      "permanent": false
+    },
+    {
+      "source": "/docs/:version(v5|v6|v7)/:path+",
+      "destination": "https://ionic-docs-:version.vercel.app/docs/:version/:path+",
+      "permanent": false
+    },
+    {
+      "source": "/docs/ja/:version(v5|v6|v7){/}?",
+      "destination": "https://ionic-docs-:version.vercel.app/docs/:version",
+      "permanent": false
+    },
+    {
+      "source": "/docs/ja/:version(v5|v6|v7)/:path+",
+      "destination": "https://ionic-docs-:version.vercel.app/docs/:version/:path+",
+      "permanent": false
+    },
     { "source": "/", "destination": "/docs" },
     {
       "source": "/docs/angular",
