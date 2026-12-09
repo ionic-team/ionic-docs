@@ -6,7 +6,8 @@
  * that was live when it was built. Without this, the version dropdown, the logo
  * and links to current pages would open that build's out-of-date copy. On an
  * archive host, any path outside the archived version goes to the same path on
- * the live site, which redirects other archived versions to their own hosts.
+ * the live site, where the redirects in `vercel.json` decide where other
+ * archived versions go.
  *
  * Does nothing on any other host. Runs before every client-side navigation,
  * which never reaches the server. A first load is redirected before it paints
