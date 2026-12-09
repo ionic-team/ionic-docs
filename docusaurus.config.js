@@ -86,14 +86,12 @@ module.exports = {
     },
   },
   favicon: 'img/meta/favicon-96x96.png',
-  /**
-   * Copies the reader's saved framework onto `<html>` before the page paints, so
-   * framework tabs and playgrounds can show it before the scripts load. The key
-   * is `STORAGE_KEY` in `src/utils/frameworks.ts`, and the styles that read the
-   * attribute are in `FrameworkSwitcher` and `FrameworkTabs`.
-   */
   headTags: [
     {
+      // Copies the reader's saved framework onto `<html>` before the page paints, so
+      // framework tabs and playgrounds can show it before the scripts load. The key
+      // is `STORAGE_KEY` in `src/utils/frameworks.ts`, and the styles that read the
+      // attribute are in `FrameworkSwitcher` and `FrameworkTabs`.
       tagName: 'script',
       attributes: {},
       innerHTML:
