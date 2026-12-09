@@ -22,6 +22,7 @@ import React, { type FocusEvent, useEffect, useId, useRef, useState } from 'reac
 
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import { usePluginData } from '@docusaurus/useGlobalData';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import './playground.css';
 import { EditorOptions, openAngularEditor, openHtmlEditor, openReactEditor, openVueEditor } from './stackblitz.utils';
@@ -96,6 +97,13 @@ function PlaygroundExample({
   const { colorMode } = useColorMode();
   const isDarkTheme = colorMode === 'dark';
   const isBrowser = useIsBrowser();
+
+  // The Ionic dev build, if one is set, applies to the current docs version only.
+  const devBuildData = usePluginData('docusaurus-plugin-ionic-dev-build') as {
+    ionicDevBuild: string | null;
+    version: string;
+  };
+  const devBuild = (version === devBuildData.version && devBuildData.ionicDevBuild) || undefined;
 
   const hostRef = useRef<HTMLDivElement | null>(null);
   const codeRef = useRef<HTMLDivElement>(null);
@@ -399,6 +407,7 @@ function PlaygroundExample({
       includeIonContent,
       mode: isIOS ? 'ios' : 'md',
       version,
+      ionicDevBuild: devBuild,
     };
 
     const codeBlock = getCodeBlockText(codeRef.current!.querySelector('code')!);
