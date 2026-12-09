@@ -382,13 +382,19 @@ The archived URL has to point at a build that _included_ `<archiving>`, so you b
 Everything from here on refers to `<archiving>`:
 
 2. **Build `<archiving>`.** Make sure it is in `versions.json`. If you are refreshing an already-archived version, move it out of `versionsArchived.json` and back into `versions.json`, and add it back to the generation scripts in step 10. Commit, push and let Vercel deploy.
-3. **Alias the deployment.** Vercel's retention policy deletes old deployments, and promoting one to production does not protect it, since the next `main` deploy takes the production alias away. A preview deployment with its own alias is kept. Wait for the build to finish before pushing again, or it may get canceled. Then copy the deployment's unique `ionic-docs-<hash>-ionic1.vercel.app` URL from the Vercel dashboard and run:
+3. **Alias the deployment.** Vercel's retention policy deletes old deployments, and promoting one to production does not protect it, since the next `main` deploy takes the production alias away. A preview deployment with its own alias is kept. Wait for the build to finish before pushing again, or it may get canceled. Then copy the deployment's unique `ionic-docs-<hash>-ionic1.vercel.app` URL from the Vercel dashboard.
+
+   When refreshing an archive, alias the new deployment to the test host first:
+
+   ```shell
+   npx vercel alias set ionic-docs-<hash>-ionic1.vercel.app ionic-docs-<archiving>-test.vercel.app --scope ionic
+   ```
+
+   Open `https://ionic-docs-<archiving>-test.vercel.app/docs/<archiving>` and check that the version dropdown's current version opens `ionicframework.com`. Then move the real alias:
 
    ```shell
    npx vercel alias set ionic-docs-<hash>-ionic1.vercel.app ionic-docs-<archiving>.vercel.app --scope ionic
    ```
-
-   When refreshing an archive, alias the new deployment to `ionic-docs-<archiving>-test.vercel.app` first and check that the version dropdown's current version opens `ionicframework.com`, then move the real alias.
 
 4. **Use the alias as its URL.** Link to `https://ionic-docs-<archiving>.vercel.app`, never the deployment URL, so a rebuild only has to move the alias.
 5. **Archive it.** Remove `<archiving>` from `versions.json`, then add it to `versionsArchived.json` with `/docs/<archiving>` appended and no trailing slash (a trailing slash causes a brief 404 flash):
