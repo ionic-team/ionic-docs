@@ -348,10 +348,12 @@ The Ionic documentation's `main` branch is deployed automatically and separately
 
 ### Archiving a Version
 
-Archived versions are served from a frozen Vercel deployment instead of being rebuilt on every `main` deploy, which keeps build times and memory usage low. That deployment is a full snapshot of the site, so it serves every version that was in the build. On the archive's host, [`archive-host.ts`](./src/client-modules/archive-host.ts) sends any page outside the archived version to the live site, so readers never land on the snapshot of the others. Two files control this:
+Archived versions are served from a frozen Vercel deployment instead of being rebuilt on every `main` deploy, which keeps build times and memory usage low. That deployment is a full snapshot of the site, so it serves every version that was in the build. Two files control this:
 
 - [`versions.json`](./versions.json): lists the older versions Docusaurus rebuilds on every deploy. It does not include the current version, which is built from `docs/` and takes its label from `versions.current` in `docusaurus.config.js`.
 - [`versionsArchived.json`](./versionsArchived.json): maps each archived version to the frozen deployment URL the version picker links to.
+
+On an archive's host, any page outside the archived version opens on the live site instead of the snapshot. A head script in [`docusaurus.config.js`](./docusaurus.config.js) redirects a first load and [`archive-host.ts`](./src/client-modules/archive-host.ts) redirects client-side navigation. Both match the archive hosts with the same pattern, so change them together. An archive built before these existed does not redirect until it is rebuilt.
 
 The docs keep the current version plus one older version rebuildable, so each major release archives one version and involves two different version numbers. The steps below refer to them as:
 
