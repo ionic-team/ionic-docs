@@ -12,7 +12,7 @@ import {
   IonItem,
   IonInput,
 } from '@ionic/react';
-import { OverlayEventDetail } from '@ionic/core/components';
+import type { OverlayEventDetail } from '@ionic/react';
 
 function Example() {
   const modal = useRef<HTMLIonModalElement>(null);

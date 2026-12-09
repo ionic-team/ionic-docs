@@ -8,8 +8,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ionic/vue": "9.0.15",
-    "@ionic/vue-router": "9.0.15",
+    "@ionic/vue": "9.1.0",
+    "@ionic/vue-router": "9.1.0",
     "vue": "^3.2.25",
     "vue-router": "5.6.1"
   },
