@@ -353,6 +353,8 @@ Archived versions are served from a frozen Vercel deployment instead of being re
 - [`versions.json`](./versions.json): lists the older versions Docusaurus rebuilds on every deploy. It does not include the current version, which is built from `docs/` and takes its label from `versions.current` in `docusaurus.config.js`.
 - [`versionsArchived.json`](./versionsArchived.json): maps each archived version to the frozen deployment URL the version picker links to.
 
+On an archive's host, any page outside the archived version opens on the live site instead of the snapshot. A head script in [`docusaurus.config.js`](./docusaurus.config.js) redirects a first load and [`archive-host.ts`](./src/client-modules/archive-host.ts) redirects client-side navigation. Both match the archive hosts with the same pattern, so change them together. An archive built before these existed does not redirect until it is rebuilt.
+
 The docs keep the current version plus one older version rebuildable, so each major release archives one version and involves two different version numbers. The steps below refer to them as:
 
 - `<archiving>`: the version being frozen and removed from `versions.json`.
@@ -382,7 +384,15 @@ The archived URL has to point at a build that _included_ `<archiving>`, so you b
 Everything from here on refers to `<archiving>`:
 
 2. **Build `<archiving>`.** Make sure it is in `versions.json`. If you are refreshing an already-archived version, move it out of `versionsArchived.json` and back into `versions.json`, add it back to the generation scripts in step 11, and remove it from the redirect groups in step 6, or the archive redirects to itself. Commit, push and let Vercel deploy.
-3. **Alias the deployment.** Vercel's retention policy deletes old deployments, and promoting one to production does not protect it, since the next `main` deploy takes the production alias away. A preview deployment with its own alias is kept. Wait for the build to finish before pushing again, or it may get canceled. Then copy the deployment's unique `ionic-docs-<hash>-ionic1.vercel.app` URL from the Vercel dashboard and run:
+3. **Alias the deployment.** Vercel's retention policy deletes old deployments, and promoting one to production does not protect it, since the next `main` deploy takes the production alias away. A preview deployment with its own alias is kept. Wait for the build to finish before pushing again, or it may get canceled. Then copy the deployment's unique `ionic-docs-<hash>-ionic1.vercel.app` URL from the Vercel dashboard.
+
+   When refreshing an archive, alias the new deployment to the test host first:
+
+   ```shell
+   npx vercel alias set ionic-docs-<hash>-ionic1.vercel.app ionic-docs-<archiving>-test.vercel.app --scope ionic
+   ```
+
+   Open `https://ionic-docs-<archiving>-test.vercel.app/docs/<archiving>` and check that the version dropdown's current version opens `ionicframework.com`. Then move the real alias:
 
    ```shell
    npx vercel alias set ionic-docs-<hash>-ionic1.vercel.app ionic-docs-<archiving>.vercel.app --scope ionic
