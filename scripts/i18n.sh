@@ -14,3 +14,14 @@ curl -fsSL https://github.com/ionic-team/ionic-docs/archive/refs/heads/translati
 mkdir -p "$JA_DOCS/native" "$JA_DOCS/cli/commands"
 cp -R docs/native/. "$JA_DOCS/native/"
 cp -R docs/cli/commands/. "$JA_DOCS/cli/commands/"
+
+# A page with no translation falls back to its English file in docs/, where a
+# relative link such as ../native/haptics.mdx resolves next to that file
+# instead of in the ja folder, so the ja build can't find the page it links to.
+# Copy every untranslated file in, so all ja pages and their links resolve from
+# one folder. Translated files are kept as they are.
+(cd docs && find . -type f) | while IFS= read -r file; do
+  [ -e "$JA_DOCS/$file" ] && continue
+  mkdir -p "$JA_DOCS/$(dirname "$file")"
+  cp "docs/$file" "$JA_DOCS/$file"
+done
