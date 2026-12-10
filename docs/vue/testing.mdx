@@ -30,10 +30,10 @@ Playwright downloads its browsers separately from the npm package. Run `npx play
 
 ### コンポーネントの待機 {/* #waiting-for-components */}
 
-Ionic コンポーネントの DOM に対してアサーションを行う前にレンダリングを待つ必要がある場合は、`@ionic/core`からエクスポートされる`componentOnReady`ヘルパーを使用してください。`el.componentOnReady()`を直接呼び出さないでください。`@ionic/vue`は Stencil のカスタム要素ビルドを使用しており、このメソッドは要素上には存在しません。このヘルパーは代わりに 1 フレーム待機し、コンポーネントの内部コンテンツがレンダリングされる機会を与えます。
+Ionic コンポーネントの DOM に対してアサーションを行う前にレンダリングを待つ必要がある場合は、`@ionic/vue`からエクスポートされる`componentOnReady`ヘルパーを使用してください。`el.componentOnReady()`を直接呼び出さないでください。`@ionic/vue`は Stencil のカスタム要素ビルドを使用しており、このメソッドは要素上には存在しません。このヘルパーは代わりに 1 フレーム待機し、コンポーネントの内部コンテンツがレンダリングされる機会を与えます。
 
 ```ts
-import { componentOnReady } from '@ionic/core';
+import { componentOnReady } from '@ionic/vue';
 import { mount } from '@vue/test-utils';
 import { expect, test } from 'vitest';
 

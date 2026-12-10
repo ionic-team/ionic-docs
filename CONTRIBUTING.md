@@ -18,8 +18,10 @@ Thanks for your interest in contributing to Ionic's documentation! :tada: Check 
 - [Authoring Content](#authoring-content)
   - [Admonitions](#admonitions)
   - [Links and Headings](#links-and-headings)
+  - [Framework Tabs](#framework-tabs)
   - [Playgrounds](#playgrounds)
   - [Reference Content](#reference-content)
+  - [Unreleased Changes](#unreleased-changes)
 - [Translation](#translation)
 - [Reporting Issues](#reporting-issues)
 - [Pull Request Guidelines](#pull-request-guidelines)
@@ -85,6 +87,18 @@ npm run build:preview
 ```
 
 This builds the English site only, the same build as a Vercel preview.
+
+### Browser Tests
+
+[Playwright](https://playwright.dev/) tests in `e2e/` check the playgrounds and framework tabs in a browser. They run against the built site, so build it first:
+
+```sh
+npm run build:preview
+npx playwright install chromium
+npm run test:e2e
+```
+
+A failed run opens the HTML report. Run `npx playwright show-report` to open it after any run.
 
 ### Linting Documentation
 
@@ -241,6 +255,22 @@ Markup inside code samples is exempt, since it's example code rather than part o
 npm run lint
 ```
 
+### Framework Tabs
+
+To show a sample once per framework, use `<FrameworkTabs>`. Give each `<TabItem>` only its `value`, such as `angular`, `react`, or `vue`:
+
+```mdx
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
+import TabItem from '@theme/TabItem';
+
+<FrameworkTabs>
+  <TabItem value="angular">…</TabItem>
+  <TabItem value="react">…</TabItem>
+</FrameworkTabs>
+```
+
+The labels come from `src/utils/frameworks.ts`, and the tabs are sorted alphabetically by label. Picking a framework selects it in every framework tab and playground on the site. A tab outside that list, such as Stencil, needs its own `label`. `npm run lint` fails on a `<Tabs groupId="framework">`.
+
 ### Playgrounds
 
 A playground is the interactive example on a component page. It shows a live demo that switches between iOS and Material Design modes, the code for JavaScript, Angular, React and Vue, and a button to open the example in StackBlitz.
@@ -274,6 +304,24 @@ The Markdown in `docs/` does not only contain manually written markdown files:
 - Paths matching `/docs/cli/commands/*` are built from the [Ionic CLI](https://github.com/ionic-team/ionic-cli) source code
 
 The `native/` and `cli/commands/` pages are generated when you run `npm start` or build the site, and they are not committed. To change them, edit the plugin's README in [capacitor-plugins](https://github.com/ionic-team/capacitor-plugins) or the command's source in [ionic-cli](https://github.com/ionic-team/ionic-cli).
+
+### Unreleased Changes
+
+Docs for a release that is not out yet go on its feature or major branch, such as `feature-9.1` or `major-10.0`. To show the changes before they ship, set `customFields.ionicDevBuild` in `docusaurus.config.js` to a published Ionic dev build:
+
+```js
+customFields: {
+  ionicDevBuild: '9.1.0-dev.11796247574.1ecbe59d',
+},
+```
+
+The current docs version, the one built from `docs/`, then uses the dev build, whatever its version number:
+
+- The API tables come from it.
+- StackBlitz examples install it.
+- Playground demos load it in a build, including the pull request preview. `npm start` serves the demos straight from `static/`, so they keep the release.
+
+Update the value when a newer dev build is published, and set it back to `null` before the branch merges into `main`. A pull request into `main` fails while it is set.
 
 ## Translation
 
@@ -324,6 +372,8 @@ Archived versions are served from a frozen Vercel deployment instead of being re
 - [`versions.json`](./versions.json): lists the older versions Docusaurus rebuilds on every deploy. It does not include the current version, which is built from `docs/` and takes its label from `versions.current` in `docusaurus.config.js`.
 - [`versionsArchived.json`](./versionsArchived.json): maps each archived version to the frozen deployment URL the version picker links to.
 
+On an archive's host, any page outside the archived version opens on the live site instead of the snapshot. A head script in [`docusaurus.config.js`](./docusaurus.config.js) redirects a first load and [`archive-host.ts`](./src/client-modules/archive-host.ts) redirects client-side navigation. Both match the archive hosts with the same pattern, so change them together. An archive built before these existed does not redirect until it is rebuilt.
+
 The docs keep the current version plus one older version rebuildable, so each major release archives one version and involves two different version numbers. The steps below refer to them as:
 
 - `<archiving>`: the version being frozen and removed from `versions.json`.
@@ -333,7 +383,7 @@ For example, when `v9` becomes current: `v8` is `<last-current>` and `v7` is `<a
 
 The archived URL has to point at a build that _included_ `<archiving>`, so you build it first, then move it to `versionsArchived.json`:
 
-1. **Check the `vercel.json` redirects.** The frozen deployment bakes in whatever `vercel.json` looked like at build time, and it serves every version in that build. Any `:version(...)` group missing a version therefore stays broken on that host for good. Make sure the groups already list `<last-current>`, which is the one most likely to be missing since it only just moved into `versions.json`. The `angular`, `react`, `vue` and `javascript` landing pages each need a group, as no version ships an index page for them:
+1. **Check the `vercel.json` redirects.** The frozen deployment bakes in whatever `vercel.json` looked like at build time, and it serves every version in that build. Any landing page group missing a version therefore stays broken on that host for good. Make sure the landing page groups already list `<last-current>`, which is the one most likely to be missing since it only just moved into `versions.json`. The `angular`, `react`, `vue` and `javascript` landing pages each need a group, as no version ships an index page for them:
 
    ```json
    {
@@ -348,11 +398,26 @@ The archived URL has to point at a build that _included_ `<archiving>`, so you b
 
    The groups accumulate, so existing entries stay in place whether or not that version is archived and you are only ever adding to them. The `javascript` group only covers versions that have a `javascript/` section.
 
+   Leave the archived version groups from step 6 alone here. They only ever get `<archiving>`, since adding `<last-current>` would send the live version to an archive that does not exist yet.
+
 Everything from here on refers to `<archiving>`:
 
-2. **Build `<archiving>`.** Make sure it is in `versions.json`. If you are refreshing an already-archived version, move it out of `versionsArchived.json` and back into `versions.json`, and add it back to the generation scripts in step 10. Commit, push and let Vercel deploy.
-3. **Promote the deployment.** In the Vercel dashboard, open that deployment and **Promote to Production** so it does not get cleaned up. Wait for the build to finish before pushing again, or it may get canceled.
-4. **Copy its URL.** Use the deployment's unique `ionic-docs-<hash>-ionic1.vercel.app` URL, not the branch or production alias.
+2. **Build `<archiving>`.** Make sure it is in `versions.json`. If you are refreshing an already-archived version, move it out of `versionsArchived.json` and back into `versions.json`, add it back to the generation scripts in step 11, and remove it from the redirect groups in step 6, or the archive redirects to itself. Commit, push and let Vercel deploy.
+3. **Alias the deployment.** Vercel's retention policy deletes old deployments, and promoting one to production does not protect it, since the next `main` deploy takes the production alias away. A preview deployment with its own alias is kept. Wait for the build to finish before pushing again, or it may get canceled. Then copy the deployment's unique `ionic-docs-<hash>-ionic1.vercel.app` URL from the Vercel dashboard.
+
+   When refreshing an archive, alias the new deployment to the test host first:
+
+   ```shell
+   npx vercel alias set ionic-docs-<hash>-ionic1.vercel.app ionic-docs-<archiving>-test.vercel.app --scope ionic
+   ```
+
+   Open `https://ionic-docs-<archiving>-test.vercel.app/docs/<archiving>` and check that the version dropdown's current version opens `ionicframework.com`. Then move the real alias:
+
+   ```shell
+   npx vercel alias set ionic-docs-<hash>-ionic1.vercel.app ionic-docs-<archiving>.vercel.app --scope ionic
+   ```
+
+4. **Use the alias as its URL.** Link to `https://ionic-docs-<archiving>.vercel.app`, never the deployment URL, so a rebuild only has to move the alias.
 5. **Archive it.** Remove `<archiving>` from `versions.json`, then add it to `versionsArchived.json` with `/docs/<archiving>` appended and no trailing slash (a trailing slash causes a brief 404 flash):
 
    _`versions.json`_
@@ -369,20 +434,48 @@ Everything from here on refers to `<archiving>`:
 
    ```json
    {
-     "<archiving>": "https://ionic-docs-<hash>-ionic1.vercel.app/docs/<archiving>",
-     "v6": "https://ionic-docs-lq0if04rc-ionic1.vercel.app/docs/v6",
-     "v5": "https://ionic-docs-5utg8ms4c-ionic1.vercel.app/docs/v5"
+     "<archiving>": "https://ionic-docs-<archiving>.vercel.app/docs/<archiving>",
+     "v7": "https://ionic-docs-v7.vercel.app/docs/v7",
+     "v6": "https://ionic-docs-v6.vercel.app/docs/v6",
+     "v5": "https://ionic-docs-v5.vercel.app/docs/v5"
    }
    ```
 
-6. **Update `.prettierignore`.** Add the archived version folders to the archived versions group to keep Prettier from formatting generated files:
+6. **Redirect old links to the archive.** In `vercel.json`, add `<archiving>` to the archived version groups, so old `ionicframework.com/docs/<archiving>` links open the same page on the archive instead of a 404. The first group covers the version root with or without a trailing slash, since the archive serves it only without one. The `ja` groups send old Japanese links to the English page, since archives are built in English only:
+
+   ```json
+   {
+     "source": "/docs/:version(v5|v6|v7|<archiving>){/}?",
+     "destination": "https://ionic-docs-:version.vercel.app/docs/:version",
+     "permanent": false
+   },
+   {
+     "source": "/docs/:version(v5|v6|v7|<archiving>)/:path+",
+     "destination": "https://ionic-docs-:version.vercel.app/docs/:version/:path+",
+     "permanent": false
+   },
+   {
+     "source": "/docs/ja/:version(v5|v6|v7|<archiving>){/}?",
+     "destination": "https://ionic-docs-:version.vercel.app/docs/:version",
+     "permanent": false
+   },
+   {
+     "source": "/docs/ja/:version(v5|v6|v7|<archiving>)/:path+",
+     "destination": "https://ionic-docs-:version.vercel.app/docs/:version/:path+",
+     "permanent": false
+   }
+   ```
+
+   Keep them temporary, since browsers cache a permanent redirect and the archive may move.
+
+7. **Update `.prettierignore`.** Add the archived version folders to the archived versions group to keep Prettier from formatting generated files:
 
    ```
    static/usage/<archiving>
    versioned_docs/version-<archiving>
    ```
 
-7. **Update `cspell.json`.** Add the archived version to the `ignorePaths` array so the spell checker skips generated files:
+8. **Update `cspell.json`.** Add the archived version to the `ignorePaths` array so the spell checker skips generated files:
 
    ```diff
    "ignorePaths": [
@@ -393,7 +486,7 @@ Everything from here on refers to `<archiving>`:
    ]
    ```
 
-8. **Update `renovate.json`.** Add the archived version's StackBlitz examples to `ignorePaths` so Renovate stops opening dependency PRs against frozen examples:
+9. **Update `renovate.json`.** Add the archived version's StackBlitz examples to `ignorePaths` so Renovate stops opening dependency PRs against frozen examples:
 
    ```diff
    "ignorePaths": [
@@ -404,14 +497,14 @@ Everything from here on refers to `<archiving>`:
 
    Then remove that version's `@ionic/` `allowedVersions` rule from `packageRules`, since it no longer has anything to match.
 
-9. **Update the playground generator.** Remove `<archiving>` from the version choices in [`_templates/playground/new/index.js`](./_templates/playground/new/index.js) so `npm run playground:new` stops offering a version that is no longer built. The choices are bare numbers, without the `v`:
+10. **Update the playground generator.** Remove `<archiving>` from the version choices in [`_templates/playground/new/index.js`](./_templates/playground/new/index.js) so `npm run playground:new` stops offering a version that is no longer built. The choices are bare numbers, without the `v`:
 
-   ```diff
-   -              choices: ['<archiving>', '8', '9'],
-   +              choices: ['8', '9'],
-   ```
+    ```diff
+    -              choices: ['<archiving>', '8', '9'],
+    +              choices: ['8', '9'],
+    ```
 
-10. **Update the generation scripts.** Remove `<archiving>` from the write lists in [`scripts/native.mjs`](./scripts/native.mjs) and [`scripts/cli.mjs`](./scripts/cli.mjs), so every build stops regenerating content for a version served from a frozen deployment. The remaining targets are `docs/` (the current version) and the one older version still in `versions.json`.
+11. **Update the generation scripts.** Remove `<archiving>` from the write lists in [`scripts/native.mjs`](./scripts/native.mjs) and [`scripts/cli.mjs`](./scripts/cli.mjs), so every build stops regenerating content for a version served from a frozen deployment. The remaining targets are `docs/` (the current version) and the one older version still in `versions.json`.
 
     _`scripts/native.mjs`_
 
@@ -429,9 +522,9 @@ Everything from here on refers to `<archiving>`:
      writeFileSync(`versioned_docs/version-v8/${path}`, data);
     ```
 
-11. **Open a PR.** Once merged, the version picker links to the archive and `main` stops building `<archiving>`.
+12. **Open a PR.** Once merged, the version picker links to the archive and `main` stops building `<archiving>`.
 
-Removed versions keep their authored `versioned_docs/` and `versioned_sidebars/` content, so they can be rebuilt anytime by adding them back to `versions.json`. Their `native/` and `cli/commands/` pages are generated rather than committed, so a rebuild also needs the version back in the write lists from step 10. Without it those sections build empty.
+Removed versions keep their authored `versioned_docs/` and `versioned_sidebars/` content, so they can be rebuilt anytime by adding them back to `versions.json`. Their `native/` and `cli/commands/` pages are generated rather than committed, so a rebuild also needs the version back in the write lists from step 11. Without it those sections build empty.
 
 > [!NOTE]
 > Ionic v3 and v4 use other build tools and are not managed here.

@@ -1,7 +1,7 @@
 ```tsx
 import React from 'react';
 import { IonActionSheet, IonButton } from '@ionic/react';
-import type { OverlayEventDetail } from '@ionic/core';
+import type { OverlayEventDetail } from '@ionic/react';
 
 import './main.css';
 

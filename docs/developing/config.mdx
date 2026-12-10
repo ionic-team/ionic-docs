@@ -3,7 +3,7 @@ description: 'Ionic Config changes component properties across an app, such as t
 title: Config
 ---
 
-import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 Ionic Config は、アプリ全体でコンポーネントのプロパティをグローバルに変更する方法を提供します。アプリモード、タブボタンのレイアウト、アニメーションなどを設定できます。
@@ -73,14 +73,7 @@ Ionic Angular は、Ionic Config にアクセスするための`Config`プロバ
 
 #### 例 {/* #examples */}
 
-<Tabs
-  groupId="framework"
-  defaultValue="angular"
-  values={[
-    { value: 'angular', label: 'Angular' },
-    { value: 'angular-standalone', label: 'Angular (Standalone)' },
-  ]}
->
+<FrameworkTabs defaultValue="angular">
 <TabItem value="angular">
 
 ```ts
@@ -109,7 +102,7 @@ class AppComponent {
 ```
 
 </TabItem>
-</Tabs>
+</FrameworkTabs>
 
 ### getBoolean {/* #getboolean */}
 
@@ -120,14 +113,7 @@ class AppComponent {
 
 #### 例 {/* #examples-1 */}
 
-<Tabs
-  groupId="framework"
-  defaultValue="angular"
-  values={[
-    { value: 'angular', label: 'Angular' },
-    { value: 'angular-standalone', label: 'Angular (Standalone)' },
-  ]}
->
+<FrameworkTabs defaultValue="angular">
 <TabItem value="angular">
 
 ```ts
@@ -156,7 +142,7 @@ class AppComponent {
 ```
 
 </TabItem>
-</Tabs>
+</FrameworkTabs>
 
 ### getNumber {/* #getnumber */}
 
@@ -182,6 +168,7 @@ class AppComponent {
 | `backButtonIcon` | `string` | Overrides the default icon in all `<ion-back-button>` components. |
 | `backButtonText` | `string` | Overrides the default text in all `<ion-back-button>` components. |
 | `innerHTMLTemplatesEnabled` | `boolean` | Relevant Components: `ion-alert`, `ion-infinite-scroll-content`, `ion-loading`, `ion-refresher-content`, `ion-select-option`, `ion-toast`. If `true`, content passed to the relevant components will be parsed as HTML instead of plaintext. Defaults to `false`. |
+| `haptics` | `boolean` | Relevant Components: `ion-action-sheet`, `ion-alert`, `ion-picker-column`, `ion-refresher`, `ion-reorder-group`, `ion-toggle`. If `false`, Ionic components won't trigger haptics. Defaults to `true`. Components still dispatch [`ionHaptic`](./haptics.mdx), so apps can play their own. |
 | `hardwareBackButton` | `boolean` | If `true`, Ionic will respond to the hardware back button in an Android device. |
 | `infiniteLoadingSpinner` | `SpinnerTypes` | Overrides the default spinner type in all `<ion-infinite-scroll-content>` components. |
 | `loadingEnter` | `AnimationBuilder` | Provides a custom enter animation for all `ion-loading`, overriding the default "animation". |
@@ -208,6 +195,8 @@ class AppComponent {
 | `toastDuration` | `number` | Overrides the default `duration` for all `ion-toast` components. |
 | `toastEnter` | `AnimationBuilder` | Provides a custom enter animation for all `ion-toast`, overriding the default "animation". |
 | `toastLeave` | `AnimationBuilder` | Provides a custom leave animation for all `ion-toast`, overriding the default "animation". |
+| `toggleCheckedIcon` | `string` | Overrides the default checked icon in all `ion-toggle` components. Only shown when `enableOnOffLabels` is `true`. |
 | `toggleOnOffLabels` | `boolean` | Overrides the default `enableOnOffLabels` in all `ion-toggle` components. |
+| `toggleUncheckedIcon` | `string` | Overrides the default unchecked icon in all `ion-toggle` components. Only shown when `enableOnOffLabels` is `true`. |
 | `experimentalCloseWatcher` | `boolean` | **Experimental:** If `true`, the [CloseWatcher API](https://github.com/WICG/close-watcher) will be used to handle all Escape key and hardware back button presses to dismiss menus and overlays and to navigate. Note that the `hardwareBackButton` config option must also be `true`. |
 | `focusManagerPriority` | [`FocusManagerPriority[]`](./managing-focus.mdx#types) | **Experimental:** When defined, Ionic will move focus to the appropriate element after each page transition. This ensures that users relying on assistive technology are informed when a page transition happens. Disabled by default. |

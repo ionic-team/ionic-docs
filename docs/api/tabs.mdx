@@ -53,6 +53,8 @@ Ionicでは、タブを使ったルーティングパターンのベストプラ
 
 タブは`select`メソッドを使用してプログラムで選択できます。これは、ボタンのクリックに応答したり、フォームを完了した後など、アプリケーションロジックからタブの変更をトリガーする必要がある場合に便利です。次の例では、ボタンを使用して`select`メソッドを呼び出し、別のタブにナビゲートする方法を示しています。
 
+In React and Vue, `select` only works when tabs are used without a router outlet. With a router outlet, the selected tab follows the URL, so navigate with the router to change tabs.
+
 import SelectMethod from '@site/static/usage/v9/tabs/select-method/index.mdx';
 
 <SelectMethod />

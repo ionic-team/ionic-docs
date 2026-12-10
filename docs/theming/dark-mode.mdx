@@ -6,6 +6,7 @@ inlineHtmlPreviews: true
 ---
 
 import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 <head>
@@ -22,7 +23,7 @@ Ionic では、ダークな配色をサポートするなど、アプリのパ�
 
 Ionic Framework で提供されるデフォルトのパレットは、明るい背景と暗いテキストで構成されるライトパレットです。しかし、以下のスタイルシートを適切なファイルにインポートすることで、デフォルトのパレットをダークパレットに変更できます：
 
-<Tabs groupId="framework" defaultValue="angular" values={[{ value: 'angular', label: 'Angular' }, { value: 'javascript', label: 'Javascript' }, { value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}>
+<FrameworkTabs defaultValue="angular">
 
 <TabItem value="angular">
 
@@ -53,7 +54,7 @@ import '@ionic/vue/css/palettes/dark.always.css';
 
 </TabItem>
 
-</Tabs>
+</FrameworkTabs>
 
 これは[`:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)セレクタに[application colors](./themes.mdx#application-colors)と[stepped colors](./themes.mdx#stepped-colors)を設定します。
 
@@ -73,7 +74,7 @@ Ionic のダークパレットを上書きするために`.ios`や`.md`セレク
 
 ダークモードを有効にするシステムアプローチでは、ユーザーの好みの配色をシステム設定で確認します。これは、新しい Ionic Framework アプリを起動するときのデフォルトです。適切なファイルに以下のスタイルシートをインポートすると、システム設定からユーザーの好みを自動的に取得し、ダークモードが優先される場合にダークパレットを適用します：
 
-<Tabs groupId="framework" defaultValue="angular" values={[{ value: 'angular', label: 'Angular' }, { value: 'javascript', label: 'Javascript' }, { value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}>
+<FrameworkTabs defaultValue="angular">
 
 <TabItem value="angular">
 
@@ -104,7 +105,7 @@ import '@ionic/vue/css/palettes/dark.system.css';
 
 </TabItem>
 
-</Tabs>
+</FrameworkTabs>
 
 これは、[`prefers-color-scheme` の CSS メディアクエリ](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)が `dark` である場合に、[アプリケーションカラー](./themes.mdx#application-colors)と[ステップカラー](./themes.mdx#stepped-colors)を設定します。`prefers-color-scheme` メディアクエリは[すべてのモダンブラウザ](https://caniuse.com/#feat=prefers-color-scheme)でサポートされています。古いブラウザのサポートが必要な場合は、[CSS クラス](#css-class)を使用することをお勧めします。
 
@@ -130,7 +131,7 @@ Ionic のダークパレットを上書きするために`.ios`や`.md`セレク
 
 これまでの方法は、ファイルのインポートだけでダークパレットを有効にするのに適していますが、ダークパレットの適用をより制御する必要がある場合もあります。トグルなど条件付きでダークパレットを適用する必要がある場合、またはシステム設定に基づいて機能を拡張したい場合、ダークパレットクラスファイルを提供します。このファイルは、特定のクラスがアプリに追加されたときにダークパレットを適用します。以下のスタイルシートを適切なファイルにインポートすると、クラスでダークパレットを使用するために必要なスタイルが提供されます：
 
-<Tabs groupId="framework" defaultValue="angular" values={[{ value: 'angular', label: 'Angular' }, { value: 'javascript', label: 'Javascript' }, { value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}>
+<FrameworkTabs defaultValue="angular">
 
 <TabItem value="angular">
 
@@ -161,7 +162,7 @@ import '@ionic/vue/css/palettes/dark.class.css';
 
 </TabItem>
 
-</Tabs>
+</FrameworkTabs>
 
 これは `.ion-palette-dark` セレクタの [application colors](./themes.mdx#application-colors) と [stepped colors](./themes.mdx#stepped-colors) を設定するもので、開発者がアプリに適用する必要があります。
 

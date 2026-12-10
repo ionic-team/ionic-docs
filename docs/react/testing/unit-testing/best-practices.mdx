@@ -55,11 +55,10 @@ test('example', async () => {
 
 ## コンポーネントの待機 {/* #waiting-for-components */}
 
-Ionic コンポーネントがレンダリングされるのを待ってからその DOM に対してアサートする必要がある場合は、`@ionic/core`からエクスポートされる`componentOnReady`ヘルパーを使用してください。`el.componentOnReady()`を直接呼び出さないでください。`@ionic/react`は Stencil のカスタムエレメントビルドを使用しており、そのメソッドは要素上に存在しません。ヘルパーは代わりに 1 フレーム待機し、コンポーネントの内部コンテンツがレンダリングされる機会を与えます。
+Ionic コンポーネントがレンダリングされるのを待ってからその DOM に対してアサートする必要がある場合は、`@ionic/react`からエクスポートされる`componentOnReady`ヘルパーを使用してください。`el.componentOnReady()`を直接呼び出さないでください。`@ionic/react`は Stencil のカスタムエレメントビルドを使用しており、そのメソッドは要素上に存在しません。ヘルパーは代わりに 1 フレーム待機し、コンポーネントの内部コンテンツがレンダリングされる機会を与えます。
 
 ```tsx
-import { componentOnReady } from '@ionic/core';
-import { IonApp } from '@ionic/react';
+import { IonApp, componentOnReady } from '@ionic/react';
 import { render } from '@testing-library/react';
 import { expect, test } from 'vitest';
 
