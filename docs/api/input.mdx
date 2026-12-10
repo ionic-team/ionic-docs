@@ -96,7 +96,7 @@ import Fill from '@site/static/usage/v10/input/fill/index.mdx';
 
 Helper and error text can be used inside of an input with the `helperText` and `errorText` property. The error text will not be displayed unless the `ion-invalid` and `ion-touched` classes are added to the `ion-input`. This ensures errors are not shown before the user has a chance to enter data.
 
-In Angular, this is done automatically through form validation. In JavaScript, React and Vue, the class needs to be manually added based on your own validation.
+In Angular, this is done automatically through form validation. Starting in Ionic v9.1, this also works with [signal forms](https://angular.dev/guide/forms/signals/overview) using `[formField]`. In JavaScript, React and Vue, the class needs to be manually added based on your own validation.
 
 import HelperError from '@site/static/usage/v10/input/helper-error/index.mdx';
 
@@ -106,7 +106,7 @@ import HelperError from '@site/static/usage/v10/input/helper-error/index.mdx';
 
 The input counter is text that displays under an input to notify the user of how many characters have been entered out of the total that the input will accept. When adding counter, the default behavior is to format the value that gets displayed as `inputLength` / `maxLength`. This behavior can be customized by passing in a formatter function to the `counterFormatter` property.
 
-The `counter` and `counterFormatter` properties on `ion-item` were [deprecated in Ionic 7](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/input#using-the-modern-syntax) and should be used directly on `ion-input` instead.
+The `counter` and `counterFormatter` properties on `ion-item` were [deprecated in Ionic 7](https://ionic-docs-v7.vercel.app/docs/v7/api/input#using-the-modern-syntax) and should be used directly on `ion-input` instead.
 
 import Counter from '@site/static/usage/v10/input/counter/index.mdx';
 
@@ -156,7 +156,7 @@ Note that this feature is considered experimental because it relies on a simulat
 
 :::note
 
-In most cases, [Icon](./icon.mdx) components placed in these slots should have `aria-hidden="true"`. Refer to the [Icon accessibility docs](https://ionicframework.com/docs/api/icon#accessibility) for more information.
+In most cases, [Icon](./icon.mdx) components placed in these slots should have `aria-hidden="true"`. Refer to the [Icon accessibility docs](./icon.mdx#accessibility) for more information.
 
 If slot content is meant to be interacted with, it should be wrapped in an interactive element such as a [Button](./button.mdx). This ensures that the content can be tabbed to.
 

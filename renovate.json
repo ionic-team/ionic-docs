@@ -156,6 +156,11 @@
       "automerge": false
     },
     {
+      "description": "An override only sets the version another package gets. Renovate updates one by having npm install it, which lists it in package-lock.json as a dependency of the site, and makes everything it pulls in a production dependency. Lockfile maintenance keeps overrides current within their range instead.",
+      "matchDepTypes": ["overrides"],
+      "enabled": false
+    },
+    {
       "description": "CI does not install the StackBlitz samples, so lockfile maintenance leaves their lockfiles alone.",
       "matchFileNames": ["static/code/stackblitz/**"],
       "matchUpdateTypes": ["lockFileMaintenance"],

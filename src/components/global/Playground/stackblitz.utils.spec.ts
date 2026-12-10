@@ -587,4 +587,43 @@ createApp(App).use(IonicVue).mount('#app');`,
 }).mount('#app');`);
     });
   });
+
+  describe('package files', () => {
+    const DEV_BUILD = '9.1.0-dev.11796247574.1ecbe59d';
+
+    beforeEach(() => {
+      global.fetch = createMockFetch({
+        'react/package.json': JSON.stringify({
+          dependencies: { '@ionic/react': '9.0.15', '@ionic/react-router': '9.0.15', react: '^19.0.0' },
+        }),
+        'react/package-lock.json': '{"lockfileVersion": 3}',
+      });
+    });
+
+    const openedFiles = () => ((sdk as any).openProject as ReturnType<typeof vi.fn>).mock.calls[0][0].files;
+
+    it('keeps the release and its lockfile without a dev build', async () => {
+      await openReactEditor('', { version: '9', dependencies: { ionicons: '8.1.1' } });
+
+      expect(JSON.parse(openedFiles()['package.json']).dependencies).toEqual({
+        '@ionic/react': '9.0.15',
+        '@ionic/react-router': '9.0.15',
+        react: '^19.0.0',
+        ionicons: '8.1.1',
+      });
+      expect(openedFiles()['package-lock.json']).toBe('{"lockfileVersion": 3}');
+    });
+
+    it('installs the dev build for every @ionic/ package and drops the lockfile', async () => {
+      await openReactEditor('', { version: '9', ionicDevBuild: DEV_BUILD, dependencies: { ionicons: '8.1.1' } });
+
+      expect(JSON.parse(openedFiles()['package.json']).dependencies).toEqual({
+        '@ionic/react': DEV_BUILD,
+        '@ionic/react-router': DEV_BUILD,
+        react: '^19.0.0',
+        ionicons: '8.1.1',
+      });
+      expect(openedFiles()).not.toHaveProperty('package-lock.json');
+    });
+  });
 });

@@ -12,7 +12,7 @@ import {
   IonNote,
 } from '@ionic/react';
 
-import type { CheckboxCustomEvent } from '@ionic/core/components';
+import type { CheckboxCustomEvent } from '@ionic/react';
 
 interface ChildProps {
   dismissChange: (checked: boolean) => void;

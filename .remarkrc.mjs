@@ -10,6 +10,10 @@ import remarkFrontmatter from 'remark-frontmatter';
 // Schemes such as https: and mailto:, in-page anchors, and protocol-relative URLs.
 const NOT_A_PAGE_LINK = /^([a-z][a-z\d+.-]*:|#|\/\/)/i;
 
+// A page on this site by its full URL. A versioned URL such as `/docs/v3/` or
+// `/docs/v8/` opens that version rather than the current one, so it is allowed.
+const DOCS_SITE_URL = /^https?:\/\/(www\.)?ionicframework\.com\/docs(?!\/v\d+(\/|$|[?#]))(\/|$|[?#])/i;
+
 const pathOf = (url) => url.split(/[?#]/)[0];
 
 /**
@@ -17,7 +21,9 @@ const pathOf = (url) => url.split(/[?#]/)[0];
  * such as `./accordion.mdx`. Docusaurus resolves it to the page in the same
  * version and fails the build if the file is missing, and editors can follow
  * it. Without the extension it is a URL that Docusaurus cannot map to a file,
- * and a leading `/` is read from the repo root by editors and GitHub.
+ * and a leading `/` is read from the repo root by editors and GitHub. A full
+ * `ionicframework.com/docs` URL always opens the current version, so a reader
+ * on an older version lands on the wrong page.
  *
  * A JSX `href` or `to` never goes through that resolver, so it must be an
  * absolute URL path without the extension, such as `/api/accordion`. A relative
@@ -25,6 +31,9 @@ const pathOf = (url) => url.split(/[?#]/)[0];
  * one without the version prefix, such as `/v8/`, leads to the current docs.
  */
 const checkMarkdownLink = (url) => {
+  if (DOCS_SITE_URL.test(url) && !/\.[a-z\d]+$/i.test(pathOf(url).replace(/\/$/, ''))) {
+    return `Link to \`${url}\` by the doc's relative file path, such as \`../api/modal.mdx\`. A full URL always opens the current version.`;
+  }
   if (url === '' || NOT_A_PAGE_LINK.test(url)) return null;
   const path = pathOf(url);
   if (/\.mdx?$/.test(path)) {
@@ -130,9 +139,45 @@ function pageDescription() {
   };
 }
 
+/**
+ * Framework tabs must use `<FrameworkTabs>`, which takes each tab's label and
+ * the tab order from `src/utils/frameworks.ts`. A `<Tabs groupId="framework">`
+ * with its own `values` lets pages drift apart in spelling and order.
+ *
+ * A Tabs inside an `mdx-code-block` fence is a code node to remark, so the
+ * fence's text is searched as well.
+ */
+const FRAMEWORK_TABS_IN_CODE = /<Tabs\b[^>]*\bgroupId=["']framework["']/;
+
+function frameworkTabs() {
+  return (tree, file) => {
+    const report = (node) => {
+      const message = file.message(
+        'Use `<FrameworkTabs>` instead of `<Tabs groupId="framework">`. It takes the labels and order from `src/utils/frameworks.ts`, so every page shows the frameworks the same way.',
+        node
+      );
+      message.source = 'ionic-docs';
+      message.ruleId = 'framework-tabs';
+    };
+    const visit = (node) => {
+      if (node.type === 'code' && node.lang === 'mdx-code-block' && FRAMEWORK_TABS_IN_CODE.test(node.value)) {
+        report(node);
+      } else if (
+        node.type === 'mdxJsxFlowElement' &&
+        node.name === 'Tabs' &&
+        node.attributes.some((a) => a.name === 'groupId' && a.value === 'framework')
+      ) {
+        report(node);
+      }
+      node.children?.forEach(visit);
+    };
+    visit(tree);
+  };
+}
+
 export default {
   // remark-frontmatter parses the frontmatter as YAML, as Docusaurus does.
   // Without it, the lint reads it as Markdown, and a `<` in a description
   // becomes an unclosed JSX tag.
-  plugins: [remarkFrontmatter, docLinks, pageDescription],
+  plugins: [remarkFrontmatter, docLinks, pageDescription, frameworkTabs],
 };

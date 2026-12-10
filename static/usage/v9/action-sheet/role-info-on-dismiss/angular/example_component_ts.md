@@ -1,7 +1,7 @@
 ```ts
 import { Component } from '@angular/core';
 import { IonActionSheet, IonButton } from '@ionic/angular';
-import type { OverlayEventDetail } from '@ionic/core';
+import type { OverlayEventDetail } from '@ionic/angular';
 
 @Component({
   selector: 'app-example',

@@ -1,7 +1,7 @@
 ```tsx
 import React from 'react';
-import { SelectInterface } from '@ionic/core';
 import { IonBadge, IonIcon, IonItem, IonList, IonSelect, IonSelectOption } from '@ionic/react';
+import type { SelectInterface } from '@ionic/react';
 import { airplane, bus, car, train } from 'ionicons/icons';
 
 import './main.css';

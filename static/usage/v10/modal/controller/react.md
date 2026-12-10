@@ -12,7 +12,7 @@ import {
   IonInput,
   useIonModal,
 } from '@ionic/react';
-import { OverlayEventDetail } from '@ionic/core/components';
+import type { OverlayEventDetail } from '@ionic/react';
 
 const ModalExample = ({ dismiss }: { dismiss: (data?: string | null | undefined | number, role?: string) => void }) => {
   const inputRef = useRef<HTMLIonInputElement>(null);
