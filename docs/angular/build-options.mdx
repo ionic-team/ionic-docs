@@ -218,6 +218,12 @@ All Ionic imports should be imported from the `@ionic/angular` submodule. This i
 
 :::
 
+:::warning
+
+`IonicModule.forRoot()` and `provideIonicAngular()` must not be registered in the same application, and Ionic standalone components must not be mixed with `IonicModule`. Doing so loads two builds of Ionic with separate overlay counters, so an overlay opened by one build can appear behind an overlay opened by the other.
+
+:::
+
 **Bootstrapping and Configuration**
 
 Ionic Angular needs to be configured in the `providers` array of `app.module.ts` using the `provideIonicAngular` function. Developers can pass any [IonicConfig](../developing/config.mdx#ionicconfig) values as an object in this function. Note that `provideIonicAngular` needs to be called even if no custom config is passed.
@@ -397,6 +403,12 @@ Developers can also use the Modules approach by importing `IonicModule` and call
 2. Developers are unable to use newer Angular features such as [ESBuild](https://angular.io/guide/esbuild).
 
 ### Usage {/* #usage */}
+
+:::warning
+
+`IonicModule.forRoot()` and `provideIonicAngular()` must not be registered in the same application, and Ionic standalone components must not be mixed with `IonicModule`. Doing so loads two builds of Ionic with separate overlay counters, so an overlay opened by one build can appear behind an overlay opened by the other.
+
+:::
 
 In the example below, we are using `IonicModule` to create a lazily loaded version of Ionic. We can then reference any Ionic component without needing to explicitly import it.
 
