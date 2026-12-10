@@ -98,6 +98,8 @@ import Fill from '@site/static/usage/v9/input/fill/index.mdx';
 
 Angularでは、これはフォームバリデーションによって自動的に行われます。JavaScript、React、Vueでは、独自のバリデーションに基づいてクラスを手動で追加する必要があります。
 
+In Angular, starting in Ionic v9.1, this also works with [signal forms](https://angular.dev/guide/forms/signals/overview) using `[formField]`.
+
 import HelperError from '@site/static/usage/v9/input/helper-error/index.mdx';
 
 <HelperError />
@@ -106,7 +108,7 @@ import HelperError from '@site/static/usage/v9/input/helper-error/index.mdx';
 
 Input Counterは、Inputの下に表示されるテキストで、入力可能な文字数のうち、何文字が入力されたかをユーザーに通知するものです。カウンターを追加する場合、デフォルトの動作は、表示される値を `inputLength` / `maxLength` としてフォーマットすることです。この動作は、`counterFormatter`プロパティにフォーマッタ関数を渡すことでカスタマイズすることができます。
 
-`ion-item`の`counter`と`counterFormatter`プロパティは[Ionic 7で非推奨](https://ionic-docs-mt82qcyb0-ionic1.vercel.app/docs/v7/api/input#using-the-modern-syntax)となり、代わりに`ion-input`で直接使用すべきです。
+`ion-item`の`counter`と`counterFormatter`プロパティは[Ionic 7で非推奨](https://ionic-docs-v7.vercel.app/docs/v7/api/input#using-the-modern-syntax)となり、代わりに`ion-input`で直接使用すべきです。
 
 import Counter from '@site/static/usage/v9/input/counter/index.mdx';
 

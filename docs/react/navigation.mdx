@@ -520,6 +520,20 @@ Tab ビューで作業する場合、Ionic React にはどのビューがどの 
 
 ユーザーがセッション詳細ページ（例: "/sessions/1"）へ移動すると、`IonRouterOutlet` は一覧ページと詳細ページが同じ "sessions" パス接頭辞を共有していることを認識し、新しいビューへのアニメーション付きページ遷移を提供します。ユーザーが別の Tab（この場合は "speakers"）へ移動すると、`IonRouterOutlet` はアニメーションを提供しません。
 
+## React Router Versions {/* #react-router-versions */}
+
+Ionic React v9 supports React Router 6 (6.4.0 or later). Ionic React v9.1 and later also supports React Router 7 (7.15.0 or later). Both versions use the same `@ionic/react-router` package, with no Ionic-specific code changes required when upgrading from React Router 6 to 7. For migration details, see the [React Router upgrade guide](https://reactrouter.com/7.18.7/upgrading/v6).
+
+To use React Router 7, install it alongside `@ionic/react-router`:
+
+```shell
+npm install @ionic/react-router react-router@7 react-router-dom@7
+```
+
+`IonReactRouter`, `IonReactHashRouter`, and `IonReactMemoryRouter` set React Router 7's `useTransitions` prop to `false` by default. Running navigation inside a React transition can delay rendering the incoming page until after Ionic has started the page transition. Pass `useTransitions={true}` to opt back in. Opting in also wraps navigation from `<Link>` and `<Form>` in a transition, which goes further than React Router 7's default, and can bring back the page transition timing issue described above.
+
+With both React Router 6 and 7, relative links inside a splat route (a route whose path ends in `/*`) resolve against the route's base path, even if `future.v7_relativeSplatPath` is set. For example, in a route with `path="files/*"`, a `<Link to="edit">` rendered by that route's element while at `/files/docs/readme` navigates to `/files/edit`. Use absolute paths if you need to navigate relative to the full URL.
+
 ## More Information {/* #more-information */}
 
 Ionic が内部で使用する React Router 実装による React のルーティングについて詳しくは、[React Router のドキュメント](https://reactrouter.com/6.28.0)を参照してください。

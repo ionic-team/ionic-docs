@@ -13,7 +13,7 @@ import Slots from '@ionic-internal/component-api/v9/item/slots.mdx';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import BestPracticeFigure from '@components/global/BestPracticeFigure';
-import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 <head>
@@ -286,7 +286,7 @@ import Clickable from '@site/static/usage/v9/item/clickable/index.mdx';
 
 Item は `routerLink` プロパティを使用したクライアントサイドナビゲーションをサポートします。`routerLink` を設定すると item はアンカーとしてレンダリングされ、タップしたときに指定したルートへ移動します。`routerDirection` プロパティは遷移アニメーションの方向を制御し、`routerAnimation` にはカスタムアニメーションビルダーを指定できます。
 
-<Tabs groupId="framework" defaultValue="angular" values={[{ value: 'angular', label: 'Angular' }, { value: 'javascript', label: 'Javascript' }, { value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}>
+<FrameworkTabs defaultValue="angular">
 
 <TabItem value="angular">
 
@@ -382,7 +382,7 @@ Vue では、`ion-item` に `router-link` 属性を使用します。遷移を�
 
 </TabItem>
 
-</Tabs>
+</FrameworkTabs>
 
 ## Detail Arrows {/* #detail-arrows */}
 

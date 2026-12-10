@@ -7,7 +7,7 @@ description: 'ユーザー入力のサニタイズ、組み込みサニタイザ
   <title>Angular、React、Vueアプリのセキュリティ - Ionic Framework</title>
 </head>
 
-import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 ## ユーザー入力のサニタイズ {/* #sanitizing-user-input */}
@@ -87,16 +87,7 @@ Ionic Framework は、デフォルトで`true`に設定されている`sanitizer
 #### 使用方法 {/* #usage */}
 
 ````mdx-code-block
-<Tabs
-  groupId="framework"
-  defaultValue="angular"
-  values={[
-    { value: 'angular', label: 'Angular' },
-    { value: 'angular-standalone', label: 'Angular (Standalone)' },
-    { value: 'javascript', label: 'JavaScript' },
-    { value: 'react', label: 'React' },
-  ]
-}>
+<FrameworkTabs defaultValue="angular">
 <TabItem value="angular">
 
 ```tsx
@@ -176,7 +167,7 @@ export const ToastExample: React.FC = () => {
 };
 ```
 </TabItem>
-</Tabs>
+</FrameworkTabs>
 ````
 
 ## コンテンツセキュリティポリシー（CSP） {/* #content-security-policies-csp */}
@@ -200,17 +191,55 @@ CSP の主な目的は、コードインジェクション攻撃に関連する�
 
 Ionic Framework は、Web コンポーネントのスタイルシートを構築する際に使用される nonce 値を設定するのに役立つ関数を提供します。この関数は、Ionic コンポーネントが読み込まれる前に呼び出す必要があります。これは、nonce 値を Web コンポーネントに渡して、CSP 環境で使用できるようにするために必要です。
 
-```ts
-import { setNonce } from '@ionic/core/loader';
+Angular, React, and Vue apps call `setNonce` from their Ionic package. JavaScript apps can add a `csp-nonce` meta tag instead.
+
+````mdx-code-block
+<FrameworkTabs defaultValue="angular">
+<TabItem value="angular">
+
+```ts title="src/main.ts"
+import { setNonce } from '@ionic/angular/lazy';
 
 setNonce('randomNonceGoesHere');
 ```
+</TabItem>
+<TabItem value="angular-standalone">
 
-:::tip
+```ts title="src/main.ts"
+import { setNonce } from '@ionic/angular';
 
-Angular では、これはアプリケーションがブートストラップされる前に`main.ts`ファイルで呼び出すことができます。
+setNonce('randomNonceGoesHere');
+```
+</TabItem>
+<TabItem value="javascript">
 
-:::
+```html title="index.html"
+<head>
+  <meta name="csp-nonce" content="randomNonceGoesHere" />
+</head>
+```
+
+Ionic reads the nonce from this tag when it adds component styles, no matter how Ionic is loaded. If your app imports from `@ionic/core/loader` or `@ionic/core/components`, you can call `setNonce` from that package instead.
+
+</TabItem>
+<TabItem value="react">
+
+```ts title="src/main.tsx"
+import { setNonce } from '@ionic/react';
+
+setNonce('randomNonceGoesHere');
+```
+</TabItem>
+<TabItem value="vue">
+
+```ts title="src/main.ts"
+import { setNonce } from '@ionic/vue';
+
+setNonce('randomNonceGoesHere');
+```
+</TabItem>
+</FrameworkTabs>
+````
 
 Stencil web コンポーネントで CSP を使用する方法についての詳細は、[Stencil documentation](https://stenciljs.com/docs/csp-nonce)を参照してください。
 

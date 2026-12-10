@@ -8,10 +8,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ionic/vue": "9.0.14",
-    "@ionic/vue-router": "9.0.14",
+    "@ionic/vue": "9.1.0",
+    "@ionic/vue-router": "9.1.0",
     "vue": "^3.2.25",
-    "vue-router": "5.5.1"
+    "vue-router": "5.6.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",

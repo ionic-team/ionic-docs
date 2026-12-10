@@ -3,7 +3,7 @@ title: Managing Focus
 description: 'autofocus属性の代わりにsetFocus APIを使用してIonicアプリケーションでフォーカスを管理する方法を学びます。'
 ---
 
-import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 <head>
@@ -43,15 +43,7 @@ import Basic from '@site/static/usage/v9/input/set-focus/index.mdx';
 開発者は、`ionViewDidEnter`ライフサイクルイベントを使用して、ページが入力されたときに要素にフォーカスを設定できます。
 
 ````mdx-code-block
-<Tabs
-  groupId="framework"
-  defaultValue="angular"
-  values={[
-    { value: 'angular', label: 'Angular' },
-    { value: 'react', label: 'React' },
-    { value: 'vue', label: 'Vue' },
-  ]
-}>
+<FrameworkTabs defaultValue="angular">
 
 <TabItem value="angular">
 
@@ -123,7 +115,7 @@ export default Home;
 ```
 
 </TabItem>
-</Tabs>
+</FrameworkTabs>
 ````
 
 ### オーバーレイ {/* #overlays */}
@@ -131,16 +123,7 @@ export default Home;
 開発者は、`didPresent`ライフサイクルイベントを使用して、オーバーレイが表示されたときに要素にフォーカスを設定できます。
 
 ````mdx-code-block
-<Tabs
-  groupId="framework"
-  defaultValue="javascript"
-  values={[
-    { value: 'javascript', label: 'Javascript' },
-    { value: 'angular', label: 'Angular' },
-    { value: 'react', label: 'React' },
-    { value: 'vue', label: 'Vue' },
-  ]
-}>
+<FrameworkTabs defaultValue="javascript">
 
 <TabItem value="javascript">
 
@@ -235,7 +218,7 @@ export default Home;
 ```
 
 </TabItem>
-</Tabs>
+</FrameworkTabs>
 ````
 
 ## アシスティブテクノロジーのフォーカス管理 {/* #assistive-technology-focus-management */}

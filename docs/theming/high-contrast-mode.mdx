@@ -4,6 +4,7 @@ description: '開発者は、ユーザーの好みをサポートするために
 ---
 
 import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 <head>
@@ -24,7 +25,7 @@ Ionic のデフォルトパレットは、適切なコントラストカラー�
 
 ハイコントラストパレットは、適切なファイルに以下のスタイルシートをインポートすることで有効にできます。このアプローチは、コントラスト設定のシステム設定に関係なく、ハイコントラストパレットを有効にします。
 
-<Tabs groupId="framework" defaultValue="angular" values={[{ value: 'angular', label: 'Angular' }, { value: 'javascript', label: 'Javascript' }, { value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}>
+<FrameworkTabs defaultValue="angular">
 
 <TabItem value="angular">
 
@@ -59,7 +60,7 @@ import '@ionic/vue/css/palettes/high-contrast.always.css'; // Light palette
 
 </TabItem>
 
-</Tabs>
+</FrameworkTabs>
 
 ハイコントラストダークパレットは、`high-contrast.always.css`の代わりに`high-contrast-dark.always.css`をインポートすることで適用できます。
 
@@ -75,7 +76,7 @@ import AlwaysHighContrastMode from '@site/static/usage/v9/theming/always-high-co
 
 以下の例は、ハイコントラストライトパレットとハイコントラストダークパレットの両方を含める方法を示しています。システムのダークモード設定が確認され、ハイコントラストパレットのライトまたはダークバリアントが表示されます。
 
-<Tabs groupId="framework" defaultValue="angular" values={[{ value: 'angular', label: 'Angular' }, { value: 'javascript', label: 'Javascript' }, { value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}>
+<FrameworkTabs defaultValue="angular">
 
 <TabItem value="angular">
 
@@ -110,7 +111,7 @@ import '@ionic/vue/css/palettes/high-contrast-dark.system.css';
 
 </TabItem>
 
-</Tabs>
+</FrameworkTabs>
 
 このアプローチは、[CSS media query for `prefers-contrast`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast)が`more`の場合にハイコントラストパレットをアクティブにします。`prefers-contrast`メディアクエリは[すべてのモダンブラウザ](https://caniuse.com/?search=prefers-contrast)でサポートされています。古いブラウザのサポートが必要な場合は、[CSS class](#css-class)アプローチを使用することをお勧めします。
 
@@ -133,7 +134,7 @@ import SystemHighContrastMode from '@site/static/usage/v9/theming/system-high-co
 
 以前のアプローチは、ファイルのインポートだけでハイコントラストパレットを有効にするのに優れていますが、適用場所をより制御する必要があるシナリオもあります。トグルなどを通じてハイコントラストパレットを条件付きで適用する必要がある場合、またはシステム設定に基づいて機能を拡張したい場合、ハイコントラストパレットクラスファイルを提供します。このファイルは、特定のクラスがアプリに追加されたときにハイコントラストパレットを適用します。適切なファイルに以下のスタイルシートをインポートすると、クラスでハイコントラストパレットを使用するために必要なスタイルが提供されます：
 
-<Tabs groupId="framework" defaultValue="angular" values={[{ value: 'angular', label: 'Angular' }, { value: 'javascript', label: 'Javascript' }, { value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }]}>
+<FrameworkTabs defaultValue="angular">
 
 <TabItem value="angular">
 
@@ -168,7 +169,7 @@ import '@ionic/vue/css/palettes/high-contrast-dark.class.css';
 
 </TabItem>
 
-</Tabs>
+</FrameworkTabs>
 
 このアプローチは、`.ion-palette-high-contrast`クラスが`html`要素に設定されている場合にハイコントラストパレットをアクティブにします。このクラスは開発者が適用する必要があります。これは[`.ion-palette-dark`クラス](./dark-mode.mdx#css-class)と組み合わせて、条件付きでハイコントラストダークパレットを適用できます。
 

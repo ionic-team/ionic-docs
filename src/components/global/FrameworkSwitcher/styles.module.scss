@@ -1,0 +1,27 @@
+@use '../../../css/mixins';
+
+.switcher {
+  display: flex;
+}
+
+/*
+ * The server renders the default framework as selected. Until the page's scripts
+ * load, a switcher marked `data-framework-pending` selects the reader's saved framework
+ * instead, if it offers that framework.
+ */
+@include mixins.each-saved-framework using ($saved, $shown) {
+  $offers: ':has([data-framework="#{$shown}"]:not(:disabled))';
+  @if $saved != $shown {
+    $offers: '#{$offers}:not(:has([data-framework="#{$saved}"]:not(:disabled)))';
+  }
+
+  :global(html[data-saved-framework='#{$saved}']) .switcher[data-framework-pending]#{$offers} {
+    [aria-selected='true'] {
+      @include mixins.toggle-button-unselected;
+    }
+
+    [data-framework='#{$shown}'] {
+      @include mixins.toggle-button-selected;
+    }
+  }
+}

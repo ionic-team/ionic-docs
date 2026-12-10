@@ -4,7 +4,7 @@ description: 'IonicアプリはWeb Animations APIを使用してアニメーシ�
 ---
 
 import Codepen from '@components/global/Codepen';
-import Tabs from '@theme/Tabs';
+import FrameworkTabs from '@site/src/components/global/FrameworkTabs';
 import TabItem from '@theme/TabItem';
 
 <head>
@@ -22,18 +22,7 @@ Ionic Animations は、特定のフレームワークや Ionic アプリを必�
 ## Installation {/* #installation */}
 
 ````mdx-code-block
-<Tabs
-  groupId="framework"
-  defaultValue="javascript"
-  values={[
-    { value: 'javascript', label: 'JavaScript' },
-    { value: 'typescript', label: 'TypeScript' },
-    { value: 'angular', label: 'Angular' },
-    { value: 'angular-standalone', label: 'Angular (Standalone)' },
-    { value: 'react', label: 'React' },
-    { value: 'vue', label: 'Vue' },
-  ]
-}>
+<FrameworkTabs defaultValue="javascript">
 <TabItem value="javascript">
 
 Ionic CoreとJavaScriptを使用する開発者は、最新バージョンの`@ionic/core`をインストールする必要があります。
@@ -51,7 +40,7 @@ const animation = createAnimation()
 
 ```
 </TabItem>
-<TabItem value="typescript">
+<TabItem value="typescript" label="TypeScript">
 
 Ionic CoreとTypeScriptを使用する開発者は、最新バージョンの`@ionic/core`をインストールする必要があります。
 
@@ -150,7 +139,7 @@ const animation = createAnimation()
 
 ```
 </TabItem>
-</Tabs>
+</FrameworkTabs>
 ````
 
 ## 基本的なアニメーション {/* #basic-animations */}

@@ -53,6 +53,13 @@ export interface EditorOptions {
    * For example: `9` for Ionic 9.
    */
   version: string;
+
+  /**
+   * An Ionic dev build, such as `9.1.0-dev.11796247574.1ecbe59d`, to install in
+   * place of the release. Set from `customFields.ionicDevBuild` in
+   * `docusaurus.config.js` when `version` is the current docs version.
+   */
+  ionicDevBuild?: string;
 }
 
 // Returns the inner content of a `{ ... }` config string.
@@ -220,20 +227,30 @@ ${leadingComment ? `${leadingComment}\n` : ''}    window.Ionic = {
   );
 };
 
-// Merges playground-specific dependency overrides
-// into package.json dependencies.
-const mergeEditorDependencies = (packageJson: any, dependencies?: Record<string, string>) => {
-  if (!dependencies) {
-    return packageJson;
+/**
+ * Builds the example's `package.json` and `package-lock.json`, adding the
+ * playground's own dependencies. A dev build replaces every `@ionic/`
+ * dependency, and the lockfile is left out since it pins the release.
+ */
+const getPackageFiles = (packageJson: string, packageLock: string, options: EditorOptions): Record<string, string> => {
+  const { dependencies, ionicDevBuild } = options;
+  let pkg = JSON.parse(packageJson);
+
+  if (dependencies) {
+    pkg = { ...pkg, dependencies: { ...pkg.dependencies, ...dependencies } };
   }
 
-  return {
-    ...packageJson,
-    dependencies: {
-      ...packageJson.dependencies,
-      ...dependencies,
-    },
-  };
+  if (!ionicDevBuild) {
+    return { 'package.json': JSON.stringify(pkg, null, 2), 'package-lock.json': packageLock };
+  }
+
+  const devDependencies = Object.fromEntries(
+    Object.entries<string>(pkg.dependencies ?? {}).map(([name, version]) => [
+      name,
+      name.startsWith('@ionic/') ? ionicDevBuild : version,
+    ])
+  );
+  return { 'package.json': JSON.stringify({ ...pkg, dependencies: devDependencies }, null, 2) };
 };
 
 // Opens a StackBlitz project with shared template/title/description defaults.
@@ -269,12 +286,9 @@ const openHtmlEditor = async (code: string, options: EditorOptions) => {
     options.version
   );
 
-  const package_json = mergeEditorDependencies(JSON.parse(defaultFiles[3]), options?.dependencies);
-
   const indexHtml = 'index.html';
   const files = {
-    'package.json': JSON.stringify(package_json, null, 2),
-    'package-lock.json': defaultFiles[4],
+    ...getPackageFiles(defaultFiles[3], defaultFiles[4], options),
     'index.ts': defaultFiles[0],
     [indexHtml]: defaultFiles[1],
     'theme/variables.css': defaultFiles[2],
@@ -311,13 +325,10 @@ const openAngularEditor = async (code: string, options: EditorOptions) => {
     options.version
   );
 
-  const package_json = mergeEditorDependencies(JSON.parse(defaultFiles[0]), options?.dependencies);
-
   const main = 'src/main.ts';
 
   const files = {
-    'package.json': JSON.stringify(package_json, null, 2),
-    'package-lock.json': defaultFiles[1],
+    ...getPackageFiles(defaultFiles[0], defaultFiles[1], options),
     'angular.json': defaultFiles[2],
     'tsconfig.json': defaultFiles[3],
     'tsconfig.app.json': defaultFiles[4],
@@ -377,8 +388,6 @@ const openReactEditor = async (code: string, options: EditorOptions) => {
     options.version
   );
 
-  const package_json = mergeEditorDependencies(JSON.parse(defaultFiles[4]), options?.dependencies);
-
   const appTsx = 'src/App.tsx';
   const files = {
     '.eslintrc.js': defaultFiles[9],
@@ -390,8 +399,7 @@ const openReactEditor = async (code: string, options: EditorOptions) => {
     'src/main.tsx': code,
     'src/theme/variables.css': defaultFiles[2],
     'tsconfig.json': defaultFiles[3],
-    'package.json': JSON.stringify(package_json, null, 2),
-    'package-lock.json': defaultFiles[5],
+    ...getPackageFiles(defaultFiles[4], defaultFiles[5], options),
     ...options?.files,
     '.stackblitzrc': `{
   "startCommand": "yarn run start"
@@ -425,8 +433,6 @@ const openVueEditor = async (code: string, options: EditorOptions) => {
     options.version
   );
 
-  const package_json = mergeEditorDependencies(JSON.parse(defaultFiles[0]), options?.dependencies);
-
   const mainTs = 'src/main.ts';
   const files = {
     'src/App.vue': defaultFiles[6],
@@ -435,8 +441,7 @@ const openVueEditor = async (code: string, options: EditorOptions) => {
     'src/theme/variables.css': defaultFiles[3],
     'index.html': defaultFiles[2],
     'vite.config.ts': defaultFiles[4],
-    'package.json': JSON.stringify(package_json, null, 2),
-    'package-lock.json': defaultFiles[1],
+    ...getPackageFiles(defaultFiles[0], defaultFiles[1], options),
     'tsconfig.json': defaultFiles[7],
     'tsconfig.node.json': defaultFiles[8],
     ...options?.files,

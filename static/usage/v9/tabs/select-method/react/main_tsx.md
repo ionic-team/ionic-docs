@@ -1,5 +1,5 @@
 ```tsx
-import React, { useRef } from 'react';
+import React, { useContext } from 'react';
 import {
   IonButton,
   IonContent,
@@ -7,6 +7,7 @@ import {
   IonHeader,
   IonTab,
   IonTabs,
+  IonTabsContext,
   IonTabBar,
   IonTabButton,
   IonTitle,
@@ -18,12 +19,13 @@ import { playCircle, radio, library, search } from 'ionicons/icons';
 
 import './main.css';
 
-function Example() {
-  const selectRadio = () => {
-    const tabs = document.querySelector('ion-tabs');
-    tabs?.select('radio');
-  };
+function GoToRadioButton() {
+  const { selectTab } = useContext(IonTabsContext);
 
+  return <IonButton onClick={() => selectTab('radio')}>Go to Radio</IonButton>;
+}
+
+function Example() {
   return (
     <IonTabs>
       <IonTab tab="home">
@@ -36,7 +38,7 @@ function Example() {
           <IonContent>
             <div className="example-content">
               Listen now content
-              <IonButton onClick={selectRadio}>Go to Radio</IonButton>
+              <GoToRadioButton />
             </div>
           </IonContent>
         </IonPage>

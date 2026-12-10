@@ -1,0 +1,18 @@
+@use '../../../css/mixins';
+
+.button {
+  @include mixins.toggle-button(':global(html[data-theme="dark"])');
+}
+
+.button:focus-visible {
+  @include mixins.focus-ring;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.selected {
+  @include mixins.toggle-button-selected;
+}

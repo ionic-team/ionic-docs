@@ -1,13 +1,12 @@
 ```tsx
 import React, { useState, useEffect } from 'react';
-import { IonButton } from '@ionic/react';
-import { getMode } from '@ionic/core';
+import { IonButton, getMode } from '@ionic/react';
 
 function Example() {
   const [mode, setMode] = useState('');
 
   useEffect(() => {
-    const mode = getMode() || 'md';
+    const mode = getMode();
     setMode(mode);
   }, []);
 
