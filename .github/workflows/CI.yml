@@ -39,6 +39,17 @@ jobs:
         cache: npm
     - name: 🕸️ Install Dependencies
       run: npm ci
+    # A dev build previews a feature or major branch. The released docs document the release.
+    - name: 🧪 No Ionic Dev Build
+      if: github.base_ref == 'main'
+      run: |
+        node -e "
+          const { ionicDevBuild } = require('./docusaurus.config.js').customFields;
+          if (ionicDevBuild != null) {
+            console.log('::error file=docusaurus.config.js::Set customFields.ionicDevBuild back to null before merging into main.');
+            process.exit(1);
+          }
+        "
     - name: Test
       run: npm run test
     - name: 🧩 Typecheck

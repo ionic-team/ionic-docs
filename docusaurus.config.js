@@ -108,6 +108,18 @@ module.exports = {
     },
   ],
   clientModules: [require.resolve('./src/client-modules/archive-host.ts')],
+  customFields: {
+    /**
+     * An Ionic dev build, such as `9.1.0-dev.11796247574.1ecbe59d`, to document
+     * changes before they are released. The current docs version, the one built
+     * from `docs/`, uses it for its API tables, playground demos and StackBlitz
+     * examples.
+     *
+     * Set it on a feature or major branch only. A pull request into `main`
+     * fails while it is set.
+     */
+    ionicDevBuild: null,
+  },
   presets: [
     [
       '@docusaurus/preset-classic',
@@ -440,6 +452,7 @@ module.exports = {
         versions: VERSIONS_JSON,
       },
     ],
+    path.resolve(__dirname, 'plugins', 'docusaurus-plugin-ionic-dev-build'),
     [
       'docusaurus-plugin-copy-page-button',
       {

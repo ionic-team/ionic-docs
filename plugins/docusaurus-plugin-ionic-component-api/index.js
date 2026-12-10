@@ -78,10 +78,10 @@ module.exports = function (context, options) {
       } else if (currentVersion.path !== undefined) {
         npmTag = currentVersion.path.slice(1);
       }
-      // Latest version
+      // Latest version, from the Ionic dev build in `customFields.ionicDevBuild` when one is set.
       await generateMarkdownForVersion(
         currentVersion.path || currentVersion.label,
-        npmTag,
+        context.siteConfig.customFields.ionicDevBuild || npmTag,
         context.i18n.currentLocale,
         true
       );

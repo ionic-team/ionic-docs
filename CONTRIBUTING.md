@@ -21,6 +21,7 @@ Thanks for your interest in contributing to Ionic's documentation! :tada: Check 
   - [Framework Tabs](#framework-tabs)
   - [Playgrounds](#playgrounds)
   - [Reference Content](#reference-content)
+  - [Unreleased Changes](#unreleased-changes)
 - [Translation](#translation)
 - [Reporting Issues](#reporting-issues)
 - [Pull Request Guidelines](#pull-request-guidelines)
@@ -303,6 +304,24 @@ The Markdown in `docs/` does not only contain manually written markdown files:
 - Paths matching `/docs/cli/commands/*` are built from the [Ionic CLI](https://github.com/ionic-team/ionic-cli) source code
 
 The `native/` and `cli/commands/` pages are generated when you run `npm start` or build the site, and they are not committed. To change them, edit the plugin's README in [capacitor-plugins](https://github.com/ionic-team/capacitor-plugins) or the command's source in [ionic-cli](https://github.com/ionic-team/ionic-cli).
+
+### Unreleased Changes
+
+Docs for a release that is not out yet go on its feature or major branch, such as `feature-9.1` or `major-10.0`. To show the changes before they ship, set `customFields.ionicDevBuild` in `docusaurus.config.js` to a published Ionic dev build:
+
+```js
+customFields: {
+  ionicDevBuild: '9.1.0-dev.11796247574.1ecbe59d',
+},
+```
+
+The current docs version, the one built from `docs/`, then uses the dev build, whatever its version number:
+
+- The API tables come from it.
+- StackBlitz examples install it.
+- Playground demos load it in a build, including the pull request preview. `npm start` serves the demos straight from `static/`, so they keep the release.
+
+Update the value when a newer dev build is published, and set it back to `null` before the branch merges into `main`. A pull request into `main` fails while it is set.
 
 ## Translation
 
