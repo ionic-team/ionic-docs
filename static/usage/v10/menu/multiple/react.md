@@ -1,7 +1,6 @@
 ```tsx
 import React from 'react';
-import { IonButton, IonContent, IonHeader, IonMenu, IonPage, IonTitle, IonToolbar } from '@ionic/react';
-import { menuController } from '@ionic/core/components';
+import { IonButton, IonContent, IonHeader, IonMenu, IonPage, IonTitle, IonToolbar, menuController } from '@ionic/react';
 
 function Example() {
   async function openFirstMenu() {

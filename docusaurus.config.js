@@ -86,6 +86,40 @@ module.exports = {
     },
   },
   favicon: 'img/meta/favicon-96x96.png',
+  headTags: [
+    {
+      // Copies the reader's saved framework onto `<html>` before the page paints, so
+      // framework tabs and playgrounds can show it before the scripts load. The key
+      // is `STORAGE_KEY` in `src/utils/frameworks.ts`, and the styles that read the
+      // attribute are in `FrameworkSwitcher` and `FrameworkTabs`.
+      tagName: 'script',
+      attributes: {},
+      innerHTML:
+        "try{var f=localStorage.getItem('docusaurus.tab.framework');f&&document.documentElement.setAttribute('data-saved-framework',f)}catch(e){}",
+    },
+    {
+      // On an archive host, sends a first load outside the archived version to the live site before
+      // the page paints. Client-side navigation is handled by `src/client-modules/archive-host.ts`,
+      // which matches the same hosts.
+      tagName: 'script',
+      attributes: {},
+      innerHTML:
+        "(function(){var m=location.hostname.match(/^ionic-docs-(v\\d+)(?:-test)?\\.vercel\\.app$/);if(!m)return;var p='/docs/'+m[1];if(location.pathname!==p&&location.pathname.indexOf(p+'/')!==0)location.replace('https://ionicframework.com'+location.pathname+location.search+location.hash)})()",
+    },
+  ],
+  clientModules: [require.resolve('./src/client-modules/archive-host.ts')],
+  customFields: {
+    /**
+     * An Ionic dev build, such as `9.1.0-dev.11796247574.1ecbe59d`, to document
+     * changes before they are released. The current docs version, the one built
+     * from `docs/`, uses it for its API tables, playground demos and StackBlitz
+     * examples.
+     *
+     * Set it on a feature or major branch only. A pull request into `main`
+     * fails while it is set.
+     */
+    ionicDevBuild: null,
+  },
   presets: [
     [
       '@docusaurus/preset-classic',
@@ -128,6 +162,15 @@ module.exports = {
             current: {
               label: 'v10',
             },
+          },
+        },
+        // Will be passed to @docusaurus/plugin-sitemap.
+        sitemap: {
+          // Each version's root page gets a trailing slash, such as /docs/v8/, which
+          // the host doesn't serve. List every URL without one.
+          createSitemapItems: async ({ defaultCreateSitemapItems, ...params }) => {
+            const items = await defaultCreateSitemapItems(params);
+            return items.map((item) => ({ ...item, url: item.url.replace(/\/$/, '') }));
           },
         },
         // Will be passed to @docusaurus/plugin-google-tag-manager.
@@ -409,6 +452,7 @@ module.exports = {
         versions: VERSIONS_JSON,
       },
     ],
+    path.resolve(__dirname, 'plugins', 'docusaurus-plugin-ionic-dev-build'),
     [
       'docusaurus-plugin-copy-page-button',
       {

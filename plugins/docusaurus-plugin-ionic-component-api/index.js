@@ -38,16 +38,21 @@ module.exports = function (context, options) {
        * @param {*} isCurrentVersion Whether or not this is the current version of the docs
        */
       const generateMarkdownForVersion = async (version, npmTag, lang, isCurrentVersion) => {
-        let COMPONENT_LINK_REGEXP;
         const response =
           isCurrentVersion && lang === 'ja'
             ? await fetch(`https://raw.githubusercontent.com/ionic-jp/ionic-docs/main/scripts/data/translated-api.json`)
             : await fetch(`https://unpkg.com/@ionic/docs@${npmTag}/core.json`);
-        const { components } = JSON.parse(dropBaseUrl(await response.text()));
+        const json = dropBaseUrl(await response.text());
 
-        const names = components.map((component) => component.tag.slice(4));
-        // matches all relative markdown links to a component, e.g. (../button)
-        COMPONENT_LINK_REGEXP = new RegExp(`\\(../(${names.join('|')})/?(#[^)]+)?\\)`, 'g');
+        /**
+         * Some API data links one component to another relatively, for example
+         * `[Picker API docs](../picker)`. Pages are served without a trailing
+         * slash, so `../picker` on `api/datetime` resolves outside `api/`.
+         * Rewriting it to `./picker` keeps it on the component's page.
+         */
+        const names = JSON.parse(json).components.map((component) => component.tag.slice(4));
+        const componentLink = new RegExp(`\\(\\.\\./(${names.join('|')})/?(#[^)]+)?\\)`, 'g');
+        const { components } = JSON.parse(json.replace(componentLink, '(./$1$2)'));
 
         components.forEach((comp) => {
           const compTag = comp.tag.slice(4);
@@ -81,10 +86,10 @@ module.exports = function (context, options) {
       } else if (currentVersion.path !== undefined) {
         npmTag = currentVersion.path.slice(1);
       }
-      // Latest version
+      // Latest version, from the Ionic dev build in `customFields.ionicDevBuild` when one is set.
       await generateMarkdownForVersion(
         currentVersion.path || currentVersion.label,
-        npmTag,
+        context.siteConfig.customFields.ionicDevBuild || npmTag,
         context.i18n.currentLocale,
         true
       );

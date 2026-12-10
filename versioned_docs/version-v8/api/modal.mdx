@@ -341,7 +341,7 @@ interface ModalDragEventDetail {
 
 ### Labels {/* #labels */}
 
-Modals have a [`dialog`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/dialog_role) role. As a result, developers **must** properly label their modals. If the modal is using `ion-title`, the text inside can be used to label the modal itself by setting [`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby) on `ion-modal`. If the modal contains additional descriptive text, this text can be associated with the modal by using [`aria-describedby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby).
+Modals have a [`dialog`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/dialog_role) role. As a result, developers **must** properly label their modals. Set [`aria-label`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label) on `ion-modal`, or pass it in `htmlAttributes` when creating the modal with a controller. `aria-labelledby` and `aria-describedby` set on `ion-modal` do not apply to the modal, because the element with the `dialog` role is inside the modal's shadow root.
 
 ### Screen Readers {/* #screen-readers */}
 

@@ -28,10 +28,10 @@ Playwright downloads its browsers separately from the npm package. Run `npx play
 
 ### Waiting for Components {/* #waiting-for-components */}
 
-When you need to wait for an Ionic component to render before asserting against its DOM, use the `componentOnReady` helper exported from `@ionic/core`. Do not call `el.componentOnReady()` directly. `@ionic/vue` uses Stencil's custom elements build, where that method does not exist on the element. The helper waits one animation frame instead, giving the component's inner contents a chance to render.
+When you need to wait for an Ionic component to render before asserting against its DOM, use the `componentOnReady` helper exported from `@ionic/vue`. Do not call `el.componentOnReady()` directly. `@ionic/vue` uses Stencil's custom elements build, where that method does not exist on the element. The helper waits one animation frame instead, giving the component's inner contents a chance to render.
 
 ```ts
-import { componentOnReady } from '@ionic/core';
+import { componentOnReady } from '@ionic/vue';
 import { mount } from '@vue/test-utils';
 import { expect, test } from 'vitest';
 

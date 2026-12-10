@@ -1,12 +1,1198 @@
 {
   "redirects": [
+    { "source": "/docs/", "destination": "/docs" },
+    { "source": "/docs/angular/config{/}?", "destination": "/docs/developing/config" },
+    {
+      "source": "/docs/angular/your-first-app/creating-photo-gallery-device-storage{/}?",
+      "destination": "/docs/developer-resources/guides/first-app-v4/creating-photo-gallery-device-storage"
+    },
+    {
+      "source": "/docs/angular/your-first-app/ios-android-camera{/}?",
+      "destination": "/docs/developer-resources/guides/first-app-v4/ios-android-camera"
+    },
+    {
+      "source": "/docs/angular/your-first-app/theming{/}?",
+      "destination": "/docs/developer-resources/guides/first-app-v4/theming"
+    },
+    {
+      "source": "/docs/api/components/action-sheet/ActionSheetController{/}?",
+      "destination": "/docs/api/action-sheet-controller"
+    },
+    { "source": "/docs/api/components/alert/AlertController{/}?", "destination": "/docs/api/alert-controller" },
+    { "source": "/docs/api/components/app/App{/}?", "destination": "/docs/api/app" },
+    { "source": "/docs/api/components/app/MenuController{/}?", "destination": "/docs/api/menu-controller" },
+    { "source": "/docs/api/components/avatar/Avatar{/}?", "destination": "/docs/api/avatar" },
+    { "source": "/docs/api/components/badge/Badge{/}?", "destination": "/docs/api/badge" },
+    { "source": "/docs/api/components/button/Button{/}?", "destination": "/docs/api/button" },
+    { "source": "/docs/api/components/checkbox/Checkbox{/}?", "destination": "/docs/api/checkbox" },
+    { "source": "/docs/api/components/chip/Chip{/}?", "destination": "/docs/api/chip" },
+    { "source": "/docs/api/components/config/Config{/}?", "destination": "/docs/utilities/config" },
+    { "source": "/docs/api/components/content/Content{/}?", "destination": "/docs/api/content" },
+    { "source": "/docs/api/components/datetime/DateTime{/}?", "destination": "/docs/api/datetime" },
+    { "source": "/docs/api/components/fab/FabButton{/}?", "destination": "/docs/api/fab-button" },
+    { "source": "/docs/api/components/fab/FabContainer{/}?", "destination": "/docs/api/fab" },
+    { "source": "/docs/api/components/fab/FabList{/}?", "destination": "/docs/api/fab-list" },
+    { "source": "/docs/api/components/grid/Col{/}?", "destination": "/docs/api/col" },
+    { "source": "/docs/api/components/grid/Grid{/}?", "destination": "/docs/api/grid" },
+    { "source": "/docs/api/components/grid/Row{/}?", "destination": "/docs/api/row" },
+    { "source": "/docs/api/components/icon/Icon{/}?", "destination": "https://ionicons.com" },
+    { "source": "/docs/api/components/img/Img{/}?", "destination": "/docs/api/img" },
+    { "source": "/docs/api/components/infinite-scroll/InfiniteScroll{/}?", "destination": "/docs/api/infinite-scroll" },
+    { "source": "/docs/api/components/input/Input{/}?", "destination": "/docs/api/input" },
+    { "source": "/docs/api/components/item/Item{/}?", "destination": "/docs/api/item" },
+    { "source": "/docs/api/components/item/ItemOptions{/}?", "destination": "/docs/api/item-options" },
+    { "source": "/docs/api/components/item/ItemReorder{/}?", "destination": "/docs/api/reorder" },
+    { "source": "/docs/api/components/item/ItemSliding{/}?", "destination": "/docs/api/item-sliding" },
+    { "source": "/docs/api/components/label/Label{/}?", "destination": "/docs/api/label" },
+    { "source": "/docs/api/components/list/List{/}?", "destination": "/docs/api/list" },
+    { "source": "/docs/api/components/loading/LoadingController{/}?", "destination": "/docs/api/loading-controller" },
+    { "source": "/docs/api/components/menu/Menu{/}?", "destination": "/docs/api/menu" },
+    { "source": "/docs/api/components/menu/MenuToggle{/}?", "destination": "/docs/api/menu-toggle" },
+    { "source": "/docs/api/components/modal/ModalController{/}?", "destination": "/docs/api/modal-controller" },
+    { "source": "/docs/api/components/nav/Nav{/}?", "destination": "/docs/api/nav" },
+    { "source": "/docs/api/components/nav/NavBar{/}?", "destination": "/docs/api/toolbar" },
+    { "source": "/docs/api/components/nav/NavController{/}?", "destination": "/docs/api/nav" },
+    { "source": "/docs/api/components/nav/NavPop{/}?", "destination": "/docs/api/nav-pop" },
+    { "source": "/docs/api/components/nav/NavPush{/}?", "destination": "/docs/api/nav-push" },
+    { "source": "/docs/api/components/navbar/NavBar{/}?", "destination": "/docs/api/toolbar" },
+    { "source": "/docs/api/components/note/Note{/}?", "destination": "/docs/api/note" },
+    { "source": "/docs/api/components/option/Option{/}?", "destination": "/docs/api/select-option" },
+    { "source": "/docs/api/components/popover/PopoverController{/}?", "destination": "/docs/api/popover-controller" },
+    { "source": "/docs/api/components/radio/RadioButton{/}?", "destination": "/docs/api/radio" },
+    { "source": "/docs/api/components/radio/RadioGroup{/}?", "destination": "/docs/api/radio-group" },
+    { "source": "/docs/api/components/range/Range{/}?", "destination": "/docs/api/range" },
+    { "source": "/docs/api/components/refresher/Refresher{/}?", "destination": "/docs/api/refresher" },
+    { "source": "/docs/api/components/scroll/Scroll{/}?", "destination": "/docs/api/content" },
+    { "source": "/docs/api/components/searchbar/Searchbar{/}?", "destination": "/docs/api/searchbar" },
+    { "source": "/docs/api/components/segment/Segment{/}?", "destination": "/docs/api/segment" },
+    { "source": "/docs/api/components/segment/SegmentButton{/}?", "destination": "/docs/api/segment-button" },
+    { "source": "/docs/api/components/select/Select{/}?", "destination": "/docs/api/select" },
+    { "source": "/docs/api/components/slides/Slide{/}?", "destination": "/docs/api/slide" },
+    { "source": "/docs/api/components/slides/Slides{/}?", "destination": "/docs/api/slides" },
+    { "source": "/docs/api/components/spinner/Spinner{/}?", "destination": "/docs/api/spinner" },
+    { "source": "/docs/api/components/split-pane/SplitPane{/}?", "destination": "/docs/api/split-pane" },
+    { "source": "/docs/api/components/tabs/Tab{/}?", "destination": "/docs/api/tab" },
+    { "source": "/docs/api/components/tabs/Tabs{/}?", "destination": "/docs/api/tabs" },
+    { "source": "/docs/api/components/thumbnail/Thumbnail{/}?", "destination": "/docs/api/thumbnail" },
+    { "source": "/docs/api/components/toast/ToastController{/}?", "destination": "/docs/api/toast-controller" },
+    { "source": "/docs/api/components/toggle/Toggle{/}?", "destination": "/docs/api/toggle" },
+    { "source": "/docs/api/components/toolbar/Footer{/}?", "destination": "/docs/api/footer" },
+    { "source": "/docs/api/components/toolbar/Header{/}?", "destination": "/docs/api/header" },
+    { "source": "/docs/api/components/toolbar/Navbar{/}?", "destination": "/docs/api/toolbar" },
+    { "source": "/docs/api/components/toolbar/Title{/}?", "destination": "/docs/api/title" },
+    { "source": "/docs/api/components/toolbar/Toolbar{/}?", "destination": "/docs/api/toolbar" },
+    { "source": "/docs/api/components/typography/Typography{/}?", "destination": "/docs/api/text" },
+    { "source": "/docs/api/components/virtual-scroll/VirtualScroll{/}?", "destination": "/docs/api/virtual-scroll" },
+    { "source": "/docs/api/config/Config{/}?", "destination": "/docs/utilities/config" },
+    { "source": "/docs/api/menu/Menu{/}?", "destination": "/docs/api/menu" },
+    { "source": "/docs/api/navigation/IonicPage{/}?", "destination": "/docs/v3/api/navigation/IonicPage" },
+    { "source": "/docs/api/navigation/NavController{/}?", "destination": "/docs/v3/api/navigation/NavController" },
+    { "source": "/docs/api/platform/Platform{/}?", "destination": "/docs/utilities/platform" },
+    { "source": "/docs/api/tab/Tab", "destination": "/docs/api/tab" },
+    { "source": "/docs/appflow", "destination": "https://ionic.io/docs/appflow" },
+    { "source": "/docs/appflow/automation{/}?", "destination": "/docs/appflow/automation/intro" },
+    { "source": "/docs/appflow/basics{/}?", "destination": "/docs/appflow/quickstart" },
+    { "source": "/docs/appflow/basics/getting-started{/}?", "destination": "/docs/appflow/quickstart" },
+    { "source": "/docs/appflow/basics/git{/}?", "destination": "/docs/appflow/quickstart/connect" },
+    { "source": "/docs/appflow/basics/help{/}?", "destination": "/docs/appflow/quickstart" },
+    { "source": "/docs/appflow/basics/welcome{/}?", "destination": "/docs/appflow/quickstart" },
+    { "source": "/docs/appflow/deploy{/}?", "destination": "/docs/appflow/deploy/intro" },
+    { "source": "/docs/appflow/environments{/}?", "destination": "/docs/appflow/automation/environments" },
+    { "source": "/docs/appflow/identity-vault{/}?", "destination": "https://ionic.io/docs/identity-vault" },
+    {
+      "source": "/docs/appflow/monitoring{/}?",
+      "destination": "https://ionic.zendesk.com/hc/en-us/articles/360039284914"
+    },
+    { "source": "/docs/appflow/package{/}?", "destination": "/docs/appflow/package/intro" },
+    { "source": "/docs/appflow/package/profiles.html", "destination": "/docs/appflow/package/credentials" },
+    { "source": "/docs/building/android{/}?", "destination": "/docs/developing/android" },
+    { "source": "/docs/building/contributing{/}?", "destination": "/docs/contributing/how-to-contribute" },
+    { "source": "/docs/building/cross-platform{/}?", "destination": "/docs/core-concepts/cross-platform" },
+    { "source": "/docs/building/ios{/}?", "destination": "/docs/developing/ios" },
+    { "source": "/docs/building/migration{/}?", "destination": "/docs/reference/migration" },
+    { "source": "/docs/building/running{/}?", "destination": "/docs/developing/running" },
+    { "source": "/docs/building/scaffolding{/}?", "destination": "/docs/developing/scaffolding" },
+    { "source": "/docs/building/starting{/}?", "destination": "/docs/developing/starting" },
+    { "source": "/docs/building/storage{/}?", "destination": "/docs/angular/storage" },
+    { "source": "/docs/building/testing{/}?", "destination": "/docs/angular/testing" },
+    { "source": "/docs/building/webview{/}?", "destination": "/docs/core-concepts/webview" },
+    { "source": "/docs/cli/$", "destination": "/docs/cli/" },
+    { "source": "/docs/cli/browsers.html", "destination": "/docs/cli" },
+    { "source": "/docs/cli/build{/}?", "destination": "/docs/cli/commands/build" },
+    { "source": "/docs/cli/commands.html", "destination": "/docs/cli" },
+    { "source": "/docs/cli/commands/", "destination": "/docs/cli" },
+    {
+      "source": "/docs/cli/commands/monitoring-syncmaps",
+      "destination": "https://ionic.zendesk.com/hc/en-us/articles/360039284914"
+    },
+    { "source": "/docs/cli/config/get{/}?", "destination": "/docs/cli/commands/config-get" },
+    { "source": "/docs/cli/config/set{/}?", "destination": "/docs/cli/commands/config-set" },
+    { "source": "/docs/cli/configuring.html", "destination": "/docs/cli/configuration" },
+    { "source": "/docs/cli/cordova/build{/}?", "destination": "/docs/cli/commands/cordova-build" },
+    { "source": "/docs/cli/cordova/compile{/}?", "destination": "/docs/cli/commands/cordova-compile" },
+    { "source": "/docs/cli/cordova/emulate{/}?", "destination": "/docs/cli/commands/cordova-emulate" },
+    { "source": "/docs/cli/cordova/platform{/}?", "destination": "/docs/cli/commands/cordova-platform" },
+    { "source": "/docs/cli/cordova/plugin{/}?", "destination": "/docs/cli/commands/cordova-plugin" },
+    { "source": "/docs/cli/cordova/prepare{/}?", "destination": "/docs/cli/commands/cordova-prepare" },
+    { "source": "/docs/cli/cordova/requirements{/}?", "destination": "/docs/cli/commands/cordova-requirements" },
+    { "source": "/docs/cli/cordova/resources{/}?", "destination": "/docs/cli/commands/cordova-resources" },
+    { "source": "/docs/cli/cordova/run{/}?", "destination": "/docs/cli/commands/cordova-run" },
+    { "source": "/docs/cli/docs{/}?", "destination": "/docs/cli/commands/docs" },
+    { "source": "/docs/cli/doctor/check{/}?", "destination": "/docs/cli/commands/doctor-check" },
+    { "source": "/docs/cli/doctor/ignore{/}?", "destination": "/docs/cli/commands/doctor-ignore" },
+    { "source": "/docs/cli/doctor/list{/}?", "destination": "/docs/cli/commands/doctor-list" },
+    { "source": "/docs/cli/emulate{/}?", "destination": "/docs/cli/commands/cordova-emulate" },
+    { "source": "/docs/cli/generate{/}?", "destination": "/docs/cli/commands/generate" },
+    { "source": "/docs/cli/git/remote{/}?", "destination": "/docs/cli/commands/git-remote" },
+    { "source": "/docs/cli/icon-splashscreen.htm", "destination": "/docs/cli/commands/cordova-resources" },
+    { "source": "/docs/cli/info{/}?", "destination": "/docs/cli/commands/info" },
+    { "source": "/docs/cli/info.html", "destination": "/docs/cli/commands/info" },
+    { "source": "/docs/cli/install.html", "destination": "/docs/cli/commands/cordova-plugin" },
+    { "source": "/docs/cli/integrations/disable{/}?", "destination": "/docs/cli/commands/integrations-disable" },
+    { "source": "/docs/cli/integrations/enable{/}?", "destination": "/docs/cli/commands/integrations-enable" },
+    { "source": "/docs/cli/link{/}?", "destination": "/docs/cli/commands/link" },
+    { "source": "/docs/cli/login{/}?", "destination": "/docs/cli/commands/login" },
+    {
+      "source": "/docs/cli/monitoring/syncmaps{/}?",
+      "destination": "https://ionic.zendesk.com/hc/en-us/articles/360039284914"
+    },
+    { "source": "/docs/cli/package/build{/}?", "destination": "/docs/cli/commands/package-build" },
+    { "source": "/docs/cli/package/download{/}?", "destination": "/docs/cli/commands/package-download" },
+    { "source": "/docs/cli/package/info{/}?", "destination": "/docs/cli/commands/package-info" },
+    { "source": "/docs/cli/package/list{/}?", "destination": "/docs/cli/commands/package-list" },
+    { "source": "/docs/cli/platform{/}?", "destination": "/docs/cli/commands/cordova-platform" },
+    { "source": "/docs/cli/projects.html", "destination": "/docs/v3/cli/projects.html" },
+    { "source": "/docs/cli/run{/}?", "destination": "/docs/cli/commands/cordova-run" },
+    { "source": "/docs/cli/run.html", "destination": "/docs/cli/commands/cordova-run" },
+    { "source": "/docs/cli/sass.html", "destination": "/docs/cli" },
+    { "source": "/docs/cli/serve{/}?", "destination": "/docs/cli/commands/serve" },
+    { "source": "/docs/cli/signup{/}?", "destination": "/docs/cli/commands/signup" },
+    { "source": "/docs/cli/ssh/add{/}?", "destination": "/docs/cli/commands/ssh-add" },
+    { "source": "/docs/cli/ssh/delete{/}?", "destination": "/docs/cli/commands/ssh-delete" },
+    { "source": "/docs/cli/ssh/generate{/}?", "destination": "/docs/cli/commands/ssh-generate" },
+    { "source": "/docs/cli/ssh/list{/}?", "destination": "/docs/cli/commands/ssh-list" },
+    { "source": "/docs/cli/ssh/setup{/}?", "destination": "/docs/cli/commands/ssh-setup" },
+    { "source": "/docs/cli/ssh/use{/}?", "destination": "/docs/cli/commands/ssh-use" },
+    { "source": "/docs/cli/start{/}?", "destination": "/docs/cli/commands/start" },
+    { "source": "/docs/cli/start.htm", "destination": "/docs/cli/commands/start" },
+    { "source": "/docs/cli/start.html", "destination": "/docs/cli/commands/start" },
+    { "source": "/docs/cli/starters{/}?", "destination": "/docs/v3/cli/starters.html" },
+    { "source": "/docs/cli/starters.html", "destination": "/docs/v3/cli/starters.html" },
+    { "source": "/docs/cli/telemetry{/}?", "destination": "/docs/cli/commands/telemetry" },
+    { "source": "/docs/cli/test{/}?", "destination": "/docs/cli/" },
+    { "source": "/docs/cli/upload{/}?", "destination": "/docs/v3/cli/upload/" },
+    { "source": "/docs/cli/uploading_viewing.html", "destination": "/appflow" },
+    { "source": "/docs/data/index.json", "destination": "/docs/v3/data/index.json" },
+    { "source": "/docs/deployment/desktop-app{/}?", "destination": "/docs/deployment/progressive-web-app" },
+    { "source": "/docs/developer-resources", "destination": "/docs/v3/developer-resources" },
+    {
+      "source": "/docs/developer-resources/developer-tips",
+      "destination": "/docs/v3/developer-resources/developer-tips"
+    },
+    {
+      "source": "/docs/developer-resources/editors_and_ides",
+      "destination": "/docs/v3/developer-resources/editors_and_ides"
+    },
+    { "source": "/docs/developer-resources/forms{/}?", "destination": "/docs/v3/developer-resources/forms" },
+    {
+      "source": "/docs/developer-resources/ng2-translate",
+      "destination": "/docs/v3/developer-resources/ng2-translate"
+    },
+    {
+      "source": "/docs/developer-resources/platform-setup/mac-setup.html",
+      "destination": "/docs/v3/developer-resources/platform-setup/mac-setup.html"
+    },
+    {
+      "source": "/docs/developer-resources/platform-setup/windows-setup.html",
+      "destination": "/docs/v3/developer-resources/platform-setup/windows-setup.html"
+    },
+    {
+      "source": "/docs/developer-resources/progressive-web-apps{/}?",
+      "destination": "/docs/v3/developer-resources/progressive-web-apps/"
+    },
+    {
+      "source": "/docs/developer-resources/third-party-libs",
+      "destination": "/docs/v3/developer-resources/third-party-libs"
+    },
+    { "source": "/docs/developer-resources/using-npm", "destination": "/docs/v3/developer-resources/using-npm" },
+    { "source": "/docs/developing/running", "destination": "/docs/developing/previewing" },
+    { "source": "/docs/enterprise{/}?", "destination": "https://ionic.io/docs" },
+    { "source": "/docs/enterprise/appversion{/}?", "destination": "https://ionic.io/docs/premier-plugins/app-version" },
+    { "source": "/docs/enterprise/auth-connect", "destination": "https://ionic.io/docs/auth-connect" },
+    {
+      "source": "/docs/enterprise/auth-connect/2.2.X/auth-connect",
+      "destination": "https://ionic.io/docs/auth-connect/2.2.X/auth-connect"
+    },
+    {
+      "source": "/docs/enterprise/auth-connect/3.0.X/auth-connect",
+      "destination": "https://ionic.io/docs/auth-connect/3.0.X/auth-connect"
+    },
+    { "source": "/docs/enterprise/auth-connect/auth0", "destination": "https://ionic.io/docs/auth-connect/auth0" },
+    {
+      "source": "/docs/enterprise/auth-connect/aws-cognito",
+      "destination": "https://ionic.io/docs/auth-connect/aws-cognito"
+    },
+    {
+      "source": "/docs/enterprise/auth-connect/azure-ad-b2c",
+      "destination": "https://ionic.io/docs/auth-connect/azure-ad-b2c"
+    },
+    {
+      "source": "/docs/enterprise/auth-connect/identityserver4",
+      "destination": "https://ionic.io/docs/auth-connect/identityserver4"
+    },
+    { "source": "/docs/enterprise/auth-connect/okta", "destination": "https://ionic.io/docs/auth-connect/okta" },
+    { "source": "/docs/enterprise/community-vs-enterprise", "destination": "https://ionic.io/docs/premier-plugins" },
+    { "source": "/docs/enterprise/explore", "destination": "https://ionic.io/docs/premier-plugins" },
+    { "source": "/docs/enterprise/identity-vault", "destination": "https://ionic.io/docs/identity-vault" },
+    {
+      "source": "/docs/enterprise/identity-vault/2.0.X/identity-vault",
+      "destination": "https://ionic.io/docs/identity-vault/2.0.X/identity-vault"
+    },
+    {
+      "source": "/docs/enterprise/identity-vault/3.0.X/identity-vault",
+      "destination": "https://ionic.io/docs/identity-vault/3.0.X/identity-vault"
+    },
+    {
+      "source": "/docs/enterprise/identity-vault/3.1.X/identity-vault",
+      "destination": "https://ionic.io/docs/identity-vault/3.1.X/identity-vault"
+    },
+    {
+      "source": "/docs/enterprise/identity-vault/3.2.X/identity-vault",
+      "destination": "https://ionic.io/docs/identity-vault/3.2.X/identity-vault"
+    },
+    {
+      "source": "/docs/enterprise/identity-vault/3.3.X/identity-vault",
+      "destination": "https://ionic.io/docs/identity-vault/3.3.X/identity-vault"
+    },
+    {
+      "source": "/docs/enterprise/identity-vault/3.4.X/identity-vault",
+      "destination": "https://ionic.io/docs/identity-vault/3.4.X/identity-vault"
+    },
+    {
+      "source": "/docs/enterprise/identity-vault/3.5.X/identity-vault",
+      "destination": "https://ionic.io/docs/identity-vault/3.5.X/identity-vault"
+    },
+    {
+      "source": "/docs/enterprise/identity-vault/3.6.X/identity-vault",
+      "destination": "https://ionic.io/docs/identity-vault/3.6.X/identity-vault"
+    },
+    {
+      "source": "/docs/enterprise/identity-vault/4.0.X/identity-vault",
+      "destination": "https://ionic.io/docs/identity-vault/4.0.X/identity-vault"
+    },
+    {
+      "source": "/docs/enterprise/identity-vault/4.1.X/identity-vault",
+      "destination": "https://ionic.io/docs/identity-vault/4.1.X/identity-vault"
+    },
+    { "source": "/docs/enterprise/native-core{/}?", "destination": "https://ionic.io/docs/premier-plugins" },
+    { "source": "/docs/enterprise/offline-storage", "destination": "https://ionic.io/docs/offline-storage" },
+    {
+      "source": "/docs/enterprise/offline-storage/1.0.X/offline-storage",
+      "destination": "https://ionic.io/docs/offline-storage/1.0.X/offline-storage"
+    },
+    { "source": "/docs/enterprise/quickstart{/}?", "destination": "https://ionic.io/docs/premier-plugins" },
+    { "source": "/docs/enterprise/solutions", "destination": "https://ionic.io/docs" },
+    { "source": "/docs/faq", "destination": "/docs/v3/troubleshooting" },
+    { "source": "/docs/faq/build{/}?", "destination": "/docs/troubleshooting/build" },
+    { "source": "/docs/faq/cors{/}?", "destination": "/docs/troubleshooting/cors" },
+    { "source": "/docs/faq/glossary{/}?", "destination": "/docs/reference/glossary" },
+    { "source": "/docs/faq/native{/}?", "destination": "/docs/troubleshooting/native" },
+    { "source": "/docs/faq/runtime{/}?", "destination": "/docs/troubleshooting/runtime" },
+    { "source": "/docs/faq/security{/}?", "destination": "/docs/techniques/security" },
+    { "source": "/docs/faq/tips{/}?", "destination": "/docs/developing/tips" },
+    { "source": "/docs/getting-started", "destination": "/getting-started" },
+    { "source": "/docs/getting-started/concepts", "destination": "/docs/v3/intro/concepts" },
+    { "source": "/docs/getting-started/installation", "destination": "/docs/v3/intro/installation" },
+    { "source": "/docs/getting-started/migration", "destination": "/docs/v3/intro/migration" },
+    { "source": "/docs/getting-started/tutoria/adding-pages", "destination": "/docs/iv3/ntro/tutorial/adding-pages" },
+    {
+      "source": "/docs/getting-started/tutoria/building-forms",
+      "destination": "/docs/v3/intro/tutorial/building-forms"
+    },
+    { "source": "/docs/getting-started/tutoria/customization", "destination": "/docs/v3/intro/tutorial/customization" },
+    {
+      "source": "/docs/getting-started/tutoria/project-structure",
+      "destination": "/docs/v3/intro/tutorial/project-structure"
+    },
+    {
+      "source": "/docs/getting-started/tutoria/using-platform-plugins",
+      "destination": "/docs/v3/intro/tutorial/using-platform-plugins"
+    },
+    { "source": "/docs/getting-started/tutorial", "destination": "/docs/v3/intro/tutorial" },
+    { "source": "/docs/installation/cdn{/}?", "destination": "/docs/intro/cdn" },
+    { "source": "/docs/installation/cli{/}?", "destination": "/docs/intro/cli" },
+    { "source": "/docs/installation/environment{/}?", "destination": "/docs/intro/environment" },
+    { "source": "/docs/intro{/}?", "destination": "/docs" },
+    { "source": "/docs/intro/browser-support{/}?", "destination": "/docs/reference/browser-support" },
+    { "source": "/docs/intro/concepts{/}?", "destination": "/docs/core-concepts/fundamentals" },
+    { "source": "/docs/intro/deploying{/}?", "destination": "/docs/developing/previewing" },
+    { "source": "/docs/intro/first-app{/}?", "destination": "/docs/intro/next#build-your-first-app" },
+    { "source": "/docs/intro/installation{/}?", "destination": "/docs/intro/cli" },
+    { "source": "/docs/intro/support{/}?", "destination": "/docs/reference/support" },
+    { "source": "/docs/intro/tutorial{/}?", "destination": "/docs/angular/your-first-app" },
+    { "source": "/docs/intro/tutorial/project-structure/", "destination": "/docs/v3/intro/tutorial/project-structure" },
+    { "source": "/docs/intro/upgrading-to-ionic-6/", "destination": "/docs/updating/6-0" },
+    { "source": "/docs/intro/versioning{/}?", "destination": "/docs/reference/versioning" },
+    {
+      "source": "/docs/intro/what-are-progressive-web-apps{/}?",
+      "destination": "/docs/core-concepts/what-are-progressive-web-apps"
+    },
+    { "source": "/docs/ionicons{/}?", "destination": "https://ionicons.com" },
+    { "source": "/docs/ionicons/animation.html", "destination": "https://ionicons.com" },
+    { "source": "/docs/layout/grid", "destination": "/docs/api/grid" },
+    { "source": "/docs/lifecycle/angular{/}?", "destination": "/docs/angular/lifecycle" },
+    { "source": "/docs/native/3dtouch", "destination": "/docs/native/three-dee-touch" },
+    {
+      "source": "/docs/native/abbyy-rtr",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/abbyy-rtr"
+    },
+    { "source": "/docs/native/adbmob", "destination": "/docs/native/admob-free" },
+    { "source": "/docs/native/adbmobfree", "destination": "/docs/native/admob-free" },
+    { "source": "/docs/native/adjust", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/adjust" },
+    { "source": "/docs/native/admob", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/admob" },
+    {
+      "source": "/docs/native/admob-plus",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/admob-plus"
+    },
+    {
+      "source": "/docs/native/admob-pro",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/admob-pro"
+    },
+    {
+      "source": "/docs/native/aes-256",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/aes-256"
+    },
+    {
+      "source": "/docs/native/all-in-one-sdk",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/all-in-one-sdk"
+    },
+    {
+      "source": "/docs/native/analytics-firebase",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/analytics-firebase"
+    },
+    {
+      "source": "/docs/native/android-exoplayer",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/android-exoplayer"
+    },
+    {
+      "source": "/docs/native/android-full-screen",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/android-full-screen"
+    },
+    {
+      "source": "/docs/native/android-notch",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/android-notch"
+    },
+    {
+      "source": "/docs/native/android-permissions",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/android-permissions"
+    },
+    {
+      "source": "/docs/native/anyline",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/anyline"
+    },
+    {
+      "source": "/docs/native/app-availability",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/app-availability"
+    },
+    {
+      "source": "/docs/native/app-center-analytics",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/app-center-analytics"
+    },
+    {
+      "source": "/docs/native/app-center-crashes",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/app-center-crashes"
+    },
+    {
+      "source": "/docs/native/app-center-low-memory",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/app-center-low-memory"
+    },
+    {
+      "source": "/docs/native/app-center-push",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/app-center-push"
+    },
+    {
+      "source": "/docs/native/app-preferences",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/app-preferences"
+    },
+    {
+      "source": "/docs/native/app-rate",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/app-rate"
+    },
+    {
+      "source": "/docs/native/app-version",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/app-version"
+    },
+    {
+      "source": "/docs/native/apple-wallet",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/apple-wallet"
+    },
+    { "source": "/docs/native/apppreferences", "destination": "/docs/v3/native/app-preferences" },
+    {
+      "source": "/docs/native/appsflyer",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/appsflyer"
+    },
+    { "source": "/docs/native/appupdate", "destination": "/docs/v3/native/app-update" },
+    {
+      "source": "/docs/native/background-fetch",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/background-fetch"
+    },
+    {
+      "source": "/docs/native/background-geolocation",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/background-geolocation"
+    },
+    {
+      "source": "/docs/native/background-mode",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/background-mode"
+    },
+    {
+      "source": "/docs/native/background-upload",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/background-upload"
+    },
+    { "source": "/docs/native/backgroundfetch", "destination": "/docs/native/background-fetch" },
+    { "source": "/docs/native/backgroundgeolocation", "destination": "/docs/native/background-geolocation" },
+    { "source": "/docs/native/badge", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/badge" },
+    {
+      "source": "/docs/native/barcode-scanner",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/barcode-scanner"
+    },
+    { "source": "/docs/native/base64-to%20gallery", "destination": "/docs/native/base64-to-gallery" },
+    {
+      "source": "/docs/native/battery-status",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/battery-status"
+    },
+    {
+      "source": "/docs/native/biocatch",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/biocatch"
+    },
+    {
+      "source": "/docs/native/biometric-wrapper",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/biometric-wrapper"
+    },
+    { "source": "/docs/native/ble", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/ble" },
+    {
+      "source": "/docs/native/blinkid",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/blinkid"
+    },
+    {
+      "source": "/docs/native/bluetooth-classic-serial-port",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/bluetooth-classic-serial-port"
+    },
+    {
+      "source": "/docs/native/bluetooth-le",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/bluetooth-le"
+    },
+    {
+      "source": "/docs/native/bluetooth-serial",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/bluetooth-serial"
+    },
+    {
+      "source": "/docs/native/branch-io",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/branch-io"
+    },
+    {
+      "source": "/docs/native/broadcaster",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/broadcaster"
+    },
+    { "source": "/docs/native/browser.html", "destination": "/docs/v3/native/browser.html" },
+    {
+      "source": "/docs/native/build-info",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/build-info"
+    },
+    {
+      "source": "/docs/native/calendar",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/calendar"
+    },
+    {
+      "source": "/docs/native/call-directory",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/call-directory"
+    },
+    {
+      "source": "/docs/native/call-number",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/call-number"
+    },
+    { "source": "/docs/native/callnumber", "destination": "/docs/native/call-number" },
+    {
+      "source": "/docs/native/camera-preview",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/camera-preview"
+    },
+    { "source": "/docs/native/camerapreview", "destination": "/docs/native/camera-preview" },
+    { "source": "/docs/native/cardio", "destination": "/docs/native/card-io" },
+    {
+      "source": "/docs/native/chooser",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/chooser"
+    },
+    {
+      "source": "/docs/native/clevertap",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/clevertap"
+    },
+    {
+      "source": "/docs/native/cloud-settings",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/cloud-settings"
+    },
+    {
+      "source": "/docs/native/code-push",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/code-push"
+    },
+    { "source": "/docs/native/codepush", "destination": "/docs/native/code-push" },
+    { "source": "/docs/native/community-vs-enterprise", "destination": "https://ionic.io/docs/premier-plugins" },
+    {
+      "source": "/docs/native/custom-uisdk",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/custom-uisdk"
+    },
+    {
+      "source": "/docs/native/deeplinks",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/deeplinks"
+    },
+    {
+      "source": "/docs/native/device-accounts",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/device-accounts"
+    },
+    {
+      "source": "/docs/native/device-motion",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/device-motion"
+    },
+    {
+      "source": "/docs/native/device-orientation",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/device-orientation"
+    },
+    { "source": "/docs/native/deviceaccounts", "destination": "/docs/native/device-accounts" },
+    { "source": "/docs/native/devicefeedback", "destination": "/docs/native/device-feedback" },
+    {
+      "source": "/docs/native/dfu-update",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/dfu-update"
+    },
+    {
+      "source": "/docs/native/diagnostic",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/diagnostic"
+    },
+    {
+      "source": "/docs/native/dialogs",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/dialogs"
+    },
+    { "source": "/docs/native/dns", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/dns" },
+    {
+      "source": "/docs/native/document-picker",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/document-picker"
+    },
+    {
+      "source": "/docs/native/document-scanner",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/document-scanner"
+    },
+    {
+      "source": "/docs/native/document-viewer",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/document-viewer"
+    },
+    {
+      "source": "/docs/native/email-composer",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/email-composer"
+    },
+    { "source": "/docs/native/estimotebeacons", "destination": "/docs/native/estimote-beacons" },
+    { "source": "/docs/native/estimotebeacons/undefined", "destination": "/docs/native/estimote-beacons" },
+    { "source": "/docs/native/fabric", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/fabric" },
+    {
+      "source": "/docs/native/facebook",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/facebook"
+    },
+    { "source": "/docs/native/fcm", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/fcm" },
+    { "source": "/docs/native/file", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/file" },
+    {
+      "source": "/docs/native/file-opener",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/file-opener"
+    },
+    {
+      "source": "/docs/native/file-path",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/file-path"
+    },
+    {
+      "source": "/docs/native/file-transfer",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/file-transfer"
+    },
+    { "source": "/docs/native/filechooser", "destination": "/docs/native/file-chooser" },
+    { "source": "/docs/native/fileopener", "destination": "/docs/native/file-opener" },
+    { "source": "/docs/native/filepath", "destination": "/docs/native/file-path" },
+    { "source": "/docs/native/fingerprintaio", "destination": "/docs/native/fingerprint-aio" },
+    {
+      "source": "/docs/native/firebase",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/firebase"
+    },
+    {
+      "source": "/docs/native/firebase-analytics",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/firebase-analytics"
+    },
+    {
+      "source": "/docs/native/firebase-authentication",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/firebase-authentication"
+    },
+    {
+      "source": "/docs/native/firebase-config",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/firebase-config"
+    },
+    {
+      "source": "/docs/native/firebase-crash",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/firebase-crash"
+    },
+    {
+      "source": "/docs/native/firebase-crashlytics",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/firebase-crashlytics"
+    },
+    {
+      "source": "/docs/native/firebase-dynamic-links",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/firebase-dynamic-links"
+    },
+    {
+      "source": "/docs/native/firebase-messaging",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/firebase-messaging"
+    },
+    {
+      "source": "/docs/native/firebase-vision",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/firebase-vision"
+    },
+    {
+      "source": "/docs/native/firebase-x",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/firebase-x"
+    },
+    {
+      "source": "/docs/native/flashlight",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/flashlight"
+    },
+    {
+      "source": "/docs/native/foreground-service",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/foreground-service"
+    },
+    { "source": "/docs/native/ftp", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/ftp" },
+    {
+      "source": "/docs/native/gao-de-location",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/gao-de-location"
+    },
+    {
+      "source": "/docs/native/ge-tui-sdk-plugin",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/ge-tui-sdk-plugin"
+    },
+    {
+      "source": "/docs/native/globalization",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/globalization"
+    },
+    {
+      "source": "/docs/native/google",
+      "destination": "https://github.com/ionic-team/ionic-native-google-maps/blob/master/documents/README.md"
+    },
+    {
+      "source": "/docs/native/google-analytics",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/google-analytics"
+    },
+    {
+      "source": "/docs/native/google-maps",
+      "destination": "https://github.com/ionic-team/ionic-native-google-maps/blob/master/documents/README.md"
+    },
+    {
+      "source": "/docs/native/google-nearby",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/google-nearby"
+    },
+    {
+      "source": "/docs/native/google-plus",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/google-plus"
+    },
+    {
+      "source": "/docs/native/header-color",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/header-color"
+    },
+    { "source": "/docs/native/headercolor", "destination": "/docs/native/header-color" },
+    { "source": "/docs/native/health", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/health" },
+    {
+      "source": "/docs/native/health-kit",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/health-kit"
+    },
+    { "source": "/docs/native/http", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/http" },
+    {
+      "source": "/docs/native/iamport-cordova",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/iamport-cordova"
+    },
+    {
+      "source": "/docs/native/ibeacon",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/ibeacon"
+    },
+    { "source": "/docs/native/ibeacon/LocationManager", "destination": "/docs/native/ibeacon" },
+    { "source": "/docs/native/identity-vault{/}?", "destination": "https://ionic.io/docs/identity-vault" },
+    {
+      "source": "/docs/native/image-picker",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/image-picker"
+    },
+    { "source": "/docs/native/imageresizer", "destination": "/docs/native/image-resizer" },
+    { "source": "/docs/native/imap", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/imap" },
+    {
+      "source": "/docs/native/in-app-browser",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/in-app-browser"
+    },
+    {
+      "source": "/docs/native/in-app-purchase-2",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/in-app-purchase-2"
+    },
+    {
+      "source": "/docs/native/in-app-review",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/in-app-review"
+    },
+    { "source": "/docs/native/inappbrowser", "destination": "/docs/native/in-app-browser" },
+    { "source": "/docs/native/inapppurchase", "destination": "/docs/native/in-app-purchase" },
+    {
+      "source": "/docs/native/insomnia",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/insomnia"
+    },
+    {
+      "source": "/docs/native/instagram",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/instagram"
+    },
+    {
+      "source": "/docs/native/intercom",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/intercom"
+    },
+    { "source": "/docs/native/ionic-deeplinks", "destination": "/docs/native/deeplinks" },
+    {
+      "source": "/docs/native/ionic-webview",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/ionic-webview"
+    },
+    {
+      "source": "/docs/native/ios-aswebauthenticationsession-api",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/ios-aswebauthenticationsession-api"
+    },
+    {
+      "source": "/docs/native/is-debug",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/is-debug"
+    },
+    { "source": "/docs/native/isdebug", "destination": "/docs/native/is-debug" },
+    {
+      "source": "/docs/native/keychain",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/keychain"
+    },
+    {
+      "source": "/docs/native/kommunicate",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/kommunicate"
+    },
+    {
+      "source": "/docs/native/launch-navigator",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/launch-navigator"
+    },
+    {
+      "source": "/docs/native/launch-review",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/launch-review"
+    },
+    { "source": "/docs/native/launchreview", "destination": "/docs/native/launch-review" },
+    {
+      "source": "/docs/native/line-login",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/line-login"
+    },
+    {
+      "source": "/docs/native/local-backup",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/local-backup"
+    },
+    {
+      "source": "/docs/native/location-accuracy",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/location-accuracy"
+    },
+    { "source": "/docs/native/locationaccuracy", "destination": "/docs/native/location-accuracy" },
+    {
+      "source": "/docs/native/lottie-splash-screen",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/lottie-splash-screen"
+    },
+    { "source": "/docs/native/media", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/media" },
+    {
+      "source": "/docs/native/media-capture",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/media-capture"
+    },
+    { "source": "/docs/native/media-plugin", "destination": "/docs/native/media" },
+    { "source": "/docs/native/mediaplugin", "destination": "/docs/native/media" },
+    { "source": "/docs/native/metrix", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/metrix" },
+    {
+      "source": "/docs/native/mixpanel",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/mixpanel"
+    },
+    {
+      "source": "/docs/native/mlkit-translate",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/mlkit-translate"
+    },
+    {
+      "source": "/docs/native/mobile-messaging",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/mobile-messaging"
+    },
+    { "source": "/docs/native/mparticle{/}?", "destination": "https://ionic.io/docs/premier-plugins/mparticle" },
+    {
+      "source": "/docs/native/multiple-document-picker",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/multiple-document-picker"
+    },
+    {
+      "source": "/docs/native/music-controls",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/music-controls"
+    },
+    { "source": "/docs/native/musiccontrols", "destination": "/docs/native/music-controls" },
+    {
+      "source": "/docs/native/native-audio",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/native-audio"
+    },
+    { "source": "/docs/native/native-core{/}?", "destination": "https://ionic.io/docs/premier-plugins" },
+    {
+      "source": "/docs/native/native-geocoder",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/native-geocoder"
+    },
+    {
+      "source": "/docs/native/native-keyboard",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/native-keyboard"
+    },
+    {
+      "source": "/docs/native/native-page-transitions",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/native-page-transitions"
+    },
+    {
+      "source": "/docs/native/native-storage",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/native-storage"
+    },
+    { "source": "/docs/native/nativeaudio", "destination": "/docs/native/native-audio" },
+    { "source": "/docs/native/nativegeocoder", "destination": "/docs/native/native-geocoder" },
+    { "source": "/docs/native/nativepagetransitions", "destination": "/docs/native/native-page-transitions" },
+    { "source": "/docs/native/nativestorage", "destination": "/docs/native/native-storage" },
+    { "source": "/docs/native/navigationbar", "destination": "/docs/native/navigation-bar" },
+    {
+      "source": "/docs/native/network-interface",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/network-interface"
+    },
+    { "source": "/docs/native/nfc", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/nfc" },
+    { "source": "/docs/native/ocr", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/ocr" },
+    {
+      "source": "/docs/native/onesignal",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/onesignal"
+    },
+    {
+      "source": "/docs/native/open-native-settings",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/open-native-settings"
+    },
+    {
+      "source": "/docs/native/openalpr",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/openalpr"
+    },
+    { "source": "/docs/native/overview{/}?", "destination": "/docs/native" },
+    { "source": "/docs/native/paypal", "destination": "https://github.com/paypal/PayPal-Cordova-Plugin" },
+    {
+      "source": "/docs/native/paytabs",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/paytabs"
+    },
+    {
+      "source": "/docs/native/pdf-generator",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/pdf-generator"
+    },
+    {
+      "source": "/docs/native/photo-library",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/photo-library"
+    },
+    {
+      "source": "/docs/native/photo-viewer",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/photo-viewer"
+    },
+    { "source": "/docs/native/photolibrary", "destination": "/docs/native/photo-library" },
+    {
+      "source": "/docs/native/pollfish",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/pollfish"
+    },
+    {
+      "source": "/docs/native/power-optimization",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/power-optimization"
+    },
+    { "source": "/docs/native/powermanagement", "destination": "/docs/native/power-management" },
+    {
+      "source": "/docs/native/printer",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/printer"
+    },
+    {
+      "source": "/docs/native/pspdfkit-cordova",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/pspdfkit-cordova"
+    },
+    {
+      "source": "/docs/native/purchases",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/purchases"
+    },
+    { "source": "/docs/native/push", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/push" },
+    {
+      "source": "/docs/native/pushape-push",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/pushape-push"
+    },
+    {
+      "source": "/docs/native/safari-view-controller",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/safari-view-controller"
+    },
+    { "source": "/docs/native/safariviewcontroller", "destination": "/docs/native/safari-view-controller" },
+    { "source": "/docs/native/screen-orie", "destination": "/docs/native/screen-orientation" },
+    {
+      "source": "/docs/native/screen-orientation",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/screen-orientation"
+    },
+    { "source": "/docs/native/secure-storage", "destination": "https://ionic.io/products/secure-storage" },
+    { "source": "/docs/native/secure-storage-echo", "destination": "https://ionic.io/products/secure-storage" },
+    {
+      "source": "/docs/native/service-discovery",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/service-discovery"
+    },
+    { "source": "/docs/native/shake", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/shake" },
+    {
+      "source": "/docs/native/sign-in-with-apple",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/sign-in-with-apple"
+    },
+    {
+      "source": "/docs/native/smartlook",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/smartlook"
+    },
+    { "source": "/docs/native/sms", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/sms" },
+    {
+      "source": "/docs/native/sms-retriever",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/sms-retriever"
+    },
+    {
+      "source": "/docs/native/social-sharing",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/social-sharing"
+    },
+    {
+      "source": "/docs/native/speech-recognition",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/speech-recognition"
+    },
+    { "source": "/docs/native/speechrecognition", "destination": "/docs/native/speech-recognition" },
+    {
+      "source": "/docs/native/spinner-dialog",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/spinner-dialog"
+    },
+    { "source": "/docs/native/splashscreen", "destination": "/docs/native/splash-screen" },
+    {
+      "source": "/docs/native/spotify-auth",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/spotify-auth"
+    },
+    { "source": "/docs/native/sqlite", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/sqlite" },
+    {
+      "source": "/docs/native/sqlite-db-copy",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/sqlite-db-copy"
+    },
+    {
+      "source": "/docs/native/sqlite-porter",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/sqlite-porter"
+    },
+    {
+      "source": "/docs/native/star-prnt",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/star-prnt"
+    },
+    {
+      "source": "/docs/native/streaming-media",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/streaming-media"
+    },
+    { "source": "/docs/native/streamingmedia", "destination": "/docs/native/streaming-media" },
+    { "source": "/docs/native/stripe", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/stripe" },
+    { "source": "/docs/native/sum-up", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/sum-up" },
+    {
+      "source": "/docs/native/system-alert-window-permission",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/system-alert-window-permission"
+    },
+    {
+      "source": "/docs/native/taptic-engine",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/taptic-engine"
+    },
+    {
+      "source": "/docs/native/tealium",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/tealium"
+    },
+    {
+      "source": "/docs/native/tealium-adidentifier",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/tealium-adidentifier"
+    },
+    {
+      "source": "/docs/native/tealium-installreferrer",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/tealium-installreferrer"
+    },
+    {
+      "source": "/docs/native/text-to-speech-advanced",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/text-to-speech-advanced"
+    },
+    { "source": "/docs/native/texttospeech", "destination": "/docs/native/text-to-speech" },
+    {
+      "source": "/docs/native/theme-detection",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/theme-detection"
+    },
+    { "source": "/docs/native/themeablebrowser", "destination": "/docs/native/themeable-browser" },
+    {
+      "source": "/docs/native/three-dee-touch",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/three-dee-touch"
+    },
+    {
+      "source": "/docs/native/touch-id",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/touch-id"
+    },
+    { "source": "/docs/native/transfer", "destination": "/docs/native/file-transfer" },
+    { "source": "/docs/native/uniquedeviceid", "destination": "/docs/native/unique-device-id" },
+    {
+      "source": "/docs/native/unvired-cordova-sdk",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/unvired-cordova-sdk"
+    },
+    { "source": "/docs/native/uptime", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/uptime" },
+    {
+      "source": "/docs/native/urbanairship",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/urbanairship"
+    },
+    {
+      "source": "/docs/native/usabilla-cordova-sdk",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/usabilla-cordova-sdk"
+    },
+    { "source": "/docs/native/vibes", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/vibes" },
+    {
+      "source": "/docs/native/vibration",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/vibration"
+    },
+    {
+      "source": "/docs/native/video-editor",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/video-editor"
+    },
+    {
+      "source": "/docs/native/video-player",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/video-player"
+    },
+    { "source": "/docs/native/videoeditor", "destination": "/docs/native/video-editor" },
+    {
+      "source": "/docs/native/web-intent",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/web-intent"
+    },
+    {
+      "source": "/docs/native/web-server",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/web-server"
+    },
+    {
+      "source": "/docs/native/web-socket-server",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/web-socket-server"
+    },
+    {
+      "source": "/docs/native/webengage",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/webengage"
+    },
+    { "source": "/docs/native/webengageuser", "destination": "/docs/native/webengage" },
+    { "source": "/docs/native/webintent", "destination": "/docs/native/web-intent" },
+    { "source": "/docs/native/wechat", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/wechat" },
+    {
+      "source": "/docs/native/wheel-selector",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/wheel-selector"
+    },
+    {
+      "source": "/docs/native/wifi-wizard-2",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/wifi-wizard-2"
+    },
+    {
+      "source": "/docs/native/wonderpush",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/wonderpush"
+    },
+    {
+      "source": "/docs/native/youtube-video-player",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/youtube-video-player"
+    },
+    { "source": "/docs/native/youtubevideoplayer", "destination": "/docs/native/youtube-video-player" },
+    { "source": "/docs/native/zbar", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/zbar" },
+    {
+      "source": "/docs/native/zeroconf",
+      "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/zeroconf"
+    },
+    { "source": "/docs/native/zoom", "destination": "https://danielsogl.gitbook.io/awesome-cordova-plugins/zoom" },
+    { "source": "/docs/navigation/angular{/}?", "destination": "/docs/angular/navigation" },
+    { "source": "/docs/overview{/}?", "destination": "/docs/intro" },
+    { "source": "/docs/pro", "destination": "/docs/appflow" },
+    { "source": "/docs/pro/beta-testing.html", "destination": "https://ionic.io/blog/ionic-view-sunsetting-on-9-1-18" },
+    { "source": "/docs/pro/dev-app", "destination": "/docs/appflow/devapp" },
+    { "source": "/docs/pro/dev-app.html", "destination": "/docs/appflow/devapp" },
+    {
+      "source": "/docs/pro/error-monitoring.html",
+      "destination": "https://ionic.zendesk.com/hc/en-us/articles/360039284914"
+    },
+    { "source": "/docs/pro/getting-started.html", "destination": "/docs/appflow/basics/getting-started/" },
+    { "source": "/docs/pro/git.html", "destination": "/docs/appflow/basics/git/" },
+    { "source": "/docs/pro/live-deploy.html", "destination": "/docs/appflow/deploy/intro" },
+    { "source": "/docs/pro/live-deploy/", "destination": "/docs/appflow/deploy/intro" },
+    { "source": "/docs/pro/native-builds.html", "destination": "/docs/appflow/package/" },
+    { "source": "/docs/pro/view", "destination": "https://ionic.io/blog/ionic-view-sunsetting-on-9-1-18" },
+    { "source": "/docs/publishing/app-store{/}?", "destination": "/docs/deployment/app-store" },
+    { "source": "/docs/publishing/desktop-app{/}?", "destination": "/docs/deployment/progressive-web-app" },
+    { "source": "/docs/publishing/play-store{/}?", "destination": "/docs/deployment/play-store" },
+    { "source": "/docs/publishing/progressive-web-app{/}?", "destination": "/docs/deployment/progressive-web-app" },
+    { "source": "/docs/react/config{/}?", "destination": "/docs/developing/config" },
+    { "source": "/docs/reference/migration", "destination": "/docs/updating/4-0" },
+    { "source": "/docs/release-notes{/}?", "destination": "/docs/reference/release-notes" },
+    { "source": "/docs/resources/books-and-courses", "destination": "/docs/resources/#/books" },
+    { "source": "/docs/resources/resources/what-is", "destination": "/docs/cli" },
+    { "source": "/docs/resources/what-is{/}?", "destination": "/docs/faq/glossary" },
+    { "source": "/docs/setup/concepts", "destination": "/docs/intro/concepts" },
+    { "source": "/docs/setup/installation", "destination": "/docs/intro/installation" },
+    { "source": "/docs/setup/migration", "destination": "/docs/intro/migration" },
+    { "source": "/docs/setup/tutoria/adding-pages", "destination": "/docs/intro/tutorial/adding-pages" },
+    { "source": "/docs/setup/tutoria/building-forms", "destination": "/docs/intro/tutorial/building-forms" },
+    { "source": "/docs/setup/tutoria/customization", "destination": "/docs/intro/tutorial/customization" },
+    { "source": "/docs/setup/tutoria/project-structure", "destination": "/docs/intro/tutorial/project-structure" },
+    {
+      "source": "/docs/setup/tutoria/using-platform-plugins",
+      "destination": "/docs/intro/tutorial/using-platform-plugins"
+    },
+    { "source": "/docs/setup/tutorial", "destination": "/docs/intro/tutorial" },
+    { "source": "/docs/storage{/}?", "destination": "/docs/building/storage" },
+    { "source": "/docs/theming{/}?", "destination": "/docs/theming/basics" },
+    { "source": "/docs/theming/css-utilities{/}?", "destination": "/docs/layout/css-utilities" },
+    {
+      "source": "/docs/theming/overriding-ionic-variables{/}?",
+      "destination": "/docs/v3/theming/overriding-ionic-variables"
+    },
+    { "source": "/docs/theming/platform-specific-styles", "destination": "/docs/theming/platform-styles" },
+    { "source": "/docs/theming/responsive-grid", "destination": "/docs/layout/grid" },
+    { "source": "/docs/theming/rtl-support", "destination": "/docs/v3/theming/rtl-support" },
+    { "source": "/docs/theming/sass-variables{/}?", "destination": "/docs/v3/theming/sass-variables" },
+    { "source": "/docs/theming/theming-your-app{/}?", "destination": "/docs/v3/theming/theming-your-app" },
+    { "source": "/docs/troubleshooting{/}?", "destination": "/docs/v3/troubleshooting" },
+    { "source": "/docs/utilities/config{/}?", "destination": "/docs/angular/config" },
+    { "source": "/docs/utilities/platform{/}?", "destination": "/docs/angular/platform" },
+    { "source": "/docs/v2", "destination": "/docs/v3" },
+    { "source": "/docs/vue/config{/}?", "destination": "/docs/developing/config" },
+    { "source": "/docs/wkwebview{/}?", "destination": "/docs/v3/wkwebview" },
+    { "source": "/docs/:ver(2\\.\\d+\\.\\d+)-:pre((?:alpha|beta|rc)\\.\\d+)", "destination": "/docs/v3/:ver" },
+    {
+      "source": "/docs/:ver(2\\.\\d+\\.\\d+)-:pre((?:alpha|beta|rc)\\.\\d+)/:rest(.*)",
+      "destination": "/docs/v3/:ver/:rest"
+    },
+    { "source": "/docs/:ver(3\\.\\d+\\.\\d+)-:pre((?:alpha|beta|rc)\\.\\d+)", "destination": "/docs/v3/:ver" },
+    {
+      "source": "/docs/:ver(3\\.\\d+\\.\\d+)-:pre((?:alpha|beta|rc)\\.\\d+)/:rest(.*)",
+      "destination": "/docs/v3/:ver/:rest"
+    },
+    { "source": "/docs/:rest(2\\..*)", "destination": "/docs/v3/:rest" },
+    { "source": "/docs/:rest(3\\..*)", "destination": "/docs/v3/:rest" },
+    { "source": "/docs/api/directive/:rest(.*)", "destination": "/docs/v1/api/directive/:rest" },
+    { "source": "/docs/api/provider/:rest(.*)", "destination": "/docs/v1/api/provider/:rest" },
+    { "source": "/docs/api/service/:rest(.*)", "destination": "/docs/v1/api/service/:rest" },
+    { "source": "/docs/appflow/:rest(.*)", "destination": "https://ionic.io/docs/appflow/:rest" },
+    { "source": "/docs/enterprise/:rest(.*)", "destination": "https://ionic.io/docs/premier-plugins/:rest" },
+    { "source": "/docs/nightly/:rest(.*)", "destination": "/docs/v1/:rest" },
+    { "source": "/docs/pro/:rest(.*)", "destination": "/docs/appflow/:rest" },
+    { "source": "/docs/resources/:rest(.*)", "destination": "/docs/v3/developer-resources/:rest" },
+    { "source": "/docs/v2/:rest(.*)", "destination": "/docs/v3/:rest" },
+    {
+      "source": "/docs/:version(v5|v6|v7){/}?",
+      "destination": "https://ionic-docs-:version.vercel.app/docs/:version",
+      "permanent": false
+    },
+    {
+      "source": "/docs/:version(v5|v6|v7)/:path+",
+      "destination": "https://ionic-docs-:version.vercel.app/docs/:version/:path+",
+      "permanent": false
+    },
+    {
+      "source": "/docs/ja/:version(v5|v6|v7){/}?",
+      "destination": "https://ionic-docs-:version.vercel.app/docs/:version",
+      "permanent": false
+    },
+    {
+      "source": "/docs/ja/:version(v5|v6|v7)/:path+",
+      "destination": "https://ionic-docs-:version.vercel.app/docs/:version/:path+",
+      "permanent": false
+    },
     { "source": "/", "destination": "/docs" },
     {
       "source": "/docs/angular",
       "destination": "/docs/angular/overview"
     },
     {
-      "source": "/docs/:version(v6|v7|v8)/angular",
+      "source": "/docs/:version(v5|v6|v7|v8)/angular",
       "destination": "/docs/:version/angular/overview"
     },
     {
@@ -86,7 +1272,7 @@
       "destination": "/docs/vue/overview"
     },
     {
-      "source": "/docs/:version(v6|v7|v8)/vue",
+      "source": "/docs/:version(v5|v6|v7|v8)/vue",
       "destination": "/docs/:version/vue/overview"
     },
     { "source": "/docs/vue/your-first-app/2-taking-photos", "destination": "/docs/vue/your-first-app/taking-photos" },
@@ -114,8 +1300,37 @@
   ],
   "headers": [
     {
+      "source": "/docs/:path*",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src https: data: blob: 'unsafe-eval' 'unsafe-inline'; frame-src 'self' https://*;"
+        },
+        {
+          "key": "X-Content-Security-Policy",
+          "value": "default-src https: data: blob: 'unsafe-eval' 'unsafe-inline'; frame-src 'self' https://*;"
+        },
+        {
+          "key": "X-WebKit-CSP",
+          "value": "default-src https: data: blob: 'unsafe-eval' 'unsafe-inline'; frame-src 'self' https://*;"
+        }
+      ]
+    },
+    {
       "source": "/(.*).md",
       "headers": [{ "key": "Content-Disposition", "value": "inline" }]
+    },
+    {
+      "source": "/docs/img/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    },
+    {
+      "source": "/docs/demos/(.*)\\.(svg|png|jpe?g)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    },
+    {
+      "source": "/docs/(ja)?/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ]
 }
