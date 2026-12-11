@@ -51,7 +51,7 @@ import Controller from '@site/static/usage/v9/alert/presenting/controller/index.
 
 ## Buttons {/* #buttons */}
 
-In the array of `buttons`, each button includes properties for its `text`, and optionally a `handler`. If a handler returns `false` then the alert will not automatically be dismissed when the button is clicked. All buttons will show up in the order they have been added to the `buttons` array from left to right. Note: The right most button (the last one in the array) is the main button.
+In the array of `buttons`, each button includes properties for its `text`, and optionally a `handler`. If a handler returns `false` then the alert will not automatically be dismissed when the button is clicked. Buttons show up in the order they have been added to the `buttons` array, from left to right when they fit side by side. When there are more than two buttons, or two buttons too wide to fit side by side, they stack from top to bottom and a button with a `cancel` role moves to the bottom of the stack. In `ios` mode, the last button shown is bold.
 
 Optionally, a `role` property can be added to a button, such as `cancel`. If a `cancel` role is on one of the buttons, then if the alert is dismissed by tapping the backdrop, then it will fire the handler from the button with a cancel role.
 
