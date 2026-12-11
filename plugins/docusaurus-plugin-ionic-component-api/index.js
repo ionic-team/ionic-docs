@@ -1,9 +1,3 @@
-// Versioned docs resolve `v8` to `@ionic/docs@8`, but `@ionic/docs@9` isn't published yet.
-// TODO(FW-7665): drop the v9 entry once it is. Built from `major-9.0` (sha a334b43).
-const NPM_TAG_OVERRIDES = {
-  v9: '8.8.16-dev.11784913436.1a334b43',
-};
-
 module.exports = function (context, options) {
   return {
     name: 'docusaurus-plugin-ionic-component-api',
@@ -73,7 +67,7 @@ module.exports = function (context, options) {
       };
 
       for (const version of options.versions) {
-        const npmTag = NPM_TAG_OVERRIDES[version] ?? version.slice(1);
+        const npmTag = version.slice(1);
 
         await generateMarkdownForVersion(version, npmTag, context.i18n.currentLocale, false);
       }
