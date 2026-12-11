@@ -121,6 +121,12 @@ import OffsetResponsive from '@site/static/usage/v10/grid/offset-responsive/inde
 
 Columns can be pushed to to the right or pulled to the left by a certain number of columns out of the total number of columns.
 
+:::note
+
+The `push` and `pull` properties are deprecated and will be removed in a future major version. They still work and log a deprecation warning. Use the `size` and `order` properties to reorder columns, or the [`offset`](#column-offset) property when a column only needs to move toward the end of the row.
+
+:::
+
 ### Specified push & pull {/* #specified-push--pull */}
 
 Reorder the columns by adding the `push` and `pull` properties. These properties adjust the `left` and `right` of the columns by the specified number of columns making it easy to reorder columns. This will cause columns to overlap if they are shifted to where another column is positioned.
