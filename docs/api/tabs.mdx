@@ -38,6 +38,8 @@ import Basic from '@site/static/usage/v10/tabs/basic/index.mdx';
 
 Tabs can be used with the Ionic router to implement tab-based navigation. The tab bar and active tab will automatically resolve based on the URL. This is the most common pattern for tabs navigation.
 
+With [`ion-router`](./router.mdx), selecting a tab navigates through the router before the tab is shown, so the [navigation hooks](./route.mdx#navigation-hooks) of the tab's route run first. If a hook blocks the navigation, the current tab stays selected and `select()` resolves to `false`.
+
 import Router from '@site/static/usage/v10/tabs/router/index.mdx';
 
 <Router />

@@ -146,6 +146,8 @@ If the `component` of a catch-all route is a tab in `ion-tabs`, the tab does not
 
 Navigation hooks can be used to perform tasks or act as navigation guards. Hooks are used by providing functions to the `beforeEnter` and `beforeLeave` properties on each `ion-route`. Returning `true` allows navigation to proceed, while returning `false` causes it to be cancelled. Returning an object of type `NavigationHookOptions` allows you to redirect navigation to another page.
 
+Hooks also run when a tab in [`ion-tabs`](./tabs.mdx) is selected, either by clicking a tab button or by calling `select()`. Hooks only run on the last route of the matched chain, so for a tab route that has child routes, add the hooks to the child routes.
+
 ## Interfaces {/* #interfaces */}
 
 ```typescript
