@@ -13,7 +13,7 @@ description: "CORS errors happen in web apps if requests are made and servers do
 
 In order to know if an external origin supports CORS, the server has to send some [special headers](#cors-headers) for the browser to allow the requests.
 
-An **origin** is the combination of the **protocol**, **domain**, and **port** from which your Ionic app or the external resource is served. For example, apps running in Capacitor have `capacitor://localhost` (iOS) or `http://localhost` (Android) as their origin.
+An **origin** is the combination of the **protocol**, **domain**, and **port** from which your Ionic app or the external resource is served. For example, apps running in Capacitor have `capacitor://localhost` (iOS) or `https://localhost` (Android) as their origin by default. The Android scheme follows `server.androidScheme`, which defaults to `https`. It is `http://localhost` only if you set `androidScheme: 'http'`.
 
 When the origin where your app is served (e.g. `http://localhost:8100` with `ionic serve`) and the origin of the resource being requested (e.g. `https://api.example.com`) don't match, the browser's [Same Origin Policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) takes effect and CORS is required for the request to be made.
 
@@ -156,7 +156,7 @@ Here are some of the origins your Ionic app may be served from:
 | Platform | Origin                  |
 | -------- | ----------------------- |
 | iOS      | `capacitor://localhost` |
-| Android  | `http://localhost`      |
+| Android  | `https://localhost`     |
 
 Replace `localhost` with your own hostname if you have changed the default in the Capacitor config.
 
