@@ -1,6 +1,6 @@
 ```tsx
 import React, { useRef } from 'react';
-import { IonButtons, IonButton, IonDatetime } from '@ionic/react';
+import { IonButton, IonDatetime } from '@ionic/react';
 function Example() {
   const datetime = useRef<null | HTMLIonDatetimeElement>(null);
   const reset = () => {
@@ -14,7 +14,7 @@ function Example() {
   };
   return (
     <IonDatetime ref={datetime}>
-      <IonButtons slot="buttons">
+      <div slot="buttons">
         <IonButton color="danger" onClick={reset}>
           Reset
         </IonButton>
@@ -24,7 +24,7 @@ function Example() {
         <IonButton color="primary" onClick={confirm}>
           All Set
         </IonButton>
-      </IonButtons>
+      </div>
     </IonDatetime>
   );
 }

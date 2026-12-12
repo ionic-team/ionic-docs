@@ -55,7 +55,24 @@ Both values reach inputs routinely, from the `async` pipe before its first emiss
 
 ## Recommended Changes {/* #recommended-changes */}
 
-The following changes are not required to update to Ionic 10, as your application will continue to work. However, we recommend making them now, since the deprecated APIs will be removed in a future major version.
+The following changes are not required to update to Ionic 10, as your application will continue to work. However, we recommend making them now, since deprecated APIs will be removed in a future major version, and other patterns may stop working in future updates.
+
+### Datetime {/* #datetime */}
+
+`ion-datetime` no longer uses `ion-buttons` internally, so wrap custom buttons passed to the `buttons` slot in a `div` instead of `ion-buttons`:
+
+```diff
+- <ion-buttons slot="buttons">
++ <div slot="buttons">
+    <ion-button>Cancel</ion-button>
+    <ion-button>Done</ion-button>
+- </ion-buttons>
++ </div>
+```
+
+Buttons inside a datetime use a `clear` fill by default, and the datetime lays out the slotted element, so the buttons look the same as before. Code that still uses `ion-buttons` may continue to work visually, but future updates to `ion-buttons` may break the styles it relies on. See [Customizing Button Elements](../api/datetime.mdx#customizing-button-elements) for a full example.
+
+Custom buttons that weren't wrapped in `ion-buttons` in Ionic 9 look different in Ionic 10. They use a `clear` fill instead of `solid`, whether they're wrapped in a `div` or placed directly in the `buttons` slot. Buttons placed directly in the slot, without a wrapper, also stretch to share the width of the row in the `ios` theme. To keep a `solid` fill at each button's natural width, wrap the buttons in a `div` as shown above and set `fill="solid"` on each one. In the `ios` theme, the datetime then spreads the buttons across the row, with the first at the start and the last at the end.
 
 ### Header and Footer {/* #header-and-footer */}
 
