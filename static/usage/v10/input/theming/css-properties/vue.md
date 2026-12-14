@@ -27,10 +27,8 @@ ion-input.custom {
   --padding-top: 10px;
 }
 
-ion-input.custom.ios .input-bottom .helper-text,
-ion-input.custom.ios .input-bottom .counter,
-ion-input.custom.md .input-bottom .helper-text,
-ion-input.custom.md .input-bottom .counter {
+ion-input.custom::part(helper-text),
+ion-input.custom::part(counter) {
   color: var(--ion-color-primary);
 }
 </style>
