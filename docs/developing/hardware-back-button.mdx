@@ -363,9 +363,9 @@ useBackButton(-1, () => {
 
 This example shows the application exiting when the user presses the hardware back button and there is nothing left in the navigation stack. It is also possible to display a confirmation dialog before quitting the app.
 
-It is recommended to check whether or not the user is on the root page prior to exiting the application. In Ionic React and Ionic Vue, developers can use the `canGoBack` method on `IonRouter`. In Ionic Angular, `NavController.pop()` goes back in the outlet of the current page, or in a parent outlet when that one has no page to go back to, and it resolves to `false` when no outlet can go back.
+It is recommended to check whether or not the user is on the root page prior to exiting the application. In Ionic React and Ionic Vue, developers can use the `canGoBack` method of the router that `useIonRouter` returns. In Ionic Angular, `NavController.pop()` goes back in the outlet of the current page, or in a parent outlet when that one has no page to go back to, and it resolves to `false` when no outlet can go back.
 
-The Angular example uses `NavController.pop()` instead of `canGoBack()` on the root `IonRouterOutlet` because of tabs. The pages of each tab are stacked in that tab's own outlet, so the root outlet can't go back even on a page such as `/tabs/home/detail`, and the app would exit instead of going back to `/tabs/home`. The handler has a priority of 1, so it runs after menus and overlays (99 and 100) and before Ionic's own navigation handler (0), and it does the back navigation itself.
+The Angular example uses `NavController.pop()` instead of `canGoBack()` on the root `IonRouterOutlet` because of tabs. The pages of each tab are stacked in that tab's own outlet, so the root outlet can't go back even on a page such as `/tabs/home/detail`, and the app would exit instead of going back to `/tabs/home`. The handler has a priority of 1: an open menu or overlay (99 and 100) still closes first, and the handler runs instead of Ionic's own navigation handler (0), so it does the back navigation itself.
 
 ## Internal Framework Handlers {/* #internal-framework-handlers */}
 
