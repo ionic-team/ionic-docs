@@ -322,15 +322,17 @@ const handleBackButton = (event) => {
   });
 };
 
-...
+const DetailPage: React.FC = () => {
+  useIonViewDidEnter(() => {
+    document.addEventListener('ionBackButton', handleBackButton);
+  });
 
-useIonViewDidEnter(() => {
-  document.addEventListener('ionBackButton', handleBackButton);
-});
+  useIonViewWillLeave(() => {
+    document.removeEventListener('ionBackButton', handleBackButton);
+  });
 
-useIonViewWillLeave(() => {
-  document.removeEventListener('ionBackButton', handleBackButton);
-});
+  ...
+};
 ```
 </TabItem>
 <TabItem value="vue">
