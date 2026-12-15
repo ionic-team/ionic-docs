@@ -20,10 +20,5 @@
     --padding-start: 10px;
     --padding-top: 10px;
   }
-
-  ion-input.custom::part(helper-text),
-  ion-input.custom::part(counter) {
-    color: var(--ion-color-primary);
-  }
 </style>
 ```
