@@ -4,7 +4,7 @@ ion-input.custom::part(label) {
   font-weight: 600;
 }
 
-ion-input.custom::part(container) {
+ion-input.custom::part(wrapper) {
   background: #f3eefe;
   border-radius: 8px;
   padding-inline: 12px;
