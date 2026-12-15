@@ -16,7 +16,7 @@ import Slots from '@ionic-internal/component-api/v10/input/slots.mdx';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
-<EncapsulationPill type="scoped" />
+<EncapsulationPill type="shadow" />
 
 The input component is a wrapper to the HTML input element with custom styling and additional functionality. It accepts most of the same properties as the HTML input and integrates with the keyboard on mobile devices.
 
@@ -184,7 +184,7 @@ import Colors from '@site/static/usage/v10/input/theming/colors/index.mdx';
 
 ### CSS Custom Properties {/* #css-custom-properties */}
 
-Input uses scoped encapsulation, which means it will automatically scope its CSS by appending each of the styles with an additional class at runtime. Overriding scoped selectors in CSS requires a [higher specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) selector. Targeting the `ion-input` for customization will not work; therefore we recommend adding a class and customizing it that way.
+Input uses [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM), so its internal elements cannot be styled with descendant selectors. Use the CSS custom properties below, or the [CSS Shadow Parts](#css-shadow-parts) for styles the properties do not cover.
 
 import CSSProps from '@site/static/usage/v10/input/theming/css-properties/index.mdx';
 
