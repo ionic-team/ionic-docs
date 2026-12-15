@@ -25,7 +25,7 @@ ion-input.custom::part(label) {
 
 ion-input.custom::part(wrapper) {
   background: #f3eefe;
-  border-radius: 8px;
+  border-radius: 8px 8px 0 0;
   padding-inline: 12px;
 }
 
@@ -37,6 +37,11 @@ ion-input.custom::part(clear-button),
 ion-input.custom::part(helper-text),
 ion-input.custom::part(counter) {
   color: #6815ec;
+}
+
+ion-input.custom::part(supporting-text),
+ion-input.custom::part(counter) {
+  padding-inline: 12px;
 }
 </style>
 ```
