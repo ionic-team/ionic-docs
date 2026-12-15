@@ -8,13 +8,6 @@ ion-textarea.custom {
   --placeholder-color: #ddd;
   --placeholder-opacity: 0.8;
 }
-
-ion-textarea.custom.ios .textarea-bottom .helper-text,
-ion-textarea.custom.ios .textarea-bottom .counter,
-ion-textarea.custom.md .textarea-bottom .helper-text,
-ion-textarea.custom.md .textarea-bottom .counter {
-  color: var(--ion-color-primary);
-}
 </style>
 
 <template>
