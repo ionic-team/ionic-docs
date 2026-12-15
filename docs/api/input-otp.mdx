@@ -16,7 +16,7 @@ import Slots from '@ionic-internal/component-api/v10/input-otp/slots.mdx';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
-<EncapsulationPill type="scoped" />
+<EncapsulationPill type="shadow" />
 
 The Input OTP component is a specialized input component designed for entering one-time passwords (OTP). It provides a user-friendly interface for entering verification codes with support for multiple input boxes and automatic focus management.
 
@@ -150,11 +150,17 @@ import Colors from '@site/static/usage/v10/input-otp/theming/colors/index.mdx';
 
 ### CSS Custom Properties {/* #css-custom-properties */}
 
-Input OTP uses scoped encapsulation, which means it will automatically scope its CSS by appending each of the styles with an additional class at runtime. Overriding scoped selectors in CSS requires a [higher specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity) selector. Targeting the `ion-input-otp` for customization will not work; therefore we recommend adding a class and customizing it that way. Due to certain styles being applied based on the `fill`, you may need to override properties on the fills separately.
+Input OTP uses [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM), so its internal elements cannot be styled with descendant selectors. Use the CSS custom properties below, or the [CSS Shadow Parts](#css-shadow-parts) for styles the properties do not cover. Due to certain styles being applied based on the `fill`, you may need to override properties on the fills separately.
 
 import CSSProps from '@site/static/usage/v10/input-otp/theming/css-properties/index.mdx';
 
 <CSSProps />
+
+### CSS Shadow Parts {/* #css-shadow-parts */}
+
+import CSSParts from '@site/static/usage/v10/input-otp/theming/css-shadow-parts/index.mdx';
+
+<CSSParts />
 
 ## Accessibility {/* #accessibility */}
 
@@ -200,7 +206,7 @@ These keyboard interactions apply to all `ion-input-otp` elements when the compo
 
 <Methods />
 
-## CSS Shadow Parts {/* #css-shadow-parts */}
+## CSS Shadow Parts {/* #css-shadow-parts-1 */}
 
 <Parts />
 

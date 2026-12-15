@@ -1,0 +1,11 @@
+```css
+ion-input-otp.custom::part(native) {
+  box-shadow: 0 2px 6px rgba(104, 21, 236, 0.2);
+  caret-color: #6815ec;
+  font-weight: 600;
+}
+
+ion-input-otp.custom::part(description) {
+  color: #6815ec;
+}
+```
