@@ -168,6 +168,8 @@ import StartEndSlots from '@site/static/usage/v10/input/start-end-slots/index.md
 
 ## Theming {/* #theming */}
 
+Input uses [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM), so its internal elements cannot be styled with descendant selectors. Use the [CSS custom properties](#css-custom-properties) to theme it, or the [CSS Shadow Parts](#css-shadow-parts) for styles the properties do not cover.
+
 ### Colors {/* #colors */}
 
 Setting the `color` property changes the color palette for each input. On `ios` mode, this property changes the caret color. On `md` mode, this property changes the caret color and the highlight/underline color.
@@ -184,13 +186,13 @@ import Colors from '@site/static/usage/v10/input/theming/colors/index.mdx';
 
 ### CSS Custom Properties {/* #css-custom-properties */}
 
-Input uses [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM), so its internal elements cannot be styled with descendant selectors. Use the CSS custom properties below, or the [CSS Shadow Parts](#css-shadow-parts) for styles the properties do not cover.
-
 import CSSProps from '@site/static/usage/v10/input/theming/css-properties/index.mdx';
 
 <CSSProps />
 
 ### CSS Shadow Parts {/* #css-shadow-parts */}
+
+Shadow Parts allow any CSS property to be set on the exposed elements, so they can reproduce the custom properties example above and go further, such as rounding the top corners of the wrapper or making the label bold.
 
 import CSSParts from '@site/static/usage/v10/input/theming/css-shadow-parts/index.mdx';
 
