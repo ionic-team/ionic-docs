@@ -10,6 +10,10 @@ import { IonInputOtp } from '@ionic/vue';
 </script>
 
 <style scoped>
+ion-input-otp {
+  --highlight-color-focused: #6815ec;
+}
+
 ion-input-otp::part(native) {
   background: #f3eefe;
   color: #6815ec;

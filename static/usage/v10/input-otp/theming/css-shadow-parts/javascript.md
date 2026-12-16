@@ -4,6 +4,10 @@
 </ion-input-otp>
 
 <style>
+  ion-input-otp {
+    --highlight-color-focused: #6815ec;
+  }
+
   ion-input-otp::part(native) {
     background: #f3eefe;
     color: #6815ec;
