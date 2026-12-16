@@ -134,6 +134,8 @@ import Pattern from '@site/static/usage/v10/input-otp/pattern/index.mdx';
 
 ## Theming {/* #theming */}
 
+Input OTP uses [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM), so its internal elements cannot be styled with descendant selectors. Use the [CSS custom properties](#css-custom-properties) to theme it, or the [CSS Shadow Parts](#css-shadow-parts) for styles the properties do not cover.
+
 ### Colors {/* #colors */}
 
 The `color` property changes the color palette for input boxes. For `outline` fills, this property changes the caret color, highlight color and border color. For `solid` fills, this property changes the caret color and highlight color.
@@ -150,13 +152,15 @@ import Colors from '@site/static/usage/v10/input-otp/theming/colors/index.mdx';
 
 ### CSS Custom Properties {/* #css-custom-properties */}
 
-Input OTP uses [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM), so its internal elements cannot be styled with descendant selectors. Use the CSS custom properties below, or the [CSS Shadow Parts](#css-shadow-parts) for styles the properties do not cover. Due to certain styles being applied based on the `fill`, you may need to override properties on the fills separately.
+Due to certain styles being applied based on the `fill`, you may need to override properties on the fills separately.
 
 import CSSProps from '@site/static/usage/v10/input-otp/theming/css-properties/index.mdx';
 
 <CSSProps />
 
 ### CSS Shadow Parts {/* #css-shadow-parts */}
+
+Shadow Parts allow any CSS property to be set on the exposed elements, so they can reproduce the custom properties example above and go further, such as making the digits bold or coloring the description.
 
 import CSSParts from '@site/static/usage/v10/input-otp/theming/css-shadow-parts/index.mdx';
 
