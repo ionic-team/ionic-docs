@@ -1,10 +1,11 @@
 ```css
 ion-textarea.custom {
-  --background: #373737;
-  --color: #fff;
-  --padding-end: 10px;
-  --padding-start: 10px;
-  --placeholder-color: #ddd;
-  --placeholder-opacity: 0.8;
+  --background: #f3eefe;
+  --color: #6815ec;
+  --highlight-color-focused: #6815ec;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --placeholder-color: #6815ec;
+  --placeholder-opacity: 0.6;
 }
 ```

@@ -7,10 +7,12 @@ import './main.css';
 function Example() {
   return (
     <IonTextarea
-      aria-label="Custom textarea"
-      placeholder="Type something here"
       className="custom"
-      helperText="Helper text"
+      label="Comments"
+      labelPlacement="stacked"
+      placeholder="Tell us what you think"
+      value="Ionic makes building apps easy."
+      helperText="Your feedback is anonymous"
       counter={true}
       maxlength={100}
     ></IonTextarea>
