@@ -17,6 +17,10 @@ import { IonInput } from '@ionic/vue';
 </script>
 
 <style scoped>
+ion-input {
+  --highlight-color-focused: #6815ec;
+}
+
 ion-input::part(wrapper) {
   background: #f3eefe;
   border-radius: 8px 8px 0 0;
