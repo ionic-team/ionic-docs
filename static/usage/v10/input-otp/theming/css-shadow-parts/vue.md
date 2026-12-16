@@ -1,6 +1,6 @@
 ```vue
 <template>
-  <ion-input-otp class="custom" fill="solid" separators="all" value="12">
+  <ion-input-otp fill="solid" separators="all" value="12">
     Didn't get a code? <a href="#">Resend the code</a>
   </ion-input-otp>
 </template>
@@ -10,18 +10,18 @@ import { IonInputOtp } from '@ionic/vue';
 </script>
 
 <style scoped>
-ion-input-otp.custom::part(native) {
+ion-input-otp::part(native) {
   background: #f3eefe;
   color: #6815ec;
   caret-color: #6815ec;
   font-weight: 600;
 }
 
-ion-input-otp.custom::part(separator) {
+ion-input-otp::part(separator) {
   background: rgba(104, 21, 236, 0.12);
 }
 
-ion-input-otp.custom::part(description) {
+ion-input-otp::part(description) {
   color: #6815ec;
 }
 </style>

@@ -1,15 +1,15 @@
 ```css
-ion-input-otp.custom {
+ion-input-otp {
   --color: #6815ec;
   --highlight-color-focused: #6815ec;
   --separator-color: rgba(104, 21, 236, 0.12);
 }
 
-.input-otp-fill-outline.custom {
+ion-input-otp.input-otp-fill-outline {
   --border-color: rgba(104, 21, 236, 0.6);
 }
 
-.input-otp-fill-solid.custom {
+ion-input-otp.input-otp-fill-solid {
   --background: #f3eefe;
   --border-color: rgba(104, 21, 236, 0.12);
 }

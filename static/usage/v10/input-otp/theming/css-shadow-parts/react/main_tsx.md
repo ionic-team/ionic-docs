@@ -6,7 +6,7 @@ import './main.css';
 
 function Example() {
   return (
-    <IonInputOtp className="custom" fill="solid" separators="all" value="12">
+    <IonInputOtp fill="solid" separators="all" value="12">
       Didn't get a code? <a href="#">Resend the code</a>
     </IonInputOtp>
   );

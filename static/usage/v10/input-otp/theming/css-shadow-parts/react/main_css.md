@@ -1,16 +1,16 @@
 ```css
-ion-input-otp.custom::part(native) {
+ion-input-otp::part(native) {
   background: #f3eefe;
   color: #6815ec;
   caret-color: #6815ec;
   font-weight: 600;
 }
 
-ion-input-otp.custom::part(separator) {
+ion-input-otp::part(separator) {
   background: rgba(104, 21, 236, 0.12);
 }
 
-ion-input-otp.custom::part(description) {
+ion-input-otp::part(description) {
   color: #6815ec;
 }
 ```
