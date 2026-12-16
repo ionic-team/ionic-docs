@@ -134,15 +134,17 @@ import StartEndSlots from '@site/static/usage/v10/textarea/start-end-slots/index
 
 ## Theming {/* #theming */}
 
-### CSS Custom Properties {/* #css-custom-properties */}
+Textarea uses [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM), so its internal elements cannot be styled with descendant selectors. Use the [CSS custom properties](#css-custom-properties) to theme it, or the [CSS Shadow Parts](#css-shadow-parts) for styles the properties do not cover.
 
-Textarea uses [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM), so its internal elements cannot be styled with descendant selectors. Use the CSS custom properties below, or the [CSS Shadow Parts](#css-shadow-parts) for styles the properties do not cover.
+### CSS Custom Properties {/* #css-custom-properties */}
 
 import CSSProps from '@site/static/usage/v10/textarea/theming/css-properties/index.mdx';
 
 <CSSProps />
 
 ### CSS Shadow Parts {/* #css-shadow-parts */}
+
+Shadow Parts allow any CSS property to be set on the exposed elements, so they can reproduce the custom properties example above and go further, such as rounding the top corners of the wrapper or making the label bold.
 
 import CSSParts from '@site/static/usage/v10/textarea/theming/css-shadow-parts/index.mdx';
 
