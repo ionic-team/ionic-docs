@@ -118,7 +118,7 @@ module.exports = {
      * Set it on a feature or major branch only. A pull request into `main`
      * fails while it is set.
      */
-    ionicDevBuild: '9.1.1-dev.11797343281.13415557',
+    ionicDevBuild: '9.1.1-dev.11797452978.1fe5d586',
   },
   presets: [
     [
