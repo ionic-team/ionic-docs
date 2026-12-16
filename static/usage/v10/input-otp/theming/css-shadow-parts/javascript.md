@@ -1,4 +1,5 @@
 ```html
+<ion-input-otp separators="all" value="12"> Didn't get a code? <a href="#">Resend the code</a> </ion-input-otp>
 <ion-input-otp fill="solid" separators="all" value="12">
   Didn't get a code? <a href="#">Resend the code</a>
 </ion-input-otp>
@@ -9,10 +10,21 @@
   }
 
   ion-input-otp::part(native) {
-    background: #f3eefe;
     color: #6815ec;
     caret-color: #6815ec;
     font-weight: 600;
+  }
+
+  ion-input-otp.input-otp-fill-outline::part(native):not(:focus) {
+    border-color: rgba(104, 21, 236, 0.6);
+  }
+
+  ion-input-otp.input-otp-fill-solid::part(native) {
+    background: #f3eefe;
+  }
+
+  ion-input-otp.input-otp-fill-solid::part(native):not(:focus) {
+    border-color: rgba(104, 21, 236, 0.12);
   }
 
   ion-input-otp::part(separator) {
