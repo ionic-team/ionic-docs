@@ -1,5 +1,5 @@
 ```css
-ion-input.custom {
+ion-input {
   --background: #f3eefe;
   --color: #6815ec;
   --highlight-color-focused: #6815ec;

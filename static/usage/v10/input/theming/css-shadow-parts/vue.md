@@ -1,7 +1,6 @@
 ```vue
 <template>
   <ion-input
-    class="custom"
     label="Email"
     label-placement="stacked"
     placeholder="Enter your email"
@@ -18,30 +17,30 @@ import { IonInput } from '@ionic/vue';
 </script>
 
 <style scoped>
-ion-input.custom::part(wrapper) {
+ion-input::part(wrapper) {
   background: #f3eefe;
   border-radius: 8px 8px 0 0;
   padding-inline: 12px;
 }
 
-ion-input.custom::part(native) {
+ion-input::part(native) {
   color: #6815ec;
   caret-color: #6815ec;
 }
 
-ion-input.custom::part(label) {
+ion-input::part(label) {
   color: #6815ec;
   font-weight: 600;
 }
 
-ion-input.custom::part(clear-button),
-ion-input.custom::part(helper-text),
-ion-input.custom::part(counter) {
+ion-input::part(clear-button),
+ion-input::part(helper-text),
+ion-input::part(counter) {
   color: #6815ec;
 }
 
-ion-input.custom::part(supporting-text),
-ion-input.custom::part(counter) {
+ion-input::part(supporting-text),
+ion-input::part(counter) {
   padding-inline: 12px;
 }
 </style>

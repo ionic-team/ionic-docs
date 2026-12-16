@@ -1,6 +1,5 @@
 ```html
 <ion-input
-  class="custom"
   label="Email"
   label-placement="stacked"
   placeholder="Enter your email"
@@ -12,7 +11,7 @@
 ></ion-input>
 
 <style>
-  ion-input.custom {
+  ion-input {
     --background: #f3eefe;
     --color: #6815ec;
     --highlight-color-focused: #6815ec;

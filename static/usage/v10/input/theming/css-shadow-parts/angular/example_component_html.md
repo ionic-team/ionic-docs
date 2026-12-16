@@ -1,6 +1,5 @@
 ```html
 <ion-input
-  class="custom"
   label="Email"
   labelPlacement="stacked"
   placeholder="Enter your email"

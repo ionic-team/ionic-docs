@@ -1,7 +1,6 @@
 ```vue
 <template>
   <ion-input
-    class="custom"
     label="Email"
     label-placement="stacked"
     placeholder="Enter your email"
@@ -18,7 +17,7 @@ import { IonInput } from '@ionic/vue';
 </script>
 
 <style scoped>
-ion-input.custom {
+ion-input {
   --background: #f3eefe;
   --color: #6815ec;
   --highlight-color-focused: #6815ec;

@@ -7,7 +7,6 @@ import './main.css';
 function Example() {
   return (
     <IonInput
-      className="custom"
       label="Email"
       labelPlacement="stacked"
       placeholder="Enter your email"
