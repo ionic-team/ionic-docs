@@ -16,6 +16,10 @@ import { IonTextarea } from '@ionic/vue';
 </script>
 
 <style scoped>
+ion-textarea {
+  --highlight-color-focused: #6815ec;
+}
+
 ion-textarea::part(wrapper) {
   background: #f3eefe;
   border-radius: 8px 8px 0 0;
