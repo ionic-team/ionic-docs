@@ -1,12 +1,15 @@
 ```vue
 <template>
   <ion-input
-    aria-label="Custom input"
-    placeholder="Custom input"
     class="custom"
-    helper-text="Helper text"
+    label="Email"
+    label-placement="stacked"
+    placeholder="Enter your email"
+    value="hello@ionic.io"
+    helper-text="We will never share your email"
     :counter="true"
-    :maxlength="20"
+    :maxlength="40"
+    :clear-input="true"
   ></ion-input>
 </template>
 
@@ -14,17 +17,15 @@
 import { IonInput } from '@ionic/vue';
 </script>
 
-<style>
+<style scoped>
 ion-input.custom {
-  --background: #373737;
-  --color: #fff;
-  --placeholder-color: #ddd;
-  --placeholder-opacity: 0.8;
-
-  --padding-bottom: 10px;
-  --padding-end: 10px;
-  --padding-start: 10px;
-  --padding-top: 10px;
+  --background: #f3eefe;
+  --color: #6815ec;
+  --highlight-color-focused: #6815ec;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --placeholder-color: #6815ec;
+  --placeholder-opacity: 0.6;
 }
 </style>
 ```

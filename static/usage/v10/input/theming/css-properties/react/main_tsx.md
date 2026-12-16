@@ -7,12 +7,15 @@ import './main.css';
 function Example() {
   return (
     <IonInput
-      aria-label="Custom input"
-      placeholder="Custom input"
       className="custom"
-      helperText="Helper text"
+      label="Email"
+      labelPlacement="stacked"
+      placeholder="Enter your email"
+      value="hello@ionic.io"
+      helperText="We will never share your email"
       counter={true}
-      maxlength={20}
+      maxlength={40}
+      clearInput={true}
     ></IonInput>
   );
 }

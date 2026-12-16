@@ -18,11 +18,6 @@ import { IonInput } from '@ionic/vue';
 </script>
 
 <style scoped>
-ion-input.custom::part(label) {
-  color: #6815ec;
-  font-weight: 600;
-}
-
 ion-input.custom::part(wrapper) {
   background: #f3eefe;
   border-radius: 8px 8px 0 0;
@@ -30,7 +25,13 @@ ion-input.custom::part(wrapper) {
 }
 
 ion-input.custom::part(native) {
+  color: #6815ec;
   caret-color: #6815ec;
+}
+
+ion-input.custom::part(label) {
+  color: #6815ec;
+  font-weight: 600;
 }
 
 ion-input.custom::part(clear-button),
