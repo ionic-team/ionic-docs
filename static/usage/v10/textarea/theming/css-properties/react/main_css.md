@@ -1,5 +1,5 @@
 ```css
-ion-textarea.custom {
+ion-textarea {
   --background: #f3eefe;
   --color: #6815ec;
   --highlight-color-focused: #6815ec;

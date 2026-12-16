@@ -7,7 +7,6 @@ import './main.css';
 function Example() {
   return (
     <IonTextarea
-      className="custom"
       label="Comments"
       labelPlacement="stacked"
       placeholder="Tell us what you think"

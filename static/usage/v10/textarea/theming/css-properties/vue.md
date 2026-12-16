@@ -1,7 +1,6 @@
 ```vue
 <template>
   <ion-textarea
-    class="custom"
     label="Comments"
     label-placement="stacked"
     placeholder="Tell us what you think"
@@ -17,7 +16,7 @@ import { IonTextarea } from '@ionic/vue';
 </script>
 
 <style scoped>
-ion-textarea.custom {
+ion-textarea {
   --background: #f3eefe;
   --color: #6815ec;
   --highlight-color-focused: #6815ec;

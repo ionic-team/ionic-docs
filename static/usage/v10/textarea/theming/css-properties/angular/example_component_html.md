@@ -1,6 +1,5 @@
 ```html
 <ion-textarea
-  class="custom"
   label="Comments"
   labelPlacement="stacked"
   placeholder="Tell us what you think"
