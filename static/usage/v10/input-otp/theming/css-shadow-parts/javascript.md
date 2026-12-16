@@ -1,11 +1,18 @@
 ```html
-<ion-input-otp class="custom" value="12"> Didn't get a code? <a href="#">Resend the code</a> </ion-input-otp>
+<ion-input-otp class="custom" fill="solid" separators="all" value="12">
+  Didn't get a code? <a href="#">Resend the code</a>
+</ion-input-otp>
 
 <style>
   ion-input-otp.custom::part(native) {
-    box-shadow: 0 2px 6px rgba(104, 21, 236, 0.2);
+    background: #f3eefe;
+    color: #6815ec;
     caret-color: #6815ec;
     font-weight: 600;
+  }
+
+  ion-input-otp.custom::part(separator) {
+    background: rgba(104, 21, 236, 0.12);
   }
 
   ion-input-otp.custom::part(description) {
