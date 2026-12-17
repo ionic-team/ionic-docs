@@ -160,7 +160,7 @@ import CSSProps from '@site/static/usage/v10/input-otp/theming/css-properties/in
 
 ### CSS Shadow Parts {/* #css-shadow-parts */}
 
-Shadow Parts allow any CSS property to be set on the exposed elements, and can be combined with CSS custom properties for styles that are not exposed as parts, such as the focus highlight.
+Shadow Parts allow any CSS property to be set on the exposed elements. The focus, valid and invalid highlights are the border color of the `native` part, so setting `border-color` on `::part(native)` overrides them. The example below only sets the border when a box is not focused, and uses `--highlight-color-focused` to change the focus highlight color.
 
 import CSSParts from '@site/static/usage/v10/input-otp/theming/css-shadow-parts/index.mdx';
 
