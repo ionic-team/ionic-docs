@@ -84,3 +84,15 @@ Edge >=89
 Safari >=17
 iOS >=17
 ```
+
+### Tabs with Ionic Router {/* #tabs-with-ionic-router */}
+
+This section applies to JavaScript apps that use `ion-tabs` with [`ion-router`](../api/router.mdx). Angular, React, and Vue apps use their framework's router and are not affected.
+
+Selecting a tab, by clicking an `ion-tab-button` without an `href` or by calling `select()`, now navigates through the router before the tab is shown. Previously the tab was shown first and the URL was updated afterwards. Review the following:
+
+- The `beforeEnter` and `beforeLeave` [navigation hooks](../api/route.mdx#navigation-hooks) and `ion-route-redirect` now run for tab selections. When a hook blocks the navigation, the current tab stays and `select()` resolves to `false`.
+- `ionTabsWillChange` is now emitted after the URL has been updated and after `ionRouteWillChange`. `ionTabsDidChange` is emitted before `ionRouteDidChange`.
+- A tab that no `ion-route` matches can no longer be selected while an `ion-router` is on the page. Add an `ion-route` for the tab, or add the `no-router` attribute to `ion-tabs` (or to one of its ancestors) when the tabs are not part of the routed tree.
+- When a navigation starts while an earlier one is still running its navigation hooks, the newer navigation wins and the earlier one resolves to `false`.
+- `no-router` on an ancestor now keeps `ion-router` away from the outlets inside it. This includes outlets inside `ion-modal` and `ion-popover`.
