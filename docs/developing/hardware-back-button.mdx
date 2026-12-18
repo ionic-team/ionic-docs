@@ -125,6 +125,8 @@ In this example, we are registering a handler to be called when the hardware bac
 
 In the event that there are handlers with the same priority value, the handler that was registered _last_ will be called. Refer to [Handlers with the Same Priorities](#handlers-with-the-same-priorities) for more information.
 
+These examples register the handler once for the whole app, for example in its root component. To register a handler from a page, see [Handlers on a Page](#handlers-on-a-page).
+
 ## Calling Multiple Handlers {/* #calling-multiple-handlers */}
 
 Each hardware back button callback has a `processNextHandler` parameter. Calling this function allows you to continue calling hardware back button handlers.
@@ -252,6 +254,112 @@ document.addEventListener('ionBackButton', (event) => {
 ```
 
 In the example above, both handlers A and B have a priority of 10. Since handler B was registered last, Ionic Framework will call handler B before it calls handler A.
+
+## Handlers on a Page {/* #handlers-on-a-page */}
+
+A handler registered in the root component of the app, such as `AppComponent` in Ionic Angular, lasts as long as the app and needs no cleanup. A handler registered by a page needs to be removed when the user leaves the page. Ionic keeps a page alive while another page is pushed on top of it, so the handler would keep running: a page further down the stack takes the presses meant for the page on screen, and a page that was popped can still take presses because it registered after the pages before it. Either way, the back button stops navigating.
+
+Register the handler when the page enters and remove it when the page leaves:
+
+````mdx-code-block
+<FrameworkTabs defaultValue="angular">
+<TabItem value="angular">
+
+```tsx
+import { Component, inject } from '@angular/core';
+import { Platform } from '@ionic/angular/lazy';
+import { Subscription } from 'rxjs';
+
+@Component({ ... })
+export class DetailPage {
+  private platform = inject(Platform);
+  private backButtonSubscription?: Subscription;
+
+  ionViewDidEnter() {
+    this.backButtonSubscription = this.platform.backButton.subscribeWithPriority(10, () => {
+      console.log('Handler was called!');
+    });
+  }
+
+  ionViewWillLeave() {
+    this.backButtonSubscription?.unsubscribe();
+  }
+}
+```
+</TabItem>
+<TabItem value="angular-standalone">
+
+```tsx
+import { Component, inject } from '@angular/core';
+import { Platform } from '@ionic/angular';
+import { Subscription } from 'rxjs';
+
+@Component({ ... })
+export class DetailPage {
+  private platform = inject(Platform);
+  private backButtonSubscription?: Subscription;
+
+  ionViewDidEnter() {
+    this.backButtonSubscription = this.platform.backButton.subscribeWithPriority(10, () => {
+      console.log('Handler was called!');
+    });
+  }
+
+  ionViewWillLeave() {
+    this.backButtonSubscription?.unsubscribe();
+  }
+}
+```
+</TabItem>
+<TabItem value="react">
+
+```tsx
+import { useIonViewDidEnter, useIonViewWillLeave } from '@ionic/react';
+
+const handleBackButton = (event) => {
+  event.detail.register(10, () => {
+    console.log('Handler was called!');
+  });
+};
+
+const DetailPage: React.FC = () => {
+  useIonViewDidEnter(() => {
+    document.addEventListener('ionBackButton', handleBackButton);
+  });
+
+  useIonViewWillLeave(() => {
+    document.removeEventListener('ionBackButton', handleBackButton);
+  });
+
+  ...
+};
+```
+</TabItem>
+<TabItem value="vue">
+
+```tsx
+import { onIonViewDidEnter, onIonViewWillLeave, useBackButton } from '@ionic/vue';
+
+...
+
+let unregisterBackButton = () => {};
+
+onIonViewDidEnter(() => {
+  const { unregister } = useBackButton(10, () => {
+    console.log('Handler was called!');
+  });
+  unregisterBackButton = unregister;
+});
+
+onIonViewWillLeave(() => {
+  unregisterBackButton();
+});
+```
+</TabItem>
+</FrameworkTabs>
+````
+
+`ionViewWillLeave` fires before the user leaves the page, also when another page is pushed on top of it. Removing the handler in `ngOnDestroy`, or when a React or Vue component unmounts, is not enough: that only happens when the page is popped, so the handler stays active while the page sits in the stack under another page. In the React example, `handleBackButton` is defined outside the component so that `removeEventListener` receives the same function as `addEventListener`. For more on these events, see the lifecycle guides for [Angular](../angular/lifecycle.mdx), [React](../react/lifecycle.mdx) and [Vue](../vue/lifecycle.mdx).
 
 ## Exiting the App {/* #exiting-the-app */}
 
