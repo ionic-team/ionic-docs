@@ -18,7 +18,18 @@ The `@angular/pwa` package will automatically add a service worker and an app ma
 ng add @angular/pwa
 ```
 
-Once this package has been added run `ionic build --prod` and the `www` directory will be ready to deploy as a PWA.
+Since Angular 18, the schematic writes the app manifest (`manifest.webmanifest`) and its icons to a `public` folder at the root of the project, but it doesn't add that folder to `angular.json`. An app created with `ionic start` doesn't copy `public` into the build, so add this entry to the `assets` array of the build options in `angular.json`:
+
+```json
+{
+  "glob": "**/*",
+  "input": "public"
+}
+```
+
+Leave out `output` so that the files land at the root of `www`, where the `<link rel="manifest" href="manifest.webmanifest">` tag that the schematic adds to `index.html` looks for them. Without this entry, the build has no manifest: a host that rewrites every URL to `index.html` serves that page in its place, and the browser reports `Manifest: Line: 1, column: 1, Syntax error`.
+
+With the package added and `angular.json` updated, run `ionic build --prod` and the `www` directory will be ready to deploy as a PWA.
 
 :::note
 
@@ -34,7 +45,7 @@ Features like Service Workers and many JavaScript APIs (such as geolocation) req
 
 ## Service Worker configuration {/* #service-worker-configuration */}
 
-After `@angular/pwa` has been added, a new `ngsw-config.json` file will be created at the root of the project. This file is responsible for configuring how Angular's service worker mechanism will handle caching assets. By default, the following will be provided:
+After `@angular/pwa` has been added, a new `ngsw-config.json` file will be created at the root of the project. This file is responsible for configuring how Angular's service worker mechanism will handle caching assets. With current Angular versions, the file starts out like this:
 
 ```json
 {
@@ -45,7 +56,7 @@ After `@angular/pwa` has been added, a new `ngsw-config.json` file will be creat
       "name": "app",
       "installMode": "prefetch",
       "resources": {
-        "files": ["/favicon.ico", "/index.html", "/*.css", "/*.js"]
+        "files": ["/favicon.ico", "/index.csr.html", "/index.html", "/manifest.webmanifest", "/*.css", "/*.js"]
       }
     },
     {
@@ -53,7 +64,7 @@ After `@angular/pwa` has been added, a new `ngsw-config.json` file will be creat
       "installMode": "lazy",
       "updateMode": "prefetch",
       "resources": {
-        "files": ["/assets/**", "/*.(eot|svg|cur|jpg|png|webp|gif|otf|ttf|woff|woff2|ani)"]
+        "files": ["/**/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2)"]
       }
     }
   ]
