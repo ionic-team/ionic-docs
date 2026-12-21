@@ -40,13 +40,12 @@ Using the [Camera plugin](./native/camera.mdx) as an example, first install it:
 <TabItem value="javascript">
 
 ```javascript
-import { Camera, CameraResultType } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 
 const takePicture = async () => {
-  const image = await Camera.getPhoto({
+  const image = await Camera.takePhoto({
     quality: 90,
-    allowEditing: true,
-    resultType: CameraResultType.Uri
+    editable: 'in-app',
   });
   const imageUrl = image.webPath;
   imageElement.src = imageUrl;
@@ -58,17 +57,16 @@ const takePicture = async () => {
 
 ```javascript
 import { Component } from '@angular/core';
-import { Camera, CameraResultType } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 
 @Component({...})
 export class CameraComponent{
   public imageSrc: string | undefined = '';
 
   async takePicture() {
-    const image = await Camera.getPhoto({
+    const image = await Camera.takePhoto({
       quality: 90,
-      allowEditing: true,
-      resultType: CameraResultType.Uri
+      editable: 'in-app',
     });
     const imageUrl = image.webPath;
     this.imageSrc = imageUrl;
@@ -87,14 +85,13 @@ export class CameraComponent{
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Camera, CameraResultType } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 const imageSrc = ref<string | undefined>('');
 
 const takePicture = async () => {
-  const image = await Camera.getPhoto({
+  const image = await Camera.takePhoto({
     quality: 90,
-    allowEditing: true,
-    resultType: CameraResultType.Uri
+    editable: 'in-app',
   });
   const imageUrl = image.webPath;
   imageSrc.value = imageUrl;
@@ -108,17 +105,16 @@ const takePicture = async () => {
 <TabItem value="react">
 
 ```javascript
-import { Camera, CameraResultType } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import { useState } from 'react';
 
 export function CameraComponent() {
   const [imageSrc, setImageSrc] = useState<string | undefined>('');
 
   const takePicture = async () => {
-    const image = await Camera.getPhoto({
+    const image = await Camera.takePhoto({
       quality: 90,
-      allowEditing: true,
-      resultType: CameraResultType.Uri
+      editable: 'in-app',
     });
     const imageUrl = image.webPath;
     setImageSrc(imageUrl);
