@@ -15,9 +15,9 @@ We’re now able to take multiple photos and display them in a photo gallery on 
 Fortunately, saving them to the filesystem only takes a few steps. Begin by creating a new class method, `savePicture()`, in the `PhotoService` class. We pass in the `photo` object, which represents the newly captured device photo:
 
 ```ts
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 // CHANGE: Add import
-import type { Photo } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
 
 @Injectable({
   providedIn: 'root',
@@ -26,7 +26,7 @@ export class PhotoService {
   // ...existing code...
 
   // CHANGE: Add the `savePicture()` method
-  private async savePicture(photo: Photo) {
+  private async savePicture(photo: MediaResult) {
     return {
       filepath: 'soon...',
       webviewPath: 'soon...',
@@ -44,8 +44,8 @@ We can use this new method immediately in `addNewToGallery()`.
 
 ```ts
 import { Injectable, signal } from '@angular/core';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
-import type { Photo } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
 
 @Injectable({
   providedIn: 'root',
@@ -56,9 +56,7 @@ export class PhotoService {
   // CHANGE: Update the `addNewToGallery()` method
   public async addNewToGallery(): Promise<void> {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 
@@ -70,7 +68,7 @@ export class PhotoService {
     this.photos.update((photos) => [savedImageFile, ...photos]);
   }
 
-  private async savePicture(photo: Photo) {
+  private async savePicture(photo: MediaResult) {
     return {
       filepath: 'soon...',
       webviewPath: 'soon...',
@@ -86,14 +84,14 @@ export interface UserPhoto {
 
 We'll use the Capacitor [Filesystem API](../../native/filesystem.mdx) to save the photo. First, convert the photo to base64 format.
 
-Then, pass the data to the Filesystem's `writeFile` method. Recall that we display photos by setting the image's source path (`src`) to the `webviewPath` property. So, set the `webviewPath` and return the new `Photo` object.
+Then, pass the data to the Filesystem's `writeFile` method. Recall that we display photos by setting the image's source path (`src`) to the `webviewPath` property. So, set the `webviewPath` and return the new `UserPhoto` object.
 
 Create a new helper method, `base64FromPath()`, to implement the necessary logic for running on the web:
 
 ```ts
 import { Injectable, signal } from '@angular/core';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
-import type { Photo } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
 // CHANGE: Add import
 import { Filesystem, Directory } from '@capacitor/filesystem';
 
@@ -104,7 +102,7 @@ export class PhotoService {
   // ...existing code...
 
   // CHANGE: Update the `savePicture()` method
-  private async savePicture(photo: Photo) {
+  private async savePicture(photo: MediaResult) {
     const base64Data = await this.base64FromPath(photo.webPath!);
 
     // Write the file to the data directory
@@ -152,8 +150,8 @@ export interface UserPhoto {
 
 ```ts
 import { Injectable, signal } from '@angular/core';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
-import type { Photo } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 
 @Injectable({
@@ -164,9 +162,7 @@ export class PhotoService {
 
   public async addNewToGallery(): Promise<void> {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 
@@ -176,7 +172,7 @@ export class PhotoService {
     this.photos.update((photos) => [savedImageFile, ...photos]);
   }
 
-  private async savePicture(photo: Photo) {
+  private async savePicture(photo: MediaResult) {
     const base64Data = await this.base64FromPath(photo.webPath!);
 
     // Write the file to the data directory

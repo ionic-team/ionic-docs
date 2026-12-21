@@ -16,8 +16,8 @@ Fortunately, saving them to the filesystem only takes a few steps. Begin by crea
 
 ```ts
 // CHANGE: Add import
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import type { Ref } from 'vue';
 import { ref } from 'vue';
 
@@ -28,7 +28,7 @@ export const usePhotoGallery = (): {
   // ...existing code...
 
   // CHANGE: Add the `savePicture()` method
-  const savePicture = async (photo: Photo, fileName: string): Promise<UserPhoto> => {
+  const savePicture = async (photo: MediaResult, fileName: string): Promise<UserPhoto> => {
     return {
       filepath: 'soon...',
       webviewPath: 'soon...',
@@ -50,8 +50,8 @@ export interface UserPhoto {
 We can use this new method immediately in `addNewToGallery()`.
 
 ```ts
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import type { Ref } from 'vue';
 import { ref } from 'vue';
 
@@ -64,9 +64,7 @@ export const usePhotoGallery = (): {
   // CHANGE: Update the `addNewToGallery()` method
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 
@@ -78,7 +76,7 @@ export const usePhotoGallery = (): {
     photos.value = [savedImageFile, ...photos.value];
   };
 
-  const savePicture = async (photo: Photo, fileName: string): Promise<UserPhoto> => {
+  const savePicture = async (photo: MediaResult, fileName: string): Promise<UserPhoto> => {
     return {
       filepath: 'soon...',
       webviewPath: 'soon...',
@@ -99,13 +97,13 @@ export interface UserPhoto {
 
 We'll use the Capacitor [Filesystem API](../../native/filesystem.mdx) to save the photo. First, convert the photo to base64 format.
 
-Then, pass the data to the Filesystem's `writeFile` method. Recall that we display photos by setting the image's source path (`src`) to the `webviewPath` property. So, set the `webviewPath` and return the new `Photo` object.
+Then, pass the data to the Filesystem's `writeFile` method. Recall that we display photos by setting the image's source path (`src`) to the `webviewPath` property. So, set the `webviewPath` and return the new `UserPhoto` object.
 
 Create a new helper method, `base64FromPath()`, to implement the necessary logic for running on the web:
 
 ```ts
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 // CHANGE: Add import
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import type { Ref } from 'vue';
@@ -118,7 +116,7 @@ export const usePhotoGallery = (): {
   // ...existing code...
 
   // CHANGE: Update the `savePicture()` method
-  const savePicture = async (photo: Photo, fileName: string): Promise<UserPhoto> => {
+  const savePicture = async (photo: MediaResult, fileName: string): Promise<UserPhoto> => {
     const base64Data = await base64FromPath(photo.webPath!);
 
     const savedFile = await Filesystem.writeFile({
@@ -168,8 +166,8 @@ export interface UserPhoto {
 `usePhotoGallery.ts` should now look like this:
 
 ```ts
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import type { Ref } from 'vue';
 import { ref } from 'vue';
@@ -182,9 +180,7 @@ export const usePhotoGallery = (): {
 
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 
@@ -195,7 +191,7 @@ export const usePhotoGallery = (): {
     photos.value = [savedImageFile, ...photos.value];
   };
 
-  const savePicture = async (photo: Photo, fileName: string): Promise<UserPhoto> => {
+  const savePicture = async (photo: MediaResult, fileName: string): Promise<UserPhoto> => {
     const base64Data = await base64FromPath(photo.webPath!);
 
     const savedFile = await Filesystem.writeFile({

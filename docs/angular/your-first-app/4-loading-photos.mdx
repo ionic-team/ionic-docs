@@ -31,8 +31,8 @@ Next, at the end of the `addNewToGallery()` method, add a call to `Preferences.s
 
 ```ts
 import { Injectable, signal } from '@angular/core';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
-import type { Photo } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 // CHANGE: Add import
 import { Preferences } from '@capacitor/preferences';
@@ -46,9 +46,7 @@ export class PhotoService {
   // CHANGE: Update `addNewToGallery()` method
   public async addNewToGallery(): Promise<void> {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 
@@ -87,7 +85,7 @@ export class PhotoService {
 }
 ```
 
-On mobile (coming up next!), we can directly set the source of an image tag - `<img src="x" />` - to each photo file on the `Filesystem`, displaying them automatically. On the web, however, we must read each image from the `Filesystem` into base64 format, using a new `base64` property on the `Photo` object. This is because the `Filesystem` API uses [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) under the hood. Add the following code to complete the `loadSaved()` method:
+On mobile (coming up next!), we can directly set the source of an image tag - `<img src="x" />` - to each photo file on the `Filesystem`, displaying them automatically. On the web, however, we must read each image from the `Filesystem` into base64 format and set it as each photo's `webviewPath`. This is because the `Filesystem` API uses [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) under the hood. Add the following code to complete the `loadSaved()` method:
 
 ```ts
 export class PhotoService {
@@ -121,8 +119,8 @@ export class PhotoService {
 
 ```ts
 import { Injectable, signal } from '@angular/core';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
-import type { Photo } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Preferences } from '@capacitor/preferences';
 
@@ -136,9 +134,7 @@ export class PhotoService {
 
   public async addNewToGallery(): Promise<void> {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 
@@ -153,7 +149,7 @@ export class PhotoService {
     });
   }
 
-  private async savePicture(photo: Photo) {
+  private async savePicture(photo: MediaResult) {
     const base64Data = await this.base64FromPath(photo.webPath!);
 
     // Write the file to the data directory

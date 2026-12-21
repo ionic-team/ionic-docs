@@ -23,7 +23,7 @@ Open the new `services/photo.service.ts` file, and let’s add the logic that wi
 ```ts
 import { Injectable } from '@angular/core';
 // CHANGE: Add the following import
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 
 @Injectable({
   providedIn: 'root',
@@ -35,7 +35,7 @@ Next, define a new class method, `addNewToGallery()`, that will contain the core
 
 ```ts
 import { Injectable } from '@angular/core';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 
 @Injectable({
   providedIn: 'root',
@@ -44,16 +44,14 @@ export class PhotoService {
   // CHANGE: Add the gallery method
   public async addNewToGallery(): Promise<void> {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
   }
 }
 ```
 
-Notice the magic here: there's no platform-specific code (web, iOS, or Android)! The Capacitor Camera plugin abstracts that away for us, leaving just one method call - `Camera.getPhoto()` - that will open up the device's camera and allow us to take photos.
+Notice the magic here: there's no platform-specific code (web, iOS, or Android)! The Capacitor Camera plugin abstracts that away for us, leaving just one method call - `Camera.takePhoto()` - that will open up the device's camera and allow us to take photos.
 
 Next, in `tab2.page.ts`, import the `PhotoService` class and add a method to call its `addNewToGallery` method.
 
@@ -176,9 +174,7 @@ Over in the `addNewToGallery` method, add the newly captured photo to the beginn
 // CHANGE: Update `addNewToGallery()` method
 public async addNewToGallery(): Promise<void> {
   // Take a photo
-  const capturedPhoto = await Camera.getPhoto({
-    resultType: CameraResultType.Uri, // file-based data; provides best performance
-    source: CameraSource.Camera, // automatically take a new photo with the camera
+  const capturedPhoto = await Camera.takePhoto({
     quality: 100, // highest quality (0 to 100)
   });
 
@@ -197,7 +193,7 @@ public async addNewToGallery(): Promise<void> {
 
 ```ts
 import { Injectable, signal } from '@angular/core';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 
 @Injectable({
   providedIn: 'root',
@@ -207,9 +203,7 @@ export class PhotoService {
 
   public async addNewToGallery(): Promise<void> {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 

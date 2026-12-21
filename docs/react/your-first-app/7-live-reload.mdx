@@ -35,8 +35,8 @@ With Live Reload running and the app open on your device, let’s implement phot
 In `usePhotoGallery.ts`, add the `deletePhoto()` method. The selected photo is removed from the `photos` array first. Then, we delete the actual photo file itself using the Filesystem API.
 
 ```ts
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Preferences } from '@capacitor/preferences';
