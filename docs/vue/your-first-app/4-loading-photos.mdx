@@ -33,8 +33,8 @@ export const usePhotoGallery = (): {
 Next, at the end of the `usePhotoGallery()` method, add a call to the `cachePhotos` method to save the `photos` array. By adding it here, the `photos` array is stored each time a new photo is taken. This way, it doesn’t matter when the app user closes or switches to a different app - all photo data is saved.
 
 ```ts
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 // CHANGE: Add import
 import { Preferences } from '@capacitor/preferences';
@@ -67,8 +67,8 @@ Next, use the Vue [watch method](https://vuejs.org/api/reactivity-core.html#watc
 Add the call to the `watch()` method above the return statement in `usePhotoGallery()`.
 
 ```ts
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Preferences } from '@capacitor/preferences';
 import type { Ref } from 'vue';
@@ -115,7 +115,7 @@ export const usePhotoGallery = (): {
 };
 ```
 
-On mobile (coming up next!), we can directly set the source of an image tag - `<img src="x" />` - to each photo file on the `Filesystem`, displaying them automatically. On the web, however, we must read each image from the `Filesystem` into base64 format, using a new `base64` property on the `Photo` object. This is because the `Filesystem` API uses [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) under the hood. Add the following code to complete the `loadSaved()` method.
+On mobile (coming up next!), we can directly set the source of an image tag - `<img src="x" />` - to each photo file on the `Filesystem`, displaying them automatically. On the web, however, we must read each image from the `Filesystem` into base64 format and set it as each photo's `webviewPath`. This is because the `Filesystem` API uses [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) under the hood. Add the following code to complete the `loadSaved()` method.
 
 ```ts
 export const usePhotoGallery = (): {
@@ -153,8 +153,8 @@ export const usePhotoGallery = (): {
 `usePhotoGallery.ts` should now look like this:
 
 ```ts
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Preferences } from '@capacitor/preferences';
 import type { Ref } from 'vue';
@@ -170,9 +170,7 @@ export const usePhotoGallery = (): {
 
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 
@@ -182,7 +180,7 @@ export const usePhotoGallery = (): {
     photos.value = [savedImageFile, ...photos.value];
   };
 
-  const savePicture = async (photo: Photo, fileName: string): Promise<UserPhoto> => {
+  const savePicture = async (photo: MediaResult, fileName: string): Promise<UserPhoto> => {
     const base64Data = await base64FromPath(photo.webPath!);
 
     const savedFile = await Filesystem.writeFile({
@@ -257,8 +255,8 @@ Our `usePhotoGallery()` can now load the saved images, but we'll need to update 
 Update `usePhotoGallery.ts` to look like the following:
 
 ```ts
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Preferences } from '@capacitor/preferences';
 import type { Ref } from 'vue';
@@ -275,9 +273,7 @@ export const usePhotoGallery = (): {
 
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 
@@ -287,7 +283,7 @@ export const usePhotoGallery = (): {
     photos.value = [savedImageFile, ...photos.value];
   };
 
-  const savePicture = async (photo: Photo, fileName: string): Promise<UserPhoto> => {
+  const savePicture = async (photo: MediaResult, fileName: string): Promise<UserPhoto> => {
     const base64Data = await base64FromPath(photo.webPath!);
 
     const savedFile = await Filesystem.writeFile({

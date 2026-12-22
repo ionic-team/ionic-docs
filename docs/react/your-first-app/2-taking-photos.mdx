@@ -19,16 +19,14 @@ Create a new file at `src/hooks/usePhotoGallery.ts` and open it up.
 Next, define a new method, `usePhotoGallery()`, that will contain the core logic to take a device photo and save it to the filesystem. Let’s start by opening the device camera.
 
 ```ts
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 
 export function usePhotoGallery(): {
   addNewToGallery: () => Promise<void>;
 } {
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
   };
@@ -39,7 +37,7 @@ export function usePhotoGallery(): {
 }
 ```
 
-Notice the magic here: there's no platform-specific code (web, iOS, or Android)! The Capacitor Camera plugin abstracts that away for us, leaving just one method call - `Camera.getPhoto()` - that will open up the device's camera and allow us to take photos.
+Notice the magic here: there's no platform-specific code (web, iOS, or Android)! The Capacitor Camera plugin abstracts that away for us, leaving just one method call - `Camera.takePhoto()` - that will open up the device's camera and allow us to take photos.
 
 Next, in `Tab2.tsx`, import the `usePhotoGallery()` method and destructure it to call its `addNewToGallery()` method.
 
@@ -112,7 +110,7 @@ export interface UserPhoto {
 Above the `addNewToGallery()` method, define an array of `UserPhoto`, which will contain a reference to each photo captured with the Camera. Make it a state variable using React's [useState hook](https://react.dev/reference/react/useState).
 
 ```ts
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 // CHANGE: Add import
 import { useState } from 'react';
 
@@ -139,9 +137,7 @@ export function usePhotoGallery(): {
   // CHANGE: Update `addNewToGallery()` method
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 
@@ -171,7 +167,7 @@ export function usePhotoGallery(): {
 `usePhotoGallery.ts` should now look like this:
 
 ```ts
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import { useState } from 'react';
 
 export function usePhotoGallery(): {
@@ -182,9 +178,7 @@ export function usePhotoGallery(): {
 
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 

@@ -19,8 +19,8 @@ Import the Ionic [Platform API](../platform.mdx) into `usePhotoGallery.ts`, whic
 Add `Platform` to the imports at the top of the file to use the `isPlatform` method.
 
 ```ts
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Preferences } from '@capacitor/preferences';
 // CHANGE: Add import
@@ -39,14 +39,14 @@ Update `savePicture()` to look like the following:
 
 ```ts
 // CHANGE: Update the `savePicture()` method
-const savePicture = async (photo: Photo, fileName: string): Promise<UserPhoto> => {
+const savePicture = async (photo: MediaResult, fileName: string): Promise<UserPhoto> => {
   let base64Data: string | Blob;
 
   // CHANGE: Add platform check
   // "hybrid" will detect mobile - iOS or Android
   if (isPlatform('hybrid')) {
     const file = await Filesystem.readFile({
-      path: photo.path!,
+      path: photo.uri!,
     });
     base64Data = file.data;
   } else {
@@ -71,8 +71,8 @@ const savePicture = async (photo: Photo, fileName: string): Promise<UserPhoto> =
 When running on mobile, set `filepath` to the result of the `writeFile()` operation - `savedFile.uri`. When setting the `webviewPath`, use the special `Capacitor.convertFileSrc()` method ([details on the File Protocol](../../core-concepts/webview.mdx#file-protocol)). To use this method, we'll need to import Capacitor into `usePhotoGallery.ts`.
 
 ```ts
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 // CHANGE: Add import
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
@@ -88,14 +88,14 @@ Then update `savePicture()` to look like the following:
 
 ```ts
 // CHANGE: Update `savePicture()` method
-const savePicture = async (photo: Photo, fileName: string): Promise<UserPhoto> => {
+const savePicture = async (photo: MediaResult, fileName: string): Promise<UserPhoto> => {
   let base64Data: string | Blob;
 
   // CHANGE: Add platform check
   // "hybrid" will detect mobile - iOS or Android
   if (isPlatform('hybrid')) {
     const file = await Filesystem.readFile({
-      path: photo.path!,
+      path: photo.uri!,
     });
     base64Data = file.data;
   } else {
@@ -156,8 +156,8 @@ Our Photo Gallery now consists of one codebase that runs on the web, Android, an
 `usePhotoGallery.ts` should now look like this:
 
 ```ts
-import type { Photo } from '@capacitor/camera';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Preferences } from '@capacitor/preferences';
@@ -175,9 +175,7 @@ export const usePhotoGallery = (): {
 
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.getPhoto({
-      resultType: CameraResultType.Uri, // file-based data; provides best performance
-      source: CameraSource.Camera, // automatically take a new photo with the camera
+    const capturedPhoto = await Camera.takePhoto({
       quality: 100, // highest quality (0 to 100)
     });
 
@@ -188,12 +186,12 @@ export const usePhotoGallery = (): {
     photos.value = [savedImageFile, ...photos.value];
   };
 
-  const savePicture = async (photo: Photo, fileName: string): Promise<UserPhoto> => {
+  const savePicture = async (photo: MediaResult, fileName: string): Promise<UserPhoto> => {
     let base64Data: string | Blob;
     // "hybrid" will detect mobile - iOS or Android
     if (isPlatform('hybrid')) {
       const file = await Filesystem.readFile({
-        path: photo.path!,
+        path: photo.uri!,
       });
       base64Data = file.data;
     } else {

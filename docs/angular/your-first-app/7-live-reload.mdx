@@ -36,8 +36,8 @@ In `photo.service.ts`, add the `deletePhoto()` method. The selected photo is rem
 
 ```ts
 import { Injectable, inject, signal } from '@angular/core';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
-import type { Photo } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
+import type { MediaResult } from '@capacitor/camera';
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Preferences } from '@capacitor/preferences';
