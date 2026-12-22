@@ -15,7 +15,6 @@ We’re now able to take multiple photos and display them in a photo gallery on 
 Fortunately, saving them to the filesystem only takes a few steps. Begin by creating a new class method, `savePicture()`, in the `usePhotoGallery()` method in `usePhotoGallery.ts`.
 
 ```ts
-// CHANGE: Add import
 import type { MediaResult } from '@capacitor/camera';
 import { Camera } from '@capacitor/camera';
 import { useState } from 'react';
@@ -61,9 +60,15 @@ export function usePhotoGallery(): {
 
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.takePhoto({
-      quality: 100, // highest quality (0 to 100)
-    });
+    let capturedPhoto: MediaResult;
+    try {
+      capturedPhoto = await Camera.takePhoto({
+        quality: 100, // highest quality (0 to 100)
+      });
+    } catch {
+      // The camera was closed without taking a photo
+      return;
+    }
 
     const fileName = new Date().getTime() + '.jpeg';
     // CHANGE: Add `savedImageFile`
@@ -177,9 +182,15 @@ export function usePhotoGallery(): {
 
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.takePhoto({
-      quality: 100, // highest quality (0 to 100)
-    });
+    let capturedPhoto: MediaResult;
+    try {
+      capturedPhoto = await Camera.takePhoto({
+        quality: 100, // highest quality (0 to 100)
+      });
+    } catch {
+      // The camera was closed without taking a photo
+      return;
+    }
 
     const fileName = new Date().getTime() + '.jpeg';
     // Save the picture and add it to photo collection

@@ -19,6 +19,7 @@ Create a new file at `src/composables/usePhotoGallery.ts` and open it up.
 Next, define a new method, `usePhotoGallery()`, that will contain the core logic to take a device photo and save it to the filesystem. Let’s start by opening the device camera.
 
 ```ts
+import type { MediaResult } from '@capacitor/camera';
 import { Camera } from '@capacitor/camera';
 
 export const usePhotoGallery = (): {
@@ -26,9 +27,15 @@ export const usePhotoGallery = (): {
 } => {
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.takePhoto({
-      quality: 100, // highest quality (0 to 100)
-    });
+    let capturedPhoto: MediaResult;
+    try {
+      capturedPhoto = await Camera.takePhoto({
+        quality: 100, // highest quality (0 to 100)
+      });
+    } catch {
+      // The camera was closed without taking a photo
+      return;
+    }
   };
 
   return {
@@ -38,6 +45,8 @@ export const usePhotoGallery = (): {
 ```
 
 Notice the magic here: there's no platform-specific code (web, iOS, or Android)! The Capacitor Camera plugin abstracts that away for us, leaving just one method call - `Camera.takePhoto()` - that will open up the device's camera and allow us to take photos.
+
+If the user closes the camera without taking a photo, `Camera.takePhoto()` rejects with an error. Wrapping the call in a `try`/`catch` and returning early leaves the gallery unchanged. The `MediaResult` type, imported alongside `Camera`, describes the photo the camera returns.
 
 Next, in `Tab2Page.vue`, import the `usePhotoGallery()` method and destructure it to call its `addNewToGallery()` method.
 
@@ -120,6 +129,7 @@ export const usePhotoGallery = (): {
 Over in the `addNewToGallery()` method, add the newly captured photo to the beginning of the `photos` array. Then, add the `photos` array to the `usePhotoGallery()` return type and return statement.
 
 ```ts
+import type { MediaResult } from '@capacitor/camera';
 import { Camera } from '@capacitor/camera';
 // CHANGE: Add imports
 import type { Ref } from 'vue';
@@ -134,9 +144,15 @@ export const usePhotoGallery = (): {
 
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.takePhoto({
-      quality: 100, // highest quality (0 to 100)
-    });
+    let capturedPhoto: MediaResult;
+    try {
+      capturedPhoto = await Camera.takePhoto({
+        quality: 100, // highest quality (0 to 100)
+      });
+    } catch {
+      // The camera was closed without taking a photo
+      return;
+    }
 
     // CHANGE: Create the `fileName` with current timestamp
     const fileName = Date.now() + '.jpeg';
@@ -161,6 +177,7 @@ export const usePhotoGallery = (): {
 `usePhotoGallery.ts` should now look like this:
 
 ```ts
+import type { MediaResult } from '@capacitor/camera';
 import { Camera } from '@capacitor/camera';
 import type { Ref } from 'vue';
 import { ref } from 'vue';
@@ -173,9 +190,15 @@ export const usePhotoGallery = (): {
 
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.takePhoto({
-      quality: 100, // highest quality (0 to 100)
-    });
+    let capturedPhoto: MediaResult;
+    try {
+      capturedPhoto = await Camera.takePhoto({
+        quality: 100, // highest quality (0 to 100)
+      });
+    } catch {
+      // The camera was closed without taking a photo
+      return;
+    }
 
     const fileName = Date.now() + '.jpeg';
     const savedImageFile = {

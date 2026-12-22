@@ -46,9 +46,15 @@ export class PhotoService {
   // CHANGE: Update `addNewToGallery()` method
   public async addNewToGallery(): Promise<void> {
     // Take a photo
-    const capturedPhoto = await Camera.takePhoto({
-      quality: 100, // highest quality (0 to 100)
-    });
+    let capturedPhoto: MediaResult;
+    try {
+      capturedPhoto = await Camera.takePhoto({
+        quality: 100, // highest quality (0 to 100)
+      });
+    } catch {
+      // The camera was closed without taking a photo
+      return;
+    }
 
     const savedImageFile = await this.savePicture(capturedPhoto);
 
@@ -134,9 +140,15 @@ export class PhotoService {
 
   public async addNewToGallery(): Promise<void> {
     // Take a photo
-    const capturedPhoto = await Camera.takePhoto({
-      quality: 100, // highest quality (0 to 100)
-    });
+    let capturedPhoto: MediaResult;
+    try {
+      capturedPhoto = await Camera.takePhoto({
+        quality: 100, // highest quality (0 to 100)
+      });
+    } catch {
+      // The camera was closed without taking a photo
+      return;
+    }
 
     // Save the picture and add it to photo collection
     const savedImageFile = await this.savePicture(capturedPhoto);

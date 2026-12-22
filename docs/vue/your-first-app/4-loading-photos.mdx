@@ -170,9 +170,15 @@ export const usePhotoGallery = (): {
 
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.takePhoto({
-      quality: 100, // highest quality (0 to 100)
-    });
+    let capturedPhoto: MediaResult;
+    try {
+      capturedPhoto = await Camera.takePhoto({
+        quality: 100, // highest quality (0 to 100)
+      });
+    } catch {
+      // The camera was closed without taking a photo
+      return;
+    }
 
     const fileName = Date.now() + '.jpeg';
     const savedImageFile = await savePicture(capturedPhoto, fileName);
@@ -273,9 +279,15 @@ export const usePhotoGallery = (): {
 
   const addNewToGallery = async () => {
     // Take a photo
-    const capturedPhoto = await Camera.takePhoto({
-      quality: 100, // highest quality (0 to 100)
-    });
+    let capturedPhoto: MediaResult;
+    try {
+      capturedPhoto = await Camera.takePhoto({
+        quality: 100, // highest quality (0 to 100)
+      });
+    } catch {
+      // The camera was closed without taking a photo
+      return;
+    }
 
     const fileName = Date.now() + '.jpeg';
     const savedImageFile = await savePicture(capturedPhoto, fileName);
