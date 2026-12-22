@@ -257,7 +257,7 @@ In the example above, both handlers A and B have a priority of 10. Since handler
 
 ## Handlers on a Page {/* #handlers-on-a-page */}
 
-A handler registered in the root component of the app, such as `AppComponent` in Ionic Angular, lasts as long as the app and needs no cleanup. A handler registered by a page needs to be removed when the user leaves the page. Ionic keeps a page alive while another page is pushed on top of it, so the handler would keep running: a page further down the stack takes the presses meant for the page on screen, and a page that was popped can still take presses because it registered after the pages before it. Either way, the back button stops navigating.
+A handler registered in the root component of the app, such as `AppComponent` in Ionic Angular, lasts as long as the app and needs no cleanup. A handler registered by a page needs to be removed when the user leaves the page. Ionic keeps a page alive while another page is pushed on top of it, so its handler can take presses meant for the page on screen. A handler that is never removed also outlives the page, and keeps taking presses after the page is popped. Either way, the back button stops navigating.
 
 Register the handler when the page enters and remove it when the page leaves:
 
@@ -359,7 +359,7 @@ onIonViewWillLeave(() => {
 </FrameworkTabs>
 ````
 
-`ionViewWillLeave` fires before the user leaves the page, also when another page is pushed on top of it. Removing the handler in `ngOnDestroy`, or when a React or Vue component unmounts, is not enough: that only happens when the page is popped, so the handler stays active while the page sits in the stack under another page. In the React example, `handleBackButton` is defined outside the component so that `removeEventListener` receives the same function as `addEventListener`. For more on these events, see the lifecycle guides for [Angular](../angular/lifecycle.mdx), [React](../react/lifecycle.mdx) and [Vue](../vue/lifecycle.mdx).
+`ionViewWillLeave` fires before the user leaves the page, including when another page is pushed on top of it. Removing the handler in `ngOnDestroy`, or when a React or Vue component unmounts, is not enough: that only happens when the page is popped, so the handler stays active while the page sits in the stack under another page. In the React example, `handleBackButton` is defined outside the component so that `removeEventListener` receives the same function as `addEventListener`. For more on these events, see the lifecycle guides for [Angular](../angular/lifecycle.mdx), [React](../react/lifecycle.mdx) and [Vue](../vue/lifecycle.mdx).
 
 ## Exiting the App {/* #exiting-the-app */}
 
