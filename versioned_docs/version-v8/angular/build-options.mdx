@@ -21,7 +21,7 @@ Ionic UI components as Angular standalone components is supported starting in Io
 
 ### Overview {/* #overview */}
 
-Developers can use Ionic components as standalone components to take advantage of treeshaking and newer Angular features. This option involves importing specific Ionic components in the Angular components you want to use them in. Developers can use Ionic standalone components even if their Angular application is NgModule-based.
+Developers can use Ionic components as standalone components to take advantage of treeshaking and newer Angular features. This option involves importing specific Ionic components in the Angular components you want to use them in. Developers can use Ionic standalone components even if their Angular application is NgModule-based, as long as the app doesn't also use `IonicModule`.
 
 Refer to the [Standalone Migration Guide](#migrating-from-modules-to-standalone) for instructions on how to update your Ionic app to make use of Ionic standalone components.
 
@@ -208,13 +208,7 @@ Ionic Angular's standalone components use ES Modules. As a result, developers us
 
 :::warning
 
-All Ionic imports should be imported from the `@ionic/angular/standalone` submodule. This includes imports such as components, directives, providers, and types. Importing from `@ionic/angular` may pull in lazy loaded Ionic code which can interfere with treeshaking.
-
-:::
-
-:::warning
-
-`IonicModule.forRoot()` and `provideIonicAngular()` must not be registered in the same application, and Ionic standalone components must not be mixed with `IonicModule`. Doing so loads two builds of Ionic with separate overlay counters, so an overlay opened by one build can appear behind an overlay opened by the other.
+All Ionic imports should be imported from the `@ionic/angular/standalone` submodule. This includes imports such as components, directives, providers, and types. Don't import from `@ionic/angular` or register `IonicModule.forRoot()` alongside `provideIonicAngular()`. Either one pulls in a second, lazy-loaded build of Ionic, which can interfere with treeshaking and cause bugs such as an overlay opening behind another overlay.
 
 :::
 
