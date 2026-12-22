@@ -389,43 +389,47 @@ document.addEventListener('ionBackButton', (event: BackButtonEvent) => {
 <TabItem value="angular">
 
 ```tsx
-import { ViewChild } from '@angular/core';
-import { IonRouterOutlet, Platform } from '@ionic/angular';
+import { Component, inject } from '@angular/core';
+import { NavController, Platform } from '@ionic/angular';
 import { App } from '@capacitor/app';
 
-...
+@Component({ ... })
+export class AppComponent {
+  private platform = inject(Platform);
+  private navCtrl = inject(NavController);
 
-@ViewChild(IonRouterOutlet, { static: true }) routerOutlet?: IonRouterOutlet;
-
-constructor(private platform: Platform) {
-  this.platform.backButton.subscribeWithPriority(-1, () => {
-    if (this.routerOutlet && !this.routerOutlet.canGoBack()) {
-      App.exitApp();
-    }
-  });
+  constructor() {
+    this.platform.backButton.subscribeWithPriority(1, async () => {
+      const popped = await this.navCtrl.pop();
+      if (!popped) {
+        App.exitApp();
+      }
+    });
+  }
 }
-
 ```
 </TabItem>
 <TabItem value="angular-standalone">
 
 ```tsx
-import { ViewChild } from '@angular/core';
-import { IonRouterOutlet, Platform } from '@ionic/angular/standalone';
+import { Component, inject } from '@angular/core';
+import { NavController, Platform } from '@ionic/angular/standalone';
 import { App } from '@capacitor/app';
 
-...
+@Component({ ... })
+export class AppComponent {
+  private platform = inject(Platform);
+  private navCtrl = inject(NavController);
 
-@ViewChild(IonRouterOutlet, { static: true }) routerOutlet?: IonRouterOutlet;
-
-constructor(private platform: Platform) {
-  this.platform.backButton.subscribeWithPriority(-1, () => {
-    if (this.routerOutlet && !this.routerOutlet.canGoBack()) {
-      App.exitApp();
-    }
-  });
+  constructor() {
+    this.platform.backButton.subscribeWithPriority(1, async () => {
+      const popped = await this.navCtrl.pop();
+      if (!popped) {
+        App.exitApp();
+      }
+    });
+  }
 }
-
 ```
 </TabItem>
 <TabItem value="react">
@@ -467,9 +471,9 @@ useBackButton(-1, () => {
 
 This example shows the application exiting when the user presses the hardware back button and there is nothing left in the navigation stack. It is also possible to display a confirmation dialog before quitting the app.
 
-It is recommended to check whether or not the user is on the root page prior to exiting the application. Developers can use the `canGoBack` method on `IonRouterOutlet` in Ionic Angular and `IonRouter` in Ionic React and Ionic Vue.
+It is recommended to check whether or not the user is on the root page prior to exiting the application. In Ionic React and Ionic Vue, developers can use the `canGoBack` method of the router that `useIonRouter` returns. In Ionic Angular, `NavController.pop()` goes back in the outlet of the current page, or in a parent outlet when that one has no page to go back to, and it resolves to `false` when no outlet can go back.
 
-In Ionic Angular, `IonRouterOutlet` can only be injected into components rendered inside the outlet. The component whose template contains `ion-router-outlet`, such as `AppComponent`, should query it with `@ViewChild`, as demonstrated in the example above.
+The Angular example uses `NavController.pop()` instead of `canGoBack()` on the root `IonRouterOutlet` because of tabs. The pages of each tab are stacked in that tab's own outlet, so the root outlet can't go back even on a page such as `/tabs/home/detail`, and the app would exit instead of going back to `/tabs/home`. The handler has a priority of 1: an open menu or overlay (99 and 100) still closes first, and the handler runs instead of Ionic's own navigation handler (0), so it does the back navigation itself.
 
 ## Internal Framework Handlers {/* #internal-framework-handlers */}
 
