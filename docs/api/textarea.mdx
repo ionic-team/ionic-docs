@@ -16,7 +16,7 @@ import Slots from '@ionic-internal/component-api/v10/textarea/slots.mdx';
 
 import EncapsulationPill from '@components/page/api/EncapsulationPill';
 
-<EncapsulationPill type="scoped" />
+<EncapsulationPill type="shadow" />
 
 The textarea component is used for multi-line text input. A native textarea element is rendered inside of the component. The user experience and interactivity of the textarea component is improved by having control over the native textarea.
 
@@ -134,9 +134,23 @@ import StartEndSlots from '@site/static/usage/v10/textarea/start-end-slots/index
 
 ## Theming {/* #theming */}
 
-import ThemingPlayground from '@site/static/usage/v10/textarea/theming/index.mdx';
+Textarea uses [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM), so its internal elements cannot be styled with descendant selectors. Use the [CSS Custom Properties](#css-custom-properties) to theme it, or the [CSS Shadow Parts](#css-shadow-parts) for styles the properties do not cover.
 
-<ThemingPlayground />
+### CSS Custom Properties {/* #css-custom-properties */}
+
+CSS custom properties can be set on `ion-textarea` to change its background, text and placeholder colors, padding, and, in `md` mode, the highlight shown when it is focused.
+
+import CSSProps from '@site/static/usage/v10/textarea/theming/css-properties/index.mdx';
+
+<CSSProps />
+
+### CSS Shadow Parts {/* #css-shadow-parts */}
+
+Shadow Parts allow any CSS property to be set on the exposed elements, and can be combined with CSS custom properties for styles that are not exposed as parts, such as the focus highlight in `md` mode.
+
+import CSSParts from '@site/static/usage/v10/textarea/theming/css-shadow-parts/index.mdx';
+
+<CSSParts />
 
 ## Interfaces {/* #interfaces */}
 
@@ -171,11 +185,11 @@ interface TextareaCustomEvent extends CustomEvent {
 
 <Methods />
 
-## CSS Shadow Parts {/* #css-shadow-parts */}
+## CSS Shadow Parts {/* #css-shadow-parts-1 */}
 
 <Parts />
 
-## CSS Custom Properties {/* #css-custom-properties */}
+## CSS Custom Properties {/* #css-custom-properties-1 */}
 
 <CustomProps />
 
