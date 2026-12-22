@@ -1,12 +1,12 @@
 ```ts
 import { Component } from '@angular/core';
-import { IonButton, IonButtons, IonDatetime } from '@ionic/angular';
+import { IonButton, IonDatetime } from '@ionic/angular';
 
 @Component({
   selector: 'app-example',
   templateUrl: 'example.component.html',
   styleUrls: ['example.component.css'],
-  imports: [IonButton, IonButtons, IonDatetime],
+  imports: [IonButton, IonDatetime],
 })
 export class ExampleComponent {}
 ```

@@ -84,3 +84,20 @@ Edge >=89
 Safari >=17
 iOS >=17
 ```
+
+### Datetime {/* #datetime */}
+
+Custom buttons passed to the `buttons` slot no longer need to be wrapped in `ion-buttons`. Wrap them in a `div` instead:
+
+```diff
+- <ion-buttons slot="buttons">
++ <div slot="buttons">
+    <ion-button>Cancel</ion-button>
+    <ion-button>Done</ion-button>
+- </ion-buttons>
++ </div>
+```
+
+Buttons inside a datetime use a `clear` fill by default, so buttons moved from `ion-buttons` to a `div` look the same as before. See [Customizing Button Elements](../api/datetime.mdx#customizing-button-elements) for a full example.
+
+Custom buttons that weren't wrapped in `ion-buttons` in Ionic 9 now use a `clear` fill instead of `solid`. To keep a `solid` fill, wrap the buttons in a `div` as shown above and set `fill="solid"` on each one.
