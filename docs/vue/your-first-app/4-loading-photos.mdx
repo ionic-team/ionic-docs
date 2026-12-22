@@ -176,7 +176,7 @@ export const usePhotoGallery = (): {
         quality: 100, // highest quality (0 to 100)
       });
     } catch {
-      // The camera was closed without taking a photo
+      // The camera was closed without a photo, or the photo couldn't be taken
       return;
     }
 
@@ -285,7 +285,7 @@ export const usePhotoGallery = (): {
         quality: 100, // highest quality (0 to 100)
       });
     } catch {
-      // The camera was closed without taking a photo
+      // The camera was closed without a photo, or the photo couldn't be taken
       return;
     }
 

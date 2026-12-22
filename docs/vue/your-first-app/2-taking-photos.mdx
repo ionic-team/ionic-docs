@@ -33,7 +33,7 @@ export const usePhotoGallery = (): {
         quality: 100, // highest quality (0 to 100)
       });
     } catch {
-      // The camera was closed without taking a photo
+      // The camera was closed without a photo, or the photo couldn't be taken
       return;
     }
   };
@@ -46,7 +46,7 @@ export const usePhotoGallery = (): {
 
 Notice the magic here: there's no platform-specific code (web, iOS, or Android)! The Capacitor Camera plugin abstracts that away for us, leaving just one method call - `Camera.takePhoto()` - that will open up the device's camera and allow us to take photos.
 
-If the user closes the camera without taking a photo, `Camera.takePhoto()` rejects with an error. Wrapping the call in a `try`/`catch` and returning early leaves the gallery unchanged. The `MediaResult` type, imported alongside `Camera`, describes the photo the camera returns.
+If the user closes the camera without taking a photo, `Camera.takePhoto()` rejects with an error. It also rejects when the photo can't be taken, for example when camera permission is denied. Wrapping the call in a `try`/`catch` and returning early leaves the gallery unchanged. The `MediaResult` type, imported alongside `Camera`, describes the photo the camera returns.
 
 Next, in `Tab2Page.vue`, import the `usePhotoGallery()` method and destructure it to call its `addNewToGallery()` method.
 
@@ -150,7 +150,7 @@ export const usePhotoGallery = (): {
         quality: 100, // highest quality (0 to 100)
       });
     } catch {
-      // The camera was closed without taking a photo
+      // The camera was closed without a photo, or the photo couldn't be taken
       return;
     }
 
@@ -196,7 +196,7 @@ export const usePhotoGallery = (): {
         quality: 100, // highest quality (0 to 100)
       });
     } catch {
-      // The camera was closed without taking a photo
+      // The camera was closed without a photo, or the photo couldn't be taken
       return;
     }
 
