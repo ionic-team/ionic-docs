@@ -119,7 +119,7 @@ import OffsetResponsive from '@site/static/usage/v10/grid/offset-responsive/inde
 
 ## Column Push & Pull {/* #column-push--pull */}
 
-Columns can be pushed to to the right or pulled to the left by a certain number of columns out of the total number of columns.
+Columns can be pushed toward the end or pulled toward the start of the row by a certain number of columns out of the total number of columns.
 
 :::warning[Deprecation Notice]
 
@@ -129,7 +129,7 @@ The `push` and `pull` properties are deprecated and will be removed in a future 
 
 ### Specified push & pull {/* #specified-push--pull */}
 
-Reorder the columns by adding the `push` and `pull` properties. These properties adjust the `left` and `right` of the columns by the specified number of columns making it easy to reorder columns. This will cause columns to overlap if they are shifted to where another column is positioned.
+The `push` and `pull` properties move a column toward the end or the start of the row by the specified number of columns, including the gaps between them. Unlike `offset`, they do not move the other columns, so a shifted column can overlap the column that is already in that position.
 
 import PushPull from '@site/static/usage/v10/grid/push-pull/index.mdx';
 
