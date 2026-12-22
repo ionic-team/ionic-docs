@@ -166,7 +166,7 @@ export class PhotoService {
 
     // Write the file to the data directory
     const fileName = Date.now() + '.jpeg';
-    const savedFile = await Filesystem.writeFile({
+    await Filesystem.writeFile({
       path: fileName,
       data: base64Data,
       directory: Directory.Data,

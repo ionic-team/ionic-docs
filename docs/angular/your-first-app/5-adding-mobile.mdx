@@ -68,7 +68,7 @@ private async savePicture(photo: MediaResult) {
 
   // Write the file to the data directory
   const fileName = Date.now() + '.jpeg';
-  const savedFile = await Filesystem.writeFile({
+  await Filesystem.writeFile({
     path: fileName,
     data: base64Data,
     directory: Directory.Data,
@@ -118,6 +118,7 @@ private async savePicture(photo: MediaResult) {
 
   // Write the file to the data directory
   const fileName = Date.now() + '.jpeg';
+  // CHANGE: Store the result to use its URI on mobile
   const savedFile = await Filesystem.writeFile({
     path: fileName,
     data: base64Data,

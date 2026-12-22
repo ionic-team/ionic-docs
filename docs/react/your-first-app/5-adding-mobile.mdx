@@ -53,6 +53,7 @@ const savePicture = async (photo: MediaResult, fileName: string): Promise<UserPh
     base64Data = await base64FromPath(photo.webPath!);
   }
 
+  // CHANGE: Store the result to use its URI on mobile
   const savedFile = await Filesystem.writeFile({
     path: fileName,
     data: base64Data,
