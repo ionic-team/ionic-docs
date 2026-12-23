@@ -72,7 +72,9 @@ The `push` and `pull` properties on `ion-col`, including their responsive varian
   </ion-grid>
 ```
 
-Columns without an `order` keep the default order of `0` and appear before the ordered columns, so set `order` on every column in the row. For the responsive variants, such as `push-md`, set `size` and `order` to an object of breakpoint values, such as `{ xs: 2, md: 1 }`, rather than using the breakpoint-suffixed properties, which are also deprecated.
+Columns without an `order` keep the default order of `0` and appear before the ordered columns, so set `order` on every column in the row.
+
+For the responsive variants, such as `push-md`, set `size` and `order` to an object of breakpoint values instead, for example `col.order = { xs: 1, md: 2 }`. An HTML attribute is always a string, so set the object as a JavaScript property, or bind it in a framework, such as `<IonCol order={{ xs: 1, md: 2 }}>` in React. Do not switch to `size-md` or `order-md`, which are also deprecated.
 
 When a column only needs to move toward the end of the row, the [`offset`](../api/grid.mdx#column-offset) property gives the same starting position. Unlike `push`, it also moves the columns that follow it.
 
