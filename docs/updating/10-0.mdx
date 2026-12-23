@@ -57,6 +57,27 @@ Both values reach inputs routinely, from the `async` pipe before its first emiss
 
 The following changes are not required to update to Ionic 10, as your application will continue to work. However, we recommend making them now, since the deprecated APIs will be removed in a future major version.
 
+### Grid {/* #grid */}
+
+The `push` and `pull` properties on `ion-col`, including their responsive variants, are deprecated. They still work and log a deprecation warning. Use the `size` and `order` properties to reorder columns instead:
+
+```diff
+  <ion-grid>
+    <ion-row>
+-     <ion-col size="9" push="3">1</ion-col>
+-     <ion-col size="3" pull="9">2</ion-col>
++     <ion-col size="9" order="2">1</ion-col>
++     <ion-col size="3" order="1">2</ion-col>
+    </ion-row>
+  </ion-grid>
+```
+
+Columns without an `order` keep the default order of `0` and appear before the ordered columns, so set `order` on every column in the row.
+
+For the responsive variants, such as `push-md`, set `size` and `order` to an object of breakpoint values instead, for example `col.order = { xs: 1, md: 2 }`. An HTML attribute is always a string, so set the object as a JavaScript property, or bind it in a framework, such as `<IonCol order={{ xs: 1, md: 2 }}>` in React. Do not switch to `size-md` or `order-md`, which are also deprecated.
+
+When a column only needs to move toward the end of the row, the [`offset`](../api/grid.mdx#column-offset) property gives the same starting position. Unlike `push`, it also moves the columns that follow it.
+
 ### Header and Footer {/* #header-and-footer */}
 
 The `collapse` property on `ion-header` and `ion-footer` is deprecated. Use `scrollEffect` instead, which takes the same values:
