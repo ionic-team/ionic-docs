@@ -89,8 +89,22 @@ iOS >=17
 
 Custom buttons passed to the `buttons` slot no longer need to be wrapped in `ion-buttons`. Wrap them in a `div` instead:
 
+```diff
+- <ion-buttons slot="buttons">
++ <div slot="buttons">
+    <ion-button>Cancel</ion-button>
+    <ion-button>Done</ion-button>
+- </ion-buttons>
++ </div>
+```
 
-This section applies to JavaScript apps that use `ion-tabs` with [`ion-router`](../api/router.mdx). Angular, React, and Vue apps use their framework's router and are not affected.
+Buttons inside a datetime use a `clear` fill by default, so buttons moved from `ion-buttons` to a `div` look the same as before. See [Customizing Button Elements](../api/datetime.mdx#customizing-button-elements) for a full example.
+
+Custom buttons that weren't wrapped in `ion-buttons` in Ionic 9 now use a `clear` fill instead of `solid`. To keep a `solid` fill, wrap the buttons in a `div` as shown above and set `fill="solid"` on each one.
+
+### Tabs with Ionic Router {/* #tabs-with-ionic-router */}
+
+This section applies to JavaScript apps that use [`ion-router`](../api/router.mdx). Most changes affect `ion-tabs`, but the bullets about overlapping navigation, redirects and the `no-router` attribute apply to any app that uses `ion-router`. Angular, React, and Vue apps use their framework's router and are not affected.
 
 Selecting a tab, by clicking an `ion-tab-button` without an `href` or by calling `select()`, now navigates through the router before the tab is shown. Previously the tab was shown first and the URL was updated afterwards. Review the following:
 
@@ -100,4 +114,5 @@ Selecting a tab, by clicking an `ion-tab-button` without an `href` or by calling
 - A tab whose `ion-route` has a required param in its `url` (such as `/user/:uid`) can only be selected after the router has shown that tab with a value for the param, for example through `push('/user/5')` or a deep link. Until then, selecting the tab resolves to `false` and the current tab stays selected. Previously, the tab was shown, `select()` resolved to `true` and the URL was left unchanged.
 - When a navigation starts while an earlier one is still running its navigation hooks, the newer navigation wins and the earlier `push()` or `select()` resolves to `false`. Previously, the navigation whose hooks finished last was applied. When the earlier navigation came from going back or forward in the browser history and the newer one ends without changing the URL, the router shows the page in the URL.
 - Selecting a tab while another tab's navigation is still running its navigation hooks starts a new navigation that replaces the pending one. Selecting the pending tab again resolves to `false`. Selecting the tab that is already selected cancels the pending navigation and also resolves to `false`.
+- An `ion-route-redirect` now replaces the history entry of the redirected URL instead of adding a second entry, and a redirect from a navigation hook or `ion-route-redirect` to the page that is already showing adds no history entry. Previously, going back from the target of an `ion-route-redirect` returned to the redirected URL, which redirected again.
 - The `no-router` attribute now excludes an outlet from routing when it is set on the outlet or on any of its ancestors. Previously, `ion-router` could still control an `ion-tabs` or `ion-router-outlet` even when it or one of its ancestors had `no-router`. This also applies to outlets inside `ion-modal` and `ion-popover`, which set `no-router` on themselves.
