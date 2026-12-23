@@ -103,7 +103,7 @@ Columns can be offset to shift toward the end of the row by a certain number of 
 
 ### Specified offset {/* #specified-offset */}
 
-Columns can be moved toward the end of the row by using the `offset` property. This property increases the column's start margin by the width of the specified number of columns, including the gaps between them. It also shifts any columns that come after it.
+Columns can be moved toward the end of the row by using the `offset` property. This property increases the column's start margin by the specified number of columns, counting the gap after each one. It also shifts any columns that come after it.
 
 import Offset from '@site/static/usage/v10/grid/offset/index.mdx';
 
@@ -129,7 +129,7 @@ The `push` and `pull` properties are deprecated and will be removed in a future 
 
 ### Specified push & pull {/* #specified-push--pull */}
 
-The `push` and `pull` properties move a column toward the end or the start of the row by the specified number of columns, including the gaps between them. Unlike `offset`, they do not move the other columns, so a shifted column can overlap the column that is already in that position.
+The `push` and `pull` properties move a column toward the end or the start of the row by the specified number of columns, counting the gap after each one. Unlike `offset`, they do not move the other columns, so a shifted column can overlap the column that is already in that position.
 
 import PushPull from '@site/static/usage/v10/grid/push-pull/index.mdx';
 
