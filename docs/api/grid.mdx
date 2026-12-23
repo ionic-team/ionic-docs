@@ -99,11 +99,11 @@ import SizeResponsive from '@site/static/usage/v10/grid/size-responsive/index.md
 
 ## Column Offset {/* #column-offset */}
 
-Columns can be offset to shift to the right by a certain number of columns out of the total number of columns.
+Columns can be offset to shift toward the end of the row by a certain number of columns out of the total number of columns.
 
 ### Specified offset {/* #specified-offset */}
 
-Columns can be moved to the right by using the `offset` property. This property increases the left margin of the column by the number of specified columns. It also shifts the columns to the right of it, if any exist.
+Columns can be moved toward the end of the row by using the `offset` property. This property increases the column's start margin by the width of the specified number of columns, including the gaps between them. It also shifts any columns that come after it.
 
 import Offset from '@site/static/usage/v10/grid/offset/index.mdx';
 
@@ -111,7 +111,7 @@ import Offset from '@site/static/usage/v10/grid/offset/index.mdx';
 
 ### Responsive offset {/* #responsive-offset */}
 
-The `offset` property will change the column's left margin for all [breakpoints](#default-breakpoints). Column also provides several offset properties with the breakpoint name appended to the end of "offset". These properties can be used to change the offset of the column based on the screen size. Open the below example in StackBlitz and resize the screen to observe how the column offsets change.
+The `offset` property will change the column's start margin for all [breakpoints](#default-breakpoints). Column also provides several offset properties with the breakpoint name appended to the end of "offset". These properties can be used to change the offset of the column based on the screen size. Open the below example in StackBlitz and resize the screen to observe how the column offsets change.
 
 import OffsetResponsive from '@site/static/usage/v10/grid/offset-responsive/index.mdx';
 
