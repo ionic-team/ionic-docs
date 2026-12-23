@@ -40,6 +40,8 @@ Tabs can be used with the Ionic router to implement tab-based navigation. The ta
 
 With [`ion-router`](./router.mdx), selecting a tab navigates through the router before the tab is shown, so [navigation hooks](./route.mdx#navigation-hooks) run first, the same as any other navigation. If a hook blocks the navigation, the current tab stays selected and `select()` resolves to `false`.
 
+With `ion-router`, each tab needs an [`ion-route`](./route.mdx) whose `component` matches the tab's `tab` value, or the tab cannot be selected. For tabs that are not part of the routed tree, add the `no-router` attribute to `ion-tabs` or to one of its ancestors.
+
 import Router from '@site/static/usage/v10/tabs/router/index.mdx';
 
 <Router />
