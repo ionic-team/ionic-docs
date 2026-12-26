@@ -60,8 +60,8 @@ Here's an example using an attribute selector:
 
 ```tsx
 @Directive({
-  selector: '[my-dir]' // <-- [my-dir] because it is an attribute
-})                     // Could be my-dir, [my-dir], .my-dir
+  selector: '[my-dir]', // <-- [my-dir] because it is an attribute
+}) // Could be my-dir, [my-dir], .my-dir
 class MyDir {
   constructor() {
     console.log("I'm alive!");
@@ -77,9 +77,9 @@ class MyDir {
   // and if you were attaching by class the template would be:
   // template: `<div class="my-dir">Hello World</div>`
 
-  directives: [MyDir] // <-- Don't forget me! (only if your ionic-angular version is below RC0)
+  directives: [MyDir], // <-- Don't forget me! (only if your ionic-angular version is below RC0)
 })
-class MyPage { }
+class MyPage {}
 ```
 
 ## Click Delays {/* #click-delays */}
