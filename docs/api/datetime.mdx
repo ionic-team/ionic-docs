@@ -481,9 +481,11 @@ The wheel picker in Datetime uses [Picker](./picker.mdx) internally. Refer to [P
 
 ```typescript
 interface DatetimeChangeEventDetail {
-  value?: string | null;
+  value?: string | string[] | null;
 }
 ```
+
+The `value` is an array of ISO strings only when the `multiple` property is set to `true`.
 
 ### DatetimeCustomEvent {/* #datetimecustomevent */}
 
