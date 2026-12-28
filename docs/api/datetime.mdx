@@ -419,7 +419,7 @@ format(zonedTime, 'yyyy-MM-dd HH:mm:ssXXX', { timeZone: userTimeZone });
 
 ### Parsing Date Values {/* #parsing-date-values */}
 
-The `ionChange` event will emit the date value as an ISO-8601 string in the event payload. It is the developer's responsibility to format it based on their application needs. We recommend using [date-fns](https://date-fns.org) to format the date value.
+The `ionChange` event will emit the date value as an ISO-8601 string in the event payload, or as an array of ISO-8601 strings when `multiple` is `true`. It is the developer's responsibility to format it based on their application needs. We recommend using [date-fns](https://date-fns.org) to format the date value.
 
 Below is an example of formatting an ISO-8601 string to display the month, date and year:
 
@@ -481,9 +481,11 @@ The wheel picker in Datetime uses [Picker](./picker.mdx) internally. Refer to [P
 
 ```typescript
 interface DatetimeChangeEventDetail {
-  value?: string | null;
+  value?: string | string[] | null;
 }
 ```
+
+The `value` is an array of ISO strings only when the `multiple` property is set to `true`.
 
 ### DatetimeCustomEvent {/* #datetimecustomevent */}
 
