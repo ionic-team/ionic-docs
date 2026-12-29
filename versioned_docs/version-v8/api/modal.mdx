@@ -140,6 +140,18 @@ import SheetExample from '@site/static/usage/v8/modal/sheet/basic/index.mdx';
 
 <SheetExample />
 
+### Interactive Content in Sheet Modals {/* #interactive-content-in-sheet-modals */}
+
+A vertical drag that starts on the sheet modal's content can move the sheet between breakpoints, including drags that start on interactive elements such as `ion-range` or a canvas. When the modal content is scrolled to the top, the sheet gesture does not exclude interactive elements. If an element inside the sheet handles its own vertical drag gestures, stop the `touchstart` and `mousedown` events from propagating from that element so that the sheet gesture does not also start:
+
+```ts
+const stopSheetDrag = (event: Event) => event.stopPropagation();
+element.addEventListener('touchstart', stopSheetDrag, { passive: true });
+element.addEventListener('mousedown', stopSheetDrag);
+```
+
+This also prevents sheet dragging from starting anywhere on that element, so only apply it to the element that needs its own drag handling.
+
 ### Interacting with background content {/* #interacting-with-background-content */}
 
 import SheetBackgroundContentExample from '@site/static/usage/v8/modal/sheet/background-content/index.mdx';
